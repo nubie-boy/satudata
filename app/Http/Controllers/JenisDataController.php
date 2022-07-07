@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\{JenisData, Skpd};
+
+class JenisDataController extends Controller
+{
+    public function index()
+    {
+        $data = JenisData::latest()->get();
+        return view('admin.jenis-data.index', compact('data'));
+    }
+
+    public function tambah()
+    {
+        $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
+        return view('admin.jenis-data.tambah', compact('skpd'));
+    }
+    
+    public function simpan(Request $request)
+    {
+        $cekduplikat = JenisData::where('jenis_data', $request->jenis_data)->where('skpd_id', $request->skpd_id)->where('tahun', $request->tahun)->first();
+        if ($cekduplikat) {
+            toastr()->error('Jenis data sudah ada');
+            return back();
+        }
+
+        JenisData::create($request->all());
+
+        toastr()->success('Data Berhasil Disimpan');
+        return redirect()->route('admin.jenis_data');
+    }
+
+    public function edit($id)
+    {
+        $data = JenisData::whereUuid($id)->first();
+        $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
+        return view('admin.jenis-data.edit', compact('data', 'skpd'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $cekduplikat = JenisData::where('id', '!=', $id)->where('jenis_data', $request->jenis_data)->where('skpd_id', $request->skpd_id)->where('tahun', $request->tahun)->first();
+        if ($cekduplikat) {
+            toastr()->error('Jenis data sudah ada');
+            return back();
+        }
+
+        $data = JenisData::find($id);
+        $data->fill($request->all());
+        $data->update();
+
+        toastr()->success('Data Berhasil Diubah');
+        return redirect()->route('admin.jenis_data');
+    }
+
+    public function hapus($id)
+    {
+        $data = JenisData::whereUuid($id)->first();
+
+        if ($data->data_attribute()->exists()) {
+            toastr()->error('Jenis data tidak bisa di hapus karena telah digunakan');
+            return back();
+        } else {
+            $data->delete();
+        }
+
+        toastr()->success('Data berhasil dihapus');
+        return redirect()->route('admin.jenis_data');
+    }
+}

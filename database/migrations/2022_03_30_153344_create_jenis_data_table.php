@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateStatistikTable extends Migration
+class CreateJenisDataTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,14 +13,15 @@ class CreateStatistikTable extends Migration
      */
     public function up()
     {
-        Schema::create('statistik', function (Blueprint $table) {
+        Schema::create('jenis_data', function (Blueprint $table) {
             $table->increments('id');
             $table->string('uuid');
             $table->text('jenis_data')->nullable();
-            $table->unsignedInteger('user_id')->default(0);
+            $table->unsignedInteger('skpd_id')->default(0);
+            $table->integer('tahun')->default(0);
             $table->timestamps();
 
-            $table->foreign('user_id')->references('id')->on('user')->onUpdate('cascade')->onDelete('restrict');
+            $table->foreign('skpd_id')->references('id')->on('skpd')->onUpdate('cascade')->onDelete('restrict');
         });
     }
 
@@ -31,6 +32,6 @@ class CreateStatistikTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('statistik');
+        Schema::dropIfExists('jenis_data');
     }
 }

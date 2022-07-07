@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateStatistikAttributeDetailTable extends Migration
+class CreateAttributeDetailTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,14 +13,15 @@ class CreateStatistikAttributeDetailTable extends Migration
      */
     public function up()
     {
-        Schema::create('statistik_attribute_detail', function (Blueprint $table) {
+        Schema::create('attribute_detail', function (Blueprint $table) {
             $table->increments('id');
             $table->string('uuid');
-            $table->unsignedInteger('statistik_attribute_id')->default(0);
-            $table->string('pilihan')->nullable();
+            $table->unsignedInteger('attribute_id')->default(0);
+            $table->string('detail_attribute')->nullable();
+            $table->string('tipe_data')->nullable();
             $table->timestamps();
 
-            $table->foreign('statistik_attribute_id')->references('id')->on('statistik_attribute')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreign('attribute_id')->references('id')->on('attribute')->onUpdate('cascade')->onDelete('cascade');
         });
     }
 

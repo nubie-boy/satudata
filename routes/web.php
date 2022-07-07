@@ -6,6 +6,10 @@ use App\Http\Controllers\{
     AdminController,
     SkpdController,
     DprdController,
+    JenisDataController,
+    AttributeController,
+    AttributeDetailController,
+    DataStatistikController
 };
 
 /*
@@ -133,5 +137,41 @@ Route::middleware(['admin'])->group(function () {
         Route::get('dprd/jml-produk-hukum/edit/{id}', [DprdController::class, 'jml_produk_hukum_edit'])->name('dprd.jml_produk_hukum_edit');
         Route::put('dprd/jml-produk-hukum/update/{id}', [DprdController::class, 'jml_produk_hukum_update'])->name('dprd.jml_produk_hukum_update');
         Route::delete('dprd/jml-produk-hukum/hapus/{id}', [DprdController::class, 'jml_produk_hukum_hapus'])->name('dprd.jml_produk_hukum_hapus');
+
+
+
+
+
+        // COBA KELOLA MENU DINAMIS //
+
+        // Jenis Data
+        Route::get('jenis-data/', [JenisDataController::class, 'index'])->name('jenis_data');
+        Route::get('jenis-data/tambah', [JenisDataController::class, 'tambah'])->name('jenis_data_tambah');
+        Route::post('jenis-data/simpan', [JenisDataController::class, 'simpan'])->name('jenis_data_simpan');
+        Route::get('jenis-data/edit/{id}', [JenisDataController::class, 'edit'])->name('jenis_data_edit');
+        Route::put('jenis-data/update/{id}', [JenisDataController::class, 'update'])->name('jenis_data_update');
+        Route::delete('jenis-data/hapus/{id}', [JenisDataController::class, 'hapus'])->name('jenis_data_hapus');
+
+        // Attribute jenis data
+        Route::get('jenis-data/attribute/{jenis_data_id}', [AttributeController::class, 'index'])->name('attribute');
+        Route::post('jenis-data/attribute/simpan/{jenis_data_id}', [AttributeController::class, 'simpan'])->name('attribute_simpan');
+        Route::post('jenis-data/attribute/edit', [AttributeController::class, 'edit'])->name('attribute_edit');
+        Route::put('jenis-data/attribute/update/{id}', [AttributeController::class, 'update'])->name('attribute_update');
+        Route::delete('jenis-data/attribute/hapus/{id}', [AttributeController::class, 'hapus'])->name('attribute_hapus');
+
+        // Detail Attribute jenis data
+        Route::post('jenis-data/attribute/detail/simpan/{attribute_id}', [AttributeDetailController::class, 'simpan'])->name('attribute_detail_simpan');
+        Route::post('jenis-data/attribute/detail/edit', [AttributeDetailController::class, 'edit'])->name('attribute_detail_edit');
+        Route::put('jenis-data/attribute/detail/update/{id}/{attribute_id}', [AttributeDetailController::class, 'update'])->name('attribute_detail_update');
+        Route::delete('jenis-data/attribute/detail/hapus/{id}', [AttributeDetailController::class, 'hapus'])->name('attribute_detail_hapus');
+
+
+        // Input Data Statistik
+        Route::get('jenis-data/data-statistik/{jenis_data_id}', [DataStatistikController::class, 'index'])->name('data_statistik');
+        Route::get('jenis-data/data-statistik/tambah/{jenis_data_id}', [DataStatistikController::class, 'tambah'])->name('data_statistik_tambah');
+        Route::post('jenis-data/data-statistik/simpan/{attribute_detail_id}', [DataStatistikController::class, 'simpan'])->name('data_statistik_simpan');
+        Route::get('jenis-data/data-statistik/edit/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'edit'])->name('data_statistik_edit');
+        Route::put('jenis-data/data-statistik/update/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'update'])->name('data_statistik_update');
+        Route::delete('jenis-data/data-statistik/hapus/{id}', [DataStatistikController::class, 'hapus'])->name('data_statistik_hapus');
     });
 });

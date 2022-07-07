@@ -16,11 +16,14 @@ class CreateDataStatistikTable extends Migration
         Schema::create('data_statistik', function (Blueprint $table) {
             $table->increments('id');
             $table->string('uuid');
-            $table->unsignedInteger('statistik_id')->default(0);
-            $table->json('data')->nullable();
+            $table->unsignedInteger('jenis_data_id')->default(0);
+            $table->unsignedInteger('attribute_id')->default(0);
+            $table->unsignedInteger('attribute_detail_id')->default(0);
+            $table->string('input');
+            $table->string('kode_input');
             $table->timestamps();
 
-            $table->foreign('statistik_id')->references('id')->on('statistik')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreign('jenis_data_id')->references('id')->on('jenis_data')->onUpdate('cascade')->onDelete('cascade');
             // $table->foreign('statistik_attribute_id')->references('id')->on('statistik_attribute')->onUpdate('cascade')->onDelete('cascade');
         });
     }

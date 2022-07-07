@@ -306,6 +306,10 @@
 					<li>
 						<a href="{{ route('admin.skpd.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">SKPD</span></div><div class="clearfix"></div></a>
 					</li>
+
+					<li>
+						<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Statistik Dinamis</span></div><div class="clearfix"></div></a>
+					</li>
 					
 					<li>
 						<a href="javascript:void(0);" data-toggle="collapse" data-target="#app_dr"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik </span></div><div class="pull-right"><i class="ti-angle-down"></i></div><div class="clearfix"></div></a>
@@ -880,6 +884,11 @@
 	@toastr_render
 
 	<script>
+		$(function () {
+            $('.select2').select2({
+                allowClear: true,
+            });
+        });
 		// MODAL DELETE
             $(".tombol-hapus").click(function() {
                 let route = $(this).data("route");

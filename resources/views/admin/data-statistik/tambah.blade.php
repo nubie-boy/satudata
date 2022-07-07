@@ -1,0 +1,95 @@
+@extends('layouts.admin')
+@push('css')
+    <style>
+        .form-horizontal .control-label {
+            text-align: left !important;
+        }
+    </style>
+@endpush
+@section('content')
+
+<div class="container">
+				
+    <!-- Title -->
+    <div class="row heading-bg">
+        <div class="col-lg-8 col-md-4 col-sm-4 col-xs-12">
+            <h5 class="txt-dark">Tambah Data Statistik <br> {{ $jenis_data->jenis_data }}</h5>
+        </div>
+        <!-- Breadcrumb -->
+        <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
+            <ol class="breadcrumb">
+            <li><a href="#">Dashboard</a></li>
+            <li><span>Data Statistik</span></li>
+            <li class="active"><span>Tambah</span></li>
+            </ol>
+        </div>
+        <!-- /Breadcrumb -->
+    </div>
+    <!-- /Title -->
+    
+    <!-- Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="form-wrap">
+                            <form action="{{ route('admin.data_statistik_simpan', $jenis_data->id) }}" method="POST">
+                                @csrf
+
+                                @foreach ($jenis_data->data_attribute as $attribute)
+
+                                    @if ($attribute->tipe_data == 'pilihan')
+                                    <div class="form-group">
+                                        <label class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
+                                    </div>
+
+                                    
+                                    @foreach ($attribute->attribute_detail as $item)
+                                    <div class="form-group">
+                                        <label class="control-label mb-10 text-left">{{ $item->detail_attribute }}</label>
+                                            <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                            <input type="hidden" name="attribute_detail_id[]" value="{{ $item->id }}">
+                                            <input type="{{ $item->tipe_data }}" class="form-control" name="input[]" required>
+                                    </div>
+                                        @endforeach
+                                        
+                                    @else
+                                        <div class="form-group">
+                                            <label class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
+                                            <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                            <input type="hidden" name="attribute_detail_id[]" value="">
+                                            <input type="{{ $attribute->tipe_data  }}" class="form-control" name="input[]" required>
+                                        </div>
+                                    @endif
+                                @endforeach
+
+
+                                <div class="form-group mb-0" style="text-align: center;">
+                                    <button type="submit" id="btn-submit" class="btn btn-primary btn-icon left-icon">
+                                        <i class="fa fa-save" id="icon-submit"></i> Simpan
+                                    </button>
+                                    <a href="{{ route('admin.data_statistik', $jenis_data->uuid) }}" class="btn btn-default btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
+                                        Kembali
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Row -->
+</div>
+
+@endsection
+@push('script')
+    <script>
+        $("form").submit(function (e) {
+            $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
+            $("#btn-submit").attr("disabled", true);
+            return true;
+        });
+    </script>
+@endpush

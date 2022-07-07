@@ -39,7 +39,7 @@
             <div class="col-md-8">
               <div class="mb-4">
               <h3>Login</h3>
-              <p class="mb-4">Lorem ipsum dolor sit amet elit. Sapiente sit aut eos consectetur adipisicing.</p>
+              {{-- <p class="mb-4">Lorem ipsum dolor sit amet elit. Sapiente sit aut eos consectetur adipisicing.</p> --}}
             </div>
             <form action="{{ route('ceklogin') }}" method="POST">
               @csrf

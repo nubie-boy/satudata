@@ -17,4 +17,9 @@ class Skpd extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function jenis_data()
+    {
+        return $this->hasMany(JenisData::class);
+    }
 }
