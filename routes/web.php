@@ -173,5 +173,8 @@ Route::middleware(['admin'])->group(function () {
         Route::get('jenis-data/data-statistik/edit/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'edit'])->name('data_statistik_edit');
         Route::put('jenis-data/data-statistik/update/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'update'])->name('data_statistik_update');
         Route::delete('jenis-data/data-statistik/hapus/{id}', [DataStatistikController::class, 'hapus'])->name('data_statistik_hapus');
+
+        // input setting tampil grafik
+        Route::post('jenis-data/data-statistik/grafik/{jenis_data_id}', [DataStatistikController::class, 'simpan_grafik'])->name('data_statistik_simpan_grafik');
     });
 });

@@ -3,16 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{DataStatistik, JenisData};
+use App\Models\{AttributeDetail, DataAttribute, DataStatistik, Grafik, JenisData};
+use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Nette\Utils\Json;
 
 class DataStatistikController extends Controller
 {
     public function index($jenis_data_id)
     {
-        $jenis_data = JenisData::where('uuid', $jenis_data_id)->first();
+        $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+        $showdatagrafik = Grafik::where('jenis_data_id', $jenis_data->id)->first();
 
+        // SHOW DATA
         $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input) as input"))->where('jenis_data_id', $jenis_data->id)
             ->groupBy('kode_input')
             ->get()
@@ -25,6 +29,7 @@ class DataStatistikController extends Controller
                 return collect($row);
             });
 
+        // SUM DATA
         $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
             ->get()
             ->map(function ($item, $key) {
@@ -33,17 +38,8 @@ class DataStatistikController extends Controller
                 $data = DataStatistik::hydrate($coba);
                 if (count($data) > 0) {
                     $get = $data->map(function ($row) {
-                        // $getjml = $row->map(function ($jml) {
-                        //     return $jml;
-                        // });
                         return $row->jumlah;
                     });
-
-                    // foreach ($coba as $row) {
-                    //     foreach ($row as $val) {
-                    //         $get[] = $val;
-                    //     }
-                    // }
                 } else {
                     $get = NULL;
                 }
@@ -58,12 +54,73 @@ class DataStatistikController extends Controller
             }
         });
 
-        // simpan by mysql
-        // "SELECT SUM(input) as jumlah FROM data_statistik WHERE jenis_data_id = 2 AND attribute_detail_id = 4 AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id"
 
-        // dd($getsum);
+        // GRAFIK BAR CHART DINAMIS
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'result', 'sum'));
+        // label di grafik
+        $datagrafik     = Grafik::where('jenis_data_id', $jenis_data->id)->first();
+        if ($datagrafik) {
+            $getgrafiklabel = DataStatistik::where('attribute_id', $datagrafik->nama_label)->get();
+            $arrgrafiklabel = $getgrafiklabel->map(function ($item) {
+                return $item->input;
+            })->toArray();
+
+            // dataset di grafik
+            $getdataset = AttributeDetail::where('attribute_id', $datagrafik->dataset)->get();
+            $arrdataset = $getdataset->map(function ($item) {
+
+                // color     random
+                $color_rand   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+
+                $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+                $stat = $getstatistik->map(function ($row) {
+                    return $row->input;
+                })->toArray();
+                return [
+                    "label" => $item->detail_attribute,
+                    "backgroundColor" => $color_rand,
+                    "borderColor" => $color_rand,
+                    "data" => $stat,
+                ];
+            })->toArray();
+
+            $label  = ["label" => $arrgrafiklabel];
+            $grafik = $arrdataset;
+        } else {
+            $label  = [];
+            $grafik = [];
+        }
+
+
+        // GRAFIK EXTRA BAR CHART MORRIS
+        $getmorris = $getdataset->map(function ($item) {
+            $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+            $stat = $getstatistik->map(function ($row) {
+                return $row->input;
+            })->toArray();
+
+            $data = [$item->detail_attribute => array_sum($stat)];
+            return $data;
+        })->toArray();
+
+        $datamorris = [];
+        foreach ($getmorris as $row) {
+            $datamorris[] = $row;
+        }
+        $datamorris[] = ["y" => 2022];
+        $datamorris = array_merge([], ...$datamorris);
+
+        foreach ($getmorris as $labelmorris) {
+            foreach ($labelmorris as $keymorris => $rowmorris) {
+                $morrislabel[] = $keymorris;
+                $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+            }
+        }
+
+        // dd($morrislabel);
+
+
+        return view('admin.data-statistik.index', compact('jenis_data', 'showdatagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
     }
 
     public function tambah($jenis_data_id)
@@ -142,14 +199,26 @@ class DataStatistikController extends Controller
     {
         DataStatistik::where('kode_input', $id)->delete();
 
-        // if ($data->attribute_detail()->exists()) {
-        // toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
-        // return back();
-        // } else {
-        // $data->delete();
-        // }
-
         toastr()->success('Data berhasil dihapus');
+        return back();
+    }
+
+    public function simpan_grafik(Request $request, $jenis_data_id)
+    {
+        $jenis_data     = JenisData::findOrFail($jenis_data_id);
+        $tahun          = $jenis_data->tahun;
+        $ket_nama_label = DataAttribute::findOrFail($request->nama_label);
+        $ket_dataset    = DataAttribute::findOrFail($request->dataset);
+
+        $data                 = new Grafik;
+        $data->fill($request->all());
+        $data->jenis_data_id  = $jenis_data_id;
+        $data->tahun          = $tahun;
+        $data->ket_nama_label = $ket_nama_label->nama_attribute;
+        $data->ket_dataset    = $ket_dataset->nama_attribute;
+        $data->save();
+
+        toastr()->success('Data berhasil disimpan');
         return back();
     }
 }

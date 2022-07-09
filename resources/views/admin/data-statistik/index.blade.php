@@ -9,6 +9,9 @@
             text-align: center;
         }
     </style>
+
+	<!-- Morris Charts CSS -->
+    {{-- <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/> --}}
 @endpush
 @section('content')
 
@@ -30,7 +33,6 @@
         <!-- /Breadcrumb -->
     </div>
     <!-- /Title -->
-    
     <!-- Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -144,7 +146,89 @@
                     </div>
                 </div>
             </div>	
+
+
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        @if ($grafik || $label)
+                            <btutton type="button" data-toggle="modal" data-target="#edit-setting-grafik" class="btn btn-success btn-icon left-icon"> <i class="fa fa-edit"></i>
+                                Edit tampilan data grafik
+                            </btutton>
+                        @else
+                            <btutton type="button" data-toggle="modal" data-target="#setting-grafik" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                Tampilan data grafik
+                            </btutton>
+                        @endif
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped display">
+                                    <thead class="bg-primary">
+                                        <tr>
+                                            <th>Nama Label</th>
+                                            <th>Dataset</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr align="center">
+                                                <td>{{ $showdatagrafik->ket_nama_label }}</td>
+                                                <td>{{ $showdatagrafik->ket_dataset }}</td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>	
+
+            @include('admin.data-statistik.modal-setting-grafik')
+
+            
+        @if ($grafik || $label)
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="panel panel-primary border-panel card-view">
+                            <div class="panel-heading ">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-light">bar Chart</h6>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="panel-wrapper collapse in">
+                                <div class="panel-body">
+                                    <canvas id="chart_2" height="200"></canvas>
+                                </div>	
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="panel panel-primary border-panel card-view">
+                            <div class="panel-heading ">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-light">bar Chart per tahun</h6>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="panel-wrapper collapse in">
+                                <div class="panel-body">
+									<div id="morris_extra_bar_chart" class="morris-chart"></div>
+                                </div>	
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        @endif
+
         </div>
+        <!-- /Col -->
     </div>
     <!-- /Row -->
 </div>
@@ -154,6 +238,33 @@
 @endsection
 
 @push('script')
+
+    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js')}}"></script>
+    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js')}}"></script>
+
+ <script>
+    $("#form-grafik").submit(function (e) {
+        $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
+        $("#btn-submit").attr("disabled", true);
+        return true;
+    });
+
+    // bar chart
+        let grafik  = {!! json_encode($grafik) !!};
+        let nama    = {!! json_encode($label) !!};
+
+        let morrislabel = {!! json_encode($morrislabel) !!};
+        let morris  = {!! json_encode($datamorris) !!};
+
+        let color_random  = {!! json_encode($color_random) !!};
+
+        // console.log(color_random);
+    
+    
+</script>
+    <script src="{{ asset('assets/dist/js/morris-data-ku.js')}}"></script>
+	<script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js')}}"></script>
+    
     <script src="{{ asset('assets/axios.js') }}"></script>
 
     <script>
