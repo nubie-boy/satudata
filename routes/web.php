@@ -176,5 +176,7 @@ Route::middleware(['admin'])->group(function () {
 
         // input setting tampil grafik
         Route::post('jenis-data/data-statistik/grafik/{jenis_data_id}', [DataStatistikController::class, 'simpan_grafik'])->name('data_statistik_simpan_grafik');
+        Route::post('grafik/edit/', [DataStatistikController::class, 'edit_grafik'])->name('data_statistik_edit_grafik');
+        Route::put('jenis-data/data-statistik/grafik/update/{id}', [DataStatistikController::class, 'update_grafik'])->name('data_statistik_update_grafik');
     });
 });

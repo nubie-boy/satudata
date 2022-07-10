@@ -88,7 +88,7 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-bordered table-striped display">
+                                <table id="example" class="table table-bordered table-striped display">
                                     <thead class="bg-primary">
                                         <tr>
                                             <th>No</th>
@@ -120,7 +120,7 @@
                                                     <td>{{ $input }}</td>
                                                 @endforeach
                                                 <td>
-                                                     <a href="{{ route('admin.data_statistik_edit', [$jenis_data->uuid, $item['kode_input']]) }}" class="btn btn-success btn-icon left-icon btn-xs tombol-edit"><i class="fa fa-edit"></i>Edit</a>
+                                                     <a href="{{ route('admin.data_statistik_edit', [$jenis_data->uuid, $item['kode_input']]) }}" class="btn btn-success btn-icon left-icon btn-xs"><i class="fa fa-edit"></i>Edit</a>
 
                                                     <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('admin.data_statistik_hapus', $item['kode_input']) }}" data-name="Data Statistik"><i class="fa fa-trash"></i>Hapus</button>
                                                 </td>
@@ -151,8 +151,8 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        @if ($grafik || $label)
-                            <btutton type="button" data-toggle="modal" data-target="#edit-setting-grafik" class="btn btn-success btn-icon left-icon"> <i class="fa fa-edit"></i>
+                        @if ($grafik || $label || $showdatagrafik)
+                            <btutton type="button" id="tombol-edit-set-grafik" data-route="{{ route('admin.data_statistik_update_grafik', $showdatagrafik->uuid) }}" data-uuid="{{ $showdatagrafik->uuid }}" class="btn btn-success btn-icon left-icon"> <i class="fa fa-edit"></i>
                                 Edit tampilan data grafik
                             </btutton>
                         @else
@@ -177,8 +177,12 @@
                                     </thead>
                                     <tbody>
                                             <tr align="center">
+                                                @if ($showdatagrafik)
+                                                    
                                                 <td>{{ $showdatagrafik->ket_nama_label }}</td>
                                                 <td>{{ $showdatagrafik->ket_dataset }}</td>
+                                                
+                                                @endif
                                             </tr>
                                     </tbody>
                                 </table>
@@ -189,6 +193,7 @@
             </div>	
 
             @include('admin.data-statistik.modal-setting-grafik')
+            @include('admin.data-statistik.modal-edit-setting-grafik')
 
             
         @if ($grafik || $label)
@@ -276,39 +281,20 @@
         });
 
         // EDIT
-        $('.tombol-edit').click(function(){
+        $('#tombol-edit-set-grafik').click(function() {
             var route = $(this).data('route');
             var uuid  = $(this).data('uuid');
-            axios.post('{{ route("admin.attribute_edit") }}', {id: uuid})
-                .then(function (response) {
-                    $.each(response.data, function(index, value){
 
-                        let data = response.data;
+        axios.post('{{ route("admin.data_statistik_edit_grafik") }}', {id: uuid})
+            .then(function (response) {
+                let data = response.data;
+                
+                $('#form-edit-grafik').attr('action', route);
+                $('#edit-setting-grafik').modal('show');         
 
-                        $('#form-edit').attr('action', route);
-                        $('#modal-edit').modal('show');         
-                        $('#nama_attribute').val(data.nama_attribute);       
-                        $('#tipe_data').val(data.tipe_data).change();       
-                    })
-                });
-        });
-
-        // EDIT DETAIL
-        $('.tombol-edit-detail').click(function(){
-            var route = $(this).data('route');
-            var uuid  = $(this).data('uuid');
-            axios.post('{{ route("admin.attribute_detail_edit") }}', {id: uuid})
-                .then(function (response) {
-                    $.each(response.data, function(index, value){
-
-                        let data = response.data;
-
-                        $('#form-edit-detail').attr('action', route);
-                        $('#modal-edit-detail').modal('show');         
-                        $('#detail_attribute').val(data.detail_attribute);       
-                        $('#tipe_data_detail').val(data.tipe_data).change();       
-                    })
-                });
+                $('#nama_label').val(data.nama_label).change();
+                $('#dataset').val(data.dataset).change();
+            });
         });
     </script>
 @endpush

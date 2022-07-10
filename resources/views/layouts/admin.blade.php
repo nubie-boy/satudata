@@ -223,14 +223,13 @@
 					</li>
 
 					<li>
-						<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Statistik Dinamis</span></div><div class="clearfix"></div></a>
+						<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
 					</li>
 					
-					<li>
+					{{-- <li>
 						<a href="javascript:void(0);" data-toggle="collapse" data-target="#app_dr"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik </span></div><div class="pull-right"><i class="ti-angle-down"></i></div><div class="clearfix"></div></a>
 						<ul id="app_dr" class="collapse collapse-level-1 two-col-list">
 							
-							{{-- DPRD --}}
 							<li>
 								<a href="javascript:void(0);" data-toggle="collapse" data-target="#dprd">DPRD<div class="pull-right"><i class="ti-angle-down "></i></div><div class="clearfix"></div></a>
 								<ul id="dprd" class="collapse collapse-level-2 two-col-list dr-change-pos">
@@ -271,7 +270,7 @@
 							</li>
 
 						</ul>
-					</li>
+					</li> --}}
 				</ul>
 			</div>
 			<!-- /Left Sidebar Menu -->
@@ -349,6 +348,16 @@
 	<!-- Data table JavaScript -->
 	<script src="{{ asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>
 	<script src="{{ asset('assets/dist/js/dataTables-data.js')}}"></script>
+
+	<script src="{{ asset('vendors/bower_components/datatables.net-buttons/js/dataTables.buttons.min.js') }}"></script>
+	<script src="{{ asset('vendors/bower_components/datatables.net-buttons/js/buttons.flash.min.js') }}"></script>
+	<script src="{{ asset('vendors/bower_components/jszip/dist/jszip.min.js') }}"></script>
+	<script src="{{ asset('vendors/bower_components/pdfmake/build/pdfmake.min.js') }}"></script>
+	<script src="{{ asset('vendors/bower_components/pdfmake/build/vfs_fonts.js') }}"></script>
+	
+	<script src="{{ asset('vendors/bower_components/datatables.net-buttons/js/buttons.html5.min.js') }}"></script>
+	<script src="{{ asset('vendors/bower_components/datatables.net-buttons/js/buttons.print.min.js') }}"></script>
+	<script src="{{ asset('assets/dist/js/export-table-data.js')}}"></script>
 	
 	<!-- Vector Maps JavaScript -->
     <script src="{{ asset('vendors/vectormap/jquery-jvectormap-2.0.2.min.js') }}"></script>

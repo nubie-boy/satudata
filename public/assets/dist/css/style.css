@@ -1658,8 +1658,8 @@ button.fc-agendaWeek-button,
 .btn-orange.fc-prev-button,
 .btn-orange.fc-next-button,
 .btn-orange.fc-today-button {
-    background: #ff6028;
-    border: solid 1px #ff6028;
+    background: #0092ee;
+    border: solid 1px #0092ee;
 }
 
 .btn.btn-orange:hover,
@@ -1721,8 +1721,7 @@ button.fc-agendaWeek-button:focus,
 .btn-orange.fc-prev-button:focus,
 .btn-orange.fc-next-button:focus,
 .btn-orange.fc-today-button:focus {
-    background: rgba(255, 96, 40, 0.85);
-    border: solid 1px rgba(255, 96, 40, 0.1);
+    background: rgba(19, 98, 223, 0.85) border: solid 1px rgba(255, 96, 40, 0.1);
     color: #fff;
 }
 

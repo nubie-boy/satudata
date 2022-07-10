@@ -93,28 +93,34 @@ class DataStatistikController extends Controller
 
 
         // GRAFIK EXTRA BAR CHART MORRIS
-        $getmorris = $getdataset->map(function ($item) {
-            $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
-            $stat = $getstatistik->map(function ($row) {
-                return $row->input;
+        if ($datagrafik) {
+            $getmorris = $getdataset->map(function ($item) {
+                $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+                $stat = $getstatistik->map(function ($row) {
+                    return $row->input;
+                })->toArray();
+
+                $data = [$item->detail_attribute => array_sum($stat)];
+                return $data;
             })->toArray();
 
-            $data = [$item->detail_attribute => array_sum($stat)];
-            return $data;
-        })->toArray();
-
-        $datamorris = [];
-        foreach ($getmorris as $row) {
-            $datamorris[] = $row;
-        }
-        $datamorris[] = ["y" => 2022];
-        $datamorris = array_merge([], ...$datamorris);
-
-        foreach ($getmorris as $labelmorris) {
-            foreach ($labelmorris as $keymorris => $rowmorris) {
-                $morrislabel[] = $keymorris;
-                $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+            $datamorris = [];
+            foreach ($getmorris as $row) {
+                $datamorris[] = $row;
             }
+            $datamorris[] = ["y" => 2022];
+            $datamorris = array_merge([], ...$datamorris);
+
+            foreach ($getmorris as $labelmorris) {
+                foreach ($labelmorris as $keymorris => $rowmorris) {
+                    $morrislabel[] = $keymorris;
+                    $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+                }
+            }
+        } else {
+            $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+            $datamorris = [];
+            $morrislabel = [];
         }
 
         // dd($morrislabel);
@@ -219,6 +225,24 @@ class DataStatistikController extends Controller
         $data->save();
 
         toastr()->success('Data berhasil disimpan');
+        return back();
+    }
+
+    public function edit_grafik(Request $request)
+    {
+        $json = Grafik::where('uuid', $request->get('id'))->first();
+
+        return response()->json($json);
+    }
+
+    public function update_grafik(Request $request, $uuid)
+    {
+        $data = Grafik::where('uuid', $uuid)->first();
+        $data->nama_label = $request->nama_label;
+        $data->dataset = $request->dataset;
+        $data->update();
+
+        toastr()->success('Data berhasil diubah');
         return back();
     }
 }
