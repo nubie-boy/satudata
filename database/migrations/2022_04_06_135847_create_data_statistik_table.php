@@ -18,7 +18,7 @@ class CreateDataStatistikTable extends Migration
             $table->string('uuid');
             $table->unsignedInteger('jenis_data_id')->default(0);
             $table->unsignedInteger('attribute_id')->default(0);
-            $table->unsignedInteger('attribute_detail_id')->default(0);
+            $table->unsignedInteger('attribute_detail_id')->default(0)->nullable();
             $table->string('input');
             $table->string('kode_input');
             $table->timestamps();

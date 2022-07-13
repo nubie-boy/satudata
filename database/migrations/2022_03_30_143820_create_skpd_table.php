@@ -17,6 +17,7 @@ class CreateSkpdTable extends Migration
             $table->increments('id');
             $table->string('uuid');
             $table->text('nama_skpd');
+            $table->string('email', 100);
             $table->unsignedInteger('user_id')->nullable();
             $table->timestamps();
 

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{
     LoginController,
     AdminController,
+    UserController,
     SkpdController,
     DprdController,
     JenisDataController,
@@ -31,6 +32,7 @@ use App\Http\Controllers\{
 
 Route::get('/', [LoginController::class, 'index'])->name('login');
 Route::post('/login/ceklogin', [LoginController::class, 'ceklogin'])->name('ceklogin');
+Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
@@ -178,5 +180,17 @@ Route::middleware(['admin'])->group(function () {
         Route::post('jenis-data/data-statistik/grafik/{jenis_data_id}', [DataStatistikController::class, 'simpan_grafik'])->name('data_statistik_simpan_grafik');
         Route::post('grafik/edit/', [DataStatistikController::class, 'edit_grafik'])->name('data_statistik_edit_grafik');
         Route::put('jenis-data/data-statistik/grafik/update/{id}', [DataStatistikController::class, 'update_grafik'])->name('data_statistik_update_grafik');
+    });
+});
+
+Route::middleware(['user'])->group(function () {
+    Route::prefix('user')->name('user.')->group(function () {
+
+        Route::get('/', [UserController::class, 'index'])->name('index');
+
+        Route::get('/profil', [UserController::class, 'profil'])->name('profile.index');
+        Route::put('/profil/edit/{uuid}', [UserController::class, 'edit_profil'])->name('profile.edit');
+        Route::put('/profil/edit-username/{uuid}', [UserController::class, 'edit_username'])->name('profile.edit.username');
+        Route::put('/profil/edit-password/{uuid}', [UserController::class, 'edit_password'])->name('profile.edit.password');
     });
 });

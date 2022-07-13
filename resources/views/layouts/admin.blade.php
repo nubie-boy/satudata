@@ -169,16 +169,7 @@
 							<a href="#" class="dropdown-toggle pr-0" data-toggle="dropdown"><img src="{{ asset('img/man-icon.png') }}" alt="user_auth" class="user-auth-img img-circle"/><span class="user-online-status"></span></a>
 							<ul class="dropdown-menu user-auth-dropdown" data-dropdown-in="flipInX" data-dropdown-out="flipOutX">
 								<li>
-									<a href="profile.html"><i class="zmdi zmdi-account"></i><span>Profile</span></a>
-								</li>
-								<li>
-									<a href="#"><i class="zmdi zmdi-card"></i><span>my balance</span></a>
-								</li>
-								<li>
-									<a href="inbox.html"><i class="zmdi zmdi-email"></i><span>Inbox</span></a>
-								</li>
-								<li>
-									<a href="#"><i class="zmdi zmdi-settings"></i><span>Settings</span></a>
+									<a href="#"><i class="zmdi zmdi-account"></i><span>Profile</span></a>
 								</li>
 								<li class="divider"></li>
 								<li class="sub-menu show-on-hover">
@@ -197,7 +188,7 @@
 								</li>
 								<li class="divider"></li>
 								<li>
-									<a href="#"><i class="zmdi zmdi-power"></i><span>Log Out</span></a>
+									<a href="{{ route('logout') }}"><i class="zmdi zmdi-power"></i><span>Log Out</span></a>
 								</li>
 							</ul>
 						</li>
@@ -214,17 +205,29 @@
 						<span>Main</span> 
 						<hr/>
 					</li>
-					<li>
-						<a href="{{ route('admin.adminIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
-					</li>
+					
+					@if (Auth::user()->role_id == 1)
+						<li>
+							<a href="{{ route('admin.adminIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
+						</li>
 
-					<li>
-						<a href="{{ route('admin.skpd.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">SKPD</span></div><div class="clearfix"></div></a>
-					</li>
+						<li>
+							<a href="{{ route('admin.skpd.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">SKPD</span></div><div class="clearfix"></div></a>
+						</li>
 
-					<li>
-						<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
-					</li>
+						<li>
+							<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
+						</li>
+					
+					@else
+						<li>
+							<a href="{{ route('user.index') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
+							<a href="{{ route('user.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profile</span></div><div class="clearfix"></div></a>
+						</li>
+					@endif
 					
 					{{-- <li>
 						<a href="javascript:void(0);" data-toggle="collapse" data-target="#app_dr"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik </span></div><div class="pull-right"><i class="ti-angle-down"></i></div><div class="clearfix"></div></a>

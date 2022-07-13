@@ -13,24 +13,18 @@
 					<div class="col-lg-12">
 						<div class="row">
 							<div class="col-sm-6 col-xs-12">
-								<div class="panel panel-default card-view pa-0">
+								<div class="panel panel-default card-view pa-0" style="background-color: #0092ee; color: white;">
 									<div class="panel-wrapper collapse in">
 										<div class="panel-body pa-0">
 											<div class="sm-data-box">
 												<div class="container-fluid">
 													<div class="row">
 														<div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
-															<span class="txt-dark block counter"><span class="counter-anim">914,001</span></span>
-															<span class="capitalize-font block">visits</span>
+															<span class="txt-light block counter"><span class="counter-anim">914,001</span></span>
+															<span class="capitalize-font block">Data SKPD</span>
 														</div>
 														<div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-															<i class="icon-globe data-right-rep-icon"></i>
-														</div>
-													</div>
-													<div class="progress-anim">
-														<div class="progress">
-															<div class="progress-bar progress-bar-orange
-															wow animated progress-animated" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+															<i class="fa fa-users data-right-rep-icon"></i>
 														</div>
 													</div>
 												</div>
@@ -40,24 +34,18 @@
 								</div>
 							</div>
 							<div class="col-sm-6 col-xs-12">
-								<div class="panel panel-default card-view pa-0">
+								<div class="panel panel-default card-view pa-0" style="background-color: #0092ee; color: white;">
 									<div class="panel-wrapper collapse in">
 										<div class="panel-body pa-0">
 											<div class="sm-data-box">
 												<div class="container-fluid">
 													<div class="row">
 														<div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
-															<span class="txt-dark block counter"><span class="counter-anim">46.41</span>%</span>
-															<span class="capitalize-font block">bounce rate</span>
+															<span class="txt-light block counter"><span class="counter-anim">46.41</span>%</span>
+															<span class="capitalize-font block">Semua Data Statistik</span>
 														</div>
 														<div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-															<i class="icon-eye  data-right-rep-icon"></i>
-														</div>
-													</div>
-													<div class="progress-anim">
-														<div class="progress">
-															<div class="progress-bar progress-bar-orange
-															wow animated progress-animated" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+															<i class="fa fa-bar-chart  data-right-rep-icon"></i>
 														</div>
 													</div>
 												</div>
