@@ -246,4 +246,52 @@ class DataStatistikUserController extends Controller
         toastr()->success('Data berhasil diubah');
         return back();
     }
+
+    public function cetak($jenis_data_id)
+    {
+        $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+
+        // SHOW DATA
+        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input) as input"))->where('jenis_data_id', $jenis_data->id)
+            ->groupBy('kode_input')
+            ->get()
+            ->map(function ($row) {
+                $result = explode(',', $row->input);
+                foreach ($result as $item) {
+                    [$key, $value] = $item;
+                    $row->{$key} = $value;
+                }
+                return collect($row);
+            });
+
+        // SUM DATA
+        $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
+            ->get()
+            ->map(function ($item, $key) {
+                $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id");
+
+                $data = DataStatistik::hydrate($coba);
+                if (count($data) > 0) {
+                    $get = $data->map(function ($row) {
+                        return $row->jumlah;
+                    });
+                } else {
+                    $get = NULL;
+                }
+                return $get;
+            });
+
+        $sum = $getsum->map(function ($item) {
+            if ($item != null) {
+                return $item[0];
+            } else {
+                return '-';
+            }
+        });
+
+        // dd($morrislabel);
+
+
+        return view('user.data-statistik.cetak', compact('jenis_data', 'result', 'sum'));
+    }
 }

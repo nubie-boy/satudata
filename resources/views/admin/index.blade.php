@@ -20,7 +20,7 @@
 												<div class="container-fluid">
 													<div class="row">
 														<div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
-															<span class="txt-light block counter"><span class="counter-anim">914,001</span></span>
+															<span class="txt-light block counter"><span class="counter-anim">{{ $skpd }}</span></span>
 															<span class="capitalize-font block">Data SKPD</span>
 														</div>
 														<div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
@@ -41,7 +41,7 @@
 												<div class="container-fluid">
 													<div class="row">
 														<div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
-															<span class="txt-light block counter"><span class="counter-anim">46.41</span>%</span>
+															<span class="txt-light block counter"><span class="counter-anim">{{ $count_data_statistik }}</span></span>
 															<span class="capitalize-font block">Semua Data Statistik</span>
 														</div>
 														<div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
@@ -54,6 +54,46 @@
 									</div>
 								</div>
 							</div>
+
+							<div class="col-sm-12 col-xs-12">
+								<div class="panel panel-primary border-panel card-view">
+									<div class="panel-heading">
+										<div class="pull-left">
+											<h6 class="panel-title txt-light">Data Statistik</h6>
+										</div>
+										<div class="clearfix"></div>
+									</div>
+									<div class="panel-wrapper collapse in">
+										<div class="panel-body">
+											<div class="table-responsive">
+												<table id="datable_1" class="table table-hover table-striped">
+													<thead>
+														<tr>
+															<th>Jenis Data</th>
+															<th>tahun</th>
+															<th>Aksi</th>
+														</tr>
+													</thead>
+													<tbody>
+														@foreach ($jenis_data as $item)
+														<tr>
+															<td>{{ $item->jenis_data }}</td>
+															<td>{{ $item->tahun }}</td>
+															<td>
+																@if ($item->data_attribute)
+																<a href="{{ route('admin.data_statistik', $item->uuid) }}" class="btn btn-info btn-icon left-icon btn-xs"><i class="fa fa-eye"></i>Lihat Data</a>
+															@endif
+															</td>
+														</tr>
+														@endforeach
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
 							<div class="col-sm-12 col-xs-12">
 								<div class="panel panel-default border-panel card-view panel-refresh">
 									<div class="refresh-container">
