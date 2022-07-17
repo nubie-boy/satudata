@@ -1,0 +1,300 @@
+@extends('layouts.admin')
+@push('css')
+    <style>
+        table thead tr th {
+            text-align: center;
+            color: white !important;
+        }
+        table tfoot tr th {
+            text-align: center;
+        }
+    </style>
+
+	<!-- Morris Charts CSS -->
+    {{-- <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/> --}}
+@endpush
+@section('content')
+
+<div class="container">
+				
+    <!-- Title -->
+    <div class="row heading-bg">
+        <div class="col-lg-8 col-md-4 col-sm-4 col-xs-12">
+            <h5 class="txt-dark">Data Statistik <u>{{ Auth::user()->skpd->nama_skpd }}</u> <br> {{ $jenis_data->jenis_data }}</h5>
+        </div>
+        <!-- Breadcrumb -->
+        <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
+            <ol class="breadcrumb">
+            <li><a href="#">Dashboard</a></li>
+            <li><span>Jenis Data</span</li>
+            <li class="active"><span>Statistik</span</li>
+            </ol>
+        </div>
+        <!-- /Breadcrumb -->
+    </div>
+    <!-- /Title -->
+    <!-- Row -->
+    <div class="row">
+        <div class="col-sm-12">
+
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <a href="{{ route('user.jenis_data') }}" class="btn btn-info btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
+                            Kembali
+                        </a>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table class="table table-striped display">
+                                    <tr>
+                                        <th>Jenis Data</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->jenis_data }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>SKPD</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->skpd->nama_skpd }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tahun</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->tahun }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <a href="{{ route('user.data_statistik_tambah', $jenis_data->uuid) }}" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                            Tambah Data
+                        </a>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table id="example" class="table table-bordered table-striped display">
+                                    <thead class="bg-primary">
+                                        <tr>
+                                            {{-- <th>No</th> --}}
+                                            @foreach ($jenis_data->data_attribute as $key => $attribute)
+                                            <th {{ $attribute->rowspan > 0 ? "rowspan = ".$attribute->rowspan : '' }} {{ $attribute->colspan > 0 ? "colspan = ".$attribute->colspan : '' }}>
+                                                {{ $attribute->nama_attribute }}
+                                            </th>
+                                            @endforeach
+                                            {{-- <th>Aksi</th> --}}
+                                        </tr>
+
+                                        @foreach ($jenis_data->data_attribute as $key => $attribute)
+                                            @if ($attribute->colspan > 0)
+                                                <tr>
+                                                    {{-- <th></th> --}}
+                                                    @foreach ($attribute->attribute_detail as $item)
+                                                       <th>{{ $item->detail_attribute }}</th>
+                                                    @endforeach
+                                                    {{-- <th></th> --}}
+                                                </tr>
+                                            @endif
+                                        @endforeach
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($result as $key => $item)
+                                            <tr align="center">
+                                                {{-- <td>{{ $key + 1 }}</td> --}}
+                                                @foreach (explode(',', $item['input']) as $input)
+                                                    <td>{{ $input }}</td>
+                                                @endforeach
+                                                {{-- <td>
+                                                     <a href="{{ route('user.data_statistik_edit', [$jenis_data->uuid, $item['kode_input']]) }}" class="btn btn-success btn-icon left-icon btn-xs"><i class="fa fa-edit"></i>Edit</a>
+
+                                                    <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('user.data_statistik_hapus', $item['kode_input']) }}" data-name="Data Statistik"><i class="fa fa-trash"></i>Hapus</button>
+                                                </td> --}}
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                    <tfoot>
+                                       <tr>
+                                            {{-- <th>Total</th> --}}
+                                            @if ($sum != null)
+                                                @foreach ($sum as $jumlah)
+                                                        <th>{{ $jumlah }}</th>
+                                                @endforeach
+                                            @else
+                                                <th></th>
+                                            @endif
+                                            {{-- <th></th> --}}
+                                       </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>	
+
+
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        @if ($grafik || $label || $showdatagrafik)
+                            <btutton type="button" id="tombol-edit-set-grafik" data-route="{{ route('user.data_statistik_update_grafik', $showdatagrafik->uuid) }}" data-uuid="{{ $showdatagrafik->uuid }}" class="btn btn-success btn-icon left-icon"> <i class="fa fa-edit"></i>
+                                Edit tampilan data grafik
+                            </btutton>
+                        @else
+                            <btutton type="button" data-toggle="modal" data-target="#setting-grafik" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                Tampilan data grafik
+                            </btutton>
+                        @endif
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped display">
+                                    <thead class="bg-primary">
+                                        <tr>
+                                            <th>Nama Label</th>
+                                            <th>Dataset</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr align="center">
+                                                @if ($showdatagrafik)
+                                                    
+                                                <td>{{ $showdatagrafik->ket_nama_label }}</td>
+                                                <td>{{ $showdatagrafik->ket_dataset }}</td>
+                                                
+                                                @endif
+                                            </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>	
+
+            @include('user.data-statistik.modal-setting-grafik')
+            @include('user.data-statistik.modal-edit-setting-grafik')
+
+            
+        @if ($grafik || $label)
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="panel panel-primary border-panel card-view">
+                            <div class="panel-heading ">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-light">bar Chart</h6>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="panel-wrapper collapse in">
+                                <div class="panel-body">
+                                    <canvas id="chart_2" height="200"></canvas>
+                                </div>	
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="panel panel-primary border-panel card-view">
+                            <div class="panel-heading ">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-light">bar Chart per tahun</h6>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="panel-wrapper collapse in">
+                                <div class="panel-body">
+									<div id="morris_extra_bar_chart" class="morris-chart"></div>
+                                </div>	
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        @endif
+
+        </div>
+        <!-- /Col -->
+    </div>
+    <!-- /Row -->
+</div>
+
+
+@include('layouts.modal-hapus')
+@endsection
+
+@push('script')
+
+    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js')}}"></script>
+    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js')}}"></script>
+
+ <script>
+    $("#form-grafik").submit(function (e) {
+        $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
+        $("#btn-submit").attr("disabled", true);
+        return true;
+    });
+
+    // bar chart
+        let grafik  = {!! json_encode($grafik) !!};
+        let nama    = {!! json_encode($label) !!};
+
+        let morrislabel = {!! json_encode($morrislabel) !!};
+        let morris  = {!! json_encode($datamorris) !!};
+
+        let color_random  = {!! json_encode($color_random) !!};
+
+        // console.log(color_random);
+    
+    
+</script>
+    <script src="{{ asset('assets/dist/js/morris-data-ku.js')}}"></script>
+	<script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js')}}"></script>
+    
+    <script src="{{ asset('assets/axios.js') }}"></script>
+
+    <script>
+        $("#form-tambah").submit(function (e) {
+            $("#btn-simpan").attr("disabled", true);
+        });
+        $("#form-edit").submit(function (e) {
+            $("#btn-update").attr("disabled", true);
+        });
+
+        // EDIT
+        $('#tombol-edit-set-grafik').click(function() {
+            var route = $(this).data('route');
+            var uuid  = $(this).data('uuid');
+
+        axios.post('{{ route("user.data_statistik_edit_grafik") }}', {id: uuid})
+            .then(function (response) {
+                let data = response.data;
+                
+                $('#form-edit-grafik').attr('action', route);
+                $('#edit-setting-grafik').modal('show');         
+
+                $('#nama_label').val(data.nama_label).change();
+                $('#dataset').val(data.dataset).change();
+            });
+        });
+    </script>
+@endpush

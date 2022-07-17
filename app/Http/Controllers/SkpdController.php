@@ -184,4 +184,14 @@ class SkpdController extends Controller
         toastr()->success('Data berhasil dihapus');
         return redirect()->route('admin.skpd.index');
     }
+
+    public function reset_password_akun($id)
+    {
+        $data = User::findOrFail($id);
+        $data->password = Hash::make(123);
+        $data->update();
+
+        toastr()->success('Password diubah menjadi 123');
+        return redirect()->route('admin.skpd.index');
+    }
 }

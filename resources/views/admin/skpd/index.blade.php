@@ -53,7 +53,10 @@
                                                                 @if ($item->user_id)
                                                                     {{ $item->user->username }}
                                                                     <button type="button" class="btn btn-success btn-icon left-icon btn-sm tombol-edit-akun" data-id="{{ $item->user_id }}" data-route="{{ route('admin.skpd_update_akun', $item->user_id) }}" title="Edit"><i class="fa fa-edit"></i>Edit</button>
+
                                                                     <button type="button" class="btn btn-danger btn-icon left-icon btn-sm tombol-hapus" data-route="{{ route('admin.skpd_hapus_akun', $item->user_id) }}" data-name="{{ $item->user->username }}" title="Hapus"><i class="fa fa-trash"></i> Hapus</button>
+
+                                                                    <a href="{{ route('admin.skpd_reset_password_akun', $item->user_id) }}" class="btn btn-dark btn-icon left-icon btn-sm" title="Reset Password"><i class="fa fa-refresh"></i> Reset Password</a>
                                                                 @else
                                                                     <button type="button" class="btn btn-primary btn-icon left-icon btn-sm" data-toggle="modal" data-target="#modal-tambah-akun{{ $item->id }}"><i class="fa fa-user-plus"></i>Buat Akun</button>
                                                                     
