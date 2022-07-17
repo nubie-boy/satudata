@@ -23,7 +23,7 @@
                                         <div class="row">
                                             <div class="col-xs-12 text-center">
                                                 <span class="counts block head-font txt-bold"><span class="counter-anim">{{ $data->jenis_data->count() }}</span></span>
-                                                <span class="counts-text block txt-light">Jumlah Data Statistik</span>
+                                                <span class="counts-text block txt-light">Jumlah Semua Data Statistik</span>
                                             </div>
                                             {{-- <div class="col-xs-6 text-center">
                                                 <span class="counts block head-font txt-bold"><span>{{ $data->email }}</span></span>

@@ -91,23 +91,23 @@
                                 <table id="example" class="table table-bordered table-striped display">
                                     <thead class="bg-primary">
                                         <tr>
-                                            {{-- <th>No</th> --}}
+                                            <th>No</th>
                                             @foreach ($jenis_data->data_attribute as $key => $attribute)
                                             <th {{ $attribute->rowspan > 0 ? "rowspan = ".$attribute->rowspan : '' }} {{ $attribute->colspan > 0 ? "colspan = ".$attribute->colspan : '' }}>
                                                 {{ $attribute->nama_attribute }}
                                             </th>
                                             @endforeach
-                                            {{-- <th>Aksi</th> --}}
+                                            <th>Aksi</th>
                                         </tr>
 
                                         @foreach ($jenis_data->data_attribute as $key => $attribute)
                                             @if ($attribute->colspan > 0)
                                                 <tr>
-                                                    {{-- <th></th> --}}
+                                                    <th></th>
                                                     @foreach ($attribute->attribute_detail as $item)
                                                        <th>{{ $item->detail_attribute }}</th>
                                                     @endforeach
-                                                    {{-- <th></th> --}}
+                                                    <th></th>
                                                 </tr>
                                             @endif
                                         @endforeach
@@ -115,21 +115,21 @@
                                     <tbody>
                                         @foreach ($result as $key => $item)
                                             <tr align="center">
-                                                {{-- <td>{{ $key + 1 }}</td> --}}
+                                                <td>{{ $key + 1 }}</td>
                                                 @foreach (explode(',', $item['input']) as $input)
                                                     <td>{{ $input }}</td>
                                                 @endforeach
-                                                {{-- <td>
+                                                <td>
                                                      <a href="{{ route('user.data_statistik_edit', [$jenis_data->uuid, $item['kode_input']]) }}" class="btn btn-success btn-icon left-icon btn-xs"><i class="fa fa-edit"></i>Edit</a>
 
                                                     <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('user.data_statistik_hapus', $item['kode_input']) }}" data-name="Data Statistik"><i class="fa fa-trash"></i>Hapus</button>
-                                                </td> --}}
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
                                     <tfoot>
                                        <tr>
-                                            {{-- <th>Total</th> --}}
+                                            <th>Total</th>
                                             @if ($sum != null)
                                                 @foreach ($sum as $jumlah)
                                                         <th>{{ $jumlah }}</th>
@@ -137,7 +137,7 @@
                                             @else
                                                 <th></th>
                                             @endif
-                                            {{-- <th></th> --}}
+                                            <th></th>
                                        </tr>
                                     </tfoot>
                                 </table>

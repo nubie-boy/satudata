@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserEditProfilRequest;
+use App\Models\JenisData;
 use App\Models\Skpd;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -14,7 +15,10 @@ class UserController extends Controller
 {
     public function index()
     {
-        return view('user.index');
+        $count_data_statistik           = JenisData::where('skpd_id', Auth::user()->skpd->id)->count();
+        $count_data_statistik_tahun_ini = JenisData::where('skpd_id', Auth::user()->skpd->id)->where('tahun', date('Y'))->count();
+        $jenis_data                     = JenisData::where('skpd_id', Auth::user()->skpd->id)->get();
+        return view('user.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini'));
     }
 
     public function profil()
