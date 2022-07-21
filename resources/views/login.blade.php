@@ -55,6 +55,7 @@
               </div>
 
               <input type="submit" value="Login" class="btn btn-block btn-primary">
+              <input type="button" value="Dashboard" class="btn btn-block btn-info" onclick="window.location.replace('/')">
 
             </form>
             </div>

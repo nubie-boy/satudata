@@ -44,6 +44,16 @@
                             Kembali
                         </a>
                     </div>
+                    <div style="text-align: right;">
+                        <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-danger btn-icon left-icon"> <i class="fa fa-print"></i>
+                            PDF
+                        </a>
+                        <form action="{{ route('excel') }}" style="display: inline !important" method="POST">
+                            @csrf
+                            <input type="hidden" name="uuid" value="{{ $jenis_data->uuid }}">
+                            <button type="submit" class="btn btn-success btn-icon left-icon"><i class="fa fa-file-excel-o"></i> Excel</button>
+                        </form>
+                    </div>
                     <div class="clearfix"></div>
                 </div>
 
@@ -88,7 +98,7 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="example" class="table table-bordered table-striped display">
+                                <table id="datable_1" class="table table-bordered table-striped display">
                                     <thead class="bg-primary">
                                         <tr>
                                             <th>No</th>

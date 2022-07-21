@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Exports\DataStatistikExport;
+use App\Models\{DataStatistik, JenisData};
+use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
+
+class LaporanController extends Controller
+{
+    public function pdf($jenis_data_id)
+    {
+        $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+
+        // SHOW DATA
+        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input) as input"))->where('jenis_data_id', $jenis_data->id)
+            ->groupBy('kode_input')
+            ->get()
+            ->map(function ($row) {
+                $result = explode(',', $row->input);
+                foreach ($result as $item) {
+                    [$key, $value] = $item;
+                    $row->{$key} = $value;
+                }
+                return collect($row);
+            });
+
+        // SUM DATA
+        $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
+            ->get()
+            ->map(function ($item, $key) {
+                $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id");
+
+                $data = DataStatistik::hydrate($coba);
+                if (count($data) > 0) {
+                    $get = $data->map(function ($row) {
+                        return $row->jumlah;
+                    });
+                } else {
+                    $get = NULL;
+                }
+                return $get;
+            });
+
+        $sum = $getsum->map(function ($item) {
+            if ($item != null) {
+                $d = $item->toArray();
+                return array_sum($d);
+            } else {
+                return '-';
+            }
+        });
+
+        $pdf = Pdf::loadView('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
+        $setpaper = $pdf->setPaper('F4', 'potrait');
+        return $setpaper->stream();
+        // return $pdf->download('invoice.pdf');
+    }
+
+    public function excel()
+    {
+        return Excel::download(new DataStatistikExport, 'data-statistik.xlsx');
+    }
+}

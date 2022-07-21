@@ -14,7 +14,9 @@ use App\Http\Controllers\{
     JenisDataUserController,
     AttributeUserController,
     AttributeDetailUserController,
-    DataStatistikUserController
+    DataStatistikUserController,
+    LandingController,
+    LaporanController
 };
 
 /*
@@ -34,9 +36,14 @@ use App\Http\Controllers\{
 // });
 
 
-Route::get('/', [LoginController::class, 'index'])->name('login');
+Route::get('/', [LandingController::class, 'index'])->name('landing.index');
+Route::get('/data-statistik/{id}', [LandingController::class, 'data_statistik'])->name('landing.data.statistik');
+Route::get('/login-index', [LoginController::class, 'index'])->name('login');
 Route::post('/login/ceklogin', [LoginController::class, 'ceklogin'])->name('ceklogin');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+
+Route::get('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
+Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {

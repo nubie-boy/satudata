@@ -40,6 +40,6 @@ class LoginController extends Controller
         $request->session()->flush();
         Auth::logout();
         toastr()->info('Anda Telah Logout');
-        return redirect()->route('login');
+        return redirect()->route('landing.index');
     }
 }

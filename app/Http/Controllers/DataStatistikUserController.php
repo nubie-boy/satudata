@@ -283,7 +283,8 @@ class DataStatistikUserController extends Controller
 
         $sum = $getsum->map(function ($item) {
             if ($item != null) {
-                return $item[0];
+                $d = $item->toArray();
+                return array_sum($d);
             } else {
                 return '-';
             }
