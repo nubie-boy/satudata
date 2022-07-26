@@ -17,8 +17,25 @@ class LandingController extends Controller
         $jenis_data                     = JenisData::all();
         $count_data_statistik           = JenisData::count();
         $skpd                           = Skpd::count();
-        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd'));
+        $data_skpd                      = Skpd::get()->take(6);
+        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd'));
     }
+
+    public function skpd($uuid)
+    {
+        $skpd       = Skpd::where('uuid', $uuid)->first();
+        $jenis_data = JenisData::where('skpd_id', $skpd->id)->get();
+        return view('data-skpd', compact('skpd', 'jenis_data'));
+    }
+
+    // public function fetch_data(Request $request)
+    // {
+    //     if ($request->ajax()) {
+    //         $data_skpd = Skpd::paginate(1);
+
+    //         return view('pagination', compact('data_skpd'))->render();
+    //     }
+    // }
 
     public function data_statistik($uuid)
     {

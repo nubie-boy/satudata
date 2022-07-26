@@ -85,12 +85,15 @@
                             <a class="smooth-menu" href="#tentang">Tentang</a>
                         </li>
                         <li>
-                            <a class="smooth-menu" href="#features">Features</a>
+                            <a class="smooth-menu" href="#data-statistik">Statistik</a>
                         </li>
                         <li>
+                            <a class="smooth-menu" href="#data_skpd">SKPD</a>
+                        </li>
+                        {{-- <li>
                             <a class="smooth-menu" href="#overview">Overview</a>
-                        </li>
-                        <li>
+                        </li> --}}
+                        {{-- <li>
                             <a class="smooth-menu" href="#team">Team</a>
                         </li>
                         <li>
@@ -98,12 +101,13 @@
                         </li>
                         <li>
                             <a class="smooth-menu" href="#blog">Blog</a>
-                        </li>
+                        </li> --}}
                         <li>
-                            <a class="smooth-menu" href="#contact">Contact</a>
+                            <a class="smooth-menu" href="#contact">Kontak</a>
                         </li>
                     </ul>
-                </div><!-- /.navbar-collapse -->
+                </div>
+                <!-- /.navbar-collapse -->
             </div>
         </nav>
         <!-- End Navigation -->
@@ -203,7 +207,7 @@
                                 <ul class="list-group">
                                     @foreach ($jenis_data as $item) 
                                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                                            <span class="text-dark text-left text-bold">{{ $item->jenis_data }}</span>
+                                            <span class="text-dark text-left text-bold">{{ $item->jenis_data."  Tahun ".$item->tahun }}</span>
                                             <span class="badge badge-info badge-pill">
                                                 <a href="{{ route('landing.data.statistik', $item->uuid) }}"> Lihat Data</a>
                                             </span>
@@ -221,7 +225,7 @@
 
     <!-- Start Features
     ============================================= -->
-    <div id="features" class="our-features-area text-center default-padding">
+    <div id="data_skpd" class="our-features-area text-center default-padding">
         <!-- Fixed BG -->
         <div class="fixed-bg" style="background-image: url({{ asset('landing/img/shape/17.png')}});"></div>
         <!-- Fixed BG -->
@@ -229,11 +233,11 @@
             <div class="row">
                 <div class="col-lg-8 offset-lg-2">
                     <div class="site-heading text-center">
-                        <h2 class="area-title">Our Features</h2>
+                        <h2 class="area-title">Data SKPD</h2>
                         <div class="devider"></div>
-                        <p>
+                        {{-- <p>
                             Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
-                        </p>
+                        </p> --}}
                     </div>
                 </div>
             </div>
@@ -241,96 +245,26 @@
         <div class="container">
             <div class="feature-items">
                 <div class="row">
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                            <div class="icon">
-                               <i class="flaticon-website"></i>
-                           </div>
-                           <div class="info">
-                               <h4>Fully Customizable</h4>
-                               <p>
-                                   Passage weather as up am exposed. And natural related man subject eagerness.
-                               </p>
-                           </div>
+                    @foreach ($data_skpd as $item)
+                        <!-- Single Item -->
+                        <div class="single-item col-lg-4 col-md-6">
+                            <a href="{{ route('landing.data.skpd', $item->uuid) }}">
+                                <div class="item">
+                                    <div class="icon">
+                                        {{-- <i class="flaticon-home"></i> --}}
+                                        <img src="{{ asset('img/buildings.png') }}" width="60" height="60" alt="">
+                                    </div>
+                                    <div class="info">
+                                        <h4>{{ $item->nama_skpd }}</h4>
+                                        {{-- <p>
+                                            Passage weather as up am exposed. And natural related man subject eagerness.
+                                        </p> --}}
+                                    </div>
+                                </div>
+                            </a>
                         </div>
-                    </div>
-                    <!-- End Single Item -->
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                           <div class="icon">
-                               <i class="flaticon-integration"></i>
-                           </div>
-                           <div class="info">
-                               <h4>App Integration</h4>
-                               <p>
-                                   Passage weather as up am exposed. And natural related man subject eagerness.
-                               </p>
-                           </div>
-                       </div>
-                    </div>
-                    <!-- End Single Item -->
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                           <div class="icon">
-                               <i class="flaticon-rgb-1"></i>
-                           </div>
-                           <div class="info">
-                               <h4>Color Schemes</h4>
-                               <p>
-                                   Passage weather as up am exposed. And natural related man subject eagerness.
-                               </p>
-                           </div>
-                       </div>
-                    </div>
-                    <!-- End Single Item -->
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                           <div class="icon">
-                               <i class="flaticon-resolution-1"></i>
-                           </div>
-                           <div class="info">
-                               <h4>High Resolution</h4>
-                               <p>
-                                   Passage weather as up am exposed. And natural related man subject eagerness.
-                               </p>
-                           </div>
-                       </div>
-                    </div>
-                    <!-- End Single Item -->
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                            <div class="icon">
-                               <i class="flaticon-drag"></i>
-                           </div>
-                           <div class="info">
-                               <h4>Drag And Drop</h4>
-                               <p>
-                                   Passage weather as up am exposed. And natural related man subject eagerness.
-                               </p>
-                           </div>
-                        </div>
-                    </div>
-                    <!-- End Single Item -->
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                            <div class="icon">
-                               <i class="flaticon-showcase"></i>
-                           </div>
-                           <div class="info">
-                               <h4>Perfect Showcase</h4>
-                               <p>
-                                   Passage weather as up am exposed. And natural related man subject eagerness.
-                               </p>
-                           </div>
-                        </div>
-                    </div>
-                    <!-- End Single Item -->
+                        <!-- End Single Item -->
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -339,7 +273,7 @@
 
     <!-- Start Choose Us Area 
     ============================================= -->
-    <div class="choose-us-area default-padding padding-bottom-extra bg-gray left-border">
+    {{-- <div class="choose-us-area default-padding padding-bottom-extra bg-gray left-border">
         <div class="container">
             <div class="row align-center">
                 <div class="col-lg-6 thumb">
@@ -371,7 +305,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Choose Us Area -->
 
     <!-- Start Fun Factor Area
@@ -401,7 +335,7 @@
 
     <!-- Start Overview 
     ============================================= -->
-    <div id="overview" class="overview-area relative default-padding-top carousel-shadow">
+    {{-- <div id="overview" class="overview-area relative default-padding-top carousel-shadow">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 offset-lg-2">
@@ -447,12 +381,12 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Overview -->
 
     <!-- Start Process Area 
     ============================================= -->
-    <div class="process-area default-padding">
+    {{-- <div class="process-area default-padding">
         <div class="container">
             <div class="row align-center">
                 <div class="col-lg-6 thumb">
@@ -498,12 +432,12 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Process Area -->
 
     <!-- Start Team 
     ============================================= -->
-    <div id="team" class="team-area bg-gray default-padding bottom-less">
+    {{-- <div id="team" class="team-area bg-gray default-padding bottom-less">
         <!-- Shape -->
         <div class="fixed-shape" style="background-image: url({{ asset('landing/img/shape/5.png')}});"></div>
         <!-- End Shape -->
@@ -610,12 +544,12 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Team Area -->
 
     <!-- Start Testimonials 
     ============================================= -->
-    <div class="testimonials-area carousel-shadow default-padding-top">
+    {{-- <div class="testimonials-area carousel-shadow default-padding-top">
         <!-- Shape -->
         <div class="fixed-shape-left">
             <img src="{{ asset('landing/img/shape/9.png')}}" alt="Shape">
@@ -663,12 +597,12 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Testimonials Area -->
 
     <!-- Start Pricing 
     ============================================= -->
-    <div id="pricing" class="pricing-area default-padding">
+    {{-- <div id="pricing" class="pricing-area default-padding">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 offset-lg-2">
@@ -753,12 +687,12 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Pricing Area -->
 
     <!-- Start Blog 
     ============================================= -->
-    <div id="blog" class="blog-area default-padding-top bg-gray bottom-less">
+    {{-- <div id="blog" class="blog-area default-padding-top bg-gray bottom-less">
         <!-- Shape -->
         <div class="fixed-shape-bottom">
             <img src="{{ asset('landing/img/shape/6.png')}}" alt="Shape">
@@ -869,13 +803,17 @@
 
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Blog -->
 
     <!-- Start Contact Area 
     ============================================= -->
     <div id="contact" class="contact-area default-padding">
         <div class="container">
+            <div class="site-heading text-center">
+                        <h2 class="area-title">Kontak</h2>
+                        <div class="devider"></div>
+                    </div>
             <div class="row align-center">
                 <div class="col-lg-5 info">
                     <h2>Let's talk?</h2>

@@ -88,6 +88,14 @@
                 </div>
                 <!-- End Header Navigation -->
 
+                <div class="collapse navbar-collapse" id="navbar-menu">
+                    <ul class="nav navbar-nav navbar-right" data-in="#" data-out="#">
+                        <li>
+                            <a href="/" class="smooth-menu">Beranda</a>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
         </nav>
         <!-- End Navigation -->
@@ -103,7 +111,7 @@
                 <div class="col-lg-12 col-md-12">
                     <h1>{{ $jenis_data->skpd->nama_skpd }}</h1>
                     <ul class="breadcrumb">
-                        <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="/"><i class="fas fa-home"></i> Beranda</a></li>
                         <li><a href="#">{{ $jenis_data->jenis_data." Tahun ".$jenis_data->tahun }}</a></li>
                     </ul>
                 </div>

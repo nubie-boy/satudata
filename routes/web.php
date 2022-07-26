@@ -37,7 +37,10 @@ use App\Http\Controllers\{
 
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
+Route::get('/pagination', [LandingController::class, 'fetch_data']);
+
 Route::get('/data-statistik/{id}', [LandingController::class, 'data_statistik'])->name('landing.data.statistik');
+Route::get('/data-skpd/{id}', [LandingController::class, 'skpd'])->name('landing.data.skpd');
 Route::get('/login-index', [LoginController::class, 'index'])->name('login');
 Route::post('/login/ceklogin', [LoginController::class, 'ceklogin'])->name('ceklogin');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
