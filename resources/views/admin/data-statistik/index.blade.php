@@ -40,9 +40,10 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <a href="{{ route('admin.jenis_data') }}" class="btn btn-info btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
+                        <a href="{{ route('admin.jenis_data') }}" class="btn btn-default btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
                             Kembali
                         </a>
+                        <a href="{{ route('admin.attribute', $jenis_data->uuid) }}" class="btn btn-dark btn-icon left-icon"><i class="fa fa-list"></i>Attribute</a>
                     </div>
                     <div style="text-align: right;">
                         <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-danger btn-icon left-icon"> <i class="fa fa-file-pdf-o"></i>
@@ -101,26 +102,25 @@
                                 <table id="datable_1" class="table table-bordered table-striped display">
                                     <thead class="bg-primary">
                                         <tr>
-                                            <th>No</th>
-                                            @foreach ($jenis_data->data_attribute as $key => $attribute)
-                                            <th {{ $attribute->rowspan > 0 ? "rowspan = ".$attribute->rowspan : '' }} {{ $attribute->colspan > 0 ? "colspan = ".$attribute->colspan : '' }}>
-                                                {{ $attribute->nama_attribute }}
-                                            </th>
+                                            <th {{$jenis_data->globalRowSpan > 0 ? "rowspan=".$jenis_data->globalRowSpan."" :''}}>No</th>
+                                            @foreach ($jenis_data->data_attribute as $item)
+                                                <th {{$item->colspan > 0 ? 'colspan='.$item->colspan.'' :''}} {{$item->rowspan > 0 ? 'rowspan='.$item->rowspan.'' :''}}>{{ $item->nama_attribute }}</th>
                                             @endforeach
-                                            <th>Aksi</th>
+                                            <th {{$jenis_data->globalRowSpan > 0 ? "rowspan=".$jenis_data->globalRowSpan."" :''}}>Aksi</th>
                                         </tr>
-
-                                        @foreach ($jenis_data->data_attribute as $key => $attribute)
-                                            @if ($attribute->colspan > 0)
-                                                <tr>
-                                                    <th></th>
+                                        
+                                        @if ($jenis_data->globalRowSpan > 0)
+                                            <tr>
+                                            @foreach ($jenis_data->data_attribute as $key => $attribute)
+                                                {{-- @if ($attribute->colspan > 0) --}}
                                                     @foreach ($attribute->attribute_detail as $item)
-                                                       <th>{{ $item->detail_attribute }}</th>
+                                                    <th>{{ $item->detail_attribute }}</th>
                                                     @endforeach
-                                                    <th></th>
-                                                </tr>
-                                            @endif
-                                        @endforeach
+                                                {{-- @endif --}}
+                                            @endforeach
+                                        </tr>
+                                        @endif
+                                        
                                     </thead>
                                     <tbody>
                                         @foreach ($result as $key => $item)

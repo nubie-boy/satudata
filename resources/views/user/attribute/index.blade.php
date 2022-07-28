@@ -35,9 +35,12 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <a href="{{ route('user.jenis_data') }}" class="btn btn-info btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
+                        <a href="{{ route('user.jenis_data') }}" class="btn btn-default btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
                             Kembali
                         </a>
+                        @if ($data->count() > 0)
+                             <a href="{{ route('user.data_statistik', $jenis_data->uuid) }}" class="btn btn-info btn-icon left-icon"><i class="fa fa-bar-chart"></i>Data Statistik</a>                            
+                        @endif
                     </div>
                     <div class="clearfix"></div>
                 </div>

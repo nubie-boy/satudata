@@ -48,9 +48,9 @@
                                     @foreach ($attribute->attribute_detail as $item)
                                     <div class="form-group">
                                         <label class="control-label mb-10 text-left">{{ $item->detail_attribute }}</label>
-                                            <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
-                                            <input type="hidden" name="attribute_detail_id[]" value="{{ $item->id }}">
-                                            <input type="{{ $item->tipe_data }}" class="form-control" name="input[]" required>
+                                        <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                        <input type="hidden" name="attribute_detail_id[]" value="{{ $item->id }}">
+                                        <input type="{{ $item->tipe_data }}" class="form-control" name="input[]" required>
                                     </div>
                                         @endforeach
                                         

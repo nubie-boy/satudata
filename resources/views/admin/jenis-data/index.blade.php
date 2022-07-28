@@ -64,7 +64,7 @@
                                                     @if ($item->data_attribute->count() > 0)
                                                         <a href="{{ route('admin.data_statistik', $item->uuid) }}" class="btn btn-info btn-icon left-icon btn-xs"><i class="fa fa-bar-chart"></i>Data Statistik</a>
 
-                                                        <a href="{{ route('admin.data_statistik_cetak', $item->uuid) }}" class="btn btn-primary btn-icon left-icon btn-xs"><i class="fa fa-print"></i>Cetak Data Statistik</a>
+                                                        {{-- <a href="{{ route('admin.data_statistik_cetak', $item->uuid) }}" class="btn btn-primary btn-icon left-icon btn-xs"><i class="fa fa-print"></i>Cetak Data Statistik</a> --}}
                                                     @endif
 
                                                     <a href="{{ route('admin.attribute', $item->uuid) }}" class="btn btn-dark btn-icon left-icon btn-xs"><i class="fa fa-list"></i>Attribute</a>

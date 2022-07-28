@@ -18,10 +18,8 @@
                     <div class="form-group">
                         <label>Tipe Data</label>
                         <select name="tipe_data" id="tipe_data_detail" class="form-control" required>
-                            <option value="Teks">Teks</option>
-                            <option value="Angka">Angka</option>
-                            <option value="Desimal">Desimal</option>
-                            <option value="Pilihan">Pilihan</option>
+                            <option value="text">Teks</option>
+                            <option value="number">Angka</option>
                         </select>
                     </div>
                 </div>
