@@ -113,64 +113,112 @@ class DataStatistikController extends Controller
             })->toArray();
 
             // dataset di grafik
-            $getdataset = AttributeDetail::where('attribute_id', $datagrafik->dataset)->get();
-            $arrdataset = $getdataset->map(function ($item2) {
+            if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
+                $getdataset = AttributeDetail::where('attribute_id', $datagrafik->dataset)->get();
+                $arrdataset = $getdataset->map(function ($item2) {
+
+                    // color     random
+                    $color_rand   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+
+                    $getstatistik = DataStatistik::where('attribute_detail_id', $item2->id)->get();
+                    $stat = $getstatistik->map(function ($row) {
+                        return $row->input;
+                    })->toArray();
+                    return [
+                        "label" => $item2->detail_attribute,
+                        "backgroundColor" => $color_rand,
+                        "borderColor" => $color_rand,
+                        "data" => $stat,
+                    ];
+                })->toArray();
+
+                $label  = ["label" => $arrgrafiklabel];
+                $grafik = $arrdataset;
+            } else {
+                $getdataset = DataAttribute::where('id', $datagrafik->dataset)->first();
+                // $arrdataset = $getdataset->map(function ($item2) {
 
                 // color     random
                 $color_rand   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
 
-                $getstatistik = DataStatistik::where('attribute_detail_id', $item2->id)->get();
+                $getstatistik = DataStatistik::where('attribute_id', $getdataset->id)->get();
                 $stat = $getstatistik->map(function ($row) {
                     return $row->input;
                 })->toArray();
-                return [
-                    "label" => $item2->detail_attribute,
+                $arrdataset[] = [
+                    "label" => $getdataset->nama_attribute,
                     "backgroundColor" => $color_rand,
                     "borderColor" => $color_rand,
                     "data" => $stat,
                 ];
-            })->toArray();
-
-            $label  = ["label" => $arrgrafiklabel];
-            $grafik = $arrdataset;
+                // })->toArray();
+                $label  = ["label" => $arrgrafiklabel];
+                $grafik = $arrdataset;
+            }
         } else {
             $label  = [];
             $grafik = [];
         }
 
+        // dd($label, $grafik);
+
 
         // GRAFIK EXTRA BAR CHART MORRIS
         if ($datagrafik) {
-            $getmorris = $getdataset->map(function ($item) {
-                $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+            if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
+                $getmorris = $getdataset->map(function ($item) {
+                    $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+                    $stat = $getstatistik->map(function ($row) {
+                        return $row->input;
+                    })->toArray();
+
+                    $data = [$item->detail_attribute => array_sum($stat)];
+                    return $data;
+                })->toArray();
+
+                $datamorris = [];
+                foreach ($getmorris as $row) {
+                    $datamorris[] = $row;
+                }
+                $datamorris[] = ["y" => 2022];
+                $datamorris = array_merge([], ...$datamorris);
+
+                foreach ($getmorris as $labelmorris) {
+                    foreach ($labelmorris as $keymorris => $rowmorris) {
+                        $morrislabel[] = $keymorris;
+                        $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+                    }
+                }
+            } else {
+                // $getmorris = $getdataset->map(function ($item) {
+                $getstatistik = DataStatistik::where('attribute_id', $getdataset->id)->get();
                 $stat = $getstatistik->map(function ($row) {
                     return $row->input;
                 })->toArray();
 
-                $data = [$item->detail_attribute => array_sum($stat)];
-                return $data;
-            })->toArray();
+                $datamorris = [$getdataset->nama_attribute => array_sum($stat), "y" => $jenis_data->tahun];
+                // return $data;
+                // })->toArray();
 
-            $datamorris = [];
-            foreach ($getmorris as $row) {
-                $datamorris[] = $row;
-            }
-            $datamorris[] = ["y" => 2022];
-            $datamorris = array_merge([], ...$datamorris);
+                // $datamorris = [];
+                // foreach ($getmorris as $row) {
+                //     $datamorris[] = $row;
+                // }
+                // $datamorris[] = ["y" => 2022];
+                // $datamorris = array_merge([], ...$datamorris);
 
-            foreach ($getmorris as $labelmorris) {
-                foreach ($labelmorris as $keymorris => $rowmorris) {
-                    $morrislabel[] = $keymorris;
-                    $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-                }
+                $getmorris = DataStatistik::where('attribute_id', $getdataset->id)->first();
+
+                $morrislabel[] = $getmorris->attribute->nama_attribute;
+                $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
             }
         } else {
             $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
             $datamorris = [];
-            $morrislabel[] = [];
+            $morrislabel = [];
         }
 
-        dd($morrislabel);
+        // dd($morrislabel);
 
 
         return view('admin.data-statistik.index', compact('jenis_data', 'showdatagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
