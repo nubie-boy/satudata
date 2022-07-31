@@ -21,17 +21,18 @@ class DataStatistikController extends Controller
             $countAttributeDetail = $item->attribute_detail->count();
             if ($countAttributeDetail > 0) {
 
-                $item['colspan'] = $countAttributeDetail;
+                $item['set_colspan'] = $countAttributeDetail;
                 $globalRowSpan = 2;
                 $jenis_data['globalRowSpan'] = $globalRowSpan;
             } else {
                 $jenis_data['globalRowSpan'] = $globalRowSpan;
+                $item['set_rowspan'] = $globalRowSpan;
             }
             return $jenis_data;
             return $item;
         });
 
-        // dd($jenis_data);
+        // dd($jenis_data->data_attribute);
 
         // SHOW DATA
         $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input) as input"))->where('jenis_data_id', $jenis_data->id)

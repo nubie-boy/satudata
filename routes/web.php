@@ -53,6 +53,12 @@ Route::middleware(['admin'])->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
 
+        // PROFIL
+        Route::get('/profil', [AdminController::class, 'profil'])->name('profile.index');
+        Route::put('/profil/edit/{uuid}', [AdminController::class, 'edit_profil'])->name('profile.edit');
+        Route::put('/profil/edit-username/{uuid}', [AdminController::class, 'edit_username'])->name('profile.edit.username');
+        Route::put('/profil/edit-password/{uuid}', [AdminController::class, 'edit_password'])->name('profile.edit.password');
+
         // SKPD
         Route::resource('skpd', SkpdController::class);
         Route::post('/skpd/edit', [SkpdController::class, 'edit'])->name('skpd_edit');

@@ -103,7 +103,7 @@
                                         <tr>
                                             <th {{$jenis_data->globalRowSpan > 0 ? "rowspan=".$jenis_data->globalRowSpan."" :''}}>No</th>
                                             @foreach ($jenis_data->data_attribute as $item)
-                                                <th {{$item->colspan > 0 ? 'colspan='.$item->colspan.'' :''}} {{$item->rowspan > 0 ? 'rowspan='.$item->rowspan.'' :''}}>{{ $item->nama_attribute }}</th>
+                                                <th @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{$item->set_colspan}}" @elseif ($jenis_data->globalRowSpan > 0 ) rowspan="2" @endif>{{ $item->nama_attribute }}</th>
                                             @endforeach
                                             <th {{$jenis_data->globalRowSpan > 0 ? "rowspan=".$jenis_data->globalRowSpan."" :''}}>Aksi</th>
                                         </tr>
@@ -119,6 +119,7 @@
                                             @endforeach
                                         </tr>
                                         @endif
+                                        
                                     </thead>
                                     <tbody>
                                         @foreach ($result as $key => $item)

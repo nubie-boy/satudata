@@ -169,7 +169,11 @@
 							<a href="#" class="dropdown-toggle pr-0" data-toggle="dropdown"><img src="{{ asset('img/man-icon.png') }}" alt="user_auth" class="user-auth-img img-circle"/><span class="user-online-status"></span></a>
 							<ul class="dropdown-menu user-auth-dropdown" data-dropdown-in="flipInX" data-dropdown-out="flipOutX">
 								<li>
-									<a href="#"><i class="zmdi zmdi-account"></i><span>Profile</span></a>
+									@if (Auth::user()->role_id == 1)
+										<a href="{{ route('admin.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
+									@else
+										<a href="{{ route('user.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
+									@endif
 								</li>
 								<li class="divider"></li>
 								<li class="sub-menu show-on-hover">
@@ -217,6 +221,10 @@
 
 						<li>
 							<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
+							<a href="{{ route('admin.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
 						</li>
 					
 					@else
