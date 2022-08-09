@@ -48,6 +48,8 @@ Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 
+Route::get('/demografi', [LandingController::class, 'demografi'])->name('demografi');
+
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 

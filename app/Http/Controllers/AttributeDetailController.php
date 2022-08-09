@@ -51,7 +51,7 @@ class AttributeDetailController extends Controller
     {
         $data = AttributeDetail::whereUuid($id)->delete();
 
-        if ($data->attribute_detail()->exists()) {
+        if ($data->data_statistik()->exists()) {
             toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
             return back();
         } else {

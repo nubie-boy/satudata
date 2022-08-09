@@ -63,28 +63,30 @@
     <br>
 
     <table width="100%" border="1">
-        <thead class="bg-primary">
+        <thead>
             <tr>
-                @foreach ($jenis_data->data_attribute as $key => $attribute)
-                <th {{ $attribute->rowspan > 0 ? "rowspan = ".$attribute->rowspan : '' }} {{ $attribute->colspan > 0 ? "colspan = ".$attribute->colspan : '' }}>
-                    {{ $attribute->nama_attribute }}
-                </th>
+                <th {{$jenis_data->globalRowSpan > 0 ? "rowspan=".$jenis_data->globalRowSpan."" :''}}>No</th>
+                @foreach ($jenis_data->data_attribute as $item)
+                    <th @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{$item->set_colspan}}" @elseif ($jenis_data->globalRowSpan > 0 ) rowspan="2" @endif>{{ $item->nama_attribute }}</th>
                 @endforeach
             </tr>
-
-            @foreach ($jenis_data->data_attribute as $key => $attribute)
-                @if ($attribute->colspan > 0)
-                    <tr>
+            
+            @if ($jenis_data->globalRowSpan > 0)
+                <tr>
+                @foreach ($jenis_data->data_attribute as $key => $attribute)
+                    {{-- @if ($attribute->colspan > 0) --}}
                         @foreach ($attribute->attribute_detail as $item)
-                            <th>{{ $item->detail_attribute }}</th>
+                        <th>{{ $item->detail_attribute }}</th>
                         @endforeach
-                    </tr>
-                @endif
-            @endforeach
+                    {{-- @endif --}}
+                @endforeach
+            </tr>
+            @endif
         </thead>
         <tbody>
             @foreach ($result as $key => $item)
                 <tr align="center">
+                    <td>{{ $key + 1 }}</td>
                     @foreach (explode(',', $item['input']) as $input)
                         <td>{{ $input }}</td>
                     @endforeach
@@ -93,6 +95,7 @@
         </tbody>
         <tfoot>
             <tr>
+                <th></th>
                 @if ($sum != null)
                     @foreach ($sum as $jumlah)
                             <th>{{ $jumlah }}</th>

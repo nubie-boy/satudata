@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AttributeDetail;
+use App\Models\DataAttribute;
 use App\Models\DataStatistik;
 use App\Models\Grafik;
 use Illuminate\Http\Request;
@@ -40,7 +41,25 @@ class LandingController extends Controller
     public function data_statistik($uuid)
     {
         $jenis_data     = JenisData::where('uuid', $uuid)->first();
-        $showdatagrafik = Grafik::where('jenis_data_id', $jenis_data->id)->first();
+        $showdatagrafik = Grafik::where('jenis_data_id', $uuid)->first();
+        $globalRowSpan  = 0;
+
+        $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
+            $countAttributeDetail = $item->attribute_detail->count();
+            if ($countAttributeDetail > 0) {
+
+                $item['set_colspan'] = $countAttributeDetail;
+                $globalRowSpan = 2;
+                $jenis_data['globalRowSpan'] = $globalRowSpan;
+            } else {
+                $jenis_data['globalRowSpan'] = $globalRowSpan;
+                $item['set_rowspan'] = $globalRowSpan;
+            }
+            return $jenis_data;
+            return $item;
+        });
+
+        // dd($jenis_data->data_attribute);
 
         // SHOW DATA
         $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input) as input"))->where('jenis_data_id', $jenis_data->id)
@@ -56,36 +75,65 @@ class LandingController extends Controller
             });
 
         // SUM DATA
-        $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
-            ->get()
-            ->map(function ($item, $key) {
-                $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id");
+        if ($jenis_data->globalRowSpan > 0) {
+            $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
+                ->get()
+                ->map(function ($item, $key) {
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id");
 
-                $data = DataStatistik::hydrate($coba);
-                if (count($data) > 0) {
-                    $get = $data->map(function ($row) {
-                        return $row->jumlah;
-                    });
+                    $data = DataStatistik::hydrate($coba);
+                    if (count($data) > 0) {
+                        $get = $data->map(function ($row) {
+                            return $row->jumlah;
+                        });
+                    } else {
+                        $get = NULL;
+                    }
+                    return $get;
+                });
+
+            $sum = $getsum->map(function ($item) {
+                if ($item != null) {
+                    $d = $item->toArray();
+                    return array_sum($d);
                 } else {
-                    $get = NULL;
+                    return '-';
                 }
-                return $get;
             });
+        } else {
+            $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
+                ->get()
+                ->map(function ($item, $key) {
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_id = '$item->attribute_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_id");
 
-        $sum = $getsum->map(function ($item) {
-            if ($item != null) {
-                $d = $item->toArray();
-                return array_sum($d);
-            } else {
-                return '-';
-            }
-        });
+                    $data = DataStatistik::hydrate($coba);
+                    if (count($data) > 0) {
+                        $get = $data->map(function ($row) {
+                            return $row->jumlah;
+                        });
+                    } else {
+                        $get = NULL;
+                    }
+                    return $get;
+                });
+
+            $sum = $getsum->map(function ($item) {
+                if ($item != null) {
+                    $d = $item->toArray();
+                    return array_sum($d);
+                } else {
+                    return '-';
+                }
+            });
+        }
+
 
 
         // GRAFIK BAR CHART DINAMIS
 
         // label di grafik
         $datagrafik     = Grafik::where('jenis_data_id', $jenis_data->id)->first();
+
         if ($datagrafik) {
             $getgrafiklabel = DataStatistik::where('attribute_id', $datagrafik->nama_label)->get();
             $arrgrafiklabel = $getgrafiklabel->map(function ($item) {
@@ -93,56 +141,104 @@ class LandingController extends Controller
             })->toArray();
 
             // dataset di grafik
-            $getdataset = AttributeDetail::where('attribute_id', $datagrafik->dataset)->get();
-            $arrdataset = $getdataset->map(function ($item) {
+            if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
+                $getdataset = AttributeDetail::where('attribute_id', $datagrafik->dataset)->get();
+                $arrdataset = $getdataset->map(function ($item2) {
+
+                    // color     random
+                    $color_rand   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+
+                    $getstatistik = DataStatistik::where('attribute_detail_id', $item2->id)->get();
+                    $stat = $getstatistik->map(function ($row) {
+                        return $row->input;
+                    })->toArray();
+                    return [
+                        "label" => $item2->detail_attribute,
+                        "backgroundColor" => $color_rand,
+                        "borderColor" => $color_rand,
+                        "data" => $stat,
+                    ];
+                })->toArray();
+
+                $label  = ["label" => $arrgrafiklabel];
+                $grafik = $arrdataset;
+            } else {
+                $getdataset = DataAttribute::where('id', $datagrafik->dataset)->first();
+                // $arrdataset = $getdataset->map(function ($item2) {
 
                 // color     random
                 $color_rand   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
 
-                $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+                $getstatistik = DataStatistik::where('attribute_id', $getdataset->id)->get();
                 $stat = $getstatistik->map(function ($row) {
                     return $row->input;
                 })->toArray();
-                return [
-                    "label" => $item->detail_attribute,
+                $arrdataset[] = [
+                    "label" => $getdataset->nama_attribute,
                     "backgroundColor" => $color_rand,
                     "borderColor" => $color_rand,
                     "data" => $stat,
                 ];
-            })->toArray();
-
-            $label  = ["label" => $arrgrafiklabel];
-            $grafik = $arrdataset;
+                // })->toArray();
+                $label  = ["label" => $arrgrafiklabel];
+                $grafik = $arrdataset;
+            }
         } else {
             $label  = [];
             $grafik = [];
         }
 
+        // dd($label, $grafik);
+
 
         // GRAFIK EXTRA BAR CHART MORRIS
         if ($datagrafik) {
-            $getmorris = $getdataset->map(function ($item) {
-                $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+            if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
+                $getmorris = $getdataset->map(function ($item) {
+                    $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
+                    $stat = $getstatistik->map(function ($row) {
+                        return $row->input;
+                    })->toArray();
+
+                    $data = [$item->detail_attribute => array_sum($stat)];
+                    return $data;
+                })->toArray();
+
+                $datamorris = [];
+                foreach ($getmorris as $row) {
+                    $datamorris[] = $row;
+                }
+                $datamorris[] = ["y" => 2022];
+                $datamorris = array_merge([], ...$datamorris);
+
+                foreach ($getmorris as $labelmorris) {
+                    foreach ($labelmorris as $keymorris => $rowmorris) {
+                        $morrislabel[] = $keymorris;
+                        $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+                    }
+                }
+            } else {
+                // $getmorris = $getdataset->map(function ($item) {
+                $getstatistik = DataStatistik::where('attribute_id', $getdataset->id)->get();
                 $stat = $getstatistik->map(function ($row) {
                     return $row->input;
                 })->toArray();
 
-                $data = [$item->detail_attribute => array_sum($stat)];
-                return $data;
-            })->toArray();
+                $datamorris = [$getdataset->nama_attribute => array_sum($stat), "y" => $jenis_data->tahun];
+                // return $data;
+                // })->toArray();
 
-            $datamorris = [];
-            foreach ($getmorris as $row) {
-                $datamorris[] = $row;
-            }
-            $datamorris[] = ["y" => 2022];
-            $datamorris = array_merge([], ...$datamorris);
+                // $datamorris = [];
+                // foreach ($getmorris as $row) {
+                //     $datamorris[] = $row;
+                // }
+                // $datamorris[] = ["y" => 2022];
+                // $datamorris = array_merge([], ...$datamorris);
 
-            foreach ($getmorris as $labelmorris) {
-                foreach ($labelmorris as $keymorris => $rowmorris) {
-                    $morrislabel[] = $keymorris;
-                    $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-                }
+                $getmorris = DataStatistik::where('attribute_id', $getdataset->id)->first();
+
+                $morrislabel[] = $getmorris->attribute->nama_attribute;
+                $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
             }
         } else {
             $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
@@ -151,5 +247,10 @@ class LandingController extends Controller
         }
 
         return view('data-statistik', compact('jenis_data', 'showdatagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+    }
+
+    public function demografi()
+    {
+        return view('demografi');
     }
 }

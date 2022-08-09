@@ -35,6 +35,7 @@
 
         table {
             border-collapse: collapse;
+            border: 1px dashed #000;
         }
     </style>
 </head>
@@ -63,7 +64,7 @@
     <br>
     <br>
 
-    <table width="100%" border="1">
+    <table width="100%">
         <thead>
             <tr>
                 @foreach ($jenis_data->data_attribute as $key => $attribute)

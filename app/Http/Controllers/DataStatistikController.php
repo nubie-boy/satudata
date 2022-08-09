@@ -345,6 +345,22 @@ class DataStatistikController extends Controller
     public function cetak($jenis_data_id)
     {
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+        $globalRowSpan  = 0;
+
+        $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
+            $countAttributeDetail = $item->attribute_detail->count();
+            if ($countAttributeDetail > 0) {
+
+                $item['set_colspan'] = $countAttributeDetail;
+                $globalRowSpan = 2;
+                $jenis_data['globalRowSpan'] = $globalRowSpan;
+            } else {
+                $jenis_data['globalRowSpan'] = $globalRowSpan;
+                $item['set_rowspan'] = $globalRowSpan;
+            }
+            return $jenis_data;
+            return $item;
+        });
 
         // SHOW DATA
         $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input) as input"))->where('jenis_data_id', $jenis_data->id)
@@ -360,30 +376,57 @@ class DataStatistikController extends Controller
             });
 
         // SUM DATA
-        $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
-            ->get()
-            ->map(function ($item, $key) {
-                $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id");
+        if ($jenis_data->globalRowSpan > 0) {
+            $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
+                ->get()
+                ->map(function ($item, $key) {
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id");
 
-                $data = DataStatistik::hydrate($coba);
-                if (count($data) > 0) {
-                    $get = $data->map(function ($row) {
-                        return $row->jumlah;
-                    });
+                    $data = DataStatistik::hydrate($coba);
+                    if (count($data) > 0) {
+                        $get = $data->map(function ($row) {
+                            return $row->jumlah;
+                        });
+                    } else {
+                        $get = NULL;
+                    }
+                    return $get;
+                });
+
+            $sum = $getsum->map(function ($item) {
+                if ($item != null) {
+                    $d = $item->toArray();
+                    return array_sum($d);
                 } else {
-                    $get = NULL;
+                    return '-';
                 }
-                return $get;
             });
+        } else {
+            $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
+                ->get()
+                ->map(function ($item, $key) {
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_id = '$item->attribute_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_id");
 
-        $sum = $getsum->map(function ($item) {
-            if ($item != null) {
-                $d = $item->toArray();
-                return array_sum($d);
-            } else {
-                return '-';
-            }
-        });
+                    $data = DataStatistik::hydrate($coba);
+                    if (count($data) > 0) {
+                        $get = $data->map(function ($row) {
+                            return $row->jumlah;
+                        });
+                    } else {
+                        $get = NULL;
+                    }
+                    return $get;
+                });
+
+            $sum = $getsum->map(function ($item) {
+                if ($item != null) {
+                    $d = $item->toArray();
+                    return array_sum($d);
+                } else {
+                    return '-';
+                }
+            });
+        }
 
         // dd($morrislabel);
 
