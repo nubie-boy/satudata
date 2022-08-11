@@ -160,8 +160,8 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        @if ($grafik || $label || $showdatagrafik)
-                            <btutton type="button" id="tombol-edit-set-grafik" data-route="{{ route('user.data_statistik_update_grafik', $showdatagrafik->uuid) }}" data-uuid="{{ $showdatagrafik->uuid }}" class="btn btn-success btn-icon left-icon"> <i class="fa fa-edit"></i>
+                        @if ($grafik || $label || $datagrafik)
+                            <btutton type="button" id="tombol-edit-set-grafik" data-route="{{ route('user.data_statistik_update_grafik', $datagrafik->uuid) }}" data-uuid="{{ $datagrafik->uuid }}" class="btn btn-success btn-icon left-icon"> <i class="fa fa-edit"></i>
                                 Edit tampilan data grafik
                             </btutton>
                         @else
@@ -186,10 +186,10 @@
                                     </thead>
                                     <tbody>
                                             <tr align="center">
-                                                @if ($showdatagrafik)
+                                                @if ($datagrafik)
                                                     
-                                                <td>{{ $showdatagrafik->ket_nama_label }}</td>
-                                                <td>{{ $showdatagrafik->ket_dataset }}</td>
+                                                <td>{{ $datagrafik->ket_nama_label }}</td>
+                                                <td>{{ $datagrafik->ket_dataset }}</td>
                                                 
                                                 @endif
                                             </tr>

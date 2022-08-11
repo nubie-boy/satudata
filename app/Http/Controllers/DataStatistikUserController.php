@@ -17,13 +17,9 @@ class DataStatistikUserController extends Controller
         $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
             $countAttributeDetail = $item->attribute_detail->count();
             if ($countAttributeDetail > 0) {
-
                 $item['set_colspan'] = $countAttributeDetail;
                 $globalRowSpan = 2;
                 $jenis_data['globalRowSpan'] = $globalRowSpan;
-            } else {
-                $jenis_data['globalRowSpan'] = $globalRowSpan;
-                $item['set_rowspan'] = $globalRowSpan;
             }
             return $jenis_data;
             return $item;
@@ -61,15 +57,6 @@ class DataStatistikUserController extends Controller
                     }
                     return $get;
                 });
-
-            $sum = $getsum->map(function ($item) {
-                if ($item != null) {
-                    $d = $item->toArray();
-                    return array_sum($d);
-                } else {
-                    return '-';
-                }
-            });
         } else {
             $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
                 ->get()
@@ -86,16 +73,16 @@ class DataStatistikUserController extends Controller
                     }
                     return $get;
                 });
-
-            $sum = $getsum->map(function ($item) {
-                if ($item != null) {
-                    $d = $item->toArray();
-                    return array_sum($d);
-                } else {
-                    return '-';
-                }
-            });
         }
+
+        $sum = $getsum->map(function ($item) {
+            if ($item != null) {
+                $d = $item->toArray();
+                return array_sum($d);
+            } else {
+                return '-';
+            }
+        });
 
 
 
@@ -223,7 +210,7 @@ class DataStatistikUserController extends Controller
         // dd($morrislabel);
 
 
-        return view('user.data-statistik.index', compact('jenis_data', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+        return view('user.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
     }
 
     public function tambah($jenis_data_id)

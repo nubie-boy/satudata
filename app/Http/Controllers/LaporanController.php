@@ -20,13 +20,9 @@ class LaporanController extends Controller
         $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
             $countAttributeDetail = $item->attribute_detail->count();
             if ($countAttributeDetail > 0) {
-
                 $item['set_colspan'] = $countAttributeDetail;
                 $globalRowSpan = 2;
                 $jenis_data['globalRowSpan'] = $globalRowSpan;
-            } else {
-                $jenis_data['globalRowSpan'] = $globalRowSpan;
-                $item['set_rowspan'] = $globalRowSpan;
             }
             return $jenis_data;
             return $item;
