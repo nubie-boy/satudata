@@ -162,6 +162,9 @@ class DataStatistikUserController extends Controller
 
 
         $morrislabel = [];
+        $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+        $datamorris = [];
+
         // GRAFIK EXTRA BAR CHART MORRIS
         if ($datagrafik) {
             if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
