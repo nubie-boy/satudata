@@ -12,7 +12,6 @@ class DataStatistikUserController extends Controller
     public function index($jenis_data_id)
     {
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
-        $showdatagrafik = Grafik::where('jenis_data_id', $jenis_data->id)->first();
         $globalRowSpan  = 0;
 
         $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
@@ -220,7 +219,7 @@ class DataStatistikUserController extends Controller
         // dd($morrislabel);
 
 
-        return view('user.data-statistik.index', compact('jenis_data', 'showdatagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+        return view('user.data-statistik.index', compact('jenis_data', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
     }
 
     public function tambah($jenis_data_id)
