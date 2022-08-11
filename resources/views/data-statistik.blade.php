@@ -217,7 +217,7 @@
                         <!-- Start Post Pagination -->
                         <div class="post-pagi-area" style="float: left !important;">
                             <a href="/">
-                                <i class="fas fa-angle-double-left"></i> Dashboard
+                                <i class="fas fa-angle-double-left"></i> Beranda
                             </a>
                             {{-- <a href="#">
                                 Next Post <i class="fas fa-angle-double-right"></i>

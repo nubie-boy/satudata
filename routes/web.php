@@ -38,12 +38,14 @@ use App\Http\Controllers\{
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
 Route::get('/pagination', [LandingController::class, 'fetch_data']);
-
-Route::get('/data-statistik/{id}', [LandingController::class, 'data_statistik'])->name('landing.data.statistik');
-Route::get('/data-skpd/{id}', [LandingController::class, 'skpd'])->name('landing.data.skpd');
 Route::get('/login-index', [LoginController::class, 'index'])->name('login');
 Route::post('/login/ceklogin', [LoginController::class, 'ceklogin'])->name('ceklogin');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+
+Route::get('/data-statistik/{id}', [LandingController::class, 'data_statistik'])->name('landing.data.statistik');
+Route::get('/data-skpd/{id}', [LandingController::class, 'skpd'])->name('landing.data.skpd');
+Route::get('/tabel-data-statistik', [LandingController::class, 'tabel_data_statistik'])->name('landing.tabel_data_statistik');
+Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->name('landing.tabel_data_skpd');
 
 Route::get('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');

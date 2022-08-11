@@ -15,7 +15,7 @@ class LandingController extends Controller
 {
     public function index()
     {
-        $jenis_data                     = JenisData::orderBy("id", "DESC")->get();
+        $jenis_data                     = JenisData::orderBy("id", "DESC")->take(10)->get();
         $count_data_statistik           = JenisData::count();
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);
@@ -27,6 +27,18 @@ class LandingController extends Controller
         $skpd       = Skpd::where('uuid', $uuid)->first();
         $jenis_data = JenisData::where('skpd_id', $skpd->id)->get();
         return view('data-skpd', compact('skpd', 'jenis_data'));
+    }
+
+    public function tabel_data_statistik()
+    {
+        $data = JenisData::orderBy("id", "DESC")->get();
+        return view('tabel-data-statistik', compact('data'));
+    }
+
+    public function tabel_data_skpd()
+    {
+        $data = Skpd::orderBy("id", "DESC")->get();
+        return view('tabel-data-skpd', compact('data'));
     }
 
     // public function fetch_data(Request $request)

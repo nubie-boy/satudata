@@ -190,9 +190,9 @@
                     <div class="row align-center">
                         <div class="col-lg-12">
                             <h2>Data Statistik</h2>
-                            <p>
+                            {{-- <p>
                                 Create your free account now and get 30 days free trial <br> No credit card required
-                            </p>
+                            </p> --}}
                             {{-- <form action="#">
                                 <input type="email" placeholder="Your Email" class="form-control" name="email">
                                 <button type="submit"> Subscribe <i class="arrow_right"></i></button>  
@@ -209,6 +209,10 @@
                                     @endforeach
                                 </ul>
                             </div>
+                            <br>
+                            <a href="{{ route('landing.tabel_data_statistik') }}" class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="200ms">    
+                                Lihat Selengkapnya...
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -256,10 +260,16 @@
                                     </div>
                                 </div>
                             </a>
+
                         </div>
                         <!-- End Single Item -->
                     @endforeach
                 </div>
+                
+                <a href="{{ route('landing.tabel_data_skpd') }}" class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">    
+                    Lihat Selengkapnya...
+                </a>
+                <br>
             </div>
         </div>
     </div>
@@ -803,77 +813,14 @@
     <!-- Start Contact Area 
     ============================================= -->
     <div id="contact" class="contact-area default-padding">
-        <div class="container">
+        <div class="container-fluid">
             <div class="site-heading text-center">
-                        <h2 class="area-title">Kontak</h2>
-                        <div class="devider"></div>
-                    </div>
+                <h2 class="area-title">Kontak</h2>
+                <div class="devider"></div>
+            </div>
             <div class="row align-center">
-                <div class="col-lg-5 info">
-                    <h2>Let's talk?</h2>
-                    <p>
-                        It's all about the humans behind a brand and those experiencing it, we're right there. In the middle.
-                    </p>
-                    <ul>
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <p>
-                                22 Baker Street, <br> London, United Kingdom, <br> W1U 3BW
-                            </p>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <p>
-                                +44-20-7328-4499 <br> +99-34-8878-9989
-                            </p>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-lg-6 offset-lg-1 contact-form-box">
-                    <div class="form-box">
-                        <form action="{{ asset('landing/mail/contact.php')}}" method="POST" class="contact-form">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div class="form-group">
-                                        <input class="form-control" id="name" name="name" placeholder="Name" type="text">
-                                        <span class="alert-error"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-lg-6">
-                                    <div class="form-group">
-                                        <input class="form-control" id="email" name="email" placeholder="Email*" type="email">
-                                        <span class="alert-error"></span>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="form-group">
-                                        <input class="form-control" id="phone" name="phone" placeholder="Phone" type="text">
-                                        <span class="alert-error"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div class="form-group comments">
-                                        <textarea class="form-control" id="comments" name="comments" placeholder="Tell Us About Project *"></textarea>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <button type="submit" name="submit" id="submit">
-                                        Send Message <i class="fa fa-paper-plane"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Alert Message -->
-                            <div class="col-lg-12 alert-notification">
-                                <div id="message" class="alert-msg"></div>
-                            </div>
-                        </form>
-                    </div>
+                <div class="col-lg info">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.0913841360752!2d114.58644656475776!3d-3.3275972975776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2de423563c0a5a7d%3A0x624f8dfa580bac7e!2sDinas%20komunikasi%20informatika%20%26%20statistik!5e0!3m2!1sid!2sid!4v1660222370925!5m2!1sid!2sid" width="80%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </div>
