@@ -15,7 +15,7 @@ class LandingController extends Controller
 {
     public function index()
     {
-        $jenis_data                     = JenisData::all();
+        $jenis_data                     = JenisData::orderBy("id", "DESC")->get();
         $count_data_statistik           = JenisData::count();
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);

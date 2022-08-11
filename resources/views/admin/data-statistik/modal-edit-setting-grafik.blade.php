@@ -3,7 +3,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">Edit pengaturam tampilan grafik</h5>
+                    <h5 class="modal-title">Edit pengaturan tampilan grafik</h5>
                 </div>
                 <form id="form-edit-grafik" method="POST" action="">
                    @csrf
