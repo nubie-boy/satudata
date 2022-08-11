@@ -202,7 +202,7 @@ class LandingController extends Controller
 
         // dd($label, $grafik);
 
-
+        $morrislabel = [];
         // GRAFIK EXTRA BAR CHART MORRIS
         if ($datagrafik) {
             if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
