@@ -41,7 +41,7 @@ class LandingController extends Controller
     public function data_statistik($uuid)
     {
         $jenis_data     = JenisData::where('uuid', $uuid)->first();
-        $showdatagrafik = Grafik::where('jenis_data_id', $uuid)->first();
+        // $showdatagrafik = Grafik::where('jenis_data_id', $uuid)->first();
         $globalRowSpan  = 0;
 
         $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
@@ -246,7 +246,9 @@ class LandingController extends Controller
             $morrislabel = [];
         }
 
-        return view('data-statistik', compact('jenis_data', 'showdatagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+        // dd($jenis_data, $datagrafik, $result);
+
+        return view('data-statistik', compact('jenis_data', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
     }
 
     public function demografi()

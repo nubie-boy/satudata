@@ -303,18 +303,20 @@
     <script src="{{ asset('landing/js/bootsnav.js')}}"></script>
     <script src="{{ asset('landing/js/main.js')}}"></script>
 
-    <script>
-        let grafik  = {!! json_encode($grafik) !!};
-        let nama    = {!! json_encode($label) !!};
+    @if ($grafik)
+        <script>
+            let grafik  = {!! json_encode($grafik) !!};
+            let nama    = {!! json_encode($label) !!};
 
-        let morrislabel = {!! json_encode($morrislabel) !!};
-        let morris  = {!! json_encode($datamorris) !!};
+            let morrislabel = {!! json_encode($morrislabel) !!};
+            let morris  = {!! json_encode($datamorris) !!};
 
-        let color_random  = {!! json_encode($color_random) !!};
-    </script>
+            let color_random  = {!! json_encode($color_random) !!};
+        </script>
 
-    <script src="{{ asset('assets/dist/js/morris-data-ku.js')}}"></script>
-	<script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js')}}"></script>
+        <script src="{{ asset('assets/dist/js/morris-data-ku.js')}}"></script>
+        <script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js')}}"></script>
+    @endif
 
 </body>
 </html>

@@ -126,7 +126,7 @@
         <div class="container-fluid">
             <div class="col-12">
                 <div class="table-responsive">
-                    <div class='tableauPlaceholder' id='viz1660008250742' style="width: 100% !important; margin: auto !important;">
+                    <div class='tableauPlaceholder' id='viz1660008250742' style="width: 1193px !important; margin: auto !important;">
                         <noscript>
                             <a href='#'><img alt='DEMOGRAFI KOTA BANJARMASIN ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Vi&#47;VisualisasiDataInteraktifpadaDataStatistikDemografiKotaBanjarmasin_16583212516740&#47;Dashboard&#47;1_rss.png' style='border: none' /></a>
                         </noscript>
