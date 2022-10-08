@@ -12,21 +12,21 @@
     <title>Satu Data | Kota Banjarmasin</title>
 
     <!-- ========== Favicon Icon ========== -->
-    <link rel="shortcut icon" href="{{ asset('img/logo-pemko.png')}}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('img/logo-pemko.png') }}" type="image/x-icon">
 
     <!-- ========== Start Stylesheet ========== -->
-    <link href="{{ asset('landing/css/bootstrap.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/font-awesome.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/themify-icons.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/elegant-icons.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/flaticon-set.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/magnific-popup.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/owl.carousel.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/owl.theme.default.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/animate.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/bootsnav.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/style.css')}}" rel="stylesheet">
-    <link href="{{ asset('landing/css/responsive.css')}}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/bootstrap.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/font-awesome.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/themify-icons.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/elegant-icons.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/flaticon-set.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/magnific-popup.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/owl.carousel.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/owl.theme.default.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/animate.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/bootsnav.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('landing/css/responsive.css') }}" rel="stylesheet" />
     <!-- ========== End Stylesheet ========== -->
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
@@ -40,11 +40,11 @@
 
 <body>
 
-  <!-- Preloader Start -->
+    <!-- Preloader Start -->
     <div class="se-pre-con"></div>
     <!-- Preloader Ends -->
 
-    <!-- Header 
+    <!-- Header
     ============================================= -->
     <header id="beranda">
 
@@ -58,7 +58,7 @@
                     <ul>
                         <li class="button"><a href="{{ route('login') }}">Login</a></li>
                     </ul>
-                </div>        
+                </div>
                 <!-- End Atribute Navigation -->
 
                 <!-- Start Header Navigation -->
@@ -67,8 +67,8 @@
                         <i class="fa fa-bars"></i>
                     </button>
                     <a class="navbar-brand" href="/">
-                        <img src="{{ asset('img/satu-data.png')}}" class="logo logo-display" alt="Logo">
-                        <img src="{{ asset('img/satu-data.png')}}" class="logo logo-scrolled" alt="Logo">
+                        <img src="{{ asset('img/satu-data.png') }}" class="logo logo-display" alt="Logo">
+                        <img src="{{ asset('img/satu-data.png') }}" class="logo logo-scrolled" alt="Logo">
                         {{-- <img src="{{ asset('landing/img/logo-light.png')}}" class="logo logo-display" alt="Logo">
                         <img src="{{ asset('landing/img/logo.png')}}" class="logo logo-scrolled" alt="Logo"> --}}
                     </a>
@@ -94,9 +94,11 @@
                             <a class="smooth-menu" href="#contact">Kontak</a>
                         </li>
                         <li class="dropdown active dropdown-right">
-                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown" >Visualisasi</a>
+                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Visualisasi</a>
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('demografi') }}">Demografi</a></li>
+                                <li><a href="{{ route('pariwisata') }}">Pariwisata</a></li>
+                                <li><a href="{{ route('pendidikan') }}">Pendidikan</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -109,25 +111,28 @@
     </header>
     <!-- End Header -->
 
-    <!-- Start Banner 
+    <!-- Start Banner
     ============================================= -->
-    <div class="banner-area text-capitalized bg-bottom text-light text-default" style="background-image: url({{ asset('landing/img/shape/11.png')}});">
+    <div class="banner-area text-capitalized bg-bottom text-light text-default"
+        style="background-image: url({{ asset('landing/img/shape/11.png') }});">
         <div class="container">
             <div class="double-items">
                 <div class="row align-center">
 
                     <div class="col-lg-6 info">
-                        <h2 class="wow fadeInRight" data-wow-defaul="300ms">Satu Data Statistik<strong>Kota Banjarmasin</strong></h2>
+                        <h2 class="wow fadeInRight" data-wow-defaul="300ms">Satu Data Statistik<strong>Kota
+                                Banjarmasin</strong></h2>
                         <p class="wow fadeInLeft" data-wow-delay="500ms">
                             Dinas Komunikasi, Informasi dan Statistik Kota Banjarmasin
                         </p>
-                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="700ms" href="#data-statistik">Data Statistik <i class="fas fa-angle-right"></i></a>
+                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="700ms"
+                            href="#data-statistik">Data Statistik <i class="fas fa-angle-right"></i></a>
                     </div>
 
-                     <div class="col-lg-5 offset-lg-1 thumb wow fadeInRight" data-wow-delay="900ms">
-                        <img src="{{ asset('landing/img/illustration/11.png')}}" alt="Thumb">
+                    <div class="col-lg-5 offset-lg-1 thumb wow fadeInRight" data-wow-delay="900ms">
+                        <img src="{{ asset('landing/img/illustration/11.png') }}" alt="Thumb">
                     </div>
-                    
+
                 </div>
             </div>
         </div>
@@ -139,7 +144,7 @@
     <div id="tentang" class="about-area default-padding">
         <!-- Shape -->
         <div class="fixed-shape-left">
-            <img src="{{ asset('landing/img/shape/9.png')}}" alt="Shape">
+            <img src="{{ asset('landing/img/shape/9.png') }}" alt="Shape">
         </div>
         <!-- End Shape -->
         <div class="container">
@@ -147,7 +152,8 @@
                 <div class="row align-center">
                     <div class="col-lg-6">
                         <div class="thumb">
-                            <img class="wow fadeInLeft" data-wow-delay="300ms" src="{{ asset('landing/img/illustration/7.png')}}" alt="Thumb">
+                            <img class="wow fadeInLeft" data-wow-delay="300ms"
+                                src="{{ asset('landing/img/illustration/7.png') }}" alt="Thumb">
                             {{-- <img class="wow fadeInUp" data-wow-delay="500ms" src="{{ asset('landing/img/dashboard/9.png')}}" alt="Thumb"> --}}
                         </div>
                     </div>
@@ -158,13 +164,15 @@
                             <li>
                                 <h5>First Working Process</h5>
                                 <p>
-                                    Fruit defer in party me built under first. Forbade him but savings sending ham general. So play do in near park that pain. 
+                                    Fruit defer in party me built under first. Forbade him but savings sending ham
+                                    general. So play do in near park that pain.
                                 </p>
                             </li>
                             <li>
                                 <h5>24/7 Hours Support</h5>
                                 <p>
-                                    Fruit defer in party me built under first. Forbade him but savings sending ham general. So play do in near park that pain. 
+                                    Fruit defer in party me built under first. Forbade him but savings sending ham
+                                    general. So play do in near park that pain.
                                 </p>
                             </li>
                         </ul>
@@ -199,18 +207,21 @@
                             </form> --}}
                             <div>
                                 <ul class="list-group">
-                                    @foreach ($jenis_data as $item) 
+                                    @foreach ($jenis_data as $item)
                                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                                            <span class="text-dark text-left text-bold">{{ $item->jenis_data."  Tahun ".$item->tahun }}</span>
+                                            <span
+                                                class="text-dark text-left text-bold">{{ $item->jenis_data . '  Tahun ' . $item->tahun }}</span>
                                             <span class="badge badge-info badge-pill">
-                                                <a href="{{ route('landing.data.statistik', $item->uuid) }}"> Lihat Data</a>
+                                                <a href="{{ route('landing.data.statistik', $item->uuid) }}"> Lihat
+                                                    Data</a>
                                             </span>
                                         </li>
                                     @endforeach
                                 </ul>
                             </div>
                             <br>
-                            <a href="{{ route('landing.tabel_data_statistik') }}" class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="200ms">    
+                            <a href="{{ route('landing.tabel_data_statistik') }}"
+                                class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="200ms">
                                 Lihat Selengkapnya...
                             </a>
                         </div>
@@ -225,7 +236,7 @@
     ============================================= -->
     <div id="data_skpd" class="our-features-area text-center default-padding">
         <!-- Fixed BG -->
-        <div class="fixed-bg" style="background-image: url({{ asset('landing/img/shape/17.png')}});"></div>
+        <div class="fixed-bg" style="background-image: url({{ asset('landing/img/shape/17.png') }});"></div>
         <!-- Fixed BG -->
         <div class="container">
             <div class="row">
@@ -250,7 +261,8 @@
                                 <div class="item">
                                     <div class="icon">
                                         {{-- <i class="flaticon-home"></i> --}}
-                                        <img src="{{ asset('img/buildings.png') }}" width="60" height="60" alt="">
+                                        <img src="{{ asset('img/buildings.png') }}" width="60" height="60"
+                                            alt="">
                                     </div>
                                     <div class="info">
                                         <h4>{{ $item->nama_skpd }}</h4>
@@ -265,8 +277,9 @@
                         <!-- End Single Item -->
                     @endforeach
                 </div>
-                
-                <a href="{{ route('landing.tabel_data_skpd') }}" class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">    
+
+                <a href="{{ route('landing.tabel_data_skpd') }}"
+                    class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">
                     Lihat Selengkapnya...
                 </a>
                 <br>
@@ -275,7 +288,7 @@
     </div>
     <!-- End Our Features -->
 
-    <!-- Start Choose Us Area 
+    <!-- Start Choose Us Area
     ============================================= -->
     {{-- <div class="choose-us-area default-padding padding-bottom-extra bg-gray left-border">
         <div class="container">
@@ -320,13 +333,15 @@
                 <div class="row">
                     <div class="col-lg-6 col-md-6 item">
                         <div class="fun-fact">
-                            <div class="timer" data-to="{{ $count_data_statistik }}" data-speed="2000">{{ $count_data_statistik }}</div>
+                            <div class="timer" data-to="{{ $count_data_statistik }}" data-speed="2000">
+                                {{ $count_data_statistik }}</div>
                             <span class="medium">Jumlah Data Statistik</span>
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6 item">
                         <div class="fun-fact">
-                            <div class="timer" data-to="{{ $skpd }}" data-speed="2000">{{ $skpd }}</div>
+                            <div class="timer" data-to="{{ $skpd }}" data-speed="2000">{{ $skpd }}
+                            </div>
                             <span class="medium">Jumlah Data SKPD</span>
                         </div>
                     </div>
@@ -337,7 +352,7 @@
     <!-- End Fun Factor Area -->
 
 
-    <!-- Start Overview 
+    <!-- Start Overview
     ============================================= -->
     {{-- <div id="overview" class="overview-area relative default-padding-top carousel-shadow">
         <div class="container">
@@ -388,7 +403,7 @@
     </div> --}}
     <!-- End Overview -->
 
-    <!-- Start Process Area 
+    <!-- Start Process Area
     ============================================= -->
     {{-- <div class="process-area default-padding">
         <div class="container">
@@ -439,7 +454,7 @@
     </div> --}}
     <!-- End Process Area -->
 
-    <!-- Start Team 
+    <!-- Start Team
     ============================================= -->
     {{-- <div id="team" class="team-area bg-gray default-padding bottom-less">
         <!-- Shape -->
@@ -551,7 +566,7 @@
     </div> --}}
     <!-- End Team Area -->
 
-    <!-- Start Testimonials 
+    <!-- Start Testimonials
     ============================================= -->
     {{-- <div class="testimonials-area carousel-shadow default-padding-top">
         <!-- Shape -->
@@ -604,7 +619,7 @@
     </div> --}}
     <!-- End Testimonials Area -->
 
-    <!-- Start Pricing 
+    <!-- Start Pricing
     ============================================= -->
     {{-- <div id="pricing" class="pricing-area default-padding">
         <div class="container">
@@ -694,7 +709,7 @@
     </div> --}}
     <!-- End Pricing Area -->
 
-    <!-- Start Blog 
+    <!-- Start Blog
     ============================================= -->
     {{-- <div id="blog" class="blog-area default-padding-top bg-gray bottom-less">
         <!-- Shape -->
@@ -810,7 +825,7 @@
     </div> --}}
     <!-- End Blog -->
 
-    <!-- Start Contact Area 
+    <!-- Start Contact Area
     ============================================= -->
     <div id="contact" class="contact-area default-padding">
         <div class="container-fluid">
@@ -820,36 +835,40 @@
             </div>
             <div class="row align-center">
                 <div class="col-lg info">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.0913841360752!2d114.58644656475776!3d-3.3275972975776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2de423563c0a5a7d%3A0x624f8dfa580bac7e!2sDinas%20komunikasi%20informatika%20%26%20statistik!5e0!3m2!1sid!2sid!4v1660222370925!5m2!1sid!2sid" width="80%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.0913841360752!2d114.58644656475776!3d-3.3275972975776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2de423563c0a5a7d%3A0x624f8dfa580bac7e!2sDinas%20komunikasi%20informatika%20%26%20statistik!5e0!3m2!1sid!2sid!4v1660222370925!5m2!1sid!2sid"
+                        width="80%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </div>
     </div>
     <!-- End Contact Area -->
 
-    <!-- Start Footer 
+    <!-- Start Footer
     ============================================= -->
     @include('layouts.landing_footer')
     <!-- End Footer -->
 
     <!-- jQuery Frameworks
     ============================================= -->
-    <script src="{{ asset('landing/js/jquery-1.12.4.min.js')}}"></script>
-    <script src="{{ asset('landing/js/popper.min.js')}}"></script>
-    <script src="{{ asset('landing/js/bootstrap.min.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.appear.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.easing.min.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.magnific-popup.min.js')}}"></script>
-    <script src="{{ asset('landing/js/modernizr.custom.13711.js')}}"></script>
-    <script src="{{ asset('landing/js/owl.carousel.min.js')}}"></script>
-    <script src="{{ asset('landing/js/wow.min.js')}}"></script>
-    <script src="{{ asset('landing/js/progress-bar.min.js')}}"></script>
-    <script src="{{ asset('landing/js/isotope.pkgd.min.js')}}"></script>
-    <script src="{{ asset('landing/js/imagesloaded.pkgd.min.js')}}"></script>
-    <script src="{{ asset('landing/js/count-to.js')}}"></script>
-    <script src="{{ asset('landing/js/YTPlayer.min.js')}}"></script>
-    <script src="{{ asset('landing/js/bootsnav.js')}}"></script>
-    <script src="{{ asset('landing/js/main.js')}}"></script>
+    <script src="{{ asset('landing/js/jquery-1.12.4.min.js') }}"></script>
+    <script src="{{ asset('landing/js/popper.min.js') }}"></script>
+    <script src="{{ asset('landing/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('landing/js/jquery.appear.js') }}"></script>
+    <script src="{{ asset('landing/js/jquery.easing.min.js') }}"></script>
+    <script src="{{ asset('landing/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('landing/js/modernizr.custom.13711.js') }}"></script>
+    <script src="{{ asset('landing/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('landing/js/wow.min.js') }}"></script>
+    <script src="{{ asset('landing/js/progress-bar.min.js') }}"></script>
+    <script src="{{ asset('landing/js/isotope.pkgd.min.js') }}"></script>
+    <script src="{{ asset('landing/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('landing/js/count-to.js') }}"></script>
+    <script src="{{ asset('landing/js/YTPlayer.min.js') }}"></script>
+    <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
+    <script src="{{ asset('landing/js/main.js') }}"></script>
 
 </body>
+
 </html>

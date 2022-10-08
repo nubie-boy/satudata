@@ -51,6 +51,8 @@ Route::get('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 
 Route::get('/demografi', [LandingController::class, 'demografi'])->name('demografi');
+Route::get('/pariwisata', [LandingController::class, 'pariwisata'])->name('pariwisata');
+Route::get('/pendidikan', [LandingController::class, 'pendidikan'])->name('pendidikan');
 
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {

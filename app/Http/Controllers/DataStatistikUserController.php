@@ -41,11 +41,13 @@ class DataStatistikUserController extends Controller
             });
 
         // SUM DATA
+        // cek tipe data int di mysql REGEXP '^-?[0-9]+$'
+
         if ($jenis_data->globalRowSpan > 0) {
             $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
                 ->get()
                 ->map(function ($item, $key) {
-                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_detail_id");
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input > 0.0 GROUP BY kode_input AND attribute_detail_id");
 
                     $data = DataStatistik::hydrate($coba);
                     if (count($data) > 0) {
@@ -61,7 +63,7 @@ class DataStatistikUserController extends Controller
             $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
                 ->get()
                 ->map(function ($item, $key) {
-                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_id = '$item->attribute_id' AND input REGEXP '^-?[0-9]+$' GROUP BY kode_input AND attribute_id");
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_id = '$item->attribute_id' AND input > 0.0 GROUP BY kode_input AND attribute_id");
 
                     $data = DataStatistik::hydrate($coba);
                     if (count($data) > 0) {
