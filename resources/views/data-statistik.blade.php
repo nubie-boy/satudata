@@ -12,25 +12,25 @@
     <title>Satu Data | Kota Banjarmasin</title>
 
     <!-- ========== Favicon Icon ========== -->
-    <link rel="shortcut icon" href="{{ asset('img/logo-pemko.png')}}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('img/logo-pemko.png') }}" type="image/x-icon">
 
     <!-- ========== Start Stylesheet ========== -->
-    <link href="{{ asset('landing/css/bootstrap.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/font-awesome.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/themify-icons.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/elegant-icons.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/flaticon-set.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/magnific-popup.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/owl.carousel.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/owl.theme.default.min.css')}}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/bootstrap.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/font-awesome.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/themify-icons.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/elegant-icons.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/flaticon-set.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/magnific-popup.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/owl.carousel.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/owl.theme.default.min.css') }}" rel="stylesheet" />
 
     <!-- Morris Charts CSS -->
-    <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="{{ asset('vendors/bower_components/morris.js/morris.css') }}" rel="stylesheet" type="text/css" />
 
-    <link href="{{ asset('landing/css/animate.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/bootsnav.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/style.css')}}" rel="stylesheet">
-    <link href="{{ asset('landing/css/responsive.css')}}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/animate.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/css/bootsnav.css') }}" rel="stylesheet" />
+    <link href="{{ asset('landing/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('landing/css/responsive.css') }}" rel="stylesheet" />
     <!-- ========== End Stylesheet ========== -->
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
@@ -56,11 +56,11 @@
 
 <body>
 
-  <!-- Preloader Start -->
+    <!-- Preloader Start -->
     <div class="se-pre-con"></div>
     <!-- Preloader Ends -->
 
-    <!-- Header 
+    <!-- Header
     ============================================= -->
     <header id="home">
 
@@ -74,7 +74,7 @@
                     <ul>
                         <li class="button"><a href="{{ route('login') }}">Login</a></li>
                     </ul>
-                </div>        
+                </div>
                 <!-- End Atribute Navigation -->
 
                 <!-- Start Header Navigation -->
@@ -83,7 +83,7 @@
                         <i class="fa fa-bars"></i>
                     </button>
                     <a class="navbar-brand" href="/">
-                        <img src="{{ asset('img/satu-data.png')}}" class="logo" alt="Logo">
+                        <img src="{{ asset('img/satu-data.png') }}" class="logo" alt="Logo">
                     </a>
                 </div>
                 <!-- End Header Navigation -->
@@ -103,16 +103,17 @@
     </header>
     <!-- End Header -->
 
-    <!-- Start Breadcrumb 
+    <!-- Start Breadcrumb
     ============================================= -->
-    <div class="breadcrumb-area shadow dark bg-cover text-center text-light" style="background-image: url({{ asset('landing/img/shape/5.png')}});">
+    <div class="breadcrumb-area shadow dark bg-cover text-center text-light"
+        style="background-image: url({{ asset('landing/img/shape/5.png') }});">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-md-12">
                     <h1>{{ $jenis_data->skpd->nama_skpd }}</h1>
                     <ul class="breadcrumb">
                         <li><a href="/"><i class="fas fa-home"></i> Beranda</a></li>
-                        <li><a href="#">{{ $jenis_data->jenis_data." Tahun ".$jenis_data->tahun }}</a></li>
+                        <li><a href="#">{{ $jenis_data->jenis_data . ' Tahun ' . $jenis_data->tahun }}</a></li>
                     </ul>
                 </div>
             </div>
@@ -122,7 +123,8 @@
 
     <!-- Start Blog
     ============================================= -->
-    <div class="blog-area single full-blog right-sidebar full-blog default-padding" style="background-image: url({{ asset('landing/img/shape/2.png')}}); background-size: cover;">
+    <div class="blog-area single full-blog right-sidebar full-blog default-padding"
+        style="background-image: url({{ asset('landing/img/shape/2.png') }}); background-size: cover;">
         <div class="container">
             <div class="blog-items">
                 <div class="row">
@@ -134,82 +136,93 @@
                                     <div class="meta">
                                         <ul>
                                             <li>
-                                                <a href="#"><i class="fas fa-user"></i> {{ $jenis_data->skpd->nama_skpd }}</a>
+                                                <a href="#"><i class="fas fa-user"></i>
+                                                    {{ $jenis_data->skpd->nama_skpd }}</a>
                                             </li>
                                             <li>
-                                                <a href="#"><i class="fas fa-calendar-times"></i> {{ \carbon\carbon::parse($jenis_data->created_at)->translatedFormat('d F Y') }}</a>
+                                                <a href="#"><i class="fas fa-calendar-times"></i>
+                                                    {{ \carbon\carbon::parse($jenis_data->created_at)->translatedFormat('d F Y') }}</a>
                                             </li>
                                         </ul>
                                     </div>
-                                    
+
                                     <h3>
                                         Tabel Data
                                         <div style="float: right">
-                                            <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i></a>
-                                            <form id="form-excel" action="{{ route('excel') }}" style="display: inline !important" method="POST">
+                                            <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
+                                                class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i></a>
+                                            <form id="form-excel" action="{{ route('excel') }}"
+                                                style="display: inline !important" method="POST">
                                                 @csrf
                                                 <input type="hidden" name="uuid" value="{{ $jenis_data->uuid }}">
-                                                <a href="#" onclick="document.getElementById('form-excel').submit();" class="btn btn-outline-success"><i class="fa fa-file-excel"> Excel</i></a>
+                                                <a href="#"
+                                                    onclick="document.getElementById('form-excel').submit();"
+                                                    class="btn btn-outline-success"><i class="fa fa-file-excel">
+                                                        Excel</i></a>
                                             </form>
                                         </div>
                                     </h3>
                                     <hr>
                                     <p>
-                                        <div class="table-responsive">
-                                            <table id="example" class="table table-bordered table-striped display">
-                                                <thead>
-                                                     <tr>
-                                                        <th {{$jenis_data->globalRowSpan > 0 ? "rowspan=".$jenis_data->globalRowSpan."" :''}}>No</th>
-                                                        @foreach ($jenis_data->data_attribute as $item)
-                                                            <th @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{$item->set_colspan}}" @elseif ($jenis_data->globalRowSpan > 0 ) rowspan="2" @endif>{{ $item->nama_attribute }}</th>
-                                                        @endforeach
-                                                    </tr>
-                                                    
-                                                    @if ($jenis_data->globalRowSpan > 0)
-                                                        <tr>
+                                    <div class="table-responsive">
+                                        <table id="example" class="table table-bordered table-striped display">
+                                            <thead>
+                                                <tr>
+                                                    <th
+                                                        {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
+                                                        No</th>
+                                                    @foreach ($jenis_data->data_attribute as $item)
+                                                        <th
+                                                            @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{ $item->set_colspan }}" @elseif ($jenis_data->globalRowSpan > 0) rowspan="2" @endif>
+                                                            {{ $item->nama_attribute }}</th>
+                                                    @endforeach
+                                                </tr>
+
+                                                @if ($jenis_data->globalRowSpan > 0)
+                                                    <tr>
                                                         @foreach ($jenis_data->data_attribute as $key => $attribute)
                                                             {{-- @if ($attribute->colspan > 0) --}}
-                                                                @foreach ($attribute->attribute_detail as $item)
+                                                            @foreach ($attribute->attribute_detail as $item)
                                                                 <th>{{ $item->detail_attribute }}</th>
-                                                                @endforeach
+                                                            @endforeach
                                                             {{-- @endif --}}
                                                         @endforeach
                                                     </tr>
-                                                    @endif
-                                                </thead>
-                                                <tbody>
-                                                    @foreach ($result as $key => $item)
-                                                        <tr align="center">
-                                                            <td>{{ $key + 1 }}</td>
-                                                            @foreach (explode(',', $item['input']) as $input)
-                                                                <td>{{ $input }}</td>
-                                                            @endforeach
-                                                        </tr>
-                                                    @endforeach
-                                                </tbody>
-                                                <tfoot>
+                                                @endif
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($result as $key => $item)
+                                                    <tr align="center">
+                                                        <td>{{ $key + 1 }}</td>
+                                                        @foreach (explode(',', $item['input']) as $input)
+                                                            <td>{{ $input }}</td>
+                                                        @endforeach
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                            <tfoot>
                                                 <tr>
                                                     <th></th>
                                                     @if ($sum != null)
                                                         @foreach ($sum as $jumlah)
-                                                                <th>{{ $jumlah }}</th>
+                                                            <th>{{ $jumlah }}</th>
                                                         @endforeach
                                                     @else
                                                         <th></th>
                                                     @endif
                                                 </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
+                                            </tfoot>
+                                        </table>
+                                    </div>
                                     </p>
-                                    
-    
+
+
                                     <h3>Grafik</h3>
                                     <hr><br>
                                     <p>
                                         <canvas id="chart_2" height="200"></canvas>
                                     </p>
-                                    
+
                                 </div>
                             </div>
                         </div>
@@ -254,12 +267,83 @@
                                         <tr>
                                             <th>Dibuat</th>
                                             <td>:</td>
-                                            <td>{{ \carbon\carbon::parse($jenis_data->created_at)->translatedFormat('d F Y') }}</td>
+                                            <td>{{ \carbon\carbon::parse($jenis_data->created_at)->translatedFormat('d F Y') }}
+                                            </td>
                                         </tr>
                                     </table>
                                 </div>
                             </div>
-                            
+
+                            <div class="sidebar-item category">
+                                <div class="title">
+                                    <h4>Ringkasan Metadata</h4>
+                                </div>
+                                <div class="sidebar-info">
+                                    <table class="table" width="100%">
+                                        <tr>
+                                            <th>No. Rekomendasi Statistik</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->no_rekomendasi_statistik }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Penyelenggara</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->penyelenggara }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Alamat Penyelenggara</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->alamat_penyelenggara }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Penanggung Jawab</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->penanggung_jawab }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Jabatan Penanggung Jawab</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->jabatan_penanggung_jawab }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Tujuan Kegiatan</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->tujuan_kegiatan }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Frekuensi Penyelenggaraan</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->frekuensi_penyelenggaraan }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Frekuensi Pengumpulan Data</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->frekuensi_pengumpulan_data }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Variabel Utama</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->variabel_utama }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Cakupan Wilayah</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->cakupan_wilayah }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Cara Pengumpulan Data</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->cara_pengumpulan_data }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Petugas Pengumpulan Data</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->petugas_pengumpulan_data }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
                         </aside>
                     </div>
                     <!-- End Start Sidebar -->
@@ -269,54 +353,55 @@
     </div>
     <!-- End Blog -->
 
-    <!-- Start Footer 
+    <!-- Start Footer
     ============================================= -->
     @include('layouts.landing_footer')
     <!-- End Footer -->
 
     <!-- jQuery Frameworks
     ============================================= -->
-    <script src="{{ asset('landing/js/jquery-1.12.4.min.js')}}"></script>
-    <script src="{{ asset('landing/js/popper.min.js')}}"></script>
-    <script src="{{ asset('landing/js/bootstrap.min.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.appear.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.easing.min.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.magnific-popup.min.js')}}"></script>
-    <script src="{{ asset('landing/js/modernizr.custom.13711.js')}}"></script>
-    <script src="{{ asset('landing/js/owl.carousel.min.js')}}"></script>
-    <script src="{{ asset('landing/js/wow.min.js')}}"></script>
+    <script src="{{ asset('landing/js/jquery-1.12.4.min.js') }}"></script>
+    <script src="{{ asset('landing/js/popper.min.js') }}"></script>
+    <script src="{{ asset('landing/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('landing/js/jquery.appear.js') }}"></script>
+    <script src="{{ asset('landing/js/jquery.easing.min.js') }}"></script>
+    <script src="{{ asset('landing/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('landing/js/modernizr.custom.13711.js') }}"></script>
+    <script src="{{ asset('landing/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('landing/js/wow.min.js') }}"></script>
 
-    
-	<!-- Chartist JavaScript -->
-    
-	<script src="{{ asset('vendors/chart.js/Chart.min.js') }}"></script>
-	<script src="{{ asset('vendors/bower_components/chartist/dist/chartist.min.js') }}"></script>
-    
-    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js')}}"></script>
-    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js')}}"></script>
 
-    <script src="{{ asset('landing/js/progress-bar.min.js')}}"></script>
-    <script src="{{ asset('landing/js/isotope.pkgd.min.js')}}"></script>
-    <script src="{{ asset('landing/js/imagesloaded.pkgd.min.js')}}"></script>
-    <script src="{{ asset('landing/js/count-to.js')}}"></script>
-    <script src="{{ asset('landing/js/YTPlayer.min.js')}}"></script>
-    <script src="{{ asset('landing/js/bootsnav.js')}}"></script>
-    <script src="{{ asset('landing/js/main.js')}}"></script>
+    <!-- Chartist JavaScript -->
+
+    <script src="{{ asset('vendors/chart.js/Chart.min.js') }}"></script>
+    <script src="{{ asset('vendors/bower_components/chartist/dist/chartist.min.js') }}"></script>
+
+    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
+    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
+
+    <script src="{{ asset('landing/js/progress-bar.min.js') }}"></script>
+    <script src="{{ asset('landing/js/isotope.pkgd.min.js') }}"></script>
+    <script src="{{ asset('landing/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('landing/js/count-to.js') }}"></script>
+    <script src="{{ asset('landing/js/YTPlayer.min.js') }}"></script>
+    <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
+    <script src="{{ asset('landing/js/main.js') }}"></script>
 
     @if ($grafik)
         <script>
-            let grafik  = {!! json_encode($grafik) !!};
-            let nama    = {!! json_encode($label) !!};
+            let grafik = {!! json_encode($grafik) !!};
+            let nama = {!! json_encode($label) !!};
 
             let morrislabel = {!! json_encode($morrislabel) !!};
-            let morris  = {!! json_encode($datamorris) !!};
+            let morris = {!! json_encode($datamorris) !!};
 
-            let color_random  = {!! json_encode($color_random) !!};
+            let color_random = {!! json_encode($color_random) !!};
         </script>
 
-        <script src="{{ asset('assets/dist/js/morris-data-ku.js')}}"></script>
-        <script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js')}}"></script>
+        <script src="{{ asset('assets/dist/js/morris-data-ku.js') }}"></script>
+        <script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js') }}"></script>
     @endif
 
 </body>
+
 </html>

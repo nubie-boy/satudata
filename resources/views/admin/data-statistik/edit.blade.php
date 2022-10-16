@@ -49,15 +49,17 @@
                                             <div class="form-group">
                                                 <label
                                                     class="control-label mb-10 text-left">{{ $item->attribute_detail->detail_attribute }}</label>
-                                                <input type="text" step=".01" class="form-control" name="input[]"
-                                                    value="{{ $item->input }}">
+                                                <input type="{{ $item->attribute->tipe_data }}"
+                                                    {{ $item->attribute->tipe_data == 'number' ? 'step=.01' : '' }}
+                                                    class="form-control" name="input[]" value="{{ $item->input }}">
                                             </div>
                                         @else
                                             <div class="form-group">
                                                 <label
                                                     class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
-                                                <input type="text" step=".01" class="form-control" name="input[]"
-                                                    value="{{ $item->input }}">
+                                                <input type="{{ $item->attribute->tipe_data }}"
+                                                    {{ $item->attribute->tipe_data == 'number' ? 'step=.01' : '' }}
+                                                    class="form-control" name="input[]" value="{{ $item->input }}">
                                             </div>
                                         @endif
                                     @endforeach

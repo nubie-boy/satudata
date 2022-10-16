@@ -96,6 +96,8 @@ class LaporanController extends Controller
             });
         }
 
+        // return view('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
+
         $pdf = Pdf::loadView('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
         $setpaper = $pdf->setPaper('F4', 'potrait');
         return $setpaper->stream();

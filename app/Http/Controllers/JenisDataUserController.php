@@ -52,6 +52,7 @@ class JenisDataUserController extends Controller
         }
 
         $data             = JenisData::find($id);
+        $data->fill($request->all());
         $data->jenis_data = $request->jenis_data;
         $data->tahun      = $request->tahun;
         $data->update();
