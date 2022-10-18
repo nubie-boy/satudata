@@ -72,9 +72,7 @@
                                             </select>
                                         </div>
                                     </div>
-
-                                    <br>
-                                    <legend>Ringkasan Metadata</legend>
+                                    
                                     <hr>
 
                                     <div class="form-group">
@@ -82,14 +80,6 @@
                                         <div class="col-sm-10">
                                             <input type="text" class="form-control" name="no_rekomendasi_statistik"
                                                 value="{{ $data->no_rekomendasi_statistik }}" required>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Penyelenggara</label>
-                                        <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="penyelenggara"
-                                                value="{{ $data->penyelenggara }}" required>
                                         </div>
                                     </div>
 

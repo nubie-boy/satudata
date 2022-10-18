@@ -245,37 +245,6 @@
                         <aside>
                             <div class="sidebar-item category">
                                 <div class="title">
-                                    <h4>Keterangan</h4>
-                                </div>
-                                <div class="sidebar-info">
-                                    <table class="table" width="100%">
-                                        <tr>
-                                            <th>Nama SKPD</th>
-                                            <td>:</td>
-                                            <td>{{ $jenis_data->skpd->nama_skpd }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Data</th>
-                                            <td>:</td>
-                                            <td>{{ $jenis_data->jenis_data }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Tahun</th>
-                                            <td>:</td>
-                                            <td>{{ $jenis_data->tahun }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Dibuat</th>
-                                            <td>:</td>
-                                            <td>{{ \carbon\carbon::parse($jenis_data->created_at)->translatedFormat('d F Y') }}
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <div class="sidebar-item category">
-                                <div class="title">
                                     <h4>Ringkasan Metadata</h4>
                                 </div>
                                 <div class="sidebar-info">
@@ -286,9 +255,19 @@
                                             <td>{{ $jenis_data->no_rekomendasi_statistik }}</td>
                                         </tr>
                                         <tr>
+                                            <th>Judul Data</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->jenis_data }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Tahun</th>
+                                            <td>:</td>
+                                            <td>{{ $jenis_data->tahun }}</td>
+                                        </tr>
+                                        <tr>
                                             <th>Penyelenggara</th>
                                             <td>:</td>
-                                            <td>{{ $jenis_data->penyelenggara }}</td>
+                                            <td>{{ $jenis_data->skpd->nama_skpd }}</td>
                                         </tr>
                                         <tr>
                                             <th>Alamat Penyelenggara</th>
@@ -339,6 +318,24 @@
                                             <th>Petugas Pengumpulan Data</th>
                                             <td>:</td>
                                             <td>{{ $jenis_data->petugas_pengumpulan_data }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+
+
+                            <div class="sidebar-item category">
+                                <div class="title">
+                                    <h4>Keterangan</h4>
+                                </div>
+                                <div class="sidebar-info">
+                                    <table class="table" width="100%">
+                                        <tr>
+                                            <th>Dibuat</th>
+                                            <td>:</td>
+                                            <td>{{ \carbon\carbon::parse($jenis_data->created_at)->translatedFormat('d F Y') }}
+                                            </td>
                                         </tr>
                                     </table>
                                 </div>

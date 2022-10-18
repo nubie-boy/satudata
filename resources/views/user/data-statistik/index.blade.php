@@ -61,32 +61,6 @@
                         </div>
                         <div class="clearfix"></div>
                     </div>
-
-                    <div class="panel-wrapper collapse in">
-                        <div class="panel-body">
-                            <div class="table-wrap">
-                                <div class="table-responsive">
-                                    <table class="table table-striped display">
-                                        <tr>
-                                            <th>Jenis Data</th>
-                                            <td>:</td>
-                                            <td>{{ $jenis_data->jenis_data }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>SKPD</th>
-                                            <td>:</td>
-                                            <td>{{ $jenis_data->skpd->nama_skpd }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Tahun</th>
-                                            <td>:</td>
-                                            <td>{{ $jenis_data->tahun }}</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="panel panel-default border-panel card-view">
@@ -97,7 +71,7 @@
                         <div style="text-align: right;">
                             <a href="{{ route('user.jenis_data_edit', $jenis_data->uuid) }}"
                                 class="btn btn-success btn-sm btn-icon left-icon"> <i class="fa fa-edit"></i>
-                                Edit
+                                Edit Metadata
                             </a>
                         </div>
                         <div class="clearfix"></div>
@@ -112,9 +86,19 @@
                                         <td>{{ $jenis_data->no_rekomendasi_statistik }}</td>
                                     </tr>
                                     <tr>
+                                        <th>Judul Data</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->jenis_data }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tahun</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->tahun }}</td>
+                                    </tr>
+                                    <tr>
                                         <th>Penyelenggara</th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->penyelenggara }}</td>
+                                        <td>{{ $jenis_data->skpd->nama_skpd }}</td>
                                     </tr>
                                     <tr>
                                         <th>Alamat Penyelenggara</th>

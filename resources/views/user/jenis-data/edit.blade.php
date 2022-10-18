@@ -30,6 +30,12 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Ringkasan Metadata</h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="form-wrap">
@@ -58,8 +64,6 @@
                                         </div>
                                     </div>
 
-                                    <br>
-                                    <legend>Ringkasan Metadata</legend>
                                     <hr>
 
                                     <div class="form-group">
@@ -73,8 +77,8 @@
                                     <div class="form-group">
                                         <label class="control-label mb-10 col-sm-2">Penyelenggara</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="penyelenggara"
-                                                value="{{ $data->penyelenggara }}" required>
+                                            <input type="text" class="form-control" value="{{ $data->skpd->nama_skpd }}"
+                                                readonly>
                                         </div>
                                     </div>
 
