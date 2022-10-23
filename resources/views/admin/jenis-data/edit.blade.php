@@ -30,6 +30,12 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Ringkasan Metadata</h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="form-wrap">
@@ -37,26 +43,20 @@
                                     method="POST">
                                     @csrf
                                     @method('PUT')
+
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Jenis Data</label>
+                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="jenis_data"
-                                                value="{{ $data->jenis_data }}" required>
+                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
+                                                value="{{ $data->no_rekomendasi_statistik }}" required>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">SKPD</label>
+                                        <label class="control-label mb-10 col-sm-2">Judul Data</label>
                                         <div class="col-sm-10">
-                                            <select name="skpd_id" class="form-control select2"
-                                                data-placeholder="Pilih SKPD" required>
-                                                <option value=""></option>
-                                                @foreach ($skpd as $item)
-                                                    <option value="{{ $item->id }}"
-                                                        {{ $data->skpd_id == $item->id ? 'selected' : '' }}>
-                                                        {{ $item->nama_skpd }}</option>
-                                                @endforeach
-                                            </select>
+                                            <input type="text" class="form-control" name="jenis_data"
+                                                value="{{ $data->jenis_data }}" required>
                                         </div>
                                     </div>
 
@@ -72,14 +72,19 @@
                                             </select>
                                         </div>
                                     </div>
-                                    
-                                    <hr>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
+                                        <label class="control-label mb-10 col-sm-2">Penyelenggara</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
-                                                value="{{ $data->no_rekomendasi_statistik }}" required>
+                                            <select name="skpd_id" class="form-control select2"
+                                                data-placeholder="Pilih SKPD" required>
+                                                <option value=""></option>
+                                                @foreach ($skpd as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        {{ $data->skpd_id == $item->id ? 'selected' : '' }}>
+                                                        {{ $item->nama_skpd }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
 

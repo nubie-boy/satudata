@@ -43,6 +43,15 @@
                                     method="POST">
                                     @csrf
                                     @method('PUT')
+
+                                    <div class="form-group">
+                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
+                                                value="{{ $data->no_rekomendasi_statistik }}" required>
+                                        </div>
+                                    </div>
+
                                     <div class="form-group">
                                         <label class="control-label mb-10 col-sm-2">Jenis Data</label>
                                         <div class="col-sm-10">
@@ -64,21 +73,12 @@
                                         </div>
                                     </div>
 
-                                    <hr>
-
-                                    <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
-                                        <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
-                                                value="{{ $data->no_rekomendasi_statistik }}" required>
-                                        </div>
-                                    </div>
 
                                     <div class="form-group">
                                         <label class="control-label mb-10 col-sm-2">Penyelenggara</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" value="{{ $data->skpd->nama_skpd }}"
-                                                readonly>
+                                            <input type="text" class="form-control"
+                                                value="{{ Auth::user()->skpd->nama_skpd }}" readonly>
                                         </div>
                                     </div>
 

@@ -41,8 +41,17 @@
                             <div class="form-wrap">
                                 <form class="form-horizontal" action="{{ route('user.jenis_data_simpan') }}" method="POST">
                                     @csrf
+
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Jenis Data</label>
+                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
+                                                value="{{ old('no_rekomendasi_statistik') }}" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label mb-10 col-sm-2">Judul Data</label>
                                         <div class="col-sm-10">
                                             <input type="text" class="form-control" name="jenis_data"
                                                 value="{{ old('jenis_data') }}" required>
@@ -61,14 +70,12 @@
                                             </select>
                                         </div>
                                     </div>
-                                    
-                                    <hr>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
+                                        <label class="control-label mb-10 col-sm-2">Penyelenggara</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
-                                                value="{{ old('no_rekomendasi_statistik') }}" required>
+                                            <input type="text" class="form-control"
+                                                value="{{ Auth::user()->skpd->nama_skpd }}" readonly>
                                         </div>
                                     </div>
 

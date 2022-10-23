@@ -42,26 +42,20 @@
                                 <form class="form-horizontal" action="{{ route('admin.jenis_data_simpan') }}"
                                     method="POST">
                                     @csrf
+
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Jenis Data</label>
+                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="jenis_data"
-                                                value="{{ old('jenis_data') }}" required>
+                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
+                                                value="{{ old('no_rekomendasi_statistik') }}" required>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">SKPD</label>
+                                        <label class="control-label mb-10 col-sm-2">Judul Data</label>
                                         <div class="col-sm-10">
-                                            <select name="skpd_id" class="form-control select2"
-                                                data-placeholder="Pilih SKPD" required>
-                                                <option value=""></option>
-                                                @foreach ($skpd as $item)
-                                                    <option value="{{ $item->id }}"
-                                                        {{ old('skpd_id') == $item->id ? 'selected' : '' }}>
-                                                        {{ $item->nama_skpd }}</option>
-                                                @endforeach
-                                            </select>
+                                            <input type="text" class="form-control" name="jenis_data"
+                                                value="{{ old('jenis_data') }}" required>
                                         </div>
                                     </div>
 
@@ -78,13 +72,18 @@
                                         </div>
                                     </div>
 
-                                    <hr>
-
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
+                                        <label class="control-label mb-10 col-sm-2">Penyelenggara</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="no_rekomendasi_statistik"
-                                                value="{{ old('no_rekomendasi_statistik') }}" required>
+                                            <select name="skpd_id" class="form-control select2"
+                                                data-placeholder="Pilih SKPD" required>
+                                                <option value=""></option>
+                                                @foreach ($skpd as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        {{ old('skpd_id') == $item->id ? 'selected' : '' }}>
+                                                        {{ $item->nama_skpd }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
 
