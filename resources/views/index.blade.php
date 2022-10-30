@@ -120,7 +120,7 @@
                 <div class="row align-center">
 
                     <div class="col-lg-6 info">
-                        <h2 class="wow fadeInRight" data-wow-defaul="300ms">Satu Data Statistik<strong>Kota
+                        <h2 class="wow fadeInRight" data-wow-defaul="300ms">Satu Data<strong>Kota
                                 Banjarmasin</strong></h2>
                         <p class="wow fadeInLeft" data-wow-delay="500ms">
                             Dinas Komunikasi, Informasi dan Statistik Kota Banjarmasin
@@ -159,21 +159,20 @@
                     </div>
                     <div class="col-lg-6 info wow fadeInRight">
                         <h4>Tentang</h4>
-                        <h2>Satu Data Statistik Kota Banjarmasin</h2>
+                        <h2>Satu Data Kota Banjarmasin</h2>
                         <ul>
                             <li>
-                                <h5>First Working Process</h5>
-                                <p>
-                                    Fruit defer in party me built under first. Forbade him but savings sending ham
-                                    general. So play do in near park that pain.
-                                </p>
+                                <h5 style="text-align: justify;">
+                                    Mewujudkan ketersediaan data yang akurat, mutakhir, terpadu, dapat
+                                    dipertanggungjawabkan, mudah diakses dan dibagipakaikan antara instansi pusat dan
+                                    daerah sebagai dasar perencanaan, pelaksanaan, evaluasi dan pengendalian pembangunan
+                                </h5>
                             </li>
                             <li>
-                                <h5>24/7 Hours Support</h5>
-                                <p>
-                                    Fruit defer in party me built under first. Forbade him but savings sending ham
-                                    general. So play do in near park that pain.
-                                </p>
+                                <h5 style="text-align: justify;">
+                                    Mendorong keterbukaan dan transparansi data, serta mendukung terciptanya perencanaan
+                                    dan perumusan kebijakan yang berbasis pada data
+                                </h5>
                             </li>
                         </ul>
                     </div>
