@@ -18,13 +18,9 @@ class DataStatistikExport implements FromView
         $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
             $countAttributeDetail = $item->attribute_detail->count();
             if ($countAttributeDetail > 0) {
-
                 $item['set_colspan'] = $countAttributeDetail;
                 $globalRowSpan = 2;
                 $jenis_data['globalRowSpan'] = $globalRowSpan;
-            } else {
-                $jenis_data['globalRowSpan'] = $globalRowSpan;
-                $item['set_rowspan'] = $globalRowSpan;
             }
             return $jenis_data;
             return $item;
@@ -33,7 +29,7 @@ class DataStatistikExport implements FromView
         // SHOW DATA
         // cek tipe data int di mysql REGEXP '^-?[0-9]+$'
 
-        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input) as input"))->where('jenis_data_id', $jenis_data->id)
+        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id) as input"))->where('jenis_data_id', $jenis_data->id)
             ->groupBy('kode_input')
             ->get()
             ->map(function ($row) {
