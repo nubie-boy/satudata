@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url('img/logo-pemko.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ public_path('img/logo-pemko.png') }}">
     <title>Data Statistik</title>
 
     <style>
@@ -41,8 +41,8 @@
 
 <body>
 
-    <img src="{{ asset('img/logo-pemko.png') }}" align="left" class="logo1">
-    <img src="{{ asset('img/blank.jpg') }}" align="right" class="logo1">
+    <img src="{{ public_path('img/logo-pemko.png') }}" align="left" class="logo1">
+    <img src="{{ public_path('img/blank.jpg') }}" align="right" class="logo1">
     <div align="center">
         <span class="judul1">PEMERINTAH KOTA BANJARMASIN</span> <br>
         <span class="judul2">DINAS KOMUNIKASI, INFORMATIKA DAN STATISTIK</span> <br>
