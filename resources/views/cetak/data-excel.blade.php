@@ -42,24 +42,12 @@
 
 <body>
 
-   {{-- <img src="{{ asset('img/logo-pemko.png')}}" align="left" class="logo1">
-    <img src="{{ asset('img/blank.jpg')}}" align="right" class="logo1">
-    <div align="center">
-        <span class="judul1">PEMERINTAH KOTA BANJARMASIN</span> <br>
-        <span class="judul2">DINAS KOMUNIKASI, INFORMATIKA DAN STATISTIK</span> <br>
-        <span class="alamat">
-            Jl. RE Martadinata No.1, Kertak Baru Ilir, Kec. Banjarmasin Tengah, Kota Banjarmasin, Kalimantan Selatan Kode Pos 70231
-        </span>
-        <hr color="black">
-        <hr style="margin-top: -7px;" color="black">
-    </div>
-
-    <br> --}}
-
-    <div style="text-align: center;">
-        <label style="font-size: 18px;"><b><u>{{ $jenis_data->jenis_data }}</u></b></label> <br>
-        <label>{{ $jenis_data->skpd->nama_skpd }}</label>
-    </div>
+    <center>
+        <div style="text-align: center;">
+            <label style="font-size: 18px;"><b><u>{{ $jenis_data->jenis_data }}</u></b></label> <br>
+            <label>{{ $jenis_data->skpd->nama_skpd }}</label>
+        </div>
+    </center>
 
     <br>
     <br>
@@ -67,26 +55,31 @@
     <table width="100%">
         <thead>
             <tr>
-                @foreach ($jenis_data->data_attribute as $key => $attribute)
-                <th {{ $attribute->rowspan > 0 ? "rowspan = ".$attribute->rowspan : '' }} {{ $attribute->colspan > 0 ? "colspan = ".$attribute->colspan : '' }}>
-                    {{ $attribute->nama_attribute }}
-                </th>
+                <th style="text-align: center;" {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>No</th>
+                @foreach ($jenis_data->data_attribute as $item)
+                    <th style="text-align: center;"
+                        @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{ $item->set_colspan }}" @elseif ($jenis_data->globalRowSpan > 0) rowspan="2" @endif>
+                        {{ $item->nama_attribute }}</th>
                 @endforeach
             </tr>
 
-            @foreach ($jenis_data->data_attribute as $key => $attribute)
-                @if ($attribute->colspan > 0)
-                    <tr>
+            @if ($jenis_data->globalRowSpan > 0)
+                <tr>
+                    @foreach ($jenis_data->data_attribute as $key => $attribute)
+                        {{-- @if ($attribute->colspan > 0) --}}
                         @foreach ($attribute->attribute_detail as $item)
-                            <th>{{ $item->detail_attribute }}</th>
+                            <th  style="text-align: center;">{{ $item->detail_attribute }}</th>
                         @endforeach
-                    </tr>
-                @endif
-            @endforeach
+                        {{-- @endif --}}
+                    @endforeach
+                </tr>
+            @endif
         </thead>
+        
         <tbody>
             @foreach ($result as $key => $item)
                 <tr align="center">
+                    <td style="text-align: center;">{{ $key + 1 }}</td>
                     @foreach (explode(',', $item['input']) as $input)
                         <td>{{ $input }}</td>
                     @endforeach
@@ -95,12 +88,15 @@
         </tbody>
         <tfoot>
             <tr>
+                <th></th>
                 @if ($sum != null)
                     @foreach ($sum as $jumlah)
                             <th>{{ $jumlah }}</th>
                     @endforeach
                 @else
-                    <th></th>
+                    @for ($i = 0; $i <= $sum->count() ; $i++)
+                        <th></th>
+                    @endfor
                 @endif
             </tr>
         </tfoot>
