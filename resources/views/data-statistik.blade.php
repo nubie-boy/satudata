@@ -146,22 +146,24 @@
                                         </ul>
                                     </div>
 
-                                    <h3>
-                                        Tabel Data
-                                        <div style="float: right">
-                                            <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
-                                                class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i></a>
-                                            <form id="form-excel" action="{{ route('excel') }}"
-                                                style="display: inline !important" method="POST">
-                                                @csrf
-                                                <input type="hidden" name="uuid" value="{{ $jenis_data->uuid }}">
-                                                <a href="#"
-                                                    onclick="document.getElementById('form-excel').submit();"
-                                                    class="btn btn-outline-success"><i class="fa fa-file-excel">
-                                                        Excel</i></a>
-                                            </form>
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <span style="font-size: 20px; font-weight: bold;">{{ $jenis_data->jenis_data }}</span>
                                         </div>
-                                    </h3>
+
+                                        <div class="col-md-4">
+                                            <div style="float: right;">
+                                                <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
+                                                    class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i></a>
+                                                <form id="form-excel" action="{{ route('excel') }}"
+                                                    style="display: inline !important" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="uuid" value="{{ $jenis_data->uuid }}">
+                                                    <a href="#" onclick="document.getElementById('form-excel').submit();" class="btn btn-outline-success"><i class="fa fa-file-excel"> Excel</i></a>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <hr>
                                     <p>
                                     <div class="table-responsive">
