@@ -148,7 +148,7 @@
 
                                     <div class="row">
                                         <div class="col-md-8">
-                                            <span style="font-size: 20px; font-weight: bold;">{{ $jenis_data->jenis_data }}</span>
+                                            <span style="font-size: 20px; font-weight: bold;">{{ $jenis_data->jenis_data. ' Tahun ' . $jenis_data->tahun }}</span>
                                         </div>
 
                                         <div class="col-md-4">
