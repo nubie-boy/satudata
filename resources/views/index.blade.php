@@ -87,6 +87,9 @@
                         <li>
                             <a class="smooth-menu" href="#data-statistik">Statistik</a>
                         </li>
+                        {{-- <li>
+                            <a href="https://kadiskominfo.banjarmasinkota.go.id" target="_blank">Teras Data Berbagi</a>
+                        </li> --}}
                         <li>
                             <a class="smooth-menu" href="#data_skpd">SKPD</a>
                         </li>
@@ -126,7 +129,11 @@
                             Dinas Komunikasi, Informasi dan Statistik Kota Banjarmasin
                         </p>
                         <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="700ms"
-                            href="#data-statistik">Data Statistik <i class="fas fa-angle-right"></i></a>
+                            href="#data-statistik">Data Statistik <i class="fas fa-angle-right"></i>
+                        </a>
+
+                        <a class="btn btn-md btn-light effect wow" href="https://kadiskominfo.banjarmasinkota.go.id" target="_blank">Teras Data Berbagi <i class="fas fa-angle-right"></i>
+                        </a>
                     </div>
 
                     <div class="col-lg-5 offset-lg-1 thumb wow fadeInRight" data-wow-delay="900ms">
