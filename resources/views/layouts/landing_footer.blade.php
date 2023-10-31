@@ -15,10 +15,12 @@
                         </div>
                     </div>
 
-                    {{-- <div class="col-lg-2 col-md-6 item">
+                    <div class="col-lg col-md-6 item">
                         <div class="f-item link">
-                            <h4 class="widget-title">Quick LInk</h4>
-                            <ul>
+                            <h4 class="widget-title">Statistik Pengunjung</h4>
+
+                            <div id="histats_counter"></div>
+                            {{-- <ul>
                                 <li>
                                     <a href="#"><i class="fas fa-angle-right"></i> Home</a>
                                 </li>
@@ -37,10 +39,10 @@
                                 <li>
                                     <a href="#"><i class="fas fa-angle-right"></i> Login</a>
                                 </li>
-                            </ul>
+                            </ul> --}}
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6 item">
+                    {{-- <div class="col-lg-3 col-md-6 item">
                         <div class="f-item link">
                             <h4 class="widget-title">Community</h4>
                             <ul>
@@ -130,3 +132,20 @@
         </div>
         <!-- End Footer Bottom -->
     </footer>
+
+   <!-- Histats.com  START  (aync)-->
+   <script type="text/javascript">var _Hasync= _Hasync|| [];
+    _Hasync.push(['Histats.start', '1,4728104,4,408,270,55,00011111']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+    var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+    hs.src = ('//s10.histats.com/js15_as.js');
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+    })();
+    </script>
+    <noscript>
+        <a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4728104&101" alt="free counter with statistics" border="0">
+        </a>
+    </noscript>
+    <!-- Histats.com  END  -->
