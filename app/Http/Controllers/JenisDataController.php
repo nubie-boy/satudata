@@ -49,6 +49,7 @@ class JenisDataController extends Controller
         }
 
         $data = JenisData::find($id);
+        dd($data);
         $data->fill($request->all());
         $data->update();
 

@@ -72,7 +72,7 @@ class LandingController extends Controller
         // SHOW DATA
         // cek tipe data int di mysql REGEXP '^-?[0-9]+$'
 
-        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id) as input"))->where('jenis_data_id', $jenis_data->id)
+        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
             ->groupBy('kode_input')
             ->get()
             ->map(function ($row) {

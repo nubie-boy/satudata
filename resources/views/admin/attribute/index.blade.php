@@ -93,8 +93,8 @@
                                             <th>No</th>
                                             <th>Nama Attribute</th>
                                             <th>Tipe Data</th>
-                                            <th>Rowspan</th>
-                                            <th>Colspan</th>
+                                            {{-- <th>Rowspan</th>
+                                            <th>Colspan</th> --}}
                                             <th>Detail Attribute</th>
                                             <th>Aksi</th>
                                         </tr>
@@ -106,8 +106,8 @@
                                                     <td style="vertical-align: top" align="center">{{ $loop->iteration }}</td>
                                                     <td style="vertical-align: top">{{ $item->nama_attribute }}</td>
                                                     <td style="vertical-align: top" align="center">{{ $item->tipe_data }}</td>
-                                                    <td style="vertical-align: top" align="center">{{ $item->rowspan }}</td>
-                                                    <td style="vertical-align: top" align="center">{{ $item->colspan }}</td>
+                                                    {{-- <td style="vertical-align: top" align="center">{{ $item->rowspan }}</td>
+                                                    <td style="vertical-align: top" align="center">{{ $item->colspan }}</td> --}}
                                                     <td style="vertical-align: top">
                                                         @if ($item->tipe_data == 'pilihan')
                                                             <button type="button" data-toggle="modal" data-target="#modal-tambah-detail{{ $item->id }}" class="btn btn-primary btn-icon left-icon btn-xs">
@@ -190,8 +190,8 @@
                         $('#jenis_data_id').val(data.jenis_data_id);       
                         $('#nama_attribute').val(data.nama_attribute);       
                         $('#tipe_data').val(data.tipe_data).change();       
-                        $('#rowspan').val(data.rowspan);       
-                        $('#colspan').val(data.colspan);       
+                        // $('#rowspan').val(data.rowspan);       
+                        // $('#colspan').val(data.colspan);       
                     })
                 });
         });

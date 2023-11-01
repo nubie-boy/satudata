@@ -19,8 +19,8 @@ class CreateAttributeTable extends Migration
             $table->unsignedInteger('jenis_data_id')->default(0);
             $table->text('nama_attribute')->nullable();
             $table->string('tipe_data')->nullable();
-            $table->string('rowspan')->nullable();
-            $table->string('colspan')->nullable();
+            // $table->string('rowspan')->nullable();
+            // $table->string('colspan')->nullable();
             $table->timestamps();
 
             $table->foreign('jenis_data_id')->references('id')->on('jenis_data')->onUpdate('cascade')->onDelete('cascade');

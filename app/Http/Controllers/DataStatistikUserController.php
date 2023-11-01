@@ -28,7 +28,7 @@ class DataStatistikUserController extends Controller
         // dd($jenis_data->data_attribute);
 
         // SHOW DATA
-        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id) as input"))->where('jenis_data_id', $jenis_data->id)
+        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
             ->groupBy('kode_input')
             ->get()
             ->map(function ($row) {

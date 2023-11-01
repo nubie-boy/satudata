@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{DataAttribute, JenisData};
+use App\Models\{DataAttribute, DataStatistik, JenisData};
 
 class AttributeController extends Controller
 {
@@ -56,13 +56,22 @@ class AttributeController extends Controller
 
     public function hapus($id)
     {
-        $data = DataAttribute::whereUuid($id)->delete();
+        $data = DataAttribute::whereUuid($id)->first();
 
         if ($data->attribute_detail()->exists()) {
             toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
             return back();
         } else {
-            $data->delete();
+            $stat = DataStatistik::where('attribute_id', $data->id)->get();
+            
+            if ($stat->count() > 0) {
+                
+                $stat->map(function ($item) {
+                    $item->delete();
+                });
+
+                $data->delete();
+            }
         }
 
         toastr()->success('Data berhasil dihapus');

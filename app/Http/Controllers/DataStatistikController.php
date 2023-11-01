@@ -30,17 +30,18 @@ class DataStatistikController extends Controller
         // dd($jenis_data->data_attribute);
 
         // SHOW DATA
-        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id) as input"))->where('jenis_data_id', $jenis_data->id)
-            ->groupBy('kode_input')
-            ->get()
-            ->map(function ($row) {
-                $result = explode(',', $row->input);
-                foreach ($result as $item) {
-                    [$key, $value] = $item;
-                    $row->{$key} = $value;
-                }
-                return collect($row);
-            });
+        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
+        ->groupBy('kode_input')
+        ->get()
+        ->map(function ($row) {
+            // $result = explode(',', $row->input);
+            foreach ($row as $item) {
+                [$key, $value] = $item;
+                $row->{$key} = $value;
+            }
+            
+            return collect($row);
+        });
 
         // SUM DATA
         // cek tipe data int di mysql REGEXP '^-?[0-9]+$'
@@ -258,17 +259,20 @@ class DataStatistikController extends Controller
         $statistik  = DataStatistik::with('attribute')->with('attribute_detail')->where('kode_input', $kode_input)->get();
 
         $data = $statistik->map(function ($item) {
-            // return collect([
-            //     "id" => $item->id,
-            //     "nama_field" => $item->attribute->nama_attribute,
-            //     "detail_field" => $item->attribute_detail_id,
-            //     "input" => $item->input,
-            //     "kode_input" => $item->kode_input,
-            //     "attribute_detail" => $item->attribute->attribute_detail
-            // ]);
             return $item;
         });
 
+        // $data = $jenis_data->data_attribute->map(function ($item) {
+        //     $stat  = DataStatistik::with('attribute')->with('attribute_detail')->where('jenis_data_id', $item->jenis_data_id)->where('attribute_id', $item->id)->first();
+
+        //     $result = [
+        //         "form" => $item
+        //     ];
+
+        //     return $result;
+        // });
+
+        // dd($jenis_data->data_attribute->id, $data);
         // dd($data);
 
         return view('admin.data-statistik.edit', compact('jenis_data', 'data', 'kode_input'));

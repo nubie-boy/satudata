@@ -19,6 +19,17 @@ class CreateJenisDataTable extends Migration
             $table->text('jenis_data')->nullable();
             $table->unsignedInteger('skpd_id')->default(0);
             $table->integer('tahun')->default(0);
+            $table->string('no_rekomendasi_statistik')->nullable(0);
+            $table->text('alamat_penyelenggara')->nullable(0);
+            $table->text('penanggung_jawab')->nullable(0);
+            $table->text('jabatan_penanggung_jawab')->nullable(0);
+            $table->text('tujuan_kegiatan')->nullable(0);
+            $table->text('frekuensi_penyelenggaraan')->nullable(0);
+            $table->text('frekuensi_pengumpulan_data')->nullable(0);
+            $table->text('variabel_utama')->nullable(0);
+            $table->text('cakupan_wilayah')->nullable(0);
+            $table->text('cara_pengumpulan_data')->nullable(0);
+            $table->text('petugas_pengumpulan_data')->nullable(0);
             $table->timestamps();
 
             $table->foreign('skpd_id')->references('id')->on('skpd')->onUpdate('cascade')->onDelete('restrict');

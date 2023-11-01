@@ -80,7 +80,7 @@
             @foreach ($result as $key => $item)
                 <tr align="center">
                     <td style="text-align: center;">{{ $key + 1 }}</td>
-                    @foreach (explode(',', $item['input']) as $input)
+                    @foreach (explode('--', $item['input']) as $input)
                         <td>{{ $input }}</td>
                     @endforeach
                 </tr>
