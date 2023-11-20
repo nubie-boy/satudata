@@ -132,7 +132,7 @@
                             href="#data-statistik">Data Statistik <i class="fas fa-angle-right"></i>
                         </a>
 
-                        <a class="btn btn-md btn-light effect wow" href="https://kadiskominfo.banjarmasinkota.go.id" target="_blank">Teras Data Berbagi <i class="fas fa-angle-right"></i>
+                        <a class="btn btn-md btn-light effect wow" href="https://tdb.banjarmasinkota.go.id/" target="_blank">Teras Data Berbagi <i class="fas fa-angle-right"></i>
                         </a>
                     </div>
 
