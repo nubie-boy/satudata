@@ -17,6 +17,7 @@ class CreateJenisDataTable extends Migration
             $table->increments('id');
             $table->string('uuid');
             $table->text('jenis_data')->nullable();
+            $table->unsignedInteger('bidang_urusan_id')->default(0);
             $table->unsignedInteger('skpd_id')->default(0);
             $table->integer('tahun')->default(0);
             $table->string('no_rekomendasi_statistik')->nullable(0);
@@ -32,6 +33,7 @@ class CreateJenisDataTable extends Migration
             $table->text('petugas_pengumpulan_data')->nullable(0);
             $table->timestamps();
 
+            $table->foreign('bidang_urusan_id')->references('id')->on('bidang_urusan')->onUpdate('cascade')->onDelete('restrict');
             $table->foreign('skpd_id')->references('id')->on('skpd')->onUpdate('cascade')->onDelete('restrict');
         });
     }

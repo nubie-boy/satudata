@@ -14,6 +14,7 @@ use App\Http\Controllers\{
     JenisDataUserController,
     AttributeUserController,
     AttributeDetailUserController,
+    BidangUrusanController,
     DataStatistikUserController,
     LandingController,
     LaporanController
@@ -64,6 +65,13 @@ Route::middleware(['admin'])->group(function () {
         Route::put('/profil/edit/{uuid}', [AdminController::class, 'edit_profil'])->name('profile.edit');
         Route::put('/profil/edit-username/{uuid}', [AdminController::class, 'edit_username'])->name('profile.edit.username');
         Route::put('/profil/edit-password/{uuid}', [AdminController::class, 'edit_password'])->name('profile.edit.password');
+
+        // BIDANG URUSAN
+        Route::get('/bidang-urusan/', [BidangUrusanController::class, 'index'])->name('bidangUrusanIndex');
+        Route::post('/bidang-urusan/simpan', [BidangUrusanController::class, 'store'])->name('bidangUrusanSimpan');
+        Route::post('/bidang-urusan/edit', [BidangUrusanController::class, 'edit'])->name('bidangUrusanEdit');
+        Route::put('/bidang-urusan/edit/{id}', [BidangUrusanController::class, 'update'])->name('bidangUrusanUpdate');
+        Route::delete('/bidang-urusan/hapus/{id}', [BidangUrusanController::class, 'destroy'])->name('bidangUrusanHapus');
 
         // SKPD
         Route::resource('skpd', SkpdController::class);

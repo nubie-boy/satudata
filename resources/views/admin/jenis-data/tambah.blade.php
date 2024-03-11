@@ -60,6 +60,21 @@
                                     </div>
 
                                     <div class="form-group">
+                                        <label class="control-label mb-10 col-sm-2">Bidang Urusan</label>
+                                        <div class="col-sm-10">
+                                            <select name="bidang_urusan_id" class="form-control select2"
+                                                data-placeholder="Pilih" required>
+                                                <option value=""></option>
+                                                @foreach ($bidang_urusan as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        {{ old('bidang_urusan_id') == $item->id ? 'selected' : '' }}>
+                                                        {{ $item->bidang_urusan }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
                                         <label class="control-label mb-10 col-sm-2">Tahun</label>
                                         <div class="col-sm-10">
                                             <select name="tahun" class="form-control" required>

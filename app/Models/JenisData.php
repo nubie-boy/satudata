@@ -19,6 +19,11 @@ class JenisData extends Model
         return $this->belongsTo(Skpd::class);
     }
 
+    public function bidang_urusan()
+    {
+        return $this->belongsTo(BidangUrusan::class);
+    }
+
     public function data_attribute()
     {
         return $this->hasMany(DataAttribute::class);

@@ -110,6 +110,11 @@
                                         <td>{{ $jenis_data->jenis_data }}</td>
                                     </tr>
                                     <tr>
+                                        <th>Bidang Urusan</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->bidang_urusan->bidang_urusan }}</td>
+                                    </tr>
+                                    <tr>
                                         <th>Tahun</th>
                                         <td>:</td>
                                         <td>{{ $jenis_data->tahun }}</td>
@@ -175,7 +180,7 @@
                     </div>
                 </div>
 
-                <div class="panel panel-default border-panel card-view">
+                <div class="panel panel-default border-panel card-view" id="tries">
                     <div class="panel-heading">
                         <div class="pull-left">
                             <a href="{{ route('admin.data_statistik_tambah', $jenis_data->uuid) }}"
@@ -259,7 +264,6 @@
                         </div>
                     </div>
                 </div>
-
 
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
@@ -358,6 +362,12 @@
 @endsection
 
 @push('script')
+    @if (Session::has('autofocus')) 
+        <script>
+            window.location.hash = '#tries';
+        </script>
+    @endif
+
     <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
 

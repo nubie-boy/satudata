@@ -249,7 +249,7 @@ class DataStatistikUserController extends Controller
         $jenis_data = JenisData::where('id', $jenis_data_id)->first();
 
         toastr()->success('Data Berhasil Disimpan');
-        return redirect()->route('user.data_statistik', $jenis_data->uuid);
+        return redirect()->route('user.data_statistik', $jenis_data->uuid)->with('autofocus', true);
     }
 
     public function edit($uuid, $kode_input)
@@ -284,7 +284,7 @@ class DataStatistikUserController extends Controller
         });
 
         toastr()->success('Data Berhasil Diubah');
-        return redirect()->route('user.data_statistik', $uuid);
+        return redirect()->route('user.data_statistik', $uuid)->with('autofocus', true);
     }
 
     public function hapus($id)
@@ -292,7 +292,7 @@ class DataStatistikUserController extends Controller
         DataStatistik::where('kode_input', $id)->delete();
 
         toastr()->success('Data berhasil dihapus');
-        return back();
+        return back()->with('autofocus', true);
     }
 
     public function simpan_grafik(Request $request, $jenis_data_id)
@@ -311,7 +311,7 @@ class DataStatistikUserController extends Controller
         $data->save();
 
         toastr()->success('Data berhasil disimpan');
-        return back();
+        return back()->with('autofocusGrafik', true);
     }
 
     public function edit_grafik(Request $request)
@@ -329,7 +329,7 @@ class DataStatistikUserController extends Controller
         $data->update();
 
         toastr()->success('Data berhasil diubah');
-        return back();
+        return back()->with('autofocusGrafik', true);
     }
 
     public function cetak($jenis_data_id)

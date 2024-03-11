@@ -24,7 +24,7 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
+                    {{-- <div class="form-group">
                         <label>Rowspan</label>
                         <input type="number" class="form-control" name="rowspan">
                     </div>
@@ -32,7 +32,7 @@
                     <div class="form-group">
                         <label>Colspan</label>
                         <input type="number" class="form-control" name="colspan">
-                    </div>
+                    </div> --}}
                 </div>
 
                 <div class="modal-footer m-auto justify-content-center">

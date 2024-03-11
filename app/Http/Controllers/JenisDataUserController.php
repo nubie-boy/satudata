@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{JenisData, Skpd};
+use App\Models\{JenisData, Skpd, BidangUrusan};
 use Illuminate\Support\Facades\Auth;
 
 class JenisDataUserController extends Controller
@@ -16,7 +16,8 @@ class JenisDataUserController extends Controller
 
     public function tambah()
     {
-        return view('user.jenis-data.tambah');
+        $bidang_urusan = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
+        return view('user.jenis-data.tambah', compact('bidang_urusan'));
     }
 
     public function simpan(Request $request)
@@ -40,7 +41,8 @@ class JenisDataUserController extends Controller
     {
         $data = JenisData::whereUuid($id)->first();
         $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
-        return view('user.jenis-data.edit', compact('data', 'skpd'));
+        $bidang_urusan = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
+        return view('user.jenis-data.edit', compact('data', 'skpd', 'bidang_urusan'));
     }
 
     public function update(Request $request, $id)

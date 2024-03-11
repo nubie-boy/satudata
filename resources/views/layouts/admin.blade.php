@@ -220,6 +220,10 @@
 						</li>
 
 						<li>
+							<a href="{{ route('admin.bidangUrusanIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Bidang Urusan</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
 							<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
 						</li>
 

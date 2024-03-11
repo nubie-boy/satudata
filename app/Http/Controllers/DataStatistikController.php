@@ -8,6 +8,7 @@ use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Nette\Utils\Json;
+use Illuminate\Support\Facades\Session;
 
 class DataStatistikController extends Controller
 {
@@ -250,7 +251,7 @@ class DataStatistikController extends Controller
         $jenis_data = JenisData::where('id', $jenis_data_id)->first();
 
         toastr()->success('Data Berhasil Disimpan');
-        return redirect()->route('admin.data_statistik', $jenis_data->uuid);
+        return redirect()->route('admin.data_statistik', $jenis_data->uuid)->with('autofocus', true);
     }
 
     public function edit($uuid, $kode_input)
@@ -288,7 +289,7 @@ class DataStatistikController extends Controller
         });
 
         toastr()->success('Data Berhasil Diubah');
-        return redirect()->route('admin.data_statistik', $uuid);
+        return redirect()->route('admin.data_statistik', $uuid)->with('autofocus', true);
     }
 
     public function hapus($id)
@@ -296,7 +297,7 @@ class DataStatistikController extends Controller
         DataStatistik::where('kode_input', $id)->delete();
 
         toastr()->success('Data berhasil dihapus');
-        return back();
+        return back()->with('autofocus', true);
     }
 
     public function simpan_grafik(Request $request, $jenis_data_id)

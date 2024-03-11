@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{JenisData, Skpd};
+use App\Models\{BidangUrusan, JenisData, Skpd};
 
 class JenisDataController extends Controller
 {
@@ -16,7 +16,8 @@ class JenisDataController extends Controller
     public function tambah()
     {
         $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
-        return view('admin.jenis-data.tambah', compact('skpd'));
+        $bidang_urusan = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
+        return view('admin.jenis-data.tambah', compact('skpd', 'bidang_urusan'));
     }
     
     public function simpan(Request $request)
@@ -37,7 +38,8 @@ class JenisDataController extends Controller
     {
         $data = JenisData::whereUuid($id)->first();
         $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
-        return view('admin.jenis-data.edit', compact('data', 'skpd'));
+        $bidang_urusan = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
+        return view('admin.jenis-data.edit', compact('data', 'skpd', 'bidang_urusan'));
     }
 
     public function update(Request $request, $id)
@@ -49,7 +51,6 @@ class JenisDataController extends Controller
         }
 
         $data = JenisData::find($id);
-        dd($data);
         $data->fill($request->all());
         $data->update();
 
