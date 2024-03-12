@@ -224,6 +224,10 @@
 						</li>
 
 						<li>
+							<a href="{{ route('admin.EwalidataIndex') }}"><div class="pull-left"><i class="ti-layout-list-thumb-alt mr-10"></i><span class="right-nav-text">E-Walidata</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
 							<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
 						</li>
 

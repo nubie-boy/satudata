@@ -16,6 +16,7 @@ use App\Http\Controllers\{
     AttributeDetailUserController,
     BidangUrusanController,
     DataStatistikUserController,
+    EwalidataController,
     LandingController,
     LaporanController
 };
@@ -55,10 +56,16 @@ Route::get('/demografi', [LandingController::class, 'demografi'])->name('demogra
 Route::get('/pariwisata', [LandingController::class, 'pariwisata'])->name('pariwisata');
 Route::get('/pendidikan', [LandingController::class, 'pendidikan'])->name('pendidikan');
 
+// EWALIDATA LANDING
+Route::get('/e-walidata', [LandingController::class, 'ewalidata'])->name('EwalidataIndex');
+
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // E-WALIDATA
+        Route::get('/e-walidata', [EwalidataController::class, 'index'])->name('EwalidataIndex');
 
         // PROFIL
         Route::get('/profil', [AdminController::class, 'profil'])->name('profile.index');

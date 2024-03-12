@@ -94,16 +94,19 @@
                             <a class="smooth-menu" href="#data_skpd">SKPD</a>
                         </li>
                         <li>
+                            <a href="{{ route('EwalidataIndex') }}">E-Walidata</a>
+                        </li>
+                        <li>
                             <a class="smooth-menu" href="#contact">Kontak</a>
                         </li>
-                        <li class="dropdown active dropdown-right">
+                        {{-- <li class="dropdown active dropdown-right">
                             <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Visualisasi</a>
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('demografi') }}">Demografi</a></li>
                                 <li><a href="{{ route('pariwisata') }}">Pariwisata</a></li>
                                 <li><a href="{{ route('pendidikan') }}">Pendidikan</a></li>
                             </ul>
-                        </li>
+                        </li> --}}
                     </ul>
                 </div>
                 <!-- /.navbar-collapse -->

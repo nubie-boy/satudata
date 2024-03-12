@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Models\JenisData;
 use App\Models\Skpd;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class LandingController extends Controller
 {
@@ -269,5 +270,22 @@ class LandingController extends Controller
     public function pendidikan()
     {
         return view('pendidikan');
+    }
+
+    public function ewalidata()
+    {
+        $response = Http::accept('application/json')->withToken('414ec98afb50e1df57583326e1cecb8a')
+                    ->get("https://sipd.go.id/ewalidata/serv/get_dssd_final?kodepemda=6371&tahun=2022")
+                    ->collect();
+
+        foreach ($response as $item) {
+            $data[] = [
+                "kodeindikator"    => $item['kodeindikator'],
+                "uraian_indikator" => $item['uraian_indikator'],
+                "tahun"            => $item['data'],
+            ];
+        }
+
+        return view('e-walidata', compact('data'));
     }
 }
