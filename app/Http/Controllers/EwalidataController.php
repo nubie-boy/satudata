@@ -50,34 +50,19 @@ class EwalidataController extends Controller
             ];
         }
 
-        $tes1 = [
-            "kode" => '001',
-            "uraian" => 'data satu',
-            "tahun1" => 100
-        ];
+        // $tes1 = [
+        //     "kode" => '001',
+        //     "uraian" => 'data satu',
+        //     "tahun1" => 100
+        // ];
 
-        $tes2 = [
-            "kode" => '001',
-            "uraian" => 'data satu',
-            "tahun2" => 120
-        ];
-
-        foreach ($tes1 as $key1 => $item1) {            
-            foreach ($tes2 as $key2 => $item2) {            
-                // if ($item1['kode'] == $item2['kode']) {
-                //     $res[] = [
-                //         "kode" => $item1['kode'],
-                //         "uraian" => $item1['uraian'],
-                //         "2020" => $item1['tahun1'],
-                //         "2021" => $item1['tahun2'],
-                //     ];
-                // }
-                $res[] = [$key1, $item2];
-            }
-        }
+        // $tes2 = [
+        //     "kode" => '001',
+        //     "uraian" => 'data satu',
+        //     "tahun2" => 120
+        // ];
 
         // dd(array_intersect($tes1, $tes2));
-        dd($res);
 
         return view('admin.e-walidata.index', compact('data'));
     }
