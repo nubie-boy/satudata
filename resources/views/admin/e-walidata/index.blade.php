@@ -23,14 +23,36 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
-                {{-- <div class="panel-heading">
-                    <div class="pull-left">
+                <div class="panel-heading">
+
+                    @if ($bidangurusan->count() <= 0)
+                        <form action="{{ route('admin.getBidangUrusanSipd') }}" method="POST" class="mb-10">
+                            @csrf
+                            @method('GET')
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <i class="fa fa-retweet"></i>Tarik data bidang urusan
+                            </button>
+                        </form>
+                    @endif
+
+                    <div class="input-group mb-15"> <span class="input-group-addon bg-primary" style="color: white;">Bidang Urusan</span>
+                        <select name="kodebidang" class="form-control select2">
+                            <option value="all" selected>Semua Bidang Urusan</option>
+                            @foreach ($bidangurusan as $bidang)
+                                <option value="{{ $bidang->kodebidang }}">{{ $bidang->kodebidang.' - '.$bidang->uraibidang }}</option>
+                            @endforeach
+                        </select>
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-primary"><i class="fa fa-search"></i></button>
+                            </span>
+                    </div>
+                    {{-- <div class="pull-left">
                         <button class="btn btn-primary btn-icon left-icon"><i class="fa fa-retweet"></i>
                             Tarik Data
                         </button>
-                    </div>
+                    </div> --}}
                     <div class="clearfix"></div>
-                </div> --}}
+                </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="table-wrap">
@@ -45,14 +67,14 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($data as $item)
+                                        {{-- @foreach ($data as $item)
                                             <tr>
                                                 <td align="center">{{ $loop->iteration }}</td>
                                                 <td align="left">{{ $item['kodeindikator'] }}</td>
                                                 <td align="left">{{ $item['uraian_indikator'] }}</td>
                                                 <td align="left">{{ $item['tahun'] }}</td>
                                             </tr>
-                                        @endforeach
+                                        @endforeach --}}
                                     </tbody>
                                 </table>
                             </div>

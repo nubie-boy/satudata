@@ -64,6 +64,9 @@ Route::middleware(['admin'])->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
 
+        // BIDANG URUSAN TARIKAN SIPD
+        Route::get('/bidangurusansipd', [EwalidataController::class, 'getBidangUrusan'])->name('getBidangUrusanSipd');
+
         // E-WALIDATA
         Route::get('/e-walidata', [EwalidataController::class, 'index'])->name('EwalidataIndex');
 

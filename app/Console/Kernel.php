@@ -2,8 +2,10 @@
 
 namespace App\Console;
 
+use App\Models\SipdBidangUrusan;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Str;
 
 class Kernel extends ConsoleKernel
 {
@@ -16,6 +18,11 @@ class Kernel extends ConsoleKernel
         //
     ];
 
+    protected function scheduleTimezone()
+    {
+        return 'Asia/Makassar';
+    }
+
     /**
      * Define the application's command schedule.
      *
@@ -25,6 +32,16 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
+        $schedule->call(function () {
+            $str  = Str::random(10);
+            $str2 = Str::random(10);
+
+            $data = new SipdBidangUrusan;
+            $data->kodebidang = $str;
+            $data->uraibidang = $str2;
+            $data->save();
+
+        })->everyMinute();
     }
 
     /**
