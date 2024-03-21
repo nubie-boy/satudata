@@ -93,7 +93,9 @@
                                     <tr>
                                         <th>Bidang Urusan</th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->bidang_urusan->bidang_urusan }}</td>
+                                        <td>
+                                            {{ !empty($jenis_data->bidang_urusan) ? $jenis_data->bidang_urusan->bidang_urusan : '' }}
+                                        </td>
                                     </tr>
                                     <tr>
                                         <th>Tahun</th>
