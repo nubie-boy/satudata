@@ -27,6 +27,9 @@
     <!-- Morris Charts CSS -->
     <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/>
 
+    <!-- select2 CSS -->
+	<link href="{{ asset('vendors/bower_components/select2/dist/css/select2.min.css')}}" rel="stylesheet" type="text/css"/>
+
     <!-- Data table CSS -->
 	<link href="{{ asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
 
@@ -51,6 +54,19 @@
 
         table tbody tr td {
             vertical-align: middle !important;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 37.5px !important;
+            /* height: calc(1.5em + 0.75rem + 2px) !important; */
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 37px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
         }
     </style>
 
@@ -145,27 +161,70 @@
                                     </div> --}}
                                     
                                     <h3>
-                                        Tabel Data
+                                        Data Statistik Sektoral SIPD E-Walidata
                                     </h3>
+
                                     <hr>
+
+                                    <form action="{{ route('EwalidataFilter') }}" method="GET">
+                                        @csrf
+
+                                        <div class="input-group mb-5 mt-3" style="justify-content: center;">
+                                            <div class="input-group-prepend">
+                                                <label class="input-group-text" style="color: white; background-color: #4ac4f3" for="inputGroupSelect01">Bidang Urusan</label>
+                                            </div>
+
+                                            <select name="kodebidang" class="form-control select2" style="width: 75%">
+                                                <option value="all" selected>Semua Bidang Urusan</option>
+                                                @foreach ($bidangurusan as $bidang)
+                                                    <option value="{{ $bidang->kodebidang }}" {{ $uraibidang == $bidang->uraibidang ? "selected" : "" }}>{{ $bidang->kodebidang.' - '.$bidang->uraibidang }}</option>
+                                                @endforeach
+                                            </select>
+
+                                            <div class="input-group-append">
+                                                <button type="submit" class="btn btn-xs" style="background-color: #4ac4f3">
+                                                    <i class="fa fa-filter" style="color: white;"></i>
+                                                    <span style="color: white;">Filter</span>
+                                                </button>
+                                            </div>
+                                        </div> 
+                                    </form>
+
+                                    @if($uraibidang != '')
+                                        <div class="mt-2 mb-5" style="text-align: center; font-weight: bold; font-size: 20px; color: black;">
+                                            Menampilkan  Data Statistik Sektoral SIPD E-Walidata Berdasarkan Bidang <br> <u>{{ $uraibidang }}</u>
+                                        </div>
+                                        <hr>
+                                    @endif
+                                      
                                     <p>
                                         <div class="table-responsive">
-                                            <table id="datable_1" class="table table-bordered table-striped display">
+                                            <table id="datable_1" style="width: 99.8% !important;" class="table table-bordered table-striped display">
                                                 <thead>
                                                     <tr>
                                                         <th>No</th>
                                                         <th>Kode SSD</th>
                                                         <th>Uraian</th>
+                                                        <th>Satuan</th>
+                                                        {{-- <th>Kode Bidang</th>
+                                                        <th>Uraian Bidang</th> --}}
+                                                        <th>2020</th>
+                                                        <th>2021</th>
                                                         <th>2022</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    @foreach ($data as $item)
-                                                        <tr>
-                                                            <td align="center">{{ $loop->iteration }}</td>
-                                                            <td align="left">{{ $item['kodeindikator'] }}</td>
-                                                            <td align="left">{{ $item['uraian_indikator'] }}</td>
-                                                            <td align="left">{{ $item['tahun'] }}</td>
+                                                    @foreach ($ewalidata as $item)
+                                                        <tr align="center">
+                                                            <td>{{ $loop->iteration }}</td>
+                                                            <td align="left">{{ $item->kodeindikator }}</td>
+                                                            <td align="left">{{ $item->uraian_indikator }}</td>
+                                                            <td>{{ $item->satuan }}</td>
+                                                            {{-- <td>{{ $item->kodebidang }}</td>
+                                                            <td align="left">{{ $item->uraibidang }}</td> --}}
+                                                            <td>{{ $item->data_2020 }}</td>
+                                                            <td>{{ $item->data_2021 }}</td>
+                                                            <td>{{ $item->data_2022 }}</td>
                                                         </tr>
                                                     @endforeach
                                                 </tbody>
@@ -214,6 +273,8 @@
     <script src="{{ asset('landing/js/owl.carousel.min.js')}}"></script>
     <script src="{{ asset('landing/js/wow.min.js')}}"></script>
 
+	<!-- Select2 JavaScript -->
+	<script src="{{ asset('vendors/bower_components/select2/dist/js/select2.full.min.js')}}"></script>
 
 	<!-- Data table JavaScript -->
 	<script src="{{ asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js') }}"></script>
@@ -237,6 +298,14 @@
     <script src="{{ asset('landing/js/YTPlayer.min.js')}}"></script>
     <script src="{{ asset('landing/js/bootsnav.js')}}"></script>
     <script src="{{ asset('landing/js/main.js')}}"></script>
+
+    <script>
+        $(function () {
+            $('.select2').select2({
+                allowClear: true,
+            });
+        });
+    </script>
 
 </body>
 </html>

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateTableSipdBidangUrusan extends Migration
+class CreateEwalidataTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,16 @@ class CreateTableSipdBidangUrusan extends Migration
      */
     public function up()
     {
-        Schema::create('table_sipd_bidang_urusan', function (Blueprint $table) {
+        Schema::create('ewalidata', function (Blueprint $table) {
             $table->id();
+            $table->string('kodeindikator');
+            $table->text('uraian_indikator');
+            $table->string('satuan');
             $table->string('kodebidang');
             $table->text('uraibidang');
+            $table->string('data_2020')->nullable();
+            $table->string('data_2021')->nullable();
+            $table->string('data_2022')->nullable();
             $table->timestamps();
         });
     }
@@ -28,6 +34,6 @@ class CreateTableSipdBidangUrusan extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('table_sipd_bidang_urusan');
+        Schema::dropIfExists('ewalidata');
     }
 }

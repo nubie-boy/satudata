@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\EwaliData;
 use App\Models\SipdBidangUrusan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -10,7 +11,81 @@ class EwalidataController extends Controller
 {
     public function index()
     {
+        $uraibidang = '';
         $bidangurusan = SipdBidangUrusan::orderBy('kodebidang', 'ASC')->get();
+        $ewalidata    = EwaliData::orderBy('kodeindikator', 'ASC')->get();
+
+        return view('admin.e-walidata.index', compact('bidangurusan', 'ewalidata', 'uraibidang'));
+    }
+
+    public function filterEwalidata(Request $request)
+    {
+        $kodebidang    = $request->kodebidang;
+        $bidangurusan  = SipdBidangUrusan::orderBy('kodebidang', 'ASC')->get();
+
+        if ($kodebidang == 'all') {
+            $ewalidata    = EwaliData::orderBy('kodeindikator', 'ASC')->get();
+            return redirect()->route('admin.EwalidataIndex');
+        } else {
+            $geturaibidang = SipdBidangUrusan::where('kodebidang', $kodebidang)->first();
+            $uraibidang    = $geturaibidang->uraibidang;
+
+            $ewalidata    = EwaliData::where('kodebidang', $kodebidang)->orderBy('kodeindikator', 'ASC')->get();
+            return view('admin.e-walidata.index', compact('bidangurusan', 'ewalidata', 'uraibidang'));
+        }
+    }
+
+    public function getEwaliData()
+    {
+        // TAHUN 2022
+        $response = Http::accept('application/json')->withToken('414ec98afb50e1df57583326e1cecb8a')
+                    ->get("https://sipd.go.id/ewalidata/serv/get_dssd_final?kodepemda=6371&tahun=2022")
+                    ->collect();
+
+        foreach ($response as $item) {
+            $savedata = new EwaliData;
+            $savedata->kodeindikator    = $item['kodeindikator'];
+            $savedata->uraian_indikator = $item['uraian_indikator'];
+            $savedata->satuan           = $item['satuan'];
+            $savedata->kodebidang       = $item['kodebidang'];
+            $savedata->uraibidang       = $item['uraibidang'];
+            $savedata->data_2022        = $item['data'];
+            $savedata->save();
+        }
+
+        //-------------------------------------------------------//
+        $tahun_2020 = 2020;
+        $tahun_2021 = 2021;
+
+        // TARIK dan UPDATE DATA 2020
+        $response_2020 = Http::accept('application/json')->withToken('414ec98afb50e1df57583326e1cecb8a')
+                    ->get("https://sipd.go.id/ewalidata/serv/get_dssd_final?kodepemda=6371&tahun=". $tahun_2020)
+                    ->collect();
+
+        foreach ($response_2020 as $item1) {
+            $update1 = EwaliData::where('kodeindikator', $item1['kodeindikator'])->first();
+            if (!empty($update1->kodeindikator)) {
+                $update1->data_2020  = $item1['data'];
+                $update1->update();
+            }
+        }
+
+        // TARIK dan UPDATE DATA 2021
+        $response_2021 = Http::accept('application/json')->withToken('414ec98afb50e1df57583326e1cecb8a')
+                    ->get("https://sipd.go.id/ewalidata/serv/get_dssd_final?kodepemda=6371&tahun=". $tahun_2021)
+                    ->collect();
+
+        foreach ($response_2021 as $item2) {
+            $update2 = EwaliData::where('kodeindikator', $item2['kodeindikator'])->first();
+            if (!empty($update2->kodeindikator)) {
+                $update2->data_2021  = $item2['data'];
+                $update2->update();
+            }
+        }
+
+        toastr()->success('E-Walidata berhasil disimpan');
+        return redirect()->back();
+
         // $response = $client->request('POST', '/api/user', [
         //     'headers' => [
         //         'Authorization' => 'Bearer '.$token,
@@ -38,35 +113,6 @@ class EwalidataController extends Controller
         //     "status": "AKTIF",
         //     "lastupdate": "2023-10-23 10:17:53"
         // },
-
-        // TAHUN 2022
-        // $response = Http::accept('application/json')->withToken('414ec98afb50e1df57583326e1cecb8a')
-        //             ->get("https://sipd.go.id/ewalidata/serv/get_dssd_final?kodepemda=6371&tahun=2022")
-        //             ->collect();
-
-        // foreach ($response as $item) {
-        //     $data[] = [
-        //         "kodeindikator"    => $item['kodeindikator'],
-        //         "uraian_indikator" => $item['uraian_indikator'],
-        //         "tahun"            => $item['data'],
-        //     ];
-        // }
-
-        // $tes1 = [
-        //     "kode" => '001',
-        //     "uraian" => 'data satu',
-        //     "tahun1" => 100
-        // ];
-
-        // $tes2 = [
-        //     "kode" => '001',
-        //     "uraian" => 'data satu',
-        //     "tahun2" => 120
-        // ];
-
-        // dd(array_intersect($tes1, $tes2));
-
-        return view('admin.e-walidata.index', compact('bidangurusan'));
     }
 
     public function getBidangUrusan()
@@ -93,6 +139,8 @@ class EwalidataController extends Controller
             $post->uraibidang = $val[1];
             $post->save();
         }
+
+        // SipdBidangUrusan::truncate();
 
         toastr()->success("Data bidang urusan berhasil disimpan");
         return redirect()->back();

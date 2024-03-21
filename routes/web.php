@@ -58,6 +58,7 @@ Route::get('/pendidikan', [LandingController::class, 'pendidikan'])->name('pendi
 
 // EWALIDATA LANDING
 Route::get('/e-walidata', [LandingController::class, 'ewalidata'])->name('EwalidataIndex');
+Route::get('/e-walidata/filter', [LandingController::class, 'filterEwalidata'])->name('EwalidataFilter');
 
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
@@ -69,6 +70,9 @@ Route::middleware(['admin'])->group(function () {
 
         // E-WALIDATA
         Route::get('/e-walidata', [EwalidataController::class, 'index'])->name('EwalidataIndex');
+        Route::get('/e-walidata/get', [EwalidataController::class, 'getEwaliData'])->name('GetEwalidata');
+        Route::get('/e-walidata/update', [EwalidataController::class, 'UpdateEwaliData'])->name('UpdateEwalidata');
+        Route::get('/e-walidata/filter', [EwalidataController::class, 'filterEwalidata'])->name('EwalidataFilter');
 
         // PROFIL
         Route::get('/profil', [AdminController::class, 'profil'])->name('profile.index');

@@ -1,5 +1,10 @@
 @extends('layouts.admin')
 @section('content')
+<style>
+    table thead tr th {
+        text-align: center !important;
+    }
+</style>
 
 <div class="container">
 				
@@ -23,36 +28,74 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-
+                
+                <div style="margin-bottom: 15px;">
                     @if ($bidangurusan->count() <= 0)
-                        <form action="{{ route('admin.getBidangUrusanSipd') }}" method="POST" class="mb-10">
+                        <form action="{{ route('admin.getBidangUrusanSipd') }}" method="POST" style="display: inline">
                             @csrf
                             @method('GET')
-                            <button type="submit" class="btn btn-primary btn-sm">
+                            <button type="submit" class="btn btn-info btn-sm">
                                 <i class="fa fa-retweet"></i>Tarik data bidang urusan
                             </button>
                         </form>
                     @endif
 
-                    <div class="input-group mb-15"> <span class="input-group-addon bg-primary" style="color: white;">Bidang Urusan</span>
+                    @if ($ewalidata->count() <= 0)
+                        <form action="{{ route('admin.GetEwalidata') }}" method="POST" style="display: inline">
+                            @csrf
+                            @method('GET')
+                            <button type="submit" class="btn btn-success btn-sm">
+                                <i class="fa fa-retweet"></i>Tarik E-Walidata
+                            </button>
+                        </form>                        
+                    @endif
+                </div>
+
+                    {{-- @if ($cek == 0)
+                        <form action="{{ route('admin.UpdateEwalidata') }}" method="POST" style="display: inline">
+                            @csrf
+                            @method('GET')
+                            <button type="submit" class="btn btn-dark btn-sm">
+                                <i class="fa fa-retweet"></i>Tarik E-Walidata Tahun 2020 dan 2021
+                            </button>
+                        </form> 
+                    @endif --}}
+
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">Data Statistik Sektoral SIPD E-Walidata</h6>
+                    </div>
+                    
+                    <div class="clearfix"></div>
+                </div>
+
+                <form action="{{ route('admin.EwalidataFilter') }}" method="GET">
+                    @csrf
+
+                    <div class="input-group mb-30 mt-10"> 
+                        <span class="input-group-addon bg-primary" style="color: white;">Bidang Urusan</span>
+
                         <select name="kodebidang" class="form-control select2">
                             <option value="all" selected>Semua Bidang Urusan</option>
                             @foreach ($bidangurusan as $bidang)
-                                <option value="{{ $bidang->kodebidang }}">{{ $bidang->kodebidang.' - '.$bidang->uraibidang }}</option>
+                                <option value="{{ $bidang->kodebidang }}" {{ $uraibidang == $bidang->uraibidang ? "selected" : "" }}>{{ $bidang->kodebidang.' - '.$bidang->uraibidang }}</option>
                             @endforeach
                         </select>
+
                         <span class="input-group-btn">
-                            <button type="button" class="btn btn-primary"><i class="fa fa-search"></i></button>
-                            </span>
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i><span class="btn-text"> Filter</span></button>
+                        </span>
                     </div>
-                    {{-- <div class="pull-left">
-                        <button class="btn btn-primary btn-icon left-icon"><i class="fa fa-retweet"></i>
-                            Tarik Data
-                        </button>
-                    </div> --}}
-                    <div class="clearfix"></div>
-                </div>
+                </form>
+
+                @if($uraibidang != '')
+                    <div class="mt-2 mb-5" style="text-align: center; font-weight: bold; font-size: 20px; color: black;">
+                        Menampilkan  Data Statistik Sektoral SIPD E-Walidata Berdasarkan Bidang <br> <u>{{ $uraibidang }}</u>
+                    </div>
+                    <hr>
+                @endif
+
+
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="table-wrap">
@@ -63,18 +106,28 @@
                                             <th>No</th>
                                             <th>Kode SSD</th>
                                             <th>Uraian</th>
+                                            <th>Satuan</th>
+                                            {{-- <th>Kode Bidang</th>
+                                            <th>Uraian Bidang</th> --}}
+                                            <th>2020</th>
+                                            <th>2021</th>
                                             <th>2022</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {{-- @foreach ($data as $item)
-                                            <tr>
-                                                <td align="center">{{ $loop->iteration }}</td>
-                                                <td align="left">{{ $item['kodeindikator'] }}</td>
-                                                <td align="left">{{ $item['uraian_indikator'] }}</td>
-                                                <td align="left">{{ $item['tahun'] }}</td>
+                                        @foreach ($ewalidata as $item)
+                                            <tr align="center">
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td align="left">{{ $item->kodeindikator }}</td>
+                                                <td align="left">{{ $item->uraian_indikator }}</td>
+                                                <td>{{ $item->satuan }}</td>
+                                                {{-- <td>{{ $item->kodebidang }}</td>
+                                                <td align="left">{{ $item->uraibidang }}</td> --}}
+                                                <td>{{ $item->data_2020 }}</td>
+                                                <td>{{ $item->data_2021 }}</td>
+                                                <td>{{ $item->data_2022 }}</td>
                                             </tr>
-                                        @endforeach --}}
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
