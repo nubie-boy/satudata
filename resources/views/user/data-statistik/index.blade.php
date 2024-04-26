@@ -248,8 +248,61 @@
                     </div>
                 </div>
 
+                <div class="panel panel-default border-panel card-view" id="div_definisi">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Definisi Operasional</h6>
+                        </div>
+                        <div style="text-align: right;">
+                            <button type="button" id="tombol-tambah-definisi" data-route="{{ route('user.definisi_operasional_simpan', $jenis_data->id) }}" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                Tambah data
+                            </button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
 
-                <div class="panel panel-default border-panel card-view" id="triesGrafik">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped display tabel-data">
+                                        <thead class="bg-primary">
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Variabel</th>
+                                                <th>Definisi Operasional</th>
+                                                <th>Opsi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($definisi_operasional as $item)
+                                                <tr>
+                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td>{{ $item->variabel }}</td>
+                                                    <td>{{ $item->definisi_operasional }}</td>
+                                                    <td>
+                                                        <button type="button" data-route="{{ route('user.definisi_operasional_update', [$item->uuid, $jenis_data->id]) }}" data-uuid="{{ $item->uuid }}" class="btn btn-success btn-xs btn-icon left-icon tombol-edit-definisi"> <i class="fa fa-plus-square"></i>
+                                                            Edit
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('user.definisi_operasional_hapus', $item->uuid) }}" data-name="Definisi Operasional">
+                                                            <i class="fa fa-trash"></i> Hapus
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @include('user.data-statistik.modal-tambah-definisi')
+                @include('user.data-statistik.modal-edit-definisi')
+
+                {{-- <div class="panel panel-default border-panel card-view" id="triesGrafik">
                     <div class="panel-heading">
                         <div class="pull-left">
                             @if ($grafik || $label || $datagrafik)
@@ -293,13 +346,13 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
-                @include('user.data-statistik.modal-setting-grafik')
-                @include('user.data-statistik.modal-edit-setting-grafik')
+                {{-- @include('user.data-statistik.modal-setting-grafik')
+                @include('user.data-statistik.modal-edit-setting-grafik') --}}
 
 
-                @if ($grafik || $label)
+                {{-- @if ($grafik || $label)
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="panel panel-primary border-panel card-view">
@@ -333,7 +386,7 @@
                             </div>
                         </div>
                     </div>
-                @endif
+                @endif --}}
 
             </div>
             <!-- /Col -->
@@ -352,6 +405,12 @@
         </script>
     @endif
 
+    @if (Session::has('def_focus')) 
+        <script>
+            window.location.hash = '#div_definisi';
+        </script>
+    @endif
+
     @if (Session::has('autofocusGrafik')) 
         <script>
             window.location.hash = '#triesGrafik';
@@ -362,6 +421,14 @@
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
 
     <script>
+        $('#tombol-tambah-definisi').click(function() {
+            var route = $(this).data('route');
+            var uuid = $(this).data('uuid');
+
+            $('#form-tambah-definisi').attr('action', route);
+            $('#tambah-definisi').modal('show');
+        });
+
         $("#form-grafik").submit(function(e) {
             $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
             $("#btn-submit").attr("disabled", true);
@@ -385,6 +452,8 @@
     <script src="{{ asset('assets/axios.js') }}"></script>
 
     <script>
+        $(".tabel-data").DataTable();
+
         $("#form-tambah").submit(function(e) {
             $("#btn-simpan").attr("disabled", true);
         });
@@ -392,7 +461,26 @@
             $("#btn-update").attr("disabled", true);
         });
 
-        // EDIT
+        // EDIT DEFINISI OPERASIONAL
+        $('.tombol-edit-definisi').click(function() {
+            var route = $(this).data('route');
+            var uuid = $(this).data('uuid');
+
+            axios.post('{{ route('user.definisi_operasional_edit') }}', {
+                    id: uuid
+                })
+                .then(function(response) {
+                    let data = response.data;
+
+                    $('#form-edit-definisi').attr('action', route);
+                    $('#edit-definisi').modal('show');
+
+                    $('#variabel').val(data.variabel).change();
+                    $('#definisi_operasional').val(data.definisi_operasional).change();
+                });
+        });
+
+        // EDIT GRAFIK
         $('#tombol-edit-set-grafik').click(function() {
             var route = $(this).data('route');
             var uuid = $(this).data('uuid');

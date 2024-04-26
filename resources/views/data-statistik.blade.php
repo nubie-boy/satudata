@@ -27,6 +27,9 @@
     <!-- Morris Charts CSS -->
     <link href="{{ asset('vendors/bower_components/morris.js/morris.css') }}" rel="stylesheet" type="text/css" />
 
+    <!-- Data table CSS -->
+	<link href="{{ asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
+
     <link href="{{ asset('landing/css/animate.css') }}" rel="stylesheet" />
     <link href="{{ asset('landing/css/bootsnav.css') }}" rel="stylesheet" />
     <link href="{{ asset('landing/style.css') }}" rel="stylesheet">
@@ -151,7 +154,7 @@
                                             <span style="font-size: 20px; font-weight: bold;">{{ $jenis_data->jenis_data. ' Tahun ' . $jenis_data->tahun }}</span>
                                         </div>
 
-                                        <div class="col-md-4">
+                                        <div class="col-md-4 mb-3" style="margin-top: -15px">
                                             <div style="float: right;">
                                                 <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
                                                     class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i></a>
@@ -167,8 +170,8 @@
                                     <hr>
                                     <p>
                                     <div class="table-responsive">
-                                        <table id="example" class="table table-bordered table-striped display">
-                                            <thead>
+                                        <table class="table table-bordered table-striped display">
+                                            <thead style="background-color: #4ac4f3; color: white;">
                                                 <tr>
                                                     <th
                                                         {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
@@ -218,12 +221,41 @@
                                     </div>
                                     </p>
 
+                                    <br>
 
-                                    <h3>Grafik</h3>
+                                    <div class="mb-1">
+                                        <span style="font-size: 20px; font-weight: bold;">
+                                            Definisi Operasional
+                                        </span>
+                                    </div>
+                                    <hr><br>
+                                    <div class="table-responsive">
+                                        <table class="table display">
+                                            <thead style="background-color: #4ac4f3; color: white;">
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Variabel</th>
+                                                    <th>Definisi Operasional</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($definisi_operasional as $item)
+                                                    <tr>
+                                                        <td align="center">{{ $loop->iteration }}</td>
+                                                        <td>{{ $item->variabel }}</td>
+                                                        <td>{{ $item->definisi_operasional }}</td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+
+                                    {{-- <h3>Grafik</h3>
                                     <hr><br>
                                     <p>
                                         <canvas id="chart_2" height="200"></canvas>
-                                    </p>
+                                    </p> --}}
 
                                 </div>
                             </div>
@@ -377,6 +409,9 @@
     <script src="{{ asset('landing/js/wow.min.js') }}"></script>
 
 
+	<!-- Data table JavaScript -->
+	<script src="{{ asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js') }}"></script>
+
     <!-- Chartist JavaScript -->
 
     <script src="{{ asset('vendors/chart.js/Chart.min.js') }}"></script>
@@ -392,6 +427,10 @@
     <script src="{{ asset('landing/js/YTPlayer.min.js') }}"></script>
     <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
     <script src="{{ asset('landing/js/main.js') }}"></script>
+
+    <script>
+        $(".tabel-data").DataTable();
+    </script>
 
     @if ($grafik)
         <script>

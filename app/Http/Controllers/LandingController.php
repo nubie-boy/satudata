@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AttributeDetail;
 use App\Models\DataAttribute;
 use App\Models\DataStatistik;
+use App\Models\DefinisiOperasional;
 use App\Models\EwaliData;
 use App\Models\Grafik;
 use Illuminate\Http\Request;
@@ -55,7 +56,8 @@ class LandingController extends Controller
 
     public function data_statistik($uuid)
     {
-        $jenis_data     = JenisData::where('uuid', $uuid)->first();
+        $jenis_data           = JenisData::where('uuid', $uuid)->first();
+        $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
         // $showdatagrafik = Grafik::where('jenis_data_id', $uuid)->first();
         $globalRowSpan  = 0;
 
@@ -256,7 +258,7 @@ class LandingController extends Controller
 
         // dd($jenis_data, $datagrafik, $result);
 
-        return view('data-statistik', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+        return view('data-statistik', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
     }
 
     public function demografi()

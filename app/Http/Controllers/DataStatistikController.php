@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{AttributeDetail, DataAttribute, DataStatistik, Grafik, JenisData};
+use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, Grafik, JenisData};
 use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -14,7 +14,10 @@ class DataStatistikController extends Controller
 {
     public function index($jenis_data_id)
     {
-        $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+
+        $jenis_data           = JenisData::where('uuid', $jenis_data_id)->first();
+        $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
+        
         $globalRowSpan  = 0;
 
         $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
@@ -214,7 +217,7 @@ class DataStatistikController extends Controller
         // dd($sum);
 
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional'));
     }
 
     public function tambah($jenis_data_id)
