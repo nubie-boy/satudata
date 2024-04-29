@@ -96,7 +96,9 @@ class LaporanController extends Controller
             });
         }
 
-        if ($request->input('cf-turnstile-response')) {
+        dd($request->input('cf-turnstile-response'));
+
+        if (!empty($request->input('cf-turnstile-response'))) {
 
             $log = new LogDownloadFile;
             $log->jenis_data_id = $jenis_data->id;
