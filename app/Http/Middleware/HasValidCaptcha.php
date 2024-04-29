@@ -18,8 +18,8 @@ class HasValidCaptcha
         if (!$turnstileCode) {
             toastr()->error('Captcha belum tercentang !');
             return redirect()->back();
+        } else {
+            return $next($request);
         }
-
-        return $next($request);
     }
 }

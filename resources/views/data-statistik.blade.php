@@ -445,44 +445,16 @@
     <script>
         $(".tabel-data").DataTable();
 
-        $("#form-download-pdf").submit(function(e) {
-            $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
-            $("#btn-submit").attr("disabled", true);
-            return true;
-        });
-
-        // $("#btn-submit").click(function () {
-        //     toastr.success('File berhasil di download');
-        //     $('#download-pdf').modal('hide');
+        // $("#form-download-pdf").submit(function(e) {
+        //     $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
+        //     $("#btn-submit").attr("disabled", true);
+        //     return true;
         // });
 
-        $( "#btn-submit" ).mousedown(
-            function(e) {
-            //Get current time
-            var downloadID = ( new Date() ).getTime();
-
-            // Update the URL that is *currently being requested
-            $( "#btn-submit" ).href += ( "?downloadID=" + downloadID );
-
-            //search for the name-value pattern with the above ID.
-            var cookiePattern = new RegExp( ( "downloadID=" + downloadID ), "i" );
-
-            //watch the local Cookies to see when the download ID has been updated by the response headers.
-            var cookieTimer = setInterval( checkCookies, 500 );
-
-            //check the local cookies for an update.
-            function checkCookies() {
-                // If the local cookies have been updated
-                if ( document.cookie.search( cookiePattern ) >= 0 ) {
-                    clearInterval( cookieTimer );
-
-                    toastr.success('File berhasil di download');
-                    $('#download-pdf').modal('hide');
-                    window.location.reload();
-                }
-            }
-            }
-        );
+        $("#btn-submit").click(function () {
+            // toastr.success('File berhasil di download');
+            $('#download-pdf').modal('hide');
+        });
 
         // window.onTurnstileSuccess = function (code) {
         //     document.querySelector('form button[type="submit"]').disabled = false;
