@@ -448,6 +448,10 @@
             $("#btn-submit").attr("disabled", true);
             return true;
         });
+
+        window.onTurnstileSuccess = function (code) {
+            document.querySelector('form button[type="submit"]').disabled = false;
+        }
     </script>
 
     @if ($grafik)
