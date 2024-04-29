@@ -39,6 +39,7 @@
                                             <tr>
                                                 <th>No</th>
                                                 <th>Email</th>
+                                                <th>Jenis Data</th>
                                                 <th>Jenis File</th>
                                                 <th>Tanggal Download</th>
                                                 <th>Aksi</th>
@@ -49,6 +50,7 @@
                                                 <tr align="center">
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td align="left">{{ $item->email }}</td>
+                                                    <td align="left">{{ $item->jenis_data->jenis_data }}</td>
                                                     <td>{{ $item->jenis_file }}</td>
                                                     <td>{{ \carbon\carbon::parse($item->created_at)->translatedFormat('d F Y') }}</td>
                                                     <td>

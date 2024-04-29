@@ -449,8 +449,10 @@
             $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
             $("#btn-submit").attr("disabled", true);
             return true;
+        });
 
-            toastr.success('Success messages');
+        $("#btn-submit").click(function () {
+            toastr.success('File berhasil di download');
             $('#download-pdf').modal('hide');
         });
 
