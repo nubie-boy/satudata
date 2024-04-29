@@ -36,9 +36,10 @@
     <link href="{{ asset('landing/css/bootsnav.css') }}" rel="stylesheet" />
     <link href="{{ asset('landing/style.css') }}" rel="stylesheet">
     <link href="{{ asset('landing/css/responsive.css') }}" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css" rel="stylesheet" />
     <!-- ========== End Stylesheet ========== -->
 
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -439,6 +440,7 @@
     <script src="{{ asset('landing/js/YTPlayer.min.js') }}"></script>
     <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
     <script src="{{ asset('landing/js/main.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
     <script>
         $(".tabel-data").DataTable();
@@ -447,6 +449,9 @@
             $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
             $("#btn-submit").attr("disabled", true);
             return true;
+
+            toastr.success('Success messages');
+            $('#download-pdf').modal('hide');
         });
 
         window.onTurnstileSuccess = function (code) {

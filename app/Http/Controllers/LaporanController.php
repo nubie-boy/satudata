@@ -96,28 +96,18 @@ class LaporanController extends Controller
             });
         }
 
-        dd($request->input('cf-turnstile-response'));
+        $log = new LogDownloadFile;
+        $log->jenis_data_id = $jenis_data->id;
+        $log->email = $request->email;
+        $log->jenis_file = 'PDF';
+        $log->save();
 
-        if (!empty($request->input('cf-turnstile-response'))) {
+        // return view('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
 
-            $log = new LogDownloadFile;
-            $log->jenis_data_id = $jenis_data->id;
-            $log->email = $request->email;
-            $log->jenis_file = 'PDF';
-            $log->save();
-
-            // return view('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
-
-            $pdf = Pdf::loadView('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
-            $setpaper = $pdf->setPaper('F4', 'potrait');
-            // return $setpaper->stream();
-            return $pdf->download($jenis_data->jenis_data .' .pdf');
-            toastr()->success('File berhasil di download !');
-            return back();
-        } else {
-            toastr()->error('Captcha belum tercentang !');
-            return back();
-        }
+        $pdf = Pdf::loadView('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
+        $setpaper = $pdf->setPaper('F4', 'potrait');
+        return $pdf->download($jenis_data->jenis_data .' .pdf');
+        
     }
 
     public function excel()

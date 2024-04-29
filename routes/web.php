@@ -22,6 +22,7 @@ use App\Http\Controllers\{
     LaporanController,
     LogDownloadFileController
 };
+use App\Http\Middleware\HasValidCaptcha;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,7 +52,7 @@ Route::get('/data-skpd/{id}', [LandingController::class, 'skpd'])->name('landing
 Route::get('/tabel-data-statistik', [LandingController::class, 'tabel_data_statistik'])->name('landing.tabel_data_statistik');
 Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->name('landing.tabel_data_skpd');
 
-Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
+Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 
 Route::get('/demografi', [LandingController::class, 'demografi'])->name('demografi');
