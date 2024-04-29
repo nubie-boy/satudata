@@ -110,6 +110,8 @@ class LaporanController extends Controller
             $setpaper = $pdf->setPaper('F4', 'potrait');
             // return $setpaper->stream();
             return $pdf->download($jenis_data->jenis_data .' .pdf');
+            toastr()->success('File berhasil di download !');
+            return back();
         } else {
             toastr()->error('Captcha belum tercentang !');
             return back();
