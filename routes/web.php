@@ -19,9 +19,9 @@ use App\Http\Controllers\{
     EwalidataController,
     LandingController,
     DefinisiOperasionalController,
-    LaporanController
+    LaporanController,
+    LogDownloadFileController
 };
-use App\Models\DefinisiOperasional;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,7 +51,7 @@ Route::get('/data-skpd/{id}', [LandingController::class, 'skpd'])->name('landing
 Route::get('/tabel-data-statistik', [LandingController::class, 'tabel_data_statistik'])->name('landing.tabel_data_statistik');
 Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->name('landing.tabel_data_skpd');
 
-Route::get('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
+Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 
 Route::get('/demografi', [LandingController::class, 'demografi'])->name('demografi');
@@ -69,6 +69,9 @@ Route::middleware(['admin'])->group(function () {
 
         // BIDANG URUSAN TARIKAN SIPD
         Route::get('/bidangurusansipd', [EwalidataController::class, 'getBidangUrusan'])->name('getBidangUrusanSipd');
+
+        // LOG FILE DOWNLOAD
+        Route::get('/log-file-download', [LogDownloadFileController::class, 'index'])->name('LogFileDownloadIndex');
 
         // E-WALIDATA
         Route::get('/e-walidata', [EwalidataController::class, 'index'])->name('EwalidataIndex');

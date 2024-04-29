@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\DataStatistikExport;
-use App\Models\{DataStatistik, JenisData};
+use App\Models\{DataStatistik, JenisData, LogDownloadFile};
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
@@ -11,7 +11,7 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class LaporanController extends Controller
 {
-    public function pdf($jenis_data_id)
+    public function pdf(Request $request ,$jenis_data_id)
     {
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
 
@@ -96,12 +96,18 @@ class LaporanController extends Controller
             });
         }
 
+        $log = new LogDownloadFile;
+        $log->jenis_data_id = $jenis_data->id;
+        $log->email = $request->email;
+        $log->jenis_file = 'PDF';
+        $log->save();
+
         // return view('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
 
         $pdf = Pdf::loadView('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
         $setpaper = $pdf->setPaper('F4', 'potrait');
-        return $setpaper->stream();
-        // return $pdf->download('invoice.pdf');
+        // return $setpaper->stream();
+        return $pdf->download($jenis_data->jenis_data .' .pdf');
     }
 
     public function excel()

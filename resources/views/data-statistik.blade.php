@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+    {{-- <x-captcha-js /> --}}
+
     <!-- ========== Meta Tags ========== -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -35,6 +37,8 @@
     <link href="{{ asset('landing/style.css') }}" rel="stylesheet">
     <link href="{{ asset('landing/css/responsive.css') }}" rel="stylesheet" />
     <!-- ========== End Stylesheet ========== -->
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -156,8 +160,13 @@
 
                                         <div class="col-md-4 mb-3" style="margin-top: -15px">
                                             <div style="float: right;">
-                                                <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
-                                                    class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i></a>
+                                                {{-- <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
+                                                    class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i>
+                                                </a> --}}
+                                                <a href="" class="btn btn-outline-danger" data-toggle="modal" data-target="#download-pdf">
+                                                    <i class="fa fa-file-pdf"></i> PDF
+                                                </a>
+
                                                 <form id="form-excel" action="{{ route('excel') }}"
                                                     style="display: inline !important" method="POST">
                                                     @csrf
@@ -166,6 +175,9 @@
                                                 </form>
                                             </div>
                                         </div>
+
+                                        @include('modal-download-file')
+
                                     </div>
                                     <hr>
                                     <p>
@@ -430,6 +442,12 @@
 
     <script>
         $(".tabel-data").DataTable();
+
+        $("#form-download-pdf").submit(function(e) {
+            $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
+            $("#btn-submit").attr("disabled", true);
+            return true;
+        });
     </script>
 
     @if ($grafik)

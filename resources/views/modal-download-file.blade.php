@@ -1,0 +1,32 @@
+<div id="download-pdf" class="modal fade" role="dialog" aria-labelledby="myModalLabel" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    {{-- <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button> --}}
+                    <h5 class="modal-title">Download File PDF</h5>
+                </div>
+
+                <form id="form-download-pdf" method="POST" action="{{ route('pdf', $jenis_data->uuid) }}">
+                   @csrf
+                    <div class="modal-body">
+
+                        <div class="form-group">
+                            <label class="control-label mb-10">Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+
+                        <div class="cf-turnstile"
+                            data-sitekey="{{ config('services.cloudflare.turnstile.site_key') }}"
+                            data-callback="onTurnstileSuccess">
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" id="btn-submit" class="btn btn-primary"><i class="fa fa-download" id="icon-submit"></i> Download</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fa fa-times"></i> Batal</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
