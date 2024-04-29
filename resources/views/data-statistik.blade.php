@@ -456,13 +456,13 @@
         //     $('#download-pdf').modal('hide');
         // });
 
-        $( "a#btn-submit" ).mousedown(
+        $( "#btn-submit" ).mousedown(
             function(e) {
             //Get current time
             var downloadID = ( new Date() ).getTime();
 
             // Update the URL that is *currently being requested
-            $( "a#policyDownload" ).href += ( "?downloadID=" + downloadID );
+            $( "#btn-submit" ).href += ( "?downloadID=" + downloadID );
 
             //search for the name-value pattern with the above ID.
             var cookiePattern = new RegExp( ( "downloadID=" + downloadID ), "i" );
@@ -484,9 +484,9 @@
             }
         );
 
-        window.onTurnstileSuccess = function (code) {
-            document.querySelector('form button[type="submit"]').disabled = false;
-        }
+        // window.onTurnstileSuccess = function (code) {
+        //     document.querySelector('form button[type="submit"]').disabled = false;
+        // }
     </script>
 
     @if ($grafik)
