@@ -110,8 +110,21 @@ class LaporanController extends Controller
         
     }
 
-    public function excel()
+    public function excel(Request $request)
     {
-        return Excel::download(new DataStatistikExport, 'data-statistik.xlsx');
+        if ($request->input('cf-turnstile-response')) {
+            $jenis_data = JenisData::where('uuid', $request->uuid)->first();
+
+            $log = new LogDownloadFile;
+            $log->jenis_data_id = $jenis_data->id;
+            $log->email = $request->email;
+            $log->jenis_file = 'Excel';
+            $log->save();
+
+            return Excel::download(new DataStatistikExport, 'data-statistik.xlsx');
+        } else {
+            toastr()->error("Required Captcha");
+            return redirect()->back();
+        }
     }
 }

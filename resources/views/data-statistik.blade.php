@@ -41,6 +41,8 @@
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
+    @toastr_css
+
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>
@@ -168,16 +170,21 @@
                                                     <i class="fa fa-file-pdf"></i> PDF
                                                 </a>
 
-                                                <form id="form-excel" action="{{ route('excel') }}"
+                                                <a href="" class="btn btn-outline-success" data-toggle="modal" data-target="#download-excell">
+                                                    <i class="fa fa-file-excel"></i> Excel
+                                                </a>
+
+                                                {{-- <form id="form-excel" action="{{ route('excel') }}"
                                                     style="display: inline !important" method="POST">
                                                     @csrf
                                                     <input type="hidden" name="uuid" value="{{ $jenis_data->uuid }}">
                                                     <a href="#" onclick="document.getElementById('form-excel').submit();" class="btn btn-outline-success"><i class="fa fa-file-excel"> Excel</i></a>
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </div>
 
                                         @include('modal-download-file')
+                                        @include('modal-download-excel')
 
                                     </div>
                                     <hr>
@@ -440,7 +447,10 @@
     <script src="{{ asset('landing/js/YTPlayer.min.js') }}"></script>
     <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
     <script src="{{ asset('landing/js/main.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script> --}}
+
+    @toastr_js
+	@toastr_render
 
     <script>
         $(".tabel-data").DataTable();
@@ -454,6 +464,11 @@
         $("#btn-submit").click(function () {
             // toastr.success('File berhasil di download');
             $('#download-pdf').modal('hide');
+        });
+
+        $("#btn-submit-excell").click(function () {
+            // toastr.success('File berhasil di download');
+            $('#download-excell').modal('hide');
         });
 
         // window.onTurnstileSuccess = function (code) {
