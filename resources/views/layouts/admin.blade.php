@@ -232,6 +232,10 @@
 						</li>
 
 						<li>
+							<a href="{{ route('admin.rumahSewaIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Rumah Sewa</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
 							<a href="{{ route('admin.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
 						</li>
 

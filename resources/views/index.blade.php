@@ -97,6 +97,9 @@
                             <a href="{{ route('EwalidataIndex') }}">E-Walidata</a>
                         </li>
                         <li>
+                            <a href="{{ route('apiRumahSewaIndex') }}">Rumah Sewa</a>
+                        </li>
+                        <li>
                             <a class="smooth-menu" href="#contact">Kontak</a>
                         </li>
                         {{-- <li class="dropdown active dropdown-right">

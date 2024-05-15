@@ -20,7 +20,8 @@ use App\Http\Controllers\{
     LandingController,
     DefinisiOperasionalController,
     LaporanController,
-    LogDownloadFileController
+    LogDownloadFileController,
+    RumahSewaController
 };
 use App\Http\Middleware\HasValidCaptcha;
 
@@ -63,6 +64,9 @@ Route::get('/pendidikan', [LandingController::class, 'pendidikan'])->name('pendi
 Route::get('/e-walidata', [LandingController::class, 'ewalidata'])->name('EwalidataIndex');
 Route::get('/e-walidata/filter', [LandingController::class, 'filterEwalidata'])->name('EwalidataFilter');
 
+// API SIP-KAWAN (DATA RUMAH SEWA)
+Route::get('/apiRumahSewa', [LandingController::class, 'apiRumahSewa'])->name('apiRumahSewaIndex');
+
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -73,6 +77,9 @@ Route::middleware(['admin'])->group(function () {
 
         // LOG FILE DOWNLOAD
         Route::get('/log-file-download', [LogDownloadFileController::class, 'index'])->name('LogFileDownloadIndex');
+
+        // API RUMAH SEWA (SIP-KAWAN)
+        Route::get('/rumah-sewa', [RumahSewaController::class, 'index'])->name('rumahSewaIndex');
 
         // E-WALIDATA
         Route::get('/e-walidata', [EwalidataController::class, 'index'])->name('EwalidataIndex');
