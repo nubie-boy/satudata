@@ -8,8 +8,10 @@ use App\Models\DataStatistik;
 use App\Models\DefinisiOperasional;
 use App\Models\EwaliData;
 use App\Models\Grafik;
+use App\Models\InfoGrafis;
 use Illuminate\Http\Request;
 use App\Models\JenisData;
+use App\Models\Publikasi;
 use App\Models\SipdBidangUrusan;
 use App\Models\Skpd;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +25,8 @@ class LandingController extends Controller
         $count_data_statistik           = JenisData::count();
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);
-        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd'));
+        $infografis                     = InfoGrafis::get()->take(3);
+        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis'));
     }
 
     public function skpd($uuid)
@@ -322,5 +325,30 @@ class LandingController extends Controller
         }
 
          return view('api-rumah-sewa', compact('result'));
+    }
+
+    public function publikasi()
+    {
+        $data = Publikasi::OrderBy("id", "DESC")->get();
+        return view("publikasi", compact('data'));
+    }
+
+    public function download_publikasi(Request $request)
+    {
+        $file = $request->file;
+        $path = public_path("storage/publikasi/" . $file);
+        
+
+        $headers = [
+            'Content-Type' => 'application/pdf',
+         ];
+
+        return response()->download($path, 'publikasi.pdf', $headers);
+    }
+
+    public function infografis()
+    {
+        $data = infografis::OrderBy("id", "DESC")->get();
+        return view("infografis", compact('data'));
     }
 }

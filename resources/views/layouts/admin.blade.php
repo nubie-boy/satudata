@@ -32,6 +32,9 @@
 	
 	<!-- Morris Charts CSS -->
     <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/>
+
+	<!-- Bootstrap Dropify CSS -->
+	{{-- <link href="{{ asset('vendors/bower_components/dropify/dist/css/dropify.min.css') }}" rel="stylesheet" type="text/css"/> --}}
 	
 	<!-- Custom CSS -->
 	<link href="{{ asset('assets/dist/css/style.css')}}" rel="stylesheet" type="text/css">
@@ -232,6 +235,14 @@
 						</li>
 
 						<li>
+							<a href="{{ route('admin.publikasiIndex') }}"><div class="pull-left"><i class="ti-pencil-alt mr-10"></i><span class="right-nav-text">Publikasi</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
+							<a href="{{ route('admin.infografisIndex') }}"><div class="pull-left"><i class="ti-image mr-10"></i><span class="right-nav-text">Infografis</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
 							<a href="{{ route('admin.rumahSewaIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Rumah Sewa</span></div><div class="clearfix"></div></a>
 						</li>
 
@@ -343,6 +354,7 @@
 
     <!-- Bootstrap Core JavaScript -->
     <script src="{{ asset('vendors/bower_components/bootstrap/dist/js/bootstrap.min.js') }}"></script>
+	<script src="{{ asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js') }}"></script>
     
 	<!-- Data table JavaScript -->
 	<script src="{{ asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js') }}"></script>

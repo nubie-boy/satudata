@@ -19,11 +19,14 @@ use App\Http\Controllers\{
     EwalidataController,
     LandingController,
     DefinisiOperasionalController,
+    InfoGrafisController,
     LaporanController,
     LogDownloadFileController,
+    PublikasiController,
     RumahSewaController
 };
 use App\Http\Middleware\HasValidCaptcha;
+use App\Models\InfoGrafis;
 
 /*
 |--------------------------------------------------------------------------
@@ -67,10 +70,33 @@ Route::get('/e-walidata/filter', [LandingController::class, 'filterEwalidata'])-
 // API SIP-KAWAN (DATA RUMAH SEWA)
 Route::get('/apiRumahSewa', [LandingController::class, 'apiRumahSewa'])->name('apiRumahSewaIndex');
 
+// PUBLIKASI
+Route::get('/publikasi', [LandingController::class, 'publikasi'])->name('publikasiIndex');
+Route::post('/publikasi-download', [LandingController::class, 'download_publikasi'])->name('publikasiDownload');
+
+// INFOGRAFIS
+Route::get('/infografis', [LandingController::class, 'infografis'])->name('infografisIndex');
+
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // INFO GRAFIS
+        Route::get('infografis/', [InfoGrafisController::class, 'index'])->name('infografisIndex');
+        Route::get('infografis/tambah', [InfoGrafisController::class, 'tambah'])->name('infografisTambah');
+        Route::post('infografis/simpan', [InfoGrafisController::class, 'simpan'])->name('infografisSimpan');
+        Route::get('infografis/edit/{id}', [InfoGrafisController::class, 'edit'])->name('infografisEdit');
+        Route::put('infografis/update/{id}', [InfoGrafisController::class, 'update'])->name('infografisUpdate');
+        Route::delete('infografis/hapus/{id}', [InfoGrafisController::class, 'hapus'])->name('infografisHapus');
+
+        // PUBLIKASI
+        Route::get('publikasi/', [PublikasiController::class, 'index'])->name('publikasiIndex');
+        Route::get('publikasi/tambah', [PublikasiController::class, 'tambah'])->name('publikasiTambah');
+        Route::post('publikasi/simpan', [PublikasiController::class, 'simpan'])->name('publikasiSimpan');
+        Route::get('publikasi/edit/{id}', [PublikasiController::class, 'edit'])->name('publikasiEdit');
+        Route::put('publikasi/update/{id}', [PublikasiController::class, 'update'])->name('publikasiUpdate');
+        Route::delete('publikasi/hapus/{id}', [PublikasiController::class, 'hapus'])->name('publikasiHapus');
 
         // BIDANG URUSAN TARIKAN SIPD
         Route::get('/bidangurusansipd', [EwalidataController::class, 'getBidangUrusan'])->name('getBidangUrusanSipd');

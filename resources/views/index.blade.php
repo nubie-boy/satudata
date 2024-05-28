@@ -36,6 +36,45 @@
       <script src="landing/js/html5/respond.min.js"></script>
     <![endif]-->
 
+    <style>
+        .hover-cap {
+            /* font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 400;
+            background: #fff none repeat scroll 0 0;
+            bottom: 0;
+            color: black;
+            height: 65px;
+            padding-top: 25px;
+            left: 0;
+            overflow: hidden;
+            perspective: 1px;
+            position: absolute;
+            text-align: center;
+            text-transform: uppercase;
+            -webkit-transform: translateY(75px);
+            -moz-transform: translateY(75px);
+            -ms-transform: translateY(75px);
+            -o-transform: translateY(75px);
+            transform: translateY(75px);
+            -webkit-transition: all 0.4s ease 0s;
+            -moz-transition: all 0.4s ease 0s;
+            transition: all 0.4s ease 0s;
+            width: 100%; */
+            
+            display: none;
+            border: 1px solid #000;
+            height: 30px;
+            width: 290px;
+            margin-left: 10px;
+
+        }
+
+        a:hover+.hover-cap {
+            display: block;
+        }
+    </style>
+
 </head>
 
 <body>
@@ -93,11 +132,18 @@
                         <li>
                             <a class="smooth-menu" href="#data_skpd">SKPD</a>
                         </li>
-                        <li>
-                            <a href="{{ route('EwalidataIndex') }}">E-Walidata</a>
+                        <li class="dropdown dropdown-right">
+                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Integrasi</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="{{ route('EwalidataIndex') }}">E-Walidata</a></li>
+                                <li><a href="{{ route('apiRumahSewaIndex') }}">Data Rumah Sewa</a></li>
+                            </ul>
                         </li>
                         <li>
-                            <a href="{{ route('apiRumahSewaIndex') }}">Rumah Sewa</a>
+                            <a class="smooth-menu" href="#publikasi">Publikasi</a>
+                        </li>
+                        <li>
+                            <a class="smooth-menu" href="#team">Infografis</a>
                         </li>
                         <li>
                             <a class="smooth-menu" href="#contact">Kontak</a>
@@ -300,42 +346,120 @@
     </div>
     <!-- End Our Features -->
 
-    <!-- Start Choose Us Area
-    ============================================= -->
-    {{-- <div class="choose-us-area default-padding padding-bottom-extra bg-gray left-border">
+       {{-- UNTUK PUBLIKASI --}}
+       <div id="publikasi" class="blog-area default-padding-top bg-gray bottom-less">
+        <!-- Shape -->
+        <div class="fixed-shape-bottom">
+            <img src="assets/img/shape/6.png" alt="Shape">
+        </div>
+        <!-- End Shape -->
         <div class="container">
-            <div class="row align-center">
-                <div class="col-lg-6 thumb">
-                    <img src="{{ asset('landing/img/illustration/1.svg')}}" alt="dashboard">
-                </div>
-                
-                <div class="col-lg-6 info">
-                    <div class="item-box">
-                        <h4>Why Choose us</h4>
-                        <h2>Create your app page <br> With expert developer</h2>
-                        <p>
-                            Journey greatly or garrets. Draw door kept do so come on open mean. Estimating stimulated how reasonably precaution diminution she simplicity sir but. Questions am sincerity zealously concluded consisted or no gentleman it. 
-                        </p>
-                        <ul>
-                            <li>First Working Process</li>
-                            <li>Satisfied Services</li>
-                            <li>Dedicated Team Member</li>
-                            <li>24/7 Hours Support</li>
-                        </ul>
-                        <div class="progress-box">
-                            <h5>Success Rate</h5>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" data-width="78">
-                                     <span>78%</span>
-                                </div>
-                            </div>
-                        </div>
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="site-heading text-center">
+                        <h2>Publikasi</h2>
+                        <div class="devider"></div>
                     </div>
                 </div>
             </div>
         </div>
-    </div> --}}
-    <!-- End Choose Us Area -->
+        <div class="container">
+            <div class="row">
+
+                <!-- Single item -->
+                <div class="single-item col-lg-4 col-md-6">
+                    <div class="item">
+                        <div class="thumb">
+                            <a href="#"><img src="assets/img/800x600.png" alt="Thumb"></a>
+                            <div class="date"><strong>18</strong> <span>Apr</span></div>
+                        </div>
+                        <div class="info">
+                            <div class="meta">
+                                <ul>
+                                    <li>
+                                        <a href="#"><i class="fas fa-user"></i> User</a>
+                                    </li>
+                                    <li>
+                                        <a href="#"><i class="fas fa-comments"></i> 26 Comments</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <h4>
+                                <a href="#">Overcame breeding or my concerns removing desirous.</a>
+                            </h4>
+                            <p>
+                                Possession ye no mr unaffected remarkably at. Wrote house in never fruit up. Pasture imagine my garrets.  
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single item -->
+
+            </div>
+
+            <div style="text-align: center;">
+                <a href="{{ route('publikasiIndex') }}"
+                    class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">
+                    Lihat Selengkapnya...
+                </a>
+                <br>
+            </div>
+
+        </div>
+    </div>
+
+
+    {{-- INFOGRAFIS --}}
+    <div id="team" class="team-area default-padding bottom-less">
+        <!-- Shape -->
+        <div class="fixed-shape" style="background-image: url(assets/img/shape/5.png);"></div>
+        <!-- End Shape -->
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="site-heading text-center">
+                        <h2>Infografis</h2>
+                        <div class="devider"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="team-items">
+                <div class="row">
+                    <!-- Single Item -->
+                    @foreach ($infografis as $item)
+                        
+                        <div class="single-item col-lg-4 col-md-6">
+                            <div class="item">
+                                <div class="thumb">
+                                    <a href="">
+                                        <img src="{{ asset('storage/infografis/'. $item->foto) }}" style="height: 400px !important" alt="Image" title="{{ $item->judul }}">
+                                        {{-- <div class="hover-cap">{{ $item->judul }}</div> --}}
+                                    </a>
+                                </div>
+                                <div class="info" style="padding: 5px !important;">
+                                    <h4>{{ $item->judul }}</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                    @endforeach
+                    <!-- End Single Item -->
+
+                </div>
+
+                <div style="text-align: center;">
+                    <a href="{{ route('infografisIndex') }}" class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">
+                        Lihat Selengkapnya...
+                    </a>
+                </div>
+                <br>
+                
+            </div>
+        </div>
+    </div>
+    
 
     <!-- Start Fun Factor Area
     ============================================= -->
@@ -362,480 +486,6 @@
         </div>
     </div>
     <!-- End Fun Factor Area -->
-
-
-    <!-- Start Overview
-    ============================================= -->
-    {{-- <div id="overview" class="overview-area relative default-padding-top carousel-shadow">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 offset-lg-2">
-                    <div class="site-heading text-center">
-                        <h2>Quick Software Overview</h2>
-                        <div class="devider"></div>
-                        <p>
-                            Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container-full">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="overview-carousel owl-carousel owl-theme">
-                        <!-- Single item -->
-                        <div class="item">
-                            <img src="{{ asset('landing/img/2440x1578.png')}}" alt="Thumb">
-                            <div class="content">
-                                <h4><span>01</span> App Integration</h4>
-                            </div>
-                        </div>
-                        <!-- End Single item -->
-                        <!-- Single item -->
-                        <div class="item">
-                            <img src="{{ asset('landing/img/2440x1578.png')}}" alt="Thumb">
-                            <div class="content">
-                                <h4><span>02</span> App Customization</h4>
-                            </div>
-                        </div>
-                        <!-- End Single item -->
-                        <!-- Single item -->
-                        <div class="item">
-                            <img src="{{ asset('landing/img/2440x1578.png')}}" alt="Thumb">
-                            <div class="content">
-                                <h4><span>03</span> App Modification</h4>
-                            </div>
-                        </div>
-                        <!-- End Single item -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- End Overview -->
-
-    <!-- Start Process Area
-    ============================================= -->
-    {{-- <div class="process-area default-padding">
-        <div class="container">
-            <div class="row align-center">
-                <div class="col-lg-6 thumb">
-                    <img src="{{ asset('landing/img/illustration/7.png')}}" alt="Thumb">
-                </div>
-                <div class="col-lg-6 info ml-auto">
-                    <h2>Three Simple Step To Started Working Process</h2>
-                    <ul>
-                        <li>
-                            <div class="icon">
-                                <i class="flaticon-presentation"></i>
-                            </div>
-                            <div class="content wow fadeInUp" data-wow-delay="300ms">
-                                <h4>Research Project <span>Step - 01</span></h4>
-                                <p>
-                                    Sometimes furnished collected add for resources attention. Norland an by minuter.
-                                </p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <i class="flaticon-target"></i>
-                            </div>
-                            <div class="content wow fadeInUp" data-wow-delay="500ms">
-                                <h4>Targeting <span>Step - 02</span></h4>
-                                <p>
-                                    Bumetimes furnished collected add for resources attention. Norland an minister.
-                                </p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <i class="flaticon-report"></i>
-                            </div>
-                            <div class="content wow fadeInUp" data-wow-delay="700ms">
-                                <h4>Result <span>Step - 03</span></h4>
-                                <p>
-                                    Sometimes furnished collected add for resources attention. Norland an by minuter. 
-                                </p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- End Process Area -->
-
-    <!-- Start Team
-    ============================================= -->
-    {{-- <div id="team" class="team-area bg-gray default-padding bottom-less">
-        <!-- Shape -->
-        <div class="fixed-shape" style="background-image: url({{ asset('landing/img/shape/5.png')}});"></div>
-        <!-- End Shape -->
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 offset-lg-2">
-                    <div class="site-heading text-center">
-                        <h2>Innovative Team</h2>
-                        <div class="devider"></div>
-                        <p>
-                            Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="team-items">
-                <div class="row">
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                            <div class="thumb">
-                                <img src="{{ asset('landing/img/800x900.png')}}" alt="Thumb">
-                                <div class="social">
-                                    <input type="checkbox" id="toggle" class="share-toggle" hidden>
-                                    <label for="toggle" class="share-button">
-                                        <i class="fas fa-plus"></i>
-                                    </label>
-                                    <a href="#" class="share-icon facebook">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                    <a href="#" class="share-icon twitter">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                    <a href="#" class="share-icon instagram">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="info">
-                                <h4>Ahem Natasha</h4>
-                                <span>Operations officer</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Item -->
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                            <div class="thumb">
-                                <img src="{{ asset('landing/img/800x900.png')}}" alt="Thumb">
-                                <div class="social">
-                                    <input type="checkbox" id="toggle2" class="share-toggle" hidden>
-                                    <label for="toggle2" class="share-button">
-                                        <i class="fas fa-plus"></i>
-                                    </label>
-                                    <a href="#" class="share-icon facebook">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                    <a href="#" class="share-icon twitter">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                    <a href="#" class="share-icon instagram">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="info">
-                                <h4>Devid mark</h4>
-                                <span>Graphic designer</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Item -->
-                    <!-- Single Item -->
-                    <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
-                            <div class="thumb">
-                                <img src="{{ asset('landing/img/800x900.png')}}" alt="Thumb">
-                                <div class="social">
-                                    <input type="checkbox" id="toggle3" class="share-toggle" hidden>
-                                    <label for="toggle3" class="share-button">
-                                        <i class="fas fa-plus"></i>
-                                    </label>
-                                    <a href="#" class="share-icon facebook">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                    <a href="#" class="share-icon twitter">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                    <a href="#" class="share-icon instagram">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="info">
-                                <h4>Brave Hammam</h4>
-                                <span>Web developer</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Item -->
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- End Team Area -->
-
-    <!-- Start Testimonials
-    ============================================= -->
-    {{-- <div class="testimonials-area carousel-shadow default-padding-top">
-        <!-- Shape -->
-        <div class="fixed-shape-left">
-            <img src="{{ asset('landing/img/shape/9.png')}}" alt="Shape">
-        </div>
-        <!-- End Shape -->
-        <div class="container">
-            <div class="testimonial-items">
-                <div class="row align-center">
-                    <div class="col-lg-7 review">
-                        <h2>What people say about us</h2>
-                        <div class="testimonial-carousel owl-carousel owl-theme">
-                            <!-- Single Item -->
-                            <div class="item">
-                                <div class="thumb">
-                                    <img src="{{ asset('landing/img/100x100.png')}}" alt="Author">
-                                </div>
-                                <div class="info">
-                                    <p>
-                                        Otherwise concealed favourite frankness on be at dashwoods defective at. Sympathize interested simplicity at do projecting increasing terminated. As edward settle limits at in. Chamber reached do he nothing be. 
-                                    </p>
-                                    <h4>Ahel Natasha</h4>
-                                    <span> Managing Director</span>
-                                </div>
-                            </div>
-                            <!-- End Single Item -->
-                            <!-- Single Item -->
-                            <div class="item">
-                                <div class="thumb">
-                                    <img src="{{ asset('landing/img/100x100.png')}}" alt="Author">
-                                </div>
-                                <div class="info">
-                                    <p>
-                                        Otherwise concealed favourite frankness on be at dashwoods defective at. Sympathize interested simplicity at do projecting increasing terminated. As edward settle limits at in. Chamber reached do he nothing be. 
-                                    </p>
-                                    <h4>Ahel Natasha</h4>
-                                    <span> Managing Director</span>
-                                </div>
-                            </div>
-                            <!-- End Single Item -->
-                        </div>
-                    </div>
-                    <div class="col-lg-5 thum">
-                        <img src="{{ asset('landing/img/illustration/12.png')}}" alt="illustration">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- End Testimonials Area -->
-
-    <!-- Start Pricing
-    ============================================= -->
-    {{-- <div id="pricing" class="pricing-area default-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 offset-lg-2">
-                    <div class="site-heading text-center">
-                        <h2>Our Packages</h2>
-                        <div class="devider"></div>
-                        <p>
-                            Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="pricing-items">
-                <div class="row">
-                    <!-- Single Itme -->
-                    <div class="col-lg-4 col-md-6 single-item">
-                        <div class="pricing-item">
-                            <div class="pricing-header">
-                                <h4>Trial Version</h4>
-                                <span>Save 25%</span>
-                                <h2><sup>$</sup>0 <sub>/ Monthly</sub></h2>
-                            </div>
-                            <ul>
-                                <li>Demo file</li>
-                                <li>Update</li>
-                                <li>File compressed</li>
-                                <li>Commercial use</li>
-                                <li>Support</li>
-                            </ul>
-                            <div class="footer">
-                                <a class="btn circle btn-theme-border btn-sm" href="#">Get Started</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Itme -->
-
-                    <!-- Single Itme -->
-                    <div class="col-lg-4 col-md-6 single-item">
-                        <div class="pricing-item">
-                            <div class="pricing-header">
-                                <h4>Regular</h4>
-                                <span>Save 35%</span>
-                                <h2><sup>$</sup>29 <sub>/ Monthly</sub></h2>
-                            </div>
-                            <ul>
-                                <li>Demo file</li>
-                                <li>Update</li>
-                                <li>File compressed</li>
-                                <li>Commercial use</li>
-                                <li>Support</li>
-                            </ul>
-                            <div class="footer">
-                                <a class="btn circle btn-theme-effect btn-sm" href="#">Get Started</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Itme -->
-
-                    <!-- Single Itme -->
-                    <div class="col-lg-4 col-md-6 single-item">
-                        <div class="pricing-item">
-                            <div class="pricing-header">
-                                <h4>Extended</h4>
-                                <span>Save 49%</span>
-                                <h2><sup>$</sup>59 <sub>/ Monthly</sub></h2>
-                            </div>
-                            <ul>
-                                <li>Demo file</li>
-                                <li>Update</li>
-                                <li>File compressed</li>
-                                <li>Commercial use</li>
-                                <li>Support</li>
-                            </ul>
-                            <div class="footer">
-                                <a class="btn circle btn-theme-border btn-sm" href="#">Get Started</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Itme -->
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- End Pricing Area -->
-
-    <!-- Start Blog
-    ============================================= -->
-    {{-- <div id="blog" class="blog-area default-padding-top bg-gray bottom-less">
-        <!-- Shape -->
-        <div class="fixed-shape-bottom">
-            <img src="{{ asset('landing/img/shape/6.png')}}" alt="Shape">
-        </div>
-        <!-- End Shape -->
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 offset-lg-2">
-                    <div class="site-heading text-center">
-                        <h2>Latest News</h2>
-                        <div class="devider"></div>
-                        <p>
-                            Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row">
-
-                <!-- Single item -->
-                <div class="single-item col-lg-4 col-md-6">
-                    <div class="item">
-                        <div class="thumb">
-                            <a href="#"><img src="{{ asset('landing/img/800x600.png')}}" alt="Thumb"></a>
-                            <div class="date"><strong>18</strong> <span>Apr</span></div>
-                        </div>
-                        <div class="info">
-                            <div class="meta">
-                                <ul>
-                                    <li>
-                                        <a href="#"><i class="fas fa-user"></i> User</a>
-                                    </li>
-                                    <li>
-                                        <a href="#"><i class="fas fa-comments"></i> 26 Comments</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <h4>
-                                <a href="#">Overcame breeding or my concerns removing desirous.</a>
-                            </h4>
-                            <p>
-                                Possession ye no mr unaffected remarkably at. Wrote house in never fruit up. Pasture imagine my garrets.  
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Single item -->
-
-                <!-- Single item -->
-                <div class="single-item col-lg-4 col-md-6">
-                    <div class="item">
-                        <div class="thumb">
-                            <a href="#"><img src="{{ asset('landing/img/800x600.png')}}" alt="Thumb"></a>
-                            <div class="date"><strong>25</strong> <span>Aug</span></div>
-                        </div>
-                        <div class="info">
-                            <div class="meta">
-                                <ul>
-                                    <li>
-                                        <a href="#"><i class="fas fa-user"></i> Admin</a>
-                                    </li>
-                                    <li>
-                                        <a href="#"><i class="fas fa-comments"></i> 35 Comments</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <h4>
-                                <a href="#">Considered imprudence of he friendship boisterous.</a>
-                            </h4>
-                            <p>
-                                Possession ye no mr unaffected remarkably at. Wrote house in never fruit up. Pasture imagine my garrets.  
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Single item -->
-
-                <!-- Single item -->
-                <div class="single-item col-lg-4 col-md-6">
-                    <div class="item">
-                        <div class="thumb">
-                            <a href="#"><img src="{{ asset('landing/img/800x600.png')}}" alt="Thumb"></a>
-                            <div class="date"><strong>05</strong> <span>Jul</span></div>
-                        </div>
-                        <div class="info">
-                            <div class="meta">
-                                <ul>
-                                    <li>
-                                        <a href="#"><i class="fas fa-user"></i> user</a>
-                                    </li>
-                                    <li>
-                                        <a href="#"><i class="fas fa-comments"></i> 12 Comments</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <h4>
-                                <a href="#">Overcame breeding or my concerns removing desirous.</a>
-                            </h4>
-                            <p>
-                                Possession ye no mr unaffected remarkably at. Wrote house in never fruit up. Pasture imagine my garrets.  
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Single item -->
-
-            </div>
-        </div>
-    </div> --}}
-    <!-- End Blog -->
 
     <!-- Start Contact Area
     ============================================= -->
