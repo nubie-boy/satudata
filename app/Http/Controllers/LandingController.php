@@ -25,8 +25,9 @@ class LandingController extends Controller
         $count_data_statistik           = JenisData::count();
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);
+        $publikasi                      = Publikasi::get()->take(3);
         $infografis                     = InfoGrafis::get()->take(3);
-        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis'));
+        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis', 'publikasi'));
     }
 
     public function skpd($uuid)

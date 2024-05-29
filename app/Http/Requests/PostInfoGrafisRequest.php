@@ -25,7 +25,7 @@ class PostInfoGrafisRequest extends FormRequest
     {
         return [
             'judul'         => 'required',
-            'foto'          => 'required|mimes:jpg,png|max:51200',
+            'foto'          => 'required|mimes:jpg,png|max:15360',
         ];
     }
 
@@ -34,7 +34,7 @@ class PostInfoGrafisRequest extends FormRequest
         return [
             'required'      => ':attribute tidak boleh kosong',
             'foto.required' => 'File tidak boleh kosong',
-            'foto.max'      => 'Ukuran file maksimal 5 MB',
+            'foto.max'      => 'Ukuran file maksimal 15 MB',
             'foto.mimes'    => 'Format file harus JPG atau PNG'
         ];
     }

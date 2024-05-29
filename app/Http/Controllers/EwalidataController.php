@@ -85,34 +85,6 @@ class EwalidataController extends Controller
 
         toastr()->success('E-Walidata berhasil disimpan');
         return redirect()->back();
-
-        // $response = $client->request('POST', '/api/user', [
-        //     'headers' => [
-        //         'Authorization' => 'Bearer '.$token,
-        //         'Accept' => 'application/json',
-        //     ],
-        // ]);
-
-        // DATA RESPONSE
-        // {
-        //     "kodeindikator": "1.01.000497",
-        //     "uraian_indikator": "Jumlah Sekolah Dasar negeri",
-        //     "satuan": "Unit",
-        //     "kodebidang": "1.01",
-        //     "uraibidang": "URUSAN PEMERINTAHAN BIDANG PENDIDIKAN",
-        //     "kodepemda": "6371",
-        //     "kodekec": "0",
-        //     "tahun": "2020",
-        //     "data": "208",
-        //     "catatan_verifikasi_walidata": null,
-        //     "tanggal_verifikasi_walidata": null,
-        //     "verifikator_walidata": null,
-        //     "catatan_verifikasi_pembinadata": null,
-        //     "tanggal_verifikasi_pembinadata": null,
-        //     "verifikator_pembinadata": null,
-        //     "status": "AKTIF",
-        //     "lastupdate": "2023-10-23 10:17:53"
-        // },
     }
 
     public function getBidangUrusan()

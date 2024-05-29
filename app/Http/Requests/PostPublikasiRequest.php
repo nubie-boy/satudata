@@ -27,7 +27,7 @@ class PostPublikasiRequest extends FormRequest
             'judul'         => 'required',
             'tanggal_rilis' => 'required',
             'deskripsi'     => 'required',
-            'foto'          => 'required|mimes:pdf|max:102400',
+            'foto'          => 'required|mimes:pdf|max:15360',
         ];
     }
 
@@ -35,7 +35,7 @@ class PostPublikasiRequest extends FormRequest
     {
         return [
             'required' => ':attribute tidak boleh kosong',
-            'max'      => 'Ukuran file maksimal 10 MB',
+            'max'      => 'Ukuran file maksimal 15 MB',
             'mimes'    => 'Format file harus berupa PDF'
         ];
     }

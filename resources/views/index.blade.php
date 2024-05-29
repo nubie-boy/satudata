@@ -137,6 +137,7 @@
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('EwalidataIndex') }}">E-Walidata</a></li>
                                 <li><a href="{{ route('apiRumahSewaIndex') }}">Data Rumah Sewa</a></li>
+                                <li><a href="#">Data Profil Kesehatan</a></li>
                             </ul>
                         </li>
                         <li>
@@ -349,9 +350,9 @@
        {{-- UNTUK PUBLIKASI --}}
        <div id="publikasi" class="blog-area default-padding-top bg-gray bottom-less">
         <!-- Shape -->
-        <div class="fixed-shape-bottom">
+        {{-- <div class="fixed-shape-bottom">
             <img src="assets/img/shape/6.png" alt="Shape">
-        </div>
+        </div> --}}
         <!-- End Shape -->
         <div class="container">
             <div class="row">
@@ -366,34 +367,52 @@
         <div class="container">
             <div class="row">
 
-                <!-- Single item -->
-                <div class="single-item col-lg-4 col-md-6">
-                    <div class="item">
-                        <div class="thumb">
-                            <a href="#"><img src="assets/img/800x600.png" alt="Thumb"></a>
-                            <div class="date"><strong>18</strong> <span>Apr</span></div>
-                        </div>
-                        <div class="info">
-                            <div class="meta">
-                                <ul>
-                                    <li>
-                                        <a href="#"><i class="fas fa-user"></i> User</a>
-                                    </li>
-                                    <li>
-                                        <a href="#"><i class="fas fa-comments"></i> 26 Comments</a>
-                                    </li>
-                                </ul>
+                @foreach ($publikasi as $item)
+                    
+                    <div class="single-item col-lg-4 col-md-6">
+                        <div class="item">
+                            <div class="thumb" style="text-align: center;">
+                                <iframe src="{{ asset('storage/publikasi/'. $item->file) }}" scrolling="no" style="border:1px solid black; pointer-events: none;" width="100%" height="200px"></iframe>
+                                <div class="date">
+                                    <strong>{{ date('d', strtotime($item->tanggal_rilis)) }}</strong> 
+                                    <span>
+                                        {{ \carbon\carbon::parse($item->tanggal_rilis)->translatedFormat('F') }}
+                                        {{ \carbon\carbon::parse($item->tanggal_rilis)->translatedFormat('Y') }}
+                                    </span>
+                                </div>
                             </div>
-                            <h4>
-                                <a href="#">Overcame breeding or my concerns removing desirous.</a>
-                            </h4>
-                            <p>
-                                Possession ye no mr unaffected remarkably at. Wrote house in never fruit up. Pasture imagine my garrets.  
-                            </p>
+                            <div class="info">
+                                <div class="meta">
+                                    <ul>
+                                        {{-- <li>
+                                            <a href="#"><i class="fas fa-calendar"></i>
+                                                {{  substr('Mari kita belajar bahasa pemrograman PHP Bersama', -10, 20) }}    
+                                            </a>
+                                        </li> --}}
+                                        <li>
+                                            <span><i class="fas fa-file"></i>{{ $item->ukuran_file }}</span>
+                                        </li>
+                                        <li>
+                                            {{-- <a href="{{ asset('storage/publikasi/'. $item->file) }}" download="{{ $item->judul }}.pdf"><i class="fas fa-download"></i>Unduh</a> --}}
+                                            <form method="POST" action="{{ route('publikasiDownload') }}" id="download-publikasi">
+                                                @csrf
+                                                <input type="text" name="file" value="{{ $item->file }}" hidden>
+                                                <a type="submit" onclick="document.getElementById('download-publikasi').submit();"><i class="fas fa-download"></i>Unduh</a>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <h4>
+                                    <span>{{ $item->judul }}</span>
+                                </h4>
+                                <p>
+                                    {{ Str::of($item->deskripsi)->limit(150) }}  
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <!-- End Single item -->
+
+                @endforeach
 
             </div>
 
