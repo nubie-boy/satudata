@@ -97,7 +97,7 @@ class LaporanController extends Controller
         }
 
         $log = new LogDownloadFile;
-        $log->jenis_data_id = $jenis_data->id;
+        $log->jenis_data = $jenis_data->jenis_data;
         $log->email = $request->email;
         $log->jenis_file = 'PDF';
         $log->save();
@@ -116,7 +116,7 @@ class LaporanController extends Controller
             $jenis_data = JenisData::where('uuid', $request->uuid)->first();
 
             $log = new LogDownloadFile;
-            $log->jenis_data_id = $jenis_data->id;
+            $log->jenis_data = $jenis_data->jenis_data;
             $log->email = $request->email;
             $log->jenis_file = 'Excel';
             $log->save();

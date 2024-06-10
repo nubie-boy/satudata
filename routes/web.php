@@ -72,10 +72,13 @@ Route::get('/apiRumahSewa', [LandingController::class, 'apiRumahSewa'])->name('a
 
 // PUBLIKASI
 Route::get('/publikasi', [LandingController::class, 'publikasi'])->name('publikasiIndex');
+Route::post('/publikasi/view', [LandingController::class, 'publikasi_view'])->name('publikasiView');
 Route::post('/publikasi-download', [LandingController::class, 'download_publikasi'])->name('publikasiDownload');
 
 // INFOGRAFIS
 Route::get('/infografis', [LandingController::class, 'infografis'])->name('infografisIndex');
+Route::post('/infografis/view', [LandingController::class, 'infografis_view'])->name('infografisView');
+Route::post('/infografis/download', [LandingController::class, 'infografis_download'])->name('infografisDownload');
 
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {

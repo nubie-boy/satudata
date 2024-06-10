@@ -182,14 +182,11 @@
                                         <div class="row mb-2">
                                             <div class="col-md-2 mt-3">
                                                 {{-- <img src="{{ asset('storage/publikasi/'. $item->file) }}" width="700px" height="280px"> --}}
-                                                <iframe style="border:1px solid black;" scrolling="auto" type="image/png" src="{{ asset('storage/publikasi/'. $item->file) }}" width="149px" height="200px"></iframe>
-                                                <br>
-                                                <form method="POST" action="{{ route('publikasiDownload') }}" style="margin-top: -10px !important;">
-                                                    @csrf
-                                                    <input type="text" name="file" value="{{ $item->file }}" hidden>
-                                                    <button type="submit" class="btn btn-block mt-2" style="background-color: #4ac4f3; color: white;">Unduh Publikasi</button>
-                                                </form>
-                                                {{-- <a href="{{ asset('storage/publikasi/'. $item->file) }}" download="publikasi" class="btn btn-block mt-2" style="background-color: #4ac4f3; color: white;">Unduh Publikasi</a> --}}
+                                                <iframe src="{{ asset('storage/publikasi/'. $item->file) }}" style="border:1px solid black; pointer-events: none;" width="149px" height="200px"></iframe>
+                                                
+                                                <a href="#" data-toggle="modal" data-target="#download-publikasi" data-id="{{ $item->uuid }}" class="panel-publikasi btn btn-block" style="background-color: #4ac4f3; color: white; margin-top: -4px;">
+                                                    Unduh Publikasi
+                                                </a>
                                             </div>
 
                                             <div class="col-md-10 mt-2">
@@ -209,34 +206,6 @@
                                         </div>
                                         <hr>
                                     @endforeach
-                                    
-                                    {{-- <div class="table-responsive">
-                                        <table class="table table-bordered" width="100%">
-
-                                            @foreach ($data as $item)
-                                                <tr style="vertical-align: top;">
-                                                    <td>
-                                                        <img src="{{ asset('storage/publikasi/'. $item->file) }}" width="700px" height="280px">
-                                                        <br>
-                                                        <button class="btn btn-primary btn-block mt-2">Unduh Publikasi</button>
-                                                    </td>
-                                                    <td align="justify">
-                                                        <h4 style="text-decoration: underline;">{{ $item->judul }}</h4>
-
-                                                        <small>
-                                                            Tanggal Rilis : {{ \carbon\carbon::parse($item->tanggal_rilis)->translatedFormat('d M Y') }}
-
-                                                            <span class="line-br">Ukuran File : {{ $item->ukuran_file }}</span>
-                                                        </small> 
-                                                        <br>
-
-                                                        <p>{{ $item->deskripsi }}</p>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-
-                                        </table>
-                                    </div> --}}
                                                                 
                                 </div>
                             </div>
@@ -261,6 +230,9 @@
         </div>
     </div>
     <!-- End Blog -->
+
+    {{-- MODAL DOWNLOAD PUBLIKASI --}}
+    @include('modal-download-publikasi')
 
     <!-- Start Footer 
     ============================================= -->
@@ -304,12 +276,34 @@
     <script src="{{ asset('landing/js/YTPlayer.min.js')}}"></script>
     <script src="{{ asset('landing/js/bootsnav.js')}}"></script>
     <script src="{{ asset('landing/js/main.js')}}"></script>
+    
+    <script src="{{ asset('assets/axios.js') }}"></script>
 
     <script>
         $(function () {
             $('.select2').select2({
                 allowClear: true,
             });
+        });
+
+        // PUBLIKASI
+        $('.panel-publikasi').click(function() {
+            var uuid = $(this).data('id');
+
+            axios.post('{{ route('publikasiView') }}', {
+                    id: uuid
+                })
+                .then(function(response) {
+                    let data = response.data;
+
+                    $("#input_judul_publikasi").val(data.judul);
+                    $("#input_file_publikasi").val(data.file);
+                    $('#download-publikasi').modal('show');
+                });
+        });
+
+        $("#btn-submit-publikasi").click(function () {
+            $('#download-publikasi').modal('hide');
         });
     </script>
 

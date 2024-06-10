@@ -11,6 +11,7 @@ use App\Models\Grafik;
 use App\Models\InfoGrafis;
 use Illuminate\Http\Request;
 use App\Models\JenisData;
+use App\Models\LogDownloadFile;
 use App\Models\Publikasi;
 use App\Models\SipdBidangUrusan;
 use App\Models\Skpd;
@@ -334,22 +335,68 @@ class LandingController extends Controller
         return view("publikasi", compact('data'));
     }
 
+    public function publikasi_view(Request $request)
+    {
+        $data = Publikasi::where('uuid', $request->get('id'))->first();
+
+        return response()->json($data);
+    }
+
     public function download_publikasi(Request $request)
     {
-        $file = $request->file;
+        $judul = $request->judul;
+        $file  = $request->file;
+
         $path = public_path("storage/publikasi/" . $file);
+
+        $log = new LogDownloadFile();
+        $log->jenis_data = $judul;
+        $log->email = $request->email;
+        $log->jenis_file = 'PDF';
+        $log->save(); 
         
 
         $headers = [
             'Content-Type' => 'application/pdf',
          ];
 
-        return response()->download($path, 'publikasi.pdf', $headers);
+        return response()->download($path, $judul.'.pdf', $headers);
     }
 
     public function infografis()
     {
         $data = infografis::OrderBy("id", "DESC")->get();
         return view("infografis", compact('data'));
+    }
+
+    public function infografis_download(Request $request)
+    {
+        if ($request->input('cf-turnstile-response')) {
+            $judul = $request->judul;
+            $foto  = $request->foto;
+            $path  = public_path("storage/infografis/" . $foto);
+
+            $log = new LogDownloadFile();
+            $log->jenis_data = $judul;
+            $log->email = $request->email;
+            $log->jenis_file = 'Foto';
+            $log->save();           
+
+            $headers = [
+                'Content-Type' => 'image/jpg',
+            ];
+
+            return response()->download($path, $judul.'.jpg', $headers);
+        } else {
+            toastr()->error("Required Captcha");
+            return back();
+        }
+    }
+
+    public function infografis_view(Request $request)
+    {
+        $data = InfoGrafis::where('uuid', $request->get('id'))->first();
+
+        return response()->json($data);
     }
 }

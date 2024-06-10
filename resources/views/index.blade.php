@@ -73,6 +73,11 @@
         a:hover+.hover-cap {
             display: block;
         }
+
+        .disable-klik {
+            pointer-events: none;
+            -webkit-touch-callout: none;
+        }
     </style>
 
 </head>
@@ -393,12 +398,9 @@
                                             <span><i class="fas fa-file"></i>{{ $item->ukuran_file }}</span>
                                         </li>
                                         <li>
-                                            {{-- <a href="{{ asset('storage/publikasi/'. $item->file) }}" download="{{ $item->judul }}.pdf"><i class="fas fa-download"></i>Unduh</a> --}}
-                                            <form method="POST" action="{{ route('publikasiDownload') }}" id="download-publikasi">
-                                                @csrf
-                                                <input type="text" name="file" value="{{ $item->file }}" hidden>
-                                                <a type="submit" onclick="document.getElementById('download-publikasi').submit();"><i class="fas fa-download"></i>Unduh</a>
-                                            </form>
+                                            <a href="#" data-toggle="modal" data-target="#download-publikasi" data-id="{{ $item->uuid }}" class="panel-publikasi">
+                                                <i class="fas fa-download"></i>Unduh
+                                            </a>
                                         </li>
                                     </ul>
                                 </div>
@@ -427,6 +429,9 @@
         </div>
     </div>
 
+    {{-- MODAL DOWNLOAD PUBLIKASI --}}
+    @include('modal-download-publikasi')
+
 
     {{-- INFOGRAFIS --}}
     <div id="team" class="team-area default-padding bottom-less">
@@ -452,17 +457,17 @@
                         <div class="single-item col-lg-4 col-md-6">
                             <div class="item">
                                 <div class="thumb">
-                                    <a href="">
-                                        <img src="{{ asset('storage/infografis/'. $item->foto) }}" style="height: 400px !important" alt="Image" title="{{ $item->judul }}">
+                                    
+                                    <img src="{{ asset('storage/infografis/'. $item->foto) }}" style="height: 400px !important" alt="Image" title="{{ $item->judul }}" class="disable-klik">
                                         {{-- <div class="hover-cap">{{ $item->judul }}</div> --}}
-                                    </a>
                                 </div>
                                 <div class="info" style="padding: 5px !important;">
-                                    <h4>{{ $item->judul }}</h4>
+                                    <a href="#" data-toggle="modal" data-target="#view-infografis" data-id="{{ $item->uuid }}" data-route="{{ route('infografisView') }}" class="panel-infografis">
+                                        <h4 style="font-size: 20px;" class="badge badge-info badge-pill btn-block">{{ $item->judul }}</h4>
+                                    </a>
                                 </div>
                             </div>
                         </div>
-
                     @endforeach
                     <!-- End Single Item -->
 
@@ -478,6 +483,10 @@
             </div>
         </div>
     </div>
+
+    {{-- MODAL VIEW INFOGRAFIS --}}
+    @include('modal-view-infografis')
+    @include('modal-download-infografis')
     
 
     <!-- Start Fun Factor Area
@@ -549,6 +558,65 @@
     <script src="{{ asset('landing/js/YTPlayer.min.js') }}"></script>
     <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
     <script src="{{ asset('landing/js/main.js') }}"></script>
+
+
+    <script src="{{ asset('assets/axios.js') }}"></script>
+
+    <script>
+        // PUBLIKASI
+        $('.panel-publikasi').click(function() {
+            var uuid = $(this).data('id');
+
+            axios.post('{{ route('publikasiView') }}', {
+                    id: uuid
+                })
+                .then(function(response) {
+                    let data = response.data;
+
+                    $("#input_judul_publikasi").val(data.judul);
+                    $("#input_file_publikasi").val(data.file);
+                    $('#download-publikasi').modal('show');
+                });
+        });
+
+        // INFOGRAFIS
+        $('.panel-infografis').click(function() {
+            var uuid = $(this).data('id');
+
+            axios.post('{{ route('infografisView') }}', {
+                    id: uuid
+                })
+                .then(function(response) {
+                    let data = response.data;
+                    // let foto = data.foto;
+                    
+                    $("#title_view_infografis").html(data.judul)
+                    $("#input_foto_infografis").val(data.foto)
+                    $("#input_judul_infografis").val(data.judul)
+
+                    var src = '{{ asset("storage/infografis/:foto") }}';
+                    src = src.replace(':foto', data.foto);
+                    console.log(src);
+                    $("#foto_infografis").attr("src", src);
+                    $("#form_lihat_infografis").attr("action", src);
+
+
+                    $('#view-infografis').modal('show');
+                });
+        });
+
+        $("#btn-submit-infografis").click(function () {
+            $('#view-infografis').modal('hide');
+        });
+
+        $("#btn-submit-publikasi").click(function () {
+            $('#download-publikasi').modal('hide');
+        });
+
+        $("#download-infografis").on('shown.bs.modal', function (e) {
+            $('#view-infografis').modal('hide');
+        });
+    </script>
 
 </body>
 

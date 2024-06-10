@@ -74,6 +74,34 @@
         .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 36px !important;
         }
+
+        .tes-container {
+            overflow: hidden; 
+            height: 250px;
+            position: relative;
+        }
+
+        .tes-container:hover .tes-hover {
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tes-hover {
+            position: absolute;
+            left: 15px;
+            right: 15px;
+            font-size: 15px;
+            line-height: 1.2;
+            padding: 7px;
+        }
+
+        .disable-klik {
+            pointer-events: none;
+            -webkit-touch-callout: none;
+        }
     </style>
 
 </head>
@@ -180,8 +208,13 @@
                                     <hr>
                                     <div class="row mb-2">
                                         @foreach ($data as $item)
-                                            <div class="col-md-2 mt-3 mb-2">
-                                                <img src="{{ asset('storage/infografis/'. $item->foto) }}" style="width: 100%; height: 250px" alt="">
+                                            <div class="col-md-2 mt-3 mb-2 tes-container">
+                                                <img src="{{ asset('storage/infografis/'. $item->foto) }}" class="disable-klik" style="width: 100%; height: 250px" alt="">
+                                                <div class="tes-hover">
+                                                    <a href="#" data-toggle="modal" data-target="#view-infografis" data-id="{{ $item->uuid }}" data-route="{{ route('infografisView') }}" class="panel-infografis" style="color: white;">
+                                                        {{ $item->judul }}
+                                                    </a>
+                                                </div>
                                             </div>
                                         @endforeach
                                     </div>
@@ -218,6 +251,10 @@
                                 </div>
                             </div>
                         </div>
+
+                        {{-- MODAL VIEW INFOGRAFIS --}}
+                        @include('modal-view-infografis')
+                        @include('modal-download-infografis')
 
                         <!-- Start Post Pagination -->
                         <div class="post-pagi-area" style="float: left !important;">
@@ -287,6 +324,43 @@
             $('.select2').select2({
                 allowClear: true,
             });
+        });
+    </script>
+
+    <script src="{{ asset('assets/axios.js') }}"></script>
+
+    <script>
+        $('.panel-infografis').click(function() {
+            var uuid = $(this).data('id');
+
+            axios.post('{{ route('infografisView') }}', {
+                    id: uuid
+                })
+                .then(function(response) {
+                    let data = response.data;
+                    // let foto = data.foto;
+                    
+                    $("#title_view_infografis").html(data.judul)
+                    $("#input_foto_infografis").val(data.foto)
+                    $("#input_judul_infografis").val(data.judul)
+
+                    var src = '{{ asset("storage/infografis/:foto") }}';
+                    src = src.replace(':foto', data.foto);
+                    console.log(src);
+                    $("#foto_infografis").attr("src", src);
+                    $("#form_lihat_infografis").attr("action", src);
+
+
+                    $('#view-infografis').modal('show');
+                });
+        });
+
+        $("#btn-submit-infografis").click(function () {
+            $('#view-infografis').modal('hide');
+        });
+
+        $("#download-infografis").on('shown.bs.modal', function (e) {
+            $('#view-infografis').modal('hide');
         });
     </script>
 

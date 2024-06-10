@@ -50,13 +50,15 @@
                                                 <tr align="center">
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td align="left">{{ $item->email }}</td>
-                                                    <td align="left">{{ $item->jenis_data->jenis_data }}</td>
+                                                    <td align="left">{{ $item->jenis_data }}</td>
                                                     <td>{{ $item->jenis_file }}</td>
                                                     <td>{{ \carbon\carbon::parse($item->created_at)->translatedFormat('d F Y') }}</td>
                                                     <td>
-                                                        <a href="{{ route('admin.data_statistik', $item->jenis_data->uuid) }}" class="btn btn-info btn-icon left-icon btn-xs">
-                                                            <i class="fa fa-bar-chart"></i>Data Statistik
-                                                        </a>
+                                                        @if ($item->jenis_data_uuid)
+                                                            <a href="{{ route('admin.data_statistik', $item->jenis_data_uuid) }}" class="btn btn-info btn-icon left-icon btn-xs">
+                                                                <i class="fa fa-bar-chart"></i>Data Statistik
+                                                            </a>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @endforeach
