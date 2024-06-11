@@ -24,4 +24,12 @@ class LogDownloadFileController extends Controller
 
         return view('admin.log-file-download.index', compact('data'));
     }
+
+    public function hapus($id)
+    {
+        $data = LogDownloadFile::whereUuid($id)->delete();
+
+        toastr()->success('Data berhasil dihapus');
+        return redirect()->route('admin.LogFileDownloadIndex');
+    }
 }

@@ -55,10 +55,14 @@
                                                     <td>{{ \carbon\carbon::parse($item->created_at)->translatedFormat('d F Y') }}</td>
                                                     <td>
                                                         @if ($item->jenis_data_uuid)
-                                                            <a href="{{ route('admin.data_statistik', $item->jenis_data_uuid) }}" class="btn btn-info btn-icon left-icon btn-xs">
+                                                            <a href="{{ route('admin.data_statistik', $item->jenis_data_uuid) }}" class="btn btn-dark btn-icon left-icon btn-xs">
                                                                 <i class="fa fa-bar-chart"></i>Data Statistik
                                                             </a>
                                                         @endif
+
+                                                        <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('admin.LogFileDownloadHapus', $item->uuid) }}" data-name="{{ $item->jenis_data }}">
+                                                            <i class="fa fa-trash"></i>Hapus
+                                                        </button>
                                                     </td>
                                                 </tr>
                                             @endforeach

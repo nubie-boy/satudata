@@ -218,17 +218,53 @@
 							<a href="{{ route('admin.adminIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
 						</li>
 
+						{{-- DATA MASTER --}}
 						<li>
-							<a href="{{ route('admin.skpd.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">SKPD</span></div><div class="clearfix"></div></a>
-						</li>
+							<a href="javascript:void(0);" data-toggle="collapse" data-target="#data-master">
+								<div class="pull-left">
+									<i class="ti-server mr-10"></i>
+									<span class="right-nav-text">Data Master</span>
+								</div>
+								<div class="pull-right"><i class="ti-angle-down"></i></div>
+								<div class="clearfix"></div>
+							</a>
+							<ul id="data-master" class="collapse collapse-level-1">
+								<li>
+									<a href="{{ route('admin.skpd.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">SKPD</span></div><div class="clearfix"></div></a>
+								</li>
 
-						<li>
-							<a href="{{ route('admin.bidangUrusanIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Bidang Urusan</span></div><div class="clearfix"></div></a>
+								<li>
+									<a href="{{ route('admin.bidangUrusanIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Bidang Urusan</span></div><div class="clearfix"></div></a>
+								</li>
+							</ul>
 						</li>
+						{{-- DATA MASTER --}}
 
+						{{-- INTEGRASI --}}
 						<li>
-							<a href="{{ route('admin.EwalidataIndex') }}"><div class="pull-left"><i class="ti-layout-list-thumb-alt mr-10"></i><span class="right-nav-text">E-Walidata</span></div><div class="clearfix"></div></a>
+							<a href="javascript:void(0);" data-toggle="collapse" data-target="#data-master">
+								<div class="pull-left">
+									<i class="ti-loop mr-10"></i>
+									<span class="right-nav-text">Integrasi</span>
+								</div>
+								<div class="pull-right"><i class="ti-angle-down"></i></div>
+								<div class="clearfix"></div>
+							</a>
+							<ul id="data-master" class="collapse collapse-level-1">
+								<li>
+									<a href="{{ route('admin.EwalidataIndex') }}"><div class="pull-left"><i class="ti-layout-list-thumb-alt mr-10"></i><span class="right-nav-text">E-Walidata</span></div><div class="clearfix"></div></a>
+								</li>
+
+								<li>
+									<a href="{{ route('admin.rumahSewaIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Rumah Sewa</span></div><div class="clearfix"></div></a>
+								</li>
+
+								<li>
+									<a href="{{ route('admin.dataKesehatanIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Data Kesehatan</span></div><div class="clearfix"></div></a>
+								</li>
+							</ul>
 						</li>
+						{{-- INTEGRASI --}}
 
 						<li>
 							<a href="{{ route('admin.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
@@ -243,14 +279,6 @@
 						</li>
 
 						<li>
-							<a href="{{ route('admin.rumahSewaIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Rumah Sewa</span></div><div class="clearfix"></div></a>
-						</li>
-
-						<li>
-							<a href="{{ route('admin.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
-						</li>
-
-						<li>
 							<a href="{{ route('admin.LogFileDownloadIndex') }}"><div class="pull-left"><i class="ti-layout-list-post mr-10"></i><span class="right-nav-text">Log File Download</span></div><div class="clearfix"></div></a>
 						</li>
 					
@@ -260,59 +288,14 @@
 						</li>
 
 						<li>
-							<a href="{{ route('user.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
+							<a href="{{ route('user.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
 						</li>
 
 						<li>
-							<a href="{{ route('user.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
+							<a href="{{ route('user.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
 						</li>
 					@endif
 					
-					{{-- <li>
-						<a href="javascript:void(0);" data-toggle="collapse" data-target="#app_dr"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik </span></div><div class="pull-right"><i class="ti-angle-down"></i></div><div class="clearfix"></div></a>
-						<ul id="app_dr" class="collapse collapse-level-1 two-col-list">
-							
-							<li>
-								<a href="javascript:void(0);" data-toggle="collapse" data-target="#dprd">DPRD<div class="pull-right"><i class="ti-angle-down "></i></div><div class="clearfix"></div></a>
-								<ul id="dprd" class="collapse collapse-level-2 two-col-list dr-change-pos">
-									<li>
-										<a href="{{ route('admin.dprd.jml_anggota_pp_jk') }}">Jumlah Anggota DPRD Menurut Asal Partai Politik dan Jenis Kelamin di Kota Banjarmasin</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_anggota_umur_jk') }}">Jumlah Anggota DPRD Menurut Kelompok Umur dan Jenis Kelamin di Kota Banjarmasin</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_anggota_fraksi') }}">Jumlah Anggota DPRD Berdasarkan Fraksi</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_anggota_pendidikan') }}">Jumlah Anggota DPRD Menurut Pendidikan dan Jenis Kelamin di Kota Banjarmasin</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_anggota_komisi') }}">Jumlah Anggota DPRD Berdasarkan Komisi</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_rapat_paripurna') }}">Jumlah Rapat Paripurna DPRD</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_keputusan_inisiatif') }}">Jumlah Keputusan Insiatif yang Dihasilkan DPRD</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_kegiatan') }}">Jumlah Kegiatan DPRD Menurut Jenisnya</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_keputusan') }}">Jumlah Keputusan yang Dihasilkan Oleh DPRD Menurut Jenisnya</a>
-									</li>
-									<li>
-										<a href="{{ route('admin.dprd.jml_produk_hukum') }}">Jumlah Produk Hukum Daerah</a>
-									</li>
-									<li>
-										<a href="#"></a>
-									</li>
-								</ul>
-							</li>
-
-						</ul>
-					</li> --}}
 				</ul>
 			</div>
 			<!-- /Left Sidebar Menu -->

@@ -15,6 +15,7 @@ use App\Http\Controllers\{
     AttributeUserController,
     AttributeDetailUserController,
     BidangUrusanController,
+    DataKesehatanController,
     DataStatistikUserController,
     EwalidataController,
     LandingController,
@@ -85,6 +86,10 @@ Route::middleware(['admin'])->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
 
+        // INTEGRASI DATA KESEHATAN KE DINAS KESEHATAN
+        Route::get('kesehatan/', [DataKesehatanController::class, 'index'])->name('dataKesehatanIndex');
+        Route::post('kesehatan/simpan', [DataKesehatanController::class, 'import'])->name('dataKesehatanSimpan');
+
         // INFO GRAFIS
         Route::get('infografis/', [InfoGrafisController::class, 'index'])->name('infografisIndex');
         Route::get('infografis/tambah', [InfoGrafisController::class, 'tambah'])->name('infografisTambah');
@@ -106,6 +111,7 @@ Route::middleware(['admin'])->group(function () {
 
         // LOG FILE DOWNLOAD
         Route::get('/log-file-download', [LogDownloadFileController::class, 'index'])->name('LogFileDownloadIndex');
+        Route::delete('/log-file-download/hapus/{id}', [LogDownloadFileController::class, 'hapus'])->name('LogFileDownloadHapus');
 
         // API RUMAH SEWA (SIP-KAWAN)
         Route::get('/rumah-sewa', [RumahSewaController::class, 'index'])->name('rumahSewaIndex');
