@@ -5383,7 +5383,7 @@ footer .f-items .f-item.contact-widget {
 
 footer .f-items .f-item.contact-widget::after {
     position: absolute;
-    left: -50px;
+    left: -30px;
     top: -200px;
     height: 300%;
     width: 500%;

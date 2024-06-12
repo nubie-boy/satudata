@@ -281,6 +281,10 @@
 						<li>
 							<a href="{{ route('admin.LogFileDownloadIndex') }}"><div class="pull-left"><i class="ti-layout-list-post mr-10"></i><span class="right-nav-text">Log File Download</span></div><div class="clearfix"></div></a>
 						</li>
+
+						<li>
+							<a href="{{ route('admin.kritikSaranIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Kritik & Saran</span></div><div class="clearfix"></div></a>
+						</li>
 					
 					@else
 						<li>

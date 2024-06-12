@@ -21,6 +21,7 @@ use App\Http\Controllers\{
     LandingController,
     DefinisiOperasionalController,
     InfoGrafisController,
+    KritikSaranController,
     LaporanController,
     LogDownloadFileController,
     PublikasiController,
@@ -81,10 +82,17 @@ Route::get('/infografis', [LandingController::class, 'infografis'])->name('infog
 Route::post('/infografis/view', [LandingController::class, 'infografis_view'])->name('infografisView');
 Route::post('/infografis/download', [LandingController::class, 'infografis_download'])->name('infografisDownload');
 
+// KRITIK SARAN
+Route::post('/kritik-saran/simpan', [LandingController::class, 'kritik_saran'])->name('kritikSaranSimpan');
+
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // KRITIK SARAN
+        Route::get('kritik-saran/', [KritikSaranController::class, 'index'])->name('kritikSaranIndex');
+        Route::delete('kritik-saran/hapus/{id}', [KritikSaranController::class, 'Hapus'])->name('kritikSaranHapus');
 
         // INTEGRASI DATA KESEHATAN KE DINAS KESEHATAN
         Route::get('kesehatan/', [DataKesehatanController::class, 'index'])->name('dataKesehatanIndex');

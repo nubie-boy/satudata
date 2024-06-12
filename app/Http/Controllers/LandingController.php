@@ -11,6 +11,7 @@ use App\Models\Grafik;
 use App\Models\InfoGrafis;
 use Illuminate\Http\Request;
 use App\Models\JenisData;
+use App\Models\KritikSaran;
 use App\Models\LogDownloadFile;
 use App\Models\Publikasi;
 use App\Models\SipdBidangUrusan;
@@ -398,5 +399,17 @@ class LandingController extends Controller
         $data = InfoGrafis::where('uuid', $request->get('id'))->first();
 
         return response()->json($data);
+    }
+
+    public function kritik_saran(Request $request)
+    {
+        $simpan = new KritikSaran;
+        $simpan->fill($request->all());
+
+        if ($simpan->save()) {
+            return redirect()->back()->with('kritiksaransukses', true);
+        } else {
+            return redirect()->back();
+        }
     }
 }

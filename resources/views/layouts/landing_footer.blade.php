@@ -1,11 +1,11 @@
  <footer class="bg-dark text-light">
-        <div class="container">
+        <div class="container" id="kritiksaran">
             <div class="f-items default-padding">
                 <div class="row">
-                    <div class="col-lg col-md-6 item">
+                    <div class="col-lg-3 col-md-6 item">
                         <div class="f-item about">
                             <img src="{{ asset('img/logo-pemko.png')}}" style="width: 80px; height: 100px;" alt="Logo">
-                            <p style="font-size: 25px; line-height: 30px;">
+                            <p style="font-size: 18px; line-height: 30px; margin-top: -20px;">
                                 Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin
                             </p>
                             {{-- <form action="#">
@@ -13,62 +13,49 @@
                                 <button type="submit"> <i class="arrow_right"></i></button>  
                             </form> --}}
                         </div>
-                    </div>
 
-                    <div class="col-lg col-md-6 item">
-                        <div class="f-item link">
+                        <hr style="width: 95%;">
+
+                        <div class="f-item link mt-3">
                             <h4 class="widget-title">Statistik Pengunjung</h4>
 
                             <div id="histats_counter"></div>
-                            {{-- <ul>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Home</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> About us</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Compnay History</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Features</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Blog Page</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Login</a>
-                                </li>
-                            </ul> --}}
                         </div>
                     </div>
-                    {{-- <div class="col-lg-3 col-md-6 item">
-                        <div class="f-item link">
-                            <h4 class="widget-title">Community</h4>
-                            <ul>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Career</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Leadership</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Strategy</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Services</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> History</a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-angle-right"></i> Components</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div> --}}
 
-                    <div class="col-lg col-md-6 item">
+                    <div class="col-lg-6 col-md-6 item" style="left: -20px">
+                        <div class="f-item link">
+                            <h4 class="widget-title" style="margin-bottom: -10px !important;">Kritik dan Saran</h4>
+                            <form action="{{ route('kritikSaranSimpan') }}" method="POST">
+                                @csrf
+                                <div class="row">
+                                    <div class="col-md">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" name="nama" placeholder="Nama *" required>
+                                        </div>
+                                    </div>
+                                        
+                                    <div class="col-md">
+                                        <div class="form-group">
+                                            <input type="email" class="form-control" name="email" placeholder="Email *" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md">
+                                        <div class="form-group">
+                                            <textarea name="pesan" class="form-control" style="background: #283353; color: white; border: 1px dashed rgba(255, 255, 255, 0.1); font-size: 14px;" rows="5" placeholder="Pesan *" required></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                {{-- <button type="submit" class="btn btn-block">Kirim</button> --}}
+                                <input type="submit" class="btn btn-block" value="Kirim" style="background: #4ac4f3; color: #ffffff; font-size: 15px;">
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 item">
                         <div class="f-item contact-widget">
                             <h4 class="widget-title">Info Kontak</h4>
                             <div class="address">

@@ -560,6 +560,21 @@
     <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
     <script src="{{ asset('landing/js/main.js') }}"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (Session::has('kritiksaransukses')) 
+        <script>
+            Swal.fire({
+                title: "Terimakasih atas kritik dan saran anda",
+                text: " ",
+                icon: "success",
+                showConfirmButton: false,
+                timer: 3000
+            });
+
+            window.location.hash = '#kritiksaran';
+        </script>
+    @endif
 
     <script src="{{ asset('assets/axios.js') }}"></script>
 
