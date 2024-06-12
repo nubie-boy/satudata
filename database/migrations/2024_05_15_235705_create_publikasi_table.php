@@ -22,6 +22,8 @@ class CreatePublikasiTable extends Migration
             $table->text('deskripsi');
             $table->text('file');
             $table->timestamps();
+            
+            $table->foreign('skpd_id')->references('id')->on('skpd')->onUpdate('cascade')->onDelete('restrict');
         });
     }
 

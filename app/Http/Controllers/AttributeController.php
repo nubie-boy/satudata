@@ -57,8 +57,9 @@ class AttributeController extends Controller
     public function hapus($id)
     {
         $data = DataAttribute::whereUuid($id)->first();
+        $cek = DataStatistik::where('jenis_data_id', $data->jenis_data->id)->where('attribute_id', $data->id)->first();
 
-        if ($data->attribute_detail()->exists()) {
+        if ($cek) {
             toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
             return back();
         } else {
@@ -70,8 +71,8 @@ class AttributeController extends Controller
                     $item->delete();
                 });
 
-                $data->delete();
-            }
+                }
+            $data->delete();
         }
 
         toastr()->success('Data berhasil dihapus');

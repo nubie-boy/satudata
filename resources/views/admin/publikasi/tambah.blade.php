@@ -54,6 +54,18 @@
                                     </div>
 
                                     <div class="form-group">
+                                        <label class="control-label mb-10 col-sm-2">Produsen Data</label>
+                                        <div class="col-sm-10">
+                                            <select name="skpd_id" class="form-control select2" data-placeholder="Pilih" required>
+                                                <option value=""></option>
+                                                @foreach ($skpd as $item)
+                                                    <option value="{{ $item->id }}" {{ old('skpd_id') == $item->id ? 'selected' : '' }}>{{ $item->nama_skpd }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
                                         <label class="control-label mb-10 col-sm-2">Tanggal Rilis</label>
                                         <div class="col-sm-10">
                                             <input type="date" class="form-control" name="tanggal_rilis" value="{{ old('tanggal_rilis', date('Y-m-d')) }}">
@@ -74,7 +86,10 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">File</label>
+                                        <label class="control-label mb-10 col-sm-2">
+                                            File
+                                            <span style="font-size: 10px; font-style: italic; color: red;">*(pdf)</span>
+                                        </label>
                                         <div class="col-sm-10">
                                             <input type="file" name="foto" class="form-control" />
                                             @error('foto')

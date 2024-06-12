@@ -48,6 +48,7 @@
                                             <tr>
                                                 <th>No</th>
                                                 <th>Judul</th>
+                                                <th>Produsen Data</th>
                                                 <th>Tanggal Rilis</th>
                                                 <th>Ukuran File</th>
                                                 <th>Deskripsi</th>
@@ -60,6 +61,7 @@
                                                 <tr align="center">
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td align="left">{{ $item->judul }}</td>
+                                                    <td align="left">{{ $item->skpd ? $item->skpd->nama_skpd : "" }}</td>
                                                     <td>{{ \carbon\carbon::parse($item->tanggal_rilis)->translatedFormat('d F Y') }}</td>
                                                     <td>{{ $item->ukuran_file }}</td>
                                                     <td align="justify">{{ $item->deskripsi }}</td>

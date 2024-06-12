@@ -2,8 +2,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    {{-- <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button> --}}
                     <h5 class="modal-title">Unduh Infografis</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                 </div>
 
                 <form action="{{ route('infografisDownload') }}" method="POST" class="d-inline">
@@ -28,8 +28,6 @@
                     </div>
                     <div class="modal-footer">
                         <button type="submit" id="btn-submit-infografis" class="btn btn-block" style="background-color: #4ac4f3; color: white;"><i class="fa fa-download"></i> Unduh Infografis</button>
-                        {{-- <button type="submit" id="btn-submit" class="btn btn-primary"><i class="fa fa-download" id="icon-submit"></i> Download</button> --}}
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fa fa-times"></i> Batal</button>
                     </div>
 
                 </form>

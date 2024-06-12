@@ -4,32 +4,57 @@ namespace App\Imports;
 
 use App\Models\DataKesehatan;
 use Maatwebsite\Excel\Concerns\ToModel;
+use Maatwebsite\Excel\Concerns\WithUpsertColumns;
+
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
 
-class DataKesehatanImport implements ToCollection
+use Maatwebsite\Excel\Concerns\WithMappedCells;
+
+class DataKesehatanImport implements WithMappedCells, ToModel
 {
     /**
     * @param array $row
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
+    protected $judul;
+    protected $start_row;
 
-    // public function model(array $row)
+    public function __construct($judul, $start_row)
+    {
+        $this->judul     = $judul;
+        $this->start_row = $start_row;
+    }
+
+    public function mapping(): array
+    {
+        return [
+            'jenis'  => 'B9',
+            'jenis_penyakit' => 'C9',
+            'total' => 'D9',
+        ];
+    }
+
+    // public function collection(Collection $rows)
     // {
-    //     return new DataKesehatan([
-    //         'judul'    => $row[0],
-    //         'start_row'    => 1,
-    //         'data'     => $row[6],
-    //     ]);
+    //     foreach ($rows as $row) 
+    //     {
+    //         $data[] = $row;
+    //     }
+
+    //     dd($data);
+
+    //     dd($data, $this->judul, $this->start_row);
     // }
 
-    public function collection(Collection $rows)
+    public function model(array $row)
     {
-        foreach ($rows as $row) 
-        {
-            $data[] = $row[1];
-        }
-        dd($data);
+        return new DataKesehatan([
+            'judul'    => $this->judul,
+            'start_row'    => 1,
+            'data'     => $row,
+        ]);
+
     }
 }

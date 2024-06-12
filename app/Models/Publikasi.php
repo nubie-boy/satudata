@@ -12,4 +12,9 @@ class Publikasi extends Model
 
     protected $table   = 'publikasi';
     protected $guarded = ['id'];
+
+    public function skpd()
+    {
+        return $this->belongsTo(Skpd::class);
+    }
 }

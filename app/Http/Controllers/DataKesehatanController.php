@@ -34,7 +34,7 @@ class DataKesehatanController extends Controller
             $path = $file->storeAs('public/data-kesehatan/',$nama_file);
 
             // import data
-            $import = Excel::import(new DataKesehatanImport, public_path('storage/data-kesehatan/'.$nama_file));
+            $import = Excel::import(new DataKesehatanImport($request->judul, 8), public_path('storage/data-kesehatan/'.$nama_file));
 
             //remove from server
             Storage::delete($path);

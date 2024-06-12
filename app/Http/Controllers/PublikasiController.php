@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\PostPublikasiRequest;
 use Illuminate\Http\Request;
 use App\Models\Publikasi;
+use App\Models\Skpd;
 use Dotenv\Store\File\Reader;
 use Illuminate\Support\Facades\File;
 
@@ -48,7 +49,8 @@ class PublikasiController extends Controller
 
     public function tambah()
     {
-        return view('admin.publikasi.tambah');
+        $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
+        return view('admin.publikasi.tambah', compact('skpd'));
     }
 
     public function simpan(PostPublikasiRequest $request)
@@ -65,6 +67,7 @@ class PublikasiController extends Controller
 
             $simpan                = new Publikasi;
             $simpan->judul         = $request->judul;
+            $simpan->skpd_id       = $request->skpd_id;
             $simpan->tanggal_rilis = $request->tanggal_rilis;
             $simpan->ukuran_file   = $size;
             $simpan->deskripsi     = $request->deskripsi;
@@ -80,7 +83,8 @@ class PublikasiController extends Controller
     public function edit($uuid)
     {
         $data = Publikasi::where('uuid', $uuid)->first();
-        return view('admin.publikasi.edit', compact('data'));
+        $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
+        return view('admin.publikasi.edit', compact('data', 'skpd'));
     }
 
     public function update(Request $request, $id)
@@ -110,6 +114,7 @@ class PublikasiController extends Controller
         }
 
         $data->judul         = $request->judul;
+        $data->skpd_id       = $request->skpd_id;
         $data->tanggal_rilis = $request->tanggal_rilis;
         $data->ukuran_file   = $size;
         $data->deskripsi     = $request->deskripsi;
