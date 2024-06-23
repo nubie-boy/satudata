@@ -413,7 +413,7 @@
                                 </div>
                                 
                                 <p style="margin-top: 10px;">
-                                    {{ Str::of($item->deskripsi)->limit(150) }}  
+                                    {{ Str::of($item->deskripsi)->limit(100) }}  
                                 </p>
                             </div>
                         </div>
