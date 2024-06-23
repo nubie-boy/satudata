@@ -96,7 +96,9 @@ Route::middleware(['admin'])->group(function () {
 
         // INTEGRASI DATA KESEHATAN KE DINAS KESEHATAN
         Route::get('kesehatan/', [DataKesehatanController::class, 'index'])->name('dataKesehatanIndex');
+        Route::get('kesehatan/detail/{id}', [DataKesehatanController::class, 'detail'])->name('dataKesehatanDetail');
         Route::post('kesehatan/simpan', [DataKesehatanController::class, 'import'])->name('dataKesehatanSimpan');
+        Route::delete('kesehatan/hapus/{id}', [DataKesehatanController::class, 'hapus'])->name('dataKesehatanHapus');
 
         // INFO GRAFIS
         Route::get('infografis/', [InfoGrafisController::class, 'index'])->name('infografisIndex');

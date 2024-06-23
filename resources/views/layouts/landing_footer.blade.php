@@ -16,7 +16,7 @@
 
                         <hr style="width: 95%;">
 
-                        <div class="f-item link mt-3">
+                        <div class="f-item link mt-5">
                             <h4 class="widget-title">Statistik Pengunjung</h4>
 
                             <div id="histats_counter"></div>

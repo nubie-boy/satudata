@@ -8,10 +8,10 @@
             <form action="{{ route('admin.dataKesehatanSimpan') }}" method="POST" id="form-tambah" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-body">
-                    <div class="form-group">
+                    {{-- <div class="form-group">
                         <label>Judul</label>
                         <input type="text" class="form-control" name="judul" required>
-                    </div>
+                    </div> --}}
 
                     <div class="form-group">
                         <label>File (Excel)</label>

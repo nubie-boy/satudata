@@ -48,26 +48,29 @@
                                             <tr>
                                                 <th>No</th>
                                                 <th>Judul</th>
+                                                <th>Data</th>
                                                 <th>Aksi</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {{-- @foreach ($data as $item)
-                                                <tr>
-                                                    <td align="center">{{ $loop->iteration }}</td>
-                                                    <td>{{ $item->jenis_data }}</td>
-                                                    <td align="center">{{ $item->skpd->nama_skpd }}</td>
-                                                    <td align="center">{{ $item->tahun }}</td>
-                                                    <td align="center">
-
+                                            @foreach ($data as $item)
+                                                <tr align="center">
+                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td align="left">{{ $item->judul }}</td>
+                                                    <td>
+                                                        <a href="{{ route('admin.dataKesehatanDetail', $item->uuid) }}" class="btn btn-dark btn-icon left-icon btn-xs btn">
+                                                            <i class="fa fa-info-circle"></i>Detail
+                                                        </a>
+                                                    </td>
+                                                    <td>
                                                         <button type="button"
                                                             class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus"
-                                                            data-route="{{ route('admin.jenis_data_hapus', $item->uuid) }}"
-                                                            data-name="{{ $item->jenis_data }}"><i
+                                                            data-route="{{ route('admin.dataKesehatanHapus', $item->uuid) }}"
+                                                            data-name="{{ $item->judul }}"><i
                                                                 class="fa fa-trash"></i>Hapus</button>
                                                     </td>
                                                 </tr>
-                                            @endforeach --}}
+                                            @endforeach
                                         </tbody>
                                     </table>
                                 </div>

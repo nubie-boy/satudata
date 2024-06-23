@@ -376,7 +376,7 @@
                 @foreach ($publikasi as $item)
                     
                     <div class="single-item col-lg-4 col-md-6">
-                        <div class="item">
+                        <div class="item" style="height: 500px;">
                             <div class="thumb" style="text-align: center;">
                                 <iframe src="{{ asset('storage/publikasi/'. $item->file) }}" scrolling="no" style="border:1px solid black; pointer-events: none;" width="100%" height="200px"></iframe>
                                 <div class="date">
@@ -405,10 +405,14 @@
                                         </li>
                                     </ul>
                                 </div>
-                                <h4>
-                                    <span>{{ $item->judul }}</span>
-                                </h4>
-                                <p>
+
+                                <h4 style="margin-bottom: 3px !important;">{{ $item->judul }}</h4>
+
+                                <div style="font-size: 10.5px; font-weight: bold; line-height: 1.4; font-style: italic;">
+                                    Produsen Data : {{ $item->skpd ? $item->skpd->nama_skpd : "" }}
+                                </div>
+                                
+                                <p style="margin-top: 10px;">
                                     {{ Str::of($item->deskripsi)->limit(150) }}  
                                 </p>
                             </div>
@@ -464,7 +468,9 @@
                                 </div>
                                 <div class="info" style="padding: 5px !important;">
                                     <a href="#" data-toggle="modal" data-target="#view-infografis" data-id="{{ $item->uuid }}" data-route="{{ route('infografisView') }}" class="panel-infografis">
-                                        <h4 style="font-size: 20px;" class="badge badge-info badge-pill btn-block">{{ $item->judul }}</h4>
+                                        <span style="color: #1f86ae;">
+                                            {{ $item->judul }}
+                                        </span>
                                     </a>
                                 </div>
                             </div>
