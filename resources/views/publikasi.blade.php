@@ -194,8 +194,9 @@
                                                 <h4 style="text-decoration: underline;">{{ $item->judul }}</h4>
 
                                                 <small style="font-size: 11px;">
-                                                    Tanggal Rilis : {{ \carbon\carbon::parse($item->tanggal_rilis)->translatedFormat('d M Y') }}
+                                                    Produsen Data : {{ $item->skpd ? $item->skpd->nama_skpd : "" }}
 
+                                                    <span class="line-br">Tanggal Rilis : {{ \carbon\carbon::parse($item->tanggal_rilis)->translatedFormat('d M Y') }}</span>
                                                     <span class="line-br">Ukuran File : {{ $item->ukuran_file }}</span>
                                                 </small> 
                                                 <br>

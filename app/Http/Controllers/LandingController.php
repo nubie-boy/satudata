@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AttributeDetail;
 use App\Models\DataAttribute;
+use App\Models\DataKesehatan;
 use App\Models\DataStatistik;
 use App\Models\DefinisiOperasional;
 use App\Models\EwaliData;
@@ -411,5 +412,30 @@ class LandingController extends Controller
         } else {
             return redirect()->back();
         }
+    }
+
+    public function data_kesehatan()
+    {
+        $data = DataKesehatan::orderBy('id', 'DESC')->get();
+        return view('data-kesehatan', compact('data'));
+    }
+
+    public function data_kesehatan_detail($id)
+    {
+        $data = DataKesehatan::where('uuid', $id)->first();
+        
+        foreach ($data->data as $key => $value)
+        {
+            $keys = array_keys($value);
+        }
+
+        return view('data-kesehatan-detail', compact('data', 'keys'));
+    }
+
+    public function data_kesehatan_view(Request $request)
+    {
+        $data = DataKesehatan::where('uuid', $request->get('id'))->first();
+
+        return response()->json($data);
     }
 }

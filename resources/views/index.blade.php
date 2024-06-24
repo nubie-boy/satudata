@@ -143,7 +143,7 @@
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('EwalidataIndex') }}">E-Walidata</a></li>
                                 <li><a href="{{ route('apiRumahSewaIndex') }}">Data Rumah Sewa</a></li>
-                                <li><a href="#">Data Profil Kesehatan</a></li>
+                                <li><a href="{{ route('dataKesehatanIndex') }}">Data Kesehatan</a></li>
                             </ul>
                         </li>
                         <li>

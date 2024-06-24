@@ -85,6 +85,11 @@ Route::post('/infografis/download', [LandingController::class, 'infografis_downl
 // KRITIK SARAN
 Route::post('/kritik-saran/simpan', [LandingController::class, 'kritik_saran'])->name('kritikSaranSimpan');
 
+// DATA KESEHATAN
+Route::get('/data-kesehatan', [LandingController::class, 'data_kesehatan'])->name('dataKesehatanIndex');
+Route::get('/data-kesehatan/detail/{id}', [LandingController::class, 'data_kesehatan_detail'])->name('dataKesehatanDetail');
+Route::post('/data-kesehatan/view', [LandingController::class, 'data_kesehatan_view'])->name('dataKesehatanView');
+
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
