@@ -438,4 +438,11 @@ class LandingController extends Controller
 
         return response()->json($data);
     }
+
+    public function apiUnduhExcel($jenis_data_id)
+    {
+        $data = JenisData::where('uuid', $jenis_data_id)->first();
+
+        return view('unduh', compact('data'));
+    }
 }

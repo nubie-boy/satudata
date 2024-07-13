@@ -90,6 +90,11 @@ Route::get('/data-kesehatan', [LandingController::class, 'data_kesehatan'])->nam
 Route::get('/data-kesehatan/detail/{id}', [LandingController::class, 'data_kesehatan_detail'])->name('dataKesehatanDetail');
 Route::post('/data-kesehatan/view', [LandingController::class, 'data_kesehatan_view'])->name('dataKesehatanView');
 
+
+// API DOWNLOAD DATA EXCEL SATU DATA BANUA (PROVINSI)
+Route::get('/unduh/{jenis_data_id}', [LandingController::class, 'apiUnduhExcel'])->name('landing.apiUnduhExcelIndex');
+
+
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 

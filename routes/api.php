@@ -20,3 +20,4 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 
 Route::apiResource('statistik', StatistikController::class);
+Route::get('get/statistik-sektoral', [StatistikController::class, 'satuDataBanua']);

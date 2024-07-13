@@ -144,6 +144,7 @@
                                 <li><a href="{{ route('EwalidataIndex') }}">E-Walidata</a></li>
                                 <li><a href="{{ route('apiRumahSewaIndex') }}">Data Rumah Sewa</a></li>
                                 <li><a href="{{ route('dataKesehatanIndex') }}">Data Kesehatan</a></li>
+                                <li><a href="https://tdb.banjarmasinkota.go.id/">Data Teras Berbagi</a></li>
                             </ul>
                         </li>
                         <li>
@@ -187,11 +188,20 @@
                         <p class="wow fadeInLeft" data-wow-delay="500ms">
                             Dinas Komunikasi, Informasi dan Statistik Kota Banjarmasin
                         </p>
-                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="700ms"
-                            href="#data-statistik">Data Statistik <i class="fas fa-angle-right"></i>
+
+                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 12px 12px !important;" data-wow-delay="700ms" href="#statistik-sektoral">
+                            Statistik Sektoral
+                            <i class="fas fa-angle-right"></i>
                         </a>
 
-                        <a class="btn btn-md btn-light effect wow" href="https://tdb.banjarmasinkota.go.id/" target="_blank">Teras Data Berbagi <i class="fas fa-angle-right"></i>
+                        <a class="btn btn-md btn-light effect wow" style="padding: 12px 12px !important;" href="https://banjarmasinkota.bps.go.id/" target="_blank">
+                            Statistik Dasar
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+
+                        <a class="btn btn-md btn-light effect wow" style="padding: 12px 12px !important;" href="#geospasial" target="_blank">
+                            Geospasial
+                            <i class="fas fa-angle-right"></i>
                         </a>
                     </div>
 
@@ -248,9 +258,9 @@
     </div>
     <!-- End About Area -->
 
-    <!-- Star Subscribe Area
+    <!-- Star STATISTIK SEKTORAL
     ============================================= -->
-    <div id="data-statistik">
+    <div id="statistik-sektoral">
         <div class="subscribe-area text-center text-light relative">
             <div class="container">
                 <div class="subscribe-items">
@@ -295,7 +305,144 @@
             </div>
         </div>
     </div>
-    <!-- End Subscribe Area -->
+    <!-- End STATISTIK SEKTORAL -->
+
+    <!-- Star GEOSPASIAL
+    ============================================= -->
+    <div id="geospasial" class="mt-5">
+        <div class="subscribe-area text-center text-light relative">
+            <div class="container">
+                <div class="subscribe-items" style="background: linear-gradient(97deg, rgb(74 128 243) 45%, rgba(0, 184, 255, 1) 100%);">
+                    {{-- <i class="flaticon-email"></i> --}}
+                    <!-- Shape -->
+                    <div class="fixed-shape-bottom">
+                        <img src="landing/img/shape/12.png" alt="Shape">
+                    </div>
+                    <!-- End Shape -->
+                    <div class="row align-center">
+                        <div class="col-lg-12">
+                            <h2>Data Geospasial</h2>
+                            <div>
+                                <ul class="list-group">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">REFERENSI SPASIAL</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">BATAS WILAYAH</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">TRANSPORTASI</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">HIDROGAFI</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">HIPSOGRAFI</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">VEGETASI</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">LINGKUNGAN TERBANGUN</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">UTILITAS</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">GEOLOGI</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">TANAH</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">TOPONIMI</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">KADASTER</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">KEBENCANAAN</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">DATASET KHUSUS</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span class="text-dark text-left text-bold">PERENCANAAN</span>
+                                        <span class="badge badge-info badge-pill">
+                                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank"> Lihat
+                                                Data</a>
+                                        </span>
+                                    </li>
+                                    </li>
+                                </ul>
+                            </div>
+                            <br>
+                            <a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank" class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="200ms">
+                                Lihat Selengkapnya...
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End GEOSPASIAL -->
 
     <!-- Start Features
     ============================================= -->

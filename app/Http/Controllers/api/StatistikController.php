@@ -17,26 +17,40 @@ class StatistikController extends Controller
      */
     public function index()
     {
+        
+    }
+
+    public function satuDataBanua()
+    {
         try {
             $jenis_data = JenisData::orderBy('jenis_data', 'ASC')->get();
             $data = $jenis_data->map(function ($item) {
                 $row = [
-                        'id'                         => $item->id,
-                        'uuid'                       => $item->uuid,
-                        'jenis_data'                 => $item->jenis_data,
-                        'nama_skpd'                  => $item->skpd->nama_skpd,
-                        'tahun'                      => $item->tahun,
-                        'no_rekomendasi_statistik'   => $item->no_rekomendasi_statistik,
-                        'alamat_penyelenggara'       => $item->alamat_penyelenggara,
-                        'penanggung_jawab'           => $item->penanggung_jawab,
-                        'jabatan_penanggung_jawab'   => $item->jabatan_penanggung_jawab,
-                        'tujuan_kegiatan'            => $item->tujuan_kegiatan,
-                        'frekuensi_penyelenggaraan'  => $item->frekuensi_penyelenggaraan,
-                        'frekuensi_pengumpulan_data' => $item->frekuensi_pengumpulan_data,
-                        'variabel_utama'             => $item->variabel_utama,
-                        'cakupan_wilayah'            => $item->cakupan_wilayah,
-                        'cara_pengumpulan_data'      => $item->cara_pengumpulan_data,
-                        'petugas_pengumpulan_data'   =>$item->petugas_pengumpulan_data,
+                        // 'id'                         => $item->id,
+                        // 'uuid'                       => $item->uuid,
+                        // 'jenis_data'                 => $item->jenis_data,
+                        // 'nama_skpd'                  => $item->skpd->nama_skpd,
+                        // 'tahun'                      => $item->tahun,
+                        // 'no_rekomendasi_statistik'   => $item->no_rekomendasi_statistik,
+                        // 'alamat_penyelenggara'       => $item->alamat_penyelenggara,
+                        // 'penanggung_jawab'           => $item->penanggung_jawab,
+                        // 'jabatan_penanggung_jawab'   => $item->jabatan_penanggung_jawab,
+                        // 'tujuan_kegiatan'            => $item->tujuan_kegiatan,
+                        // 'frekuensi_penyelenggaraan'  => $item->frekuensi_penyelenggaraan,
+                        // 'frekuensi_pengumpulan_data' => $item->frekuensi_pengumpulan_data,
+                        // 'variabel_utama'             => $item->variabel_utama,
+                        // 'cakupan_wilayah'            => $item->cakupan_wilayah,
+                        // 'cara_pengumpulan_data'      => $item->cara_pengumpulan_data,
+                        // 'petugas_pengumpulan_data'   =>$item->petugas_pengumpulan_data,
+
+                        'id'            => $item->uuid,
+                        'dataset'       => $item->jenis_data,
+                        'deskripsi'     => $item->jenis_data,
+                        'tanggal_input' => date('d-m-Y', strtotime($item->created_at)),
+                        'pembuat_data'  => $item->skpd->nama_skpd,
+                        'tema'          => $item->bidang_urusan->bidang_urusan,
+                        'halaman_asal'  => route('landing.data.statistik', $item->uuid),
+                        'download'      => route('landing.apiUnduhExcelIndex', $item->uuid),
                        ];
                 return $row;
             });

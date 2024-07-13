@@ -121,7 +121,7 @@ class LaporanController extends Controller
             $log->jenis_file = 'Excel';
             $log->save();
 
-            return Excel::download(new DataStatistikExport, 'data-statistik.xlsx');
+            return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.xlsx');
         } else {
             toastr()->error("Required Captcha");
             return redirect()->back();
