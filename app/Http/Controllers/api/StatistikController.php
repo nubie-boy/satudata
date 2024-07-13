@@ -48,7 +48,7 @@ class StatistikController extends Controller
                         'deskripsi'     => $item->jenis_data,
                         'tanggal_input' => date('d-m-Y', strtotime($item->created_at)),
                         'pembuat_data'  => $item->skpd->nama_skpd,
-                        'tema'          => $item->bidang_urusan->bidang_urusan,
+                        'tema'          => $item->bidang_urusan ? $item->bidang_urusan->bidang_urusan : "",
                         'halaman_asal'  => route('landing.data.statistik', $item->uuid),
                         'download'      => route('landing.apiUnduhExcelIndex', $item->uuid),
                        ];
