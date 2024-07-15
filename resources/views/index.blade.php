@@ -129,8 +129,13 @@
                         <li>
                             <a class="smooth-menu" href="#tentang">Tentang</a>
                         </li>
-                        <li>
-                            <a class="smooth-menu" href="#data-statistik">Statistik</a>
+                        <li class="dropdown dropdown-right">
+                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Statistik</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="smooth-menu" href="#statistik-sektoral">Data Statistik Sektoral</a></li>
+                                <li><a href="https://banjarmasinkota.bps.go.id/" target="_blank">Data Statistik Dasar</a></li>
+                                <li><a class="smooth-menu" href="#geospasial">Data Geospasial</a></li>
+                            </ul>
                         </li>
                         {{-- <li>
                             <a href="https://kadiskominfo.banjarmasinkota.go.id" target="_blank">Teras Data Berbagi</a>
@@ -199,7 +204,7 @@
                             <i class="fas fa-angle-right"></i>
                         </a>
 
-                        <a class="btn btn-md btn-light effect wow" style="padding: 12px 12px !important;" href="#geospasial" target="_blank">
+                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 12px 12px !important;" href="#geospasial">
                             Geospasial
                             <i class="fas fa-angle-right"></i>
                         </a>
@@ -272,7 +277,7 @@
                     <!-- End Shape -->
                     <div class="row align-center">
                         <div class="col-lg-12">
-                            <h2>Data Statistik</h2>
+                            <h2>Data Statistik Sektroal</h2>
                             {{-- <p>
                                 Create your free account now and get 30 days free trial <br> No credit card required
                             </p> --}}
