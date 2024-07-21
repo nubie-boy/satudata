@@ -149,7 +149,7 @@
                                 <li><a href="{{ route('EwalidataIndex') }}">E-Walidata</a></li>
                                 <li><a href="{{ route('apiRumahSewaIndex') }}">Data Rumah Sewa</a></li>
                                 <li><a href="{{ route('dataKesehatanIndex') }}">Data Kesehatan</a></li>
-                                <li><a href="https://tdb.banjarmasinkota.go.id/">Teras Data Berbagi</a></li>
+                                <li><a href="https://tdb.banjarmasinkota.go.id/" target="_blank">Teras Data Berbagi</a></li>
                             </ul>
                         </li>
                         <li>
