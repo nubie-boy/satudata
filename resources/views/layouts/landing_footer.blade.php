@@ -19,7 +19,7 @@
                         <div class="f-item link mt-5">
                             <h4 class="widget-title">Statistik Pengunjung</h4>
 
-                            <div id="histats_counter"></div>
+                            {{-- <div id="histats_counter"></div> --}}
                         </div>
                     </div>
 
@@ -121,7 +121,7 @@
     </footer>
 
    <!-- Histats.com  START  (aync)-->
-   <script type="text/javascript">var _Hasync= _Hasync|| [];
+   {{-- <script type="text/javascript">var _Hasync= _Hasync|| [];
     _Hasync.push(['Histats.start', '1,4728104,4,408,270,55,00011111']);
     _Hasync.push(['Histats.fasi', '1']);
     _Hasync.push(['Histats.track_hits', '']);
@@ -134,5 +134,5 @@
     <noscript>
         <a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4728104&101" alt="free counter with statistics" border="0">
         </a>
-    </noscript>
+    </noscript> --}}
     <!-- Histats.com  END  -->
