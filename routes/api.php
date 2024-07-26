@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\api\StatistikController;
+use App\Http\Controllers\api\{StatistikController, AuthController};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -15,9 +15,24 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+
 Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+// TOKEN BEARER TEST LOCAL
+// XcTMrkHleqLxmzLsqHuFHuGu4ejFMF66QupGLCAq
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+});
+
+Route::middleware(['TokenIsVaid'])->group(function () {
+    Route::get('get/statistik-sektoral', [StatistikController::class, 'satuDataBanua']);
+});
+
+
 Route::apiResource('statistik', StatistikController::class);
-Route::get('get/statistik-sektoral', [StatistikController::class, 'satuDataBanua']);
