@@ -25,6 +25,10 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 // TOKEN BEARER TEST LOCAL
 // XcTMrkHleqLxmzLsqHuFHuGu4ejFMF66QupGLCAq
 
+
+// TOKEN BEARER ONLINE
+// AZMqURBsIlE4WbGNqX4HgO4ovXXguZMjW8IuXp85
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 

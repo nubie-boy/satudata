@@ -112,19 +112,21 @@ class LaporanController extends Controller
 
     public function excel(Request $request)
     {
-        if ($request->input('cf-turnstile-response')) {
+        // if ($request->input('cf-turnstile-response')) {
             $jenis_data = JenisData::where('uuid', $request->uuid)->first();
 
-            $log = new LogDownloadFile;
-            $log->jenis_data = $jenis_data->jenis_data;
-            $log->email = $request->email;
-            $log->jenis_file = 'Excel';
-            $log->save();
+        //     $log = new LogDownloadFile;
+        //     $log->jenis_data = $jenis_data->jenis_data;
+        //     $log->email = $request->email;
+        //     $log->jenis_file = 'Excel';
+        //     $log->save();
 
-            return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.xlsx');
-        } else {
-            toastr()->error("Required Captcha");
-            return redirect()->back();
-        }
+        //     return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.xlsx');
+        // } else {
+        //     toastr()->error("Required Captcha");
+        //     return redirect()->back();
+        // }
+
+        return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.xlsx');
     }
 }
