@@ -19,6 +19,8 @@
     <!-- Style -->
     <link rel="stylesheet" href="{{ asset('login/css/style.css') }}">
 
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
     <title>Login | Satu Data</title>
     
     @toastr_css
@@ -48,10 +50,16 @@
                 <input type="text" name="username" class="form-control" required>
               </div>
 
-              <div class="form-group last mb-4">
+              <div class="form-group last mb-2">
                 <label for="password">Password</label>
                 <input type="password" class="form-control" name="password">
-                
+              </div>
+
+              <div style="text-align: center;">
+                <div class="cf-turnstile"
+                    data-sitekey="{{ config('services.cloudflare.turnstile.site_key') }}"
+                    data-callback="onTurnstileSuccess">
+                </div>
               </div>
 
               <input type="submit" value="Login" class="btn btn-block btn-primary">

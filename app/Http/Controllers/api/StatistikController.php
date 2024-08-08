@@ -27,19 +27,21 @@ class StatistikController extends Controller
             $jenis_data = JenisData::orderBy('jenis_data', 'ASC')->get();
             $data = $jenis_data->map(function ($item) {
                 $row = [
-                        'id'            => $item->uuid,
-                        'dataset'       => $item->jenis_data,
-                        'deskripsi'     => $item->jenis_data,
-                        'tanggal_input' => date('d-m-Y', strtotime($item->created_at)),
-                        'pembuat_data'  => $item->skpd->nama_skpd,
-                        'tema'          => $item->bidang_urusan ? $item->bidang_urusan->bidang_urusan : "",
+                        'id'            => (string)$item->uuid,
+                        'dataset'       => (string)$item->jenis_data,
+                        'deskripsi'     => (string)$item->jenis_data,
+                        'tanggal_input' => (string)date('Y-m-d', strtotime($item->created_at)),
+                        'pembuat_data'  => (string)$item->skpd->nama_skpd,
+                        'tema'          => (string)$item->bidang_urusan ? $item->bidang_urusan->bidang_urusan : "",
                         'halaman_asal'  => route('landing.data.statistik', $item->uuid),
                         'download'      => route('landing.apiUnduhExcelIndex', $item->uuid),
                        ];
                 return $row;
             });
 
-            return response()->json($data, Response::HTTP_OK);
+            $final = ["dataset" => $data];
+            
+            return response()->json($final, Response::HTTP_OK);
         } catch (QueryException $e) {
             $error = [
                 'error' => $e->getMessage()
