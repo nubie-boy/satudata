@@ -37,46 +37,60 @@ class StatistikController extends Controller
                 //         'halaman_asal'  => route('landing.data.statistik', $item->uuid),
                 //         'download'      => route('landing.apiUnduhExcelIndex', $item->uuid),
                 //        ];
+                $arr1     = ["data", "banjarmasin", "satu data"];
+                $stat     = $item->jenis_data;
+                $arr2     = explode(' ', $stat);
+
+                if (count($arr2) > 3) {
+                    $slice    = array_slice($arr2, 0, -2); 
+                    $keyword  = array_merge($arr1, $slice);
+                } else {
+                    $keyword  = array_merge($arr1, $arr2);
+                }
+
+
                 $row2 = [
                             "@type"         => "dcat:Dataset",
                             "accessLevel"   => "public",
                             "contactPoint"  =>  [
-                                                    "fn"       => (string)$item->skpd->nama_skpd,
-                                                    "hasEmail" => "diskominfotik@mail.banjarmasinkota.go.id"
+                                                    "fn"       => "Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin",
+                                                    "hasEmail" => "mailto:diskominfotik@mail.banjarmasinkota.go.id"
                                                 ],
-                            "description"   => "Data tentang ". (string)$item->jenis_data,
+                            "description"   => "Data tentang ". (string)$item->jenis_data. " Tahun ".$item->tahun,
                             "distribution"  =>  [
                                                     [
                                                         "@type"       => "dcat:Distribution",
                                                         "downloadURL" => route('landing.apiUnduhExcelIndex', $item->uuid),
                                                         "mediaType"   => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                                                         "format"      => "xlsx",
-                                                        "description" => "Resource berisi ". (string)$item->jenis_data,
+                                                        "description" => "Resource berisi ". (string)$item->jenis_data. " Tahun ".$item->tahun,
                                                         "title"       => (string)$item->jenis_data
                                                     ]
                                                 ],
                             "identifier"    => (string)$item->uuid,
                             "issued"        => Carbon::parse($item->created_at)->format('Y-m-d'),
-                            "keyword"       =>  [
-                                                    "data",
-                                                    "banjarmasin",
-                                                    "satu data",
-                                                    "statistik"
-                                                ],
-                            "landingPage"   => "https://data.kalselprov.go.id/dataset/data/110",
+                            "keyword"       => $keyword,
+                            "landingPage"   => route('landing.data.statistik', $item->uuid),
                             "modified"      => Carbon::parse($item->updated_at)->format('Y-m-d'),
                             "publisher"     =>  [
                                                     "@type" => "org:Organization",
                                                     "name"  => (string)$item->skpd->nama_skpd
                                                 ],
                             "theme"         => [(string)$item->bidang_urusan ? $item->bidang_urusan->bidang_urusan : ""],
-                            "title"         => (string)$item->jenis_data
+                            "title"         => (string)$item->jenis_data. " Tahun ".$item->tahun
                         ];
 
                 return $row2;
             });
 
-            $result = ["dataset" => $data];
+            $result = [
+                "@context"    => "https://project-open-data.cio.gov/v1.1/schema/catalog.jsonld",
+                "@id"         => "https://data.kalselprov.go.id/json",
+                "@type"       => "dcat:Catalog",
+                "conformsTo"  => "https://project-open-data.cio.gov/v1.1/schema",
+                "describedBy" => "https://project-open-data.cio.gov/v1.1/schema/catalog.json",
+                "dataset"     => $data
+            ];
             
             return response()->json($result, Response::HTTP_OK);
         } catch (QueryException $e) {
