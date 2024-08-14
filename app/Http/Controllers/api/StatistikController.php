@@ -64,7 +64,7 @@ class StatistikController extends Controller
                                                         "mediaType"   => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                                                         "format"      => "xlsx",
                                                         "description" => "Resource berisi ". (string)$item->jenis_data. " Tahun ".$item->tahun,
-                                                        "title"       => (string)$item->jenis_data
+                                                        "title"       => (string)$item->jenis_data. " Tahun ".$item->tahun
                                                     ]
                                                 ],
                             "identifier"    => (string)$item->uuid,
