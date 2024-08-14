@@ -50,6 +50,7 @@
                                                 <th>Nama</th>
                                                 <th>Email</th>
                                                 <th>Pesan</th>
+                                                <th>Tanggal</th>
                                                 <th>Aksi</th>
                                             </tr>
                                         </thead>
@@ -60,6 +61,7 @@
                                                     <td>{{ $item->nama }}</td>
                                                     <td>{{ $item->email }}</td>
                                                     <td align="justify">{{ $item->pesan }}</td>
+                                                    <td align="center">{{ \carbon\carbon::parse($item->created_at)->format('d-m-Y') }}</td>
                                                     <td align="center">
                                                         <button type="button"
                                                             class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus"
