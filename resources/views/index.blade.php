@@ -277,7 +277,7 @@
                     <!-- End Shape -->
                     <div class="row align-center">
                         <div class="col-lg-12">
-                            <h2>Data Statistik Sektroal</h2>
+                            <h2>Data Statistik Sektoral</h2>
                             {{-- <p>
                                 Create your free account now and get 30 days free trial <br> No credit card required
                             </p> --}}

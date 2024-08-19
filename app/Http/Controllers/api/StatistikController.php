@@ -25,18 +25,8 @@ class StatistikController extends Controller
     public function satuDataBanua()
     {    
         try {
-            $jenis_data = JenisData::orderBy('jenis_data', 'ASC')->get();
-            $data = $jenis_data->map(function ($item) {
-                // $row = [
-                //         'id'            => (string)$item->uuid,
-                //         'dataset'       => (string)$item->jenis_data,
-                //         'deskripsi'     => (string)$item->jenis_data,
-                //         'tanggal_input' => (string)date('Y-m-d', strtotime($item->created_at)),
-                //         'pembuat_data'  => (string)$item->skpd->nama_skpd,
-                //         'tema'          => (string)$item->bidang_urusan ? $item->bidang_urusan->bidang_urusan : "",
-                //         'halaman_asal'  => route('landing.data.statistik', $item->uuid),
-                //         'download'      => route('landing.apiUnduhExcelIndex', $item->uuid),
-                //        ];
+            $jenis_data   = JenisData::orderBy('jenis_data', 'ASC')->get();
+            $data         = $jenis_data->map(function ($item) {
                 $arr1     = ["data", "banjarmasin", "satu data"];
                 $stat     = $item->jenis_data;
                 $arr2     = explode(' ', $stat);
@@ -48,8 +38,7 @@ class StatistikController extends Controller
                     $keyword  = array_merge($arr1, $arr2);
                 }
 
-
-                $row2 = [
+                $row = [
                             "@type"         => "dcat:Dataset",
                             "accessLevel"   => "public",
                             "contactPoint"  =>  [
@@ -80,7 +69,7 @@ class StatistikController extends Controller
                             "title"         => (string)$item->jenis_data. " Tahun ".$item->tahun
                         ];
 
-                return $row2;
+                return $row;
             });
 
             $result = [
