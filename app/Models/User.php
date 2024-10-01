@@ -26,6 +26,11 @@ class User extends Authenticatable
         return $this->hasOne(Skpd::class);
     }
 
+    public function walidata_pendukung()
+    {
+        return $this->hasOne(WalidataPendukung::class);
+    }
+
     public function role()
     {
         return $this->belongsTo(Role::class);

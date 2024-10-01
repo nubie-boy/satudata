@@ -42,22 +42,20 @@
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <a href="{{ route('user.jenis_data') }}" class="btn btn-info btn-icon left-icon"> <i
+                            <a href="{{ route('user.index') }}" class="btn btn-info btn-icon left-icon"> <i
                                     class="fa fa-arrow-circle-left"></i>
                                 Kembali
                             </a>
                         </div>
                         <div style="text-align: right;">
-                            <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
-                                class="btn btn-danger btn-icon left-icon"> <i class="fa fa-print"></i>
+                            <a href="{{ route('get_pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-danger btn-icon left-icon">
+                                <i class="fa fa-print"></i>
                                 PDF
                             </a>
-                            <form action="{{ route('excel') }}" style="display: inline !important" method="POST">
-                                @csrf
-                                <input type="hidden" name="uuid" value="{{ $jenis_data->uuid }}">
-                                <button type="submit" class="btn btn-success btn-icon left-icon"><i
-                                        class="fa fa-file-excel-o"></i> Excel</button>
-                            </form>
+                            <a href="{{ route('get_excel', $jenis_data->uuid) }}" class="btn btn-success btn-icon left-icon">
+                                <i class="fa fa-file-excel-o"></i>
+                                Excel
+                            </a>
                         </div>
                         <div class="clearfix"></div>
                     </div>
@@ -68,12 +66,16 @@
                         <div class="pull-left">
                             <h6 class="panel-title txt-dark">Ringkasan Metadata</h6>
                         </div>
-                        <div style="text-align: right;">
-                            <a href="{{ route('user.jenis_data_edit', $jenis_data->uuid) }}"
-                                class="btn btn-success btn-sm btn-icon left-icon"> <i class="fa fa-edit"></i>
-                                Edit Metadata
-                            </a>
-                        </div>
+
+                        @if ($jenis_data->status_verifikasi == "produsen data")
+                            <div style="text-align: right;">
+                                <a href="{{ route('user.jenis_data_edit', $jenis_data->uuid) }}"
+                                    class="btn btn-success btn-sm btn-icon left-icon"> <i class="fa fa-edit"></i>
+                                    Edit Metadata
+                                </a>
+                            </div>
+                        @endif
+
                         <div class="clearfix"></div>
                     </div>
                     <div class="panel-wrapper collapse in">
@@ -166,11 +168,18 @@
                 <div class="panel panel-default border-panel card-view" id="tries">
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <a href="{{ route('user.data_statistik_tambah', $jenis_data->uuid) }}"
-                                class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
-                                Tambah Data
-                            </a>
+                            <h6 class="panel-title txt-dark">Data Statistik</h6>
                         </div>
+
+                        @if ($jenis_data->status_verifikasi == "produsen data")
+                            <div style="text-align: right;">
+                                <a href="{{ route('user.data_statistik_tambah', $jenis_data->uuid) }}"
+                                    class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                    Tambah Data
+                                </a>
+                            </div>
+                        @endif
+
                         <div class="clearfix"></div>
                     </div>
 
@@ -215,6 +224,8 @@
                                                         <td>{{ $input }}</td>
                                                     @endforeach
                                                     <td>
+
+                                                    @if ($jenis_data->status_verifikasi == "produsen data")
                                                         <a href="{{ route('user.data_statistik_edit', [$jenis_data->uuid, $item['kode_input']]) }}"
                                                             class="btn btn-success btn-icon left-icon btn-xs"><i
                                                                 class="fa fa-edit"></i>Edit</a>
@@ -224,6 +235,8 @@
                                                             data-route="{{ route('user.data_statistik_hapus', $item['kode_input']) }}"
                                                             data-name="Data Statistik"><i
                                                                 class="fa fa-trash"></i>Hapus</button>
+                                                    @endif
+                                                    
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -253,11 +266,16 @@
                         <div class="pull-left">
                             <h6 class="panel-title txt-dark">Definisi Operasional</h6>
                         </div>
-                        <div style="text-align: right;">
-                            <button type="button" id="tombol-tambah-definisi" data-route="{{ route('user.definisi_operasional_simpan', $jenis_data->id) }}" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
-                                Tambah data
-                            </button>
-                        </div>
+
+
+                        @if ($jenis_data->status_verifikasi == "produsen data")
+                            <div style="text-align: right;">
+                                <button type="button" id="tombol-tambah-definisi" data-route="{{ route('user.definisi_operasional_simpan', $jenis_data->id) }}" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                    Tambah data
+                                </button>
+                            </div>
+                        @endif
+
                         <div class="clearfix"></div>
                     </div>
 
@@ -281,6 +299,8 @@
                                                     <td>{{ $item->variabel }}</td>
                                                     <td>{{ $item->definisi_operasional }}</td>
                                                     <td>
+
+                                                    @if ($jenis_data->status_verifikasi == "produsen data")
                                                         <button type="button" data-route="{{ route('user.definisi_operasional_update', [$item->uuid, $jenis_data->id]) }}" data-uuid="{{ $item->uuid }}" class="btn btn-success btn-xs btn-icon left-icon tombol-edit-definisi"> <i class="fa fa-plus-square"></i>
                                                             Edit
                                                         </button>
@@ -288,6 +308,8 @@
                                                         <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('user.definisi_operasional_hapus', $item->uuid) }}" data-name="Definisi Operasional">
                                                             <i class="fa fa-trash"></i> Hapus
                                                         </button>
+                                                    @endif
+
                                                     </td>
                                                 </tr>
                                             @endforeach

@@ -179,7 +179,7 @@
                                             class="btn btn-primary btn-icon left-icon">
                                             <i class="fa fa-save" id="icon-submit"></i> Simpan
                                         </button>
-                                        <a href="{{ route('user.jenis_data') }}"
+                                        <a href="{{ route('user.index') }}"
                                             class="btn btn-default btn-icon left-icon"> <i
                                                 class="fa fa-arrow-circle-left"></i>
                                             Kembali

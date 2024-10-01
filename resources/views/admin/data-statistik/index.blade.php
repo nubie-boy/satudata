@@ -49,16 +49,14 @@
                                 class="btn btn-dark btn-icon left-icon"><i class="fa fa-list"></i>Attribute</a>
                         </div>
                         <div style="text-align: right;">
-                            <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
-                                class="btn btn-danger btn-icon left-icon"> <i class="fa fa-file-pdf-o"></i>
+                            <a href="{{ route('get_pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-danger btn-icon left-icon">
+                                <i class="fa fa-print"></i>
                                 PDF
                             </a>
-                            <form action="{{ route('excel') }}" style="display: inline !important" method="POST">
-                                @csrf
-                                <input type="hidden" name="uuid" value="{{ $jenis_data->uuid }}">
-                                <button type="submit" class="btn btn-success btn-icon left-icon"><i
-                                        class="fa fa-file-excel-o"></i> Excel</button>
-                            </form>
+                            <a href="{{ route('get_excel', $jenis_data->uuid) }}" class="btn btn-success btn-icon left-icon">
+                                <i class="fa fa-file-excel-o"></i>
+                                Excel
+                            </a>
                         </div>
                         <div class="clearfix"></div>
                     </div>

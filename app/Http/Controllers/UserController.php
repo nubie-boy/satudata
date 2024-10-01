@@ -17,7 +17,7 @@ class UserController extends Controller
     {
         $count_data_statistik           = JenisData::where('skpd_id', Auth::user()->skpd->id)->count();
         $count_data_statistik_tahun_ini = JenisData::where('skpd_id', Auth::user()->skpd->id)->where('tahun', date('Y'))->count();
-        $jenis_data                     = JenisData::where('skpd_id', Auth::user()->skpd->id)->get();
+        $jenis_data                     = JenisData::where('skpd_id', Auth::user()->skpd->id)->orderBy('tahun', 'DESC')->get();
         return view('user.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini'));
     }
 

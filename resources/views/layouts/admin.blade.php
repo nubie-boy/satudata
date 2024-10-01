@@ -73,100 +73,71 @@
 					<ul class="nav navbar-right top-nav pull-right">
 						
 
-						{{-- <li class="dropdown alert-drp">
+						<li class="dropdown alert-drp">
 							<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="ti-bell top-nav-icon"></i><span class="top-nav-icon-badge">5</span></a>
 							<ul  class="dropdown-menu alert-dropdown" data-dropdown-in="bounceIn" data-dropdown-out="bounceOut">
 								<li>
 									<div class="notification-box-head-wrap">
-										<span class="notification-box-head pull-left inline-block">notifications</span>
-										<a class="txt-danger pull-right clear-notifications inline-block" href="javascript:void(0)"> clear all </a>
+										<span class="notification-box-head pull-left inline-block">Notifikasi</span>
+										{{-- <a class="txt-danger pull-right clear-notifications inline-block" href="javascript:void(0)"> clear all </a> --}}
 										<div class="clearfix"></div>
 										<hr class="light-grey-hr ma-0"/>
 									</div>
 								</li>
 								<li>
 									<div class="streamline message-nicescroll-bar">
-										<div class="sl-item">
+										<div class="sl-item" style="background-color: #97cdee;">
 											<a href="javascript:void(0)">
-												<div class="icon bg-green">
-													<i class="ti-briefcase "></i>
-												</div>
-												<div class="sl-content">
+												{{-- <div style="text-align: center; position: absolute; font-size: 15px; display: table;">
+													<i class="fa fa-dot-circle-o"></i>
+												</div> --}}
+												<div class="sl-content" style="margin-left: 0px !important;">
 													<span class="inline-block capitalize-font  pull-left truncate head-notifications">
-													New subscription created</span>
-													<span class="inline-block font-11  pull-right notifications-time">2pm</span>
+														Nama Pengirim
+													</span>
+													<span class="inline-block font-11  pull-right notifications-time">
+														<i class="fa fa-clock-o"></i> 24-09-2024 | 23.00
+													</span>
 													<div class="clearfix"></div>
-													<p class="truncate">Your customer subscribed for the basic plan. The customer will pay $25 per month.</p>
+													<p class="truncate">
+														Your customer subscribed for the basic plan. The customer will pay $25 per month.
+													</p>
 												</div>
 											</a>	
 										</div>
-										<hr class="light-grey-hr ma-0"/>
+
+
 										<div class="sl-item">
 											<a href="javascript:void(0)">
-												<div class="icon bg-yellow">
-													<i class="zmdi zmdi-trending-down"></i>
-												</div>
-												<div class="sl-content">
-													<span class="inline-block capitalize-font  pull-left truncate head-notifications txt-warning">Server #2 not responding</span>
-													<span class="inline-block font-11 pull-right notifications-time">1pm</span>
+												<div class="sl-content" style="margin-left: 0px !important;">
+													<span class="inline-block capitalize-font  pull-left truncate head-notifications">
+														Nama Pengirim
+													</span>
+													<span class="inline-block font-11  pull-right notifications-time">
+														<i class="fa fa-clock-o"></i> 24-09-2024 | 23.00
+													</span>
 													<div class="clearfix"></div>
-													<p class="truncate">Some technical error occurred needs to be resolved.</p>
+													<p class="truncate">
+														Your customer subscribed for the basic plan. The customer will pay $25 per month.
+													</p>
 												</div>
 											</a>	
 										</div>
+
+
 										<hr class="light-grey-hr ma-0"/>
-										<div class="sl-item">
-											<a href="javascript:void(0)">
-												<div class="icon bg-blue">
-													<i class="zmdi zmdi-email"></i>
-												</div>
-												<div class="sl-content">
-													<span class="inline-block capitalize-font  pull-left truncate head-notifications">2 new messages</span>
-													<span class="inline-block font-11  pull-right notifications-time">4pm</span>
-													<div class="clearfix"></div>
-													<p class="truncate"> The last payment for your G Suite Basic subscription failed.</p>
-												</div>
-											</a>	
-										</div>
-										<hr class="light-grey-hr ma-0"/>
-										<div class="sl-item">
-											<a href="javascript:void(0)">
-												<div class="sl-avatar">
-													<img class="img-responsive" src="{{ asset('img/person-icon.png') }}" alt="avatar"/>
-												</div>
-												<div class="sl-content">
-													<span class="inline-block capitalize-font  pull-left truncate head-notifications">Sandy Doe</span>
-													<span class="inline-block font-11  pull-right notifications-time">1pm</span>
-													<div class="clearfix"></div>
-													<p class="truncate">Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit</p>
-												</div>
-											</a>	
-										</div>
-										<hr class="light-grey-hr ma-0"/>
-										<div class="sl-item">
-											<a href="javascript:void(0)">
-												<div class="icon bg-red">
-													<i class="zmdi zmdi-storage"></i>
-												</div>
-												<div class="sl-content">
-													<span class="inline-block capitalize-font  pull-left truncate head-notifications txt-danger">99% server space occupied.</span>
-													<span class="inline-block font-11  pull-right notifications-time">1pm</span>
-													<div class="clearfix"></div>
-													<p class="truncate">consectetur, adipisci velit.</p>
-												</div>
-											</a>	
-										</div>
+										
 									</div>
 								</li>
 								<li>
 									<div class="notification-box-bottom-wrap">
 										<hr class="light-grey-hr ma-0"/>
-										<a class="block text-center read-all" href="javascript:void(0)"> read all </a>
+										<a class="block text-center read-all" href="javascript:void(0)"> Lihat Semua </a>
 										<div class="clearfix"></div>
 									</div>
 								</li>
 							</ul>
-						</li> --}}
+						</li>
 
 						<li class="dropdown auth-drp">
 							<a href="#" class="dropdown-toggle pr-0" data-toggle="dropdown"><img src="{{ asset('img/man-icon.png') }}" alt="user_auth" class="user-auth-img img-circle"/><span class="user-online-status"></span></a>
@@ -174,24 +145,11 @@
 								<li>
 									@if (Auth::user()->role_id == 1)
 										<a href="{{ route('admin.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
-									@else
+									@elseif (Auth::user()->role_id == 2)
 										<a href="{{ route('user.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
+									@elseif (Auth::user()->role_id == 3)
+										<a href="{{ route('walidataPendukung.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
 									@endif
-								</li>
-								<li class="divider"></li>
-								<li class="sub-menu show-on-hover">
-									<a href="#" class="dropdown-toggle pr-0 level-2-drp"><i class="zmdi zmdi-check text-success"></i> available</a>
-									<ul class="dropdown-menu open-left-side">
-										<li>
-											<a href="#"><i class="zmdi zmdi-check text-success"></i><span>available</span></a>
-										</li>
-										<li>
-											<a href="#"><i class="zmdi zmdi-circle-o text-warning"></i><span>busy</span></a>
-										</li>
-										<li>
-											<a href="#"><i class="zmdi zmdi-minus-circle-outline text-danger"></i><span>offline</span></a>
-										</li>
-									</ul>	
 								</li>
 								<li class="divider"></li>
 								<li>
@@ -213,6 +171,8 @@
 						<hr/>
 					</li>
 					
+
+					{{-- SUPERADMIN (WALIDATA) --}}
 					@if (Auth::user()->role_id == 1)
 						<li>
 							<a href="{{ route('admin.adminIndex') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
@@ -230,12 +190,17 @@
 							</a>
 							<ul id="data-master" class="collapse collapse-level-1">
 								<li>
+									<a href="{{ route('admin.bidangUrusanIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Bidang Urusan</span></div><div class="clearfix"></div></a>
+								</li>
+
+								<li>
 									<a href="{{ route('admin.skpd.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">SKPD</span></div><div class="clearfix"></div></a>
 								</li>
 
 								<li>
-									<a href="{{ route('admin.bidangUrusanIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Bidang Urusan</span></div><div class="clearfix"></div></a>
+									<a href="{{ route('admin.userBpsIndex') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">User BPS</span></div><div class="clearfix"></div></a>
 								</li>
+
 							</ul>
 						</li>
 						{{-- DATA MASTER --}}
@@ -286,17 +251,30 @@
 							<a href="{{ route('admin.kritikSaranIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Kritik & Saran</span></div><div class="clearfix"></div></a>
 						</li>
 					
-					@else
+
+					{{-- SKPD --}}
+					@elseif (Auth::user()->role_id == 2)
 						<li>
 							<a href="{{ route('user.index') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
 						</li>
 
-						<li>
+						{{-- <li>
 							<a href="{{ route('user.jenis_data') }}"><div class="pull-left"><i class="ti-bar-chart mr-10"></i><span class="right-nav-text">Data Statistik</span></div><div class="clearfix"></div></a>
-						</li>
+						</li> --}}
 
 						<li>
 							<a href="{{ route('user.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
+						</li>
+
+
+					{{-- WALIDATA PENDUKUNG (SEKRETARIS SKPD) --}}
+					@elseif (Auth::user()->role_id == 3)
+						<li>
+							<a href="{{ route('walidataPendukung.index') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
+							<a href="{{ route('walidataPendukung.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
 						</li>
 					@endif
 					

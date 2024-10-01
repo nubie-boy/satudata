@@ -77,4 +77,14 @@ class JenisDataUserController extends Controller
         toastr()->success('Data berhasil dihapus');
         return redirect()->route('user.jenis_data');
     }
+
+    public function ajukan(Request $request)
+    {
+        $data = JenisData::where('uuid', $request->uuid)->first();
+        $data->status_verifikasi = "walidata pendukung";
+        $data->update();
+
+        toastr()->success('Data berhasil diajukan');
+        return redirect()->route('user.index');
+    }
 }

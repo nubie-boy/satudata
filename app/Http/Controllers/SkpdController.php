@@ -6,6 +6,7 @@ use App\Http\Requests\AkunRequest;
 use App\Models\Skpd;
 use App\Models\Statistik;
 use App\Models\User;
+use App\Models\WalidataPendukung;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -112,9 +113,16 @@ class SkpdController extends Controller
      */
     public function destroy($id)
     {
-        $data = Skpd::where('uuid', $id)->first();
-        $data->delete();
-        User::whereId($data->user_id)->delete();
+        $data          = Skpd::where('uuid', $id)->first();
+        $user          = User::whereId($data->user_id)->first();
+        $walidata      = WalidataPendukung::where('skpd_id', $data->id)->first();
+        $user_walidata = User::whereId($walidata->user_id)->first();
+
+        if ($data->delete()) {
+            $user->delete();
+            $walidata->delete();
+            $user_walidata->delete();
+        }
 
         toastr()->success('Data berhasil dihapus');
         return redirect()->route('admin.skpd.index');
@@ -175,9 +183,8 @@ class SkpdController extends Controller
         $skpd = Skpd::where('user_id', $id)->first();
 
         $skpd->user_id = NULL;
-        $skpd->update();
 
-        if ($data->update()) {
+        if ($skpd->update()) {
             $data->delete();
         }
 

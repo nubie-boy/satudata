@@ -33,4 +33,9 @@ class JenisData extends Model
     {
         return $this->hasMany(DataStatistik::class);
     }
+
+    public function verifikasi()
+    {
+        return $this->hasMany(Verifikasi::class);
+    }
 }

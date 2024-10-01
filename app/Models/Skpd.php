@@ -18,6 +18,11 @@ class Skpd extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function walidata_pendukung()
+    {
+        return $this->hasOne(WalidataPendukung::class);
+    }
+
     public function jenis_data()
     {
         return $this->hasMany(JenisData::class);

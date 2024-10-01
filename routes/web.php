@@ -17,6 +17,7 @@ use App\Http\Controllers\{
     BidangUrusanController,
     DataKesehatanController,
     DataStatistikUserController,
+    DataStatistikWalidataPendukungController,
     EwalidataController,
     LandingController,
     DefinisiOperasionalController,
@@ -25,7 +26,9 @@ use App\Http\Controllers\{
     LaporanController,
     LogDownloadFileController,
     PublikasiController,
-    RumahSewaController
+    RumahSewaController,
+    UserBpsController,
+    WalidataPendukungController
 };
 use App\Http\Middleware\HasValidCaptcha;
 use App\Models\InfoGrafis;
@@ -49,7 +52,7 @@ use App\Models\InfoGrafis;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
 Route::get('/pagination', [LandingController::class, 'fetch_data']);
-Route::get('/login-index', [LoginController::class, 'index'])->name('login');
+Route::get('/login/index', [LoginController::class, 'index'])->name('login');
 Route::post('/login/ceklogin', [LoginController::class, 'ceklogin'])->name('ceklogin');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
@@ -60,6 +63,10 @@ Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->n
 
 Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
+
+// KHUSUS BAGIAN ADMIN (INTERNAL)
+Route::get('/get/pdf/{uuid}', [LaporanController::class, 'get_pdf'])->name('get_pdf');
+Route::get('/get/excel/{uuid}', [LaporanController::class, 'get_excel'])->name('get_excel');
 
 Route::get('/demografi', [LandingController::class, 'demografi'])->name('demografi');
 Route::get('/pariwisata', [LandingController::class, 'pariwisata'])->name('pariwisata');
@@ -99,6 +106,24 @@ Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+         // DATA USER WALIDATA PENDUKUNG (SEKRETARIS SKPD)
+         Route::get('walidataPendukung/', [WalidataPendukungController::class, 'index'])->name('walidataPendukungIndex');
+         Route::post('walidataPendukung/simpan', [WalidataPendukungController::class, 'store'])->name('walidataPendukungSimpan');
+         Route::post('walidataPendukung/edit', [WalidataPendukungController::class, 'edit'])->name('walidataPendukungEdit');
+         Route::put('walidataPendukung/update/{id}', [WalidataPendukungController::class, 'update'])->name('walidataPendukungUpdate');
+         Route::delete('walidataPendukung/hapus/{id}', [WalidataPendukungController::class, 'destroy'])->name('walidataPendukungHapus');
+         Route::get('walidataPendukung/reset/{id}', [WalidataPendukungController::class, 'reset'])->name('walidataPendukungReset');
+
+         // DATA USER BPS
+         Route::get('userBps/', [UserBpsController::class, 'index'])->name('userBpsIndex');
+         Route::get('userBps/tambah', [UserBpsController::class, 'tambah'])->name('userBpsTambah');
+         Route::post('userBps/simpan', [UserBpsController::class, 'store'])->name('userBpsSimpan');
+         Route::post('userBps/edit', [UserBpsController::class, 'edit'])->name('userBpsEdit');
+         Route::put('userBps/update/{id}', [UserBpsController::class, 'update'])->name('userBpsUpdate');
+         Route::delete('userBps/hapus/{id}', [UserBpsController::class, 'destroy'])->name('userBpsHapus');
+         Route::get('userBps/reset/{id}', [UserBpsController::class, 'reset'])->name('userBpsReset');
+
 
         // KRITIK SARAN
         Route::get('kritik-saran/', [KritikSaranController::class, 'index'])->name('kritikSaranIndex');
@@ -210,16 +235,21 @@ Route::middleware(['admin'])->group(function () {
     });
 });
 
+// SKPD (PRODUSEN DATA)
 Route::middleware(['user'])->group(function () {
     Route::prefix('user')->name('user.')->group(function () {
 
         Route::get('/', [UserController::class, 'index'])->name('index');
 
-         // Definisi Operasional
-         Route::post('definisi-operasional/simpan/{id}', [DefinisiOperasionalController::class, 'simpan'])->name('definisi_operasional_simpan');
-         Route::post('definisi-operasional/edit', [DefinisiOperasionalController::class, 'edit'])->name('definisi_operasional_edit');
-         Route::put('definisi-operasional/update/{id}/{jenis_data_id}', [DefinisiOperasionalController::class, 'update'])->name('definisi_operasional_update');
-         Route::delete('definisi-operasional/hapus/{id}', [DefinisiOperasionalController::class, 'hapus'])->name('definisi_operasional_hapus');
+        // AJUKAN DATA STATISTIK
+        Route::post('ajukan', [JenisDataUserController::class, 'ajukan'])->name('ajukan');
+
+
+        // Definisi Operasional
+        Route::post('definisi-operasional/simpan/{id}', [DefinisiOperasionalController::class, 'simpan'])->name('definisi_operasional_simpan');
+        Route::post('definisi-operasional/edit', [DefinisiOperasionalController::class, 'edit'])->name('definisi_operasional_edit');
+        Route::put('definisi-operasional/update/{id}/{jenis_data_id}', [DefinisiOperasionalController::class, 'update'])->name('definisi_operasional_update');
+        Route::delete('definisi-operasional/hapus/{id}', [DefinisiOperasionalController::class, 'hapus'])->name('definisi_operasional_hapus');
 
         // PROFIL
         Route::get('/profil', [UserController::class, 'profil'])->name('profile.index');
@@ -262,5 +292,25 @@ Route::middleware(['user'])->group(function () {
         Route::post('jenis-data/data-statistik/grafik/{jenis_data_id}', [DataStatistikUserController::class, 'simpan_grafik'])->name('data_statistik_simpan_grafik');
         Route::post('grafik/edit/', [DataStatistikUserController::class, 'edit_grafik'])->name('data_statistik_edit_grafik');
         Route::put('jenis-data/data-statistik/grafik/update/{id}', [DataStatistikUserController::class, 'update_grafik'])->name('data_statistik_update_grafik');
+    });
+});
+
+Route::middleware(['walidataPendukung'])->group(function () {
+    Route::prefix('walidataPendukung')->name('walidataPendukung.')->group(function () {
+
+        Route::get('/', [WalidataPendukungController::class, 'index'])->name('index');
+
+        // PROFIL
+        Route::get('/profil', [WalidataPendukungController::class, 'profil'])->name('profile.index');
+        Route::put('/profil/edit/{uuid}', [WalidataPendukungController::class, 'edit_profil'])->name('profile.edit');
+        Route::put('/profil/edit-username/{uuid}', [WalidataPendukungController::class, 'edit_username'])->name('profile.edit.username');
+        Route::put('/profil/edit-password/{uuid}', [WalidataPendukungController::class, 'edit_password'])->name('profile.edit.password');
+
+        // DATA STATISTIK
+        Route::get('data-statistik/{jenis_data_id}', [DataStatistikWalidataPendukungController::class, 'index'])->name('data_statistik');
+
+        // VERIFIKASI DATA STATISTIK
+        Route::post('verifikasi', [DataStatistikWalidataPendukungController::class, 'verifikasi'])->name('verifikasi');
+    
     });
 });

@@ -1,4 +1,16 @@
 @extends('layouts.admin')
+@push('css')
+    <style>
+        table thead tr th {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        table tbody tr td {
+            vertical-align: top !important;
+        }
+    </style>
+@endpush
 @section('content')
 
 <div class="container">
@@ -40,7 +52,8 @@
 													<tr>
 														<th>No</th>
                                                         <th>SKPD</th>
-                                                        <th>Akun</th>
+                                                        <th>Akun Produsen Data</th>
+                                                        <th>Akun Walidata Pendukung</th>
                                                         <th>Aksi</th>
 													</tr>
 												</thead>
@@ -51,19 +64,21 @@
                                                             <td align="left">{{ $item->nama_skpd }}</td>
                                                             <td>
                                                                 @if ($item->user_id)
-                                                                <table width="100%">
+                                                                <table width="100%" class="table table-bordered">
                                                                     <tr class="bg-primary">
                                                                         <th style="text-align: center !important">Username</th>
                                                                         <th style="text-align: center !important">Aksi</th>
                                                                     </tr>
                                                                     <tr>
                                                                         <th>{{ $item->user->username }}</th>
-                                                                        <td>
-                                                                            <button type="button" class="btn btn-success btn-icon left-icon btn-xs tombol-edit-akun" data-id="{{ $item->user_id }}" data-route="{{ route('admin.skpd_update_akun', $item->user_id) }}" title="Edit"><i class="fa fa-edit"></i>Edit</button>
+                                                                        <td width="210cm" align="center">
+                                                                            <button type="button" class="btn btn-success btn-icon left-icon btn-xs tombol-edit-akun mb-5" data-id="{{ $item->user_id }}" data-route="{{ route('admin.skpd_update_akun', $item->user_id) }}" title="Edit"><i class="fa fa-edit"></i>Edit</button>
 
-                                                                            <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('admin.skpd_hapus_akun', $item->user_id) }}" data-name="{{ $item->user->username }}" title="Hapus"><i class="fa fa-trash"></i> Hapus</button>
+                                                                            <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus mb-5" data-route="{{ route('admin.skpd_hapus_akun', $item->user_id) }}" data-name="{{ $item->user->username }}" title="Hapus"><i class="fa fa-trash"></i> Hapus</button>
 
-                                                                            <a href="{{ route('admin.skpd_reset_password_akun', $item->user_id) }}" class="btn btn-dark btn-icon left-icon btn-xs" title="Reset Password"><i class="fa fa-refresh"></i> Reset Password</a>
+                                                                            <br>
+
+                                                                            <a href="{{ route('admin.skpd_reset_password_akun', $item->user_id) }}" class="btn btn-dark btn-icon left-icon btn-xs btn-block" title="Reset Password"><i class="fa fa-refresh"></i> Reset Password</a>
                                                                         </td>
                                                                     </tr>
                                                                 </table>
@@ -73,10 +88,38 @@
                                                                     @include('admin.skpd.tambah-akun')
                                                                 @endif    
                                                             </td>
-                                                            <td align="center">
-                                                                <button type="button" class="btn btn-success btn-icon left-icon tombol-edit" data-uuid="{{ $item->uuid }}" data-route="{{ route('admin.skpd.update', $item->uuid) }}"><i class="fa fa-edit"></i>Edit</button>
+                                                            <td>
+                                                                @if ($item->walidata_pendukung)
+                                                                    <table width="100%" class="table table-bordered">
+                                                                        <tr class="bg-primary">
+                                                                            <th style="text-align: center !important">Username</th>
+                                                                            <th style="text-align: center !important">Aksi</th>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <th>{{ $item->walidata_pendukung->user->username }}</th>
+                                                                            <td width="210cm" align="center">
+                                                                                <button type="button" class="btn btn-success btn-icon left-icon btn-xs mb-5 tombol-edit-akun-walidata" data-id="{{ $item->walidata_pendukung->user_id }}" data-route="{{ route('admin.walidataPendukungUpdate', $item->user_id) }}"><i class="fa fa-edit"></i>Edit</button>
 
-                                                                <button type="button" class="btn btn-danger btn-icon left-icon tombol-hapus" data-route="{{ route('admin.skpd.destroy', $item->uuid) }}" data-name="{{ $item->nama_skpd }}"><i class="fa fa-trash"></i>Hapus</button>
+                                                                                <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus mb-5" data-route="{{ route('admin.walidataPendukungHapus', $item->walidata_pendukung->user_id) }}" data-name="{{ $item->walidata_pendukung->user->username }}" title="Hapus"><i class="fa fa-trash"></i> Hapus</button>
+
+                                                                                <a href="{{ route('admin.walidataPendukungReset', $item->walidata_pendukung->user_id) }}" class="btn btn-dark btn-icon left-icon btn-xs btn-block" title="Reset Password"><i class="fa fa-refresh"></i> Reset Password</a>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                @else
+                                                                    <center>
+                                                                        <button type="button" class="btn btn-primary btn-icon left-icon btn-sm" data-toggle="modal" data-target="#modal-tambah-walidata-pendukung{{ $item->id }}"><i class="fa fa-user-plus"></i>Buat Akun</button>
+                                                                    </center>
+                                                                    
+                                                                    @include('admin.walidata-pendukung.tambah')
+                                                                @endif    
+                                                            </td>
+                                                            <td align="center">
+                                                                <button type="button" class="btn btn-success btn-icon left-icon tombol-edit btn-xs mb-5" data-uuid="{{ $item->uuid }}" data-route="{{ route('admin.skpd.update', $item->uuid) }}"><i class="fa fa-edit"></i>Edit</button>
+
+                                                                <br>
+
+                                                                <button type="button" class="btn btn-danger btn-icon left-icon tombol-hapus btn-xs" data-route="{{ route('admin.skpd.destroy', $item->uuid) }}" data-name="{{ $item->nama_skpd }}"><i class="fa fa-trash"></i>Hapus</button>
                                                             </td>
                                                         </tr>
                                                     @endforeach
@@ -95,6 +138,7 @@
 @include('admin.skpd.tambah')
 @include('admin.skpd.edit')
 @include('admin.skpd.edit-akun')
+@include('admin.walidata-pendukung.edit')
 @include('layouts.modal-hapus')
 @endsection
 @push('script')    
@@ -127,7 +171,7 @@
         }); 
 
 
-        // EDIT AKUN
+        // EDIT AKUN SKPD
         $('.tombol-edit-akun').click(function(){
             var route = $(this).data('route');
             var user_id = $(this).data('id');
@@ -144,6 +188,24 @@
                         $('#username').val(data.username);     
                         $('#user_id').val(data.id);     
                     })
+                });
+        }); 
+
+        // EDIT AKUN WALIDATA PENDUKUNG
+        $('.tombol-edit-akun-walidata').click(function(){
+            var route = $(this).data('route');
+            var user_id = $(this).data('id');
+            
+            axios.post('{{ route("admin.walidataPendukungEdit") }}', {id: user_id})
+                .then(function (response) {
+
+                    let data = response.data;
+
+                    $('#form-edit-akun-walidata-pendukung').attr('action', route);
+                                
+                    $('#modal-edit-akun-walidata-pendukung').modal('show');         
+                    $('#username_walidata_pendukung').val(data.username);     
+                    $('#user_id_walidata_pendukung').val(data.id);     
                 });
         }); 
     </script>

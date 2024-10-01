@@ -14,30 +14,32 @@ class LoginController extends Controller
 
     public function ceklogin(Request $request)
     {
-        if ($request->input('cf-turnstile-response')) {
-            Request()->validate(
-                [
-                    'username' => 'required',
-                    'password' => 'required',
-                ]
-            );
+        // if ($request->input('cf-turnstile-response')) {
+        //     Request()->validate(
+        //         [
+        //             'username' => 'required',
+        //             'password' => 'required',
+        //         ]
+        //     );
 
             $kredensil = $request->only('username', 'password');
 
             if (Auth::attempt($kredensil)) {
                 if (Auth::user()->role_id == 1) {
                     return redirect()->intended('admin');
-                } else {
+                } elseif (Auth::user()->role_id == 2) {
                     return redirect()->intended('user');
+                } elseif (Auth::user()->role_id == 3) {
+                    return redirect()->intended('walidataPendukung');
                 }
             } else {
                 toastr()->error('Username Atau Password Tidak Ditemukan!');
                 return redirect()->route('login');
             }
-        } else {
-            toastr()->error("Required Captcha");
-            return back();
-        }
+        // } else {
+        //     toastr()->error("Required Captcha");
+        //     return back();
+        // }
     }
 
     public function logout(Request $request)
