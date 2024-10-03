@@ -14,6 +14,7 @@ class BpsController extends Controller
     public function index()
     {
         $count_data_statistik           = JenisData::count();
+        $count_data_statistik_publish   = JenisData::where('status_publish', 1)->count();
         $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y'))->count();
         $jenis_data                     = JenisData::where('status_verifikasi', 'bps')
                                             ->orwhereHas('verifikasi', function ($query) {
@@ -21,7 +22,7 @@ class BpsController extends Controller
                                             })
                                             ->orderBy('tahun', 'DESC')
                                             ->get();
-        return view('bps.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini'));
+        return view('bps.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini'));
     }
 
     public function profil()

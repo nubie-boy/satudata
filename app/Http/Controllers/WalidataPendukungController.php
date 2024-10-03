@@ -21,6 +21,7 @@ class WalidataPendukungController extends Controller
     {
         $skpd                           = WalidataPendukung::where('user_id', Auth::user()->id)->first();
         $count_data_statistik           = JenisData::where('skpd_id', $skpd->skpd_id)->count();
+        $count_data_statistik_publish   = JenisData::where('skpd_id', $skpd->skpd_id)->where('status_publish', 1)->count();
         $count_data_statistik_tahun_ini = JenisData::where('skpd_id', $skpd->skpd_id)->where('tahun', date('Y'))->count();
         $jenis_data                     = JenisData::where('skpd_id', $skpd->skpd_id)
                                             ->where('status_verifikasi', 'walidata pendukung')
@@ -31,7 +32,7 @@ class WalidataPendukungController extends Controller
                                             // ->orwhere('status_verifikasi', 'bps')
                                             ->orderBy('tahun', 'DESC')
                                             ->get();
-        return view('walidata-pendukung.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini'));
+        return view('walidata-pendukung.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini'));
     }
 
     public function profil()
