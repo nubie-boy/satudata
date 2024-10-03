@@ -86,10 +86,19 @@
                             <h6 class="panel-title txt-dark">Ringkasan Metadata</h6>
                         </div>
                         <div style="text-align: right;">
+
+                            {{-- TOMBOL VERIFIKASI --}}
+                            @if ($jenis_data->status_verifikasi == "walidata" && $cek_verif_bps == 0)
+                                <button type="button" data-id="{{ $jenis_data->id }}" class="btn btn-primary btn-sm btn-icon left-icon tombol-verifikasi"> <i class="fa fa-edit"></i>
+                                    Verifikasi
+                                </button>
+                            @endif
+
                             <a href="{{ route('admin.jenis_data_edit', $jenis_data->uuid) }}"
                                 class="btn btn-success btn-sm btn-icon left-icon"> <i class="fa fa-edit"></i>
                                 Edit Metadata
                             </a>
+
                         </div>
                         <div class="clearfix"></div>
                     </div>
@@ -413,6 +422,7 @@
 
 
     @include('layouts.modal-hapus')
+    @include('admin.walidata.modal-verifikasi')
 @endsection
 
 @push('script')
@@ -432,6 +442,25 @@
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
 
     <script>
+        // VERIFIKASI
+        $(".tombol-verifikasi").click(function () {
+            var id = $(this).data('id');
+
+            $("#id_verifikasi").val(id);
+            $("#modal-verifikasi").modal('show');
+        });
+
+        // AKTIFKAN REQUIRED KETERANGAN VERIFIKASI
+        $("#status_verifikasi").change(function () {
+            var sts = $(this).val();
+            if (sts == "Perlu Perbaikan") {
+                $("#keterangan").prop('disabled',false);
+                $("#keterangan").prop('required',true);
+            } else {
+                $("#keterangan").prop('disabled',true);
+            }
+        });
+
         $('#tombol-tambah-definisi').click(function() {
             var route = $(this).data('route');
             var uuid = $(this).data('uuid');

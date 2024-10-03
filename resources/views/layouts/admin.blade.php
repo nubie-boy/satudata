@@ -73,8 +73,18 @@
 					<ul class="nav navbar-right top-nav pull-right">
 						
 
+						{{-- HITUNG JUMLAH NOTIF --}}
+						@php
+							$count_notif = DB::table('notifikasi')->where('user_id', Auth::user()->id)->where('status_baca', 0)->count();
+							$query_notif = DB::table('notifikasi')->where('user_id', Auth::user()->id)->take(10)->orderBy('id', 'DESC')->get();
+						@endphp
+
 						<li class="dropdown alert-drp">
-							<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="ti-bell top-nav-icon"></i><span class="top-nav-icon-badge">5</span></a>
+							<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="ti-bell top-nav-icon"></i>
+								@if ($count_notif > 0)
+									<span class="top-nav-icon-badge">{{ $count_notif }}</span>
+								@endif
+							</a>
 							<ul  class="dropdown-menu alert-dropdown" data-dropdown-in="bounceIn" data-dropdown-out="bounceOut">
 								<li>
 									<div class="notification-box-head-wrap">
@@ -86,44 +96,39 @@
 								</li>
 								<li>
 									<div class="streamline message-nicescroll-bar">
-										<div class="sl-item" style="background-color: #97cdee;">
-											<a href="javascript:void(0)">
-												{{-- <div style="text-align: center; position: absolute; font-size: 15px; display: table;">
-													<i class="fa fa-dot-circle-o"></i>
-												</div> --}}
-												<div class="sl-content" style="margin-left: 0px !important;">
-													<span class="inline-block capitalize-font  pull-left truncate head-notifications">
-														Nama Pengirim
-													</span>
-													<span class="inline-block font-11  pull-right notifications-time">
-														<i class="fa fa-clock-o"></i> 24-09-2024 | 23.00
-													</span>
-													<div class="clearfix"></div>
-													<p class="truncate">
-														Your customer subscribed for the basic plan. The customer will pay $25 per month.
-													</p>
-												</div>
-											</a>	
-										</div>
 
+										@foreach ($query_notif as $val)
+											
+											<div class="sl-item" @if ($val->status_baca == 0) style="background-color: #abf2a2;" @endif>
 
-										<div class="sl-item">
-											<a href="javascript:void(0)">
-												<div class="sl-content" style="margin-left: 0px !important;">
-													<span class="inline-block capitalize-font  pull-left truncate head-notifications">
-														Nama Pengirim
-													</span>
-													<span class="inline-block font-11  pull-right notifications-time">
-														<i class="fa fa-clock-o"></i> 24-09-2024 | 23.00
-													</span>
-													<div class="clearfix"></div>
-													<p class="truncate">
-														Your customer subscribed for the basic plan. The customer will pay $25 per month.
-													</p>
-												</div>
-											</a>	
-										</div>
+												@if (Auth::user()->role_id == 1)
+													<a href="{{ route('admin.data_statistik', $val->uuid_jenis_data) }}">
+												@elseif	(Auth::user()->role_id == 2)
+													<a href="{{ route('user.data_statistik', $val->uuid_jenis_data) }}">
+												@elseif	(Auth::user()->role_id == 3)
+													<a href="{{ route('walidataPendukung.data_statistik', $val->uuid_jenis_data) }}">
+												@elseif	(Auth::user()->role_id == 4)
+													<a href="{{ route('bps.data_statistik', $val->uuid_jenis_data) }}">
+												@endif
 
+													<div class="sl-content" style="margin-left: 0px !important;">
+														<span class="inline-block capitalize-font  pull-left head-notifications">
+															{{ $val->dari }}
+														</span>
+														<span class="inline-block font-11  pull-right notifications-time">
+															<i class="fa fa-clock-o"></i>
+															{{ \carbon\carbon::parse($val->created_at)->format('d-m-Y') }} |
+															{{ \carbon\carbon::parse($val->created_at)->format('H:i') }}
+														</span>
+														<div class="clearfix"></div>
+														<p class="truncate">
+															{{ $val->keterangan }}
+														</p>
+													</div>
+												</a>	
+											</div>
+
+										@endforeach
 
 										<hr class="light-grey-hr ma-0"/>
 										
@@ -149,6 +154,8 @@
 										<a href="{{ route('user.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
 									@elseif (Auth::user()->role_id == 3)
 										<a href="{{ route('walidataPendukung.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
+									@elseif (Auth::user()->role_id == 4)
+										<a href="{{ route('bps.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
 									@endif
 								</li>
 								<li class="divider"></li>
@@ -204,6 +211,27 @@
 							</ul>
 						</li>
 						{{-- DATA MASTER --}}
+
+						{{-- WALIDATA (PROSES VERIFIKASI DATA STATISTIK) --}}
+						@php
+							$admin_count_verif = DB::table('jenis_data')->where('status_verifikasi', 'walidata')->where('status_publish', 0)->count();
+						@endphp
+						<li>
+							<a href="{{ route('admin.walidataIndex') }}">
+								<div class="pull-left">
+									<i class="ti-bar-chart-alt mr-10"></i>
+									<span class="right-nav-text">Walidata 
+										@if ($admin_count_verif > 0)
+											<sup class="badge badge-danger">
+												{{ $admin_count_verif }}
+											</sup>
+										@endif
+									</span>
+								</div>
+								<div class="clearfix"></div>
+							</a>
+						</li>
+						{{-- WALIDATA (PROSES VERIFIKASI DATA STATISTIK) --}}
 
 						{{-- INTEGRASI --}}
 						<li>
@@ -275,6 +303,17 @@
 
 						<li>
 							<a href="{{ route('walidataPendukung.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
+						</li>
+
+
+					{{-- BPS (BADAN PUSAT STATISTIK) --}}
+					@elseif (Auth::user()->role_id == 4)
+						<li>
+							<a href="{{ route('bps.index') }}"><div class="pull-left"><i class="ti-home mr-10"></i><span class="right-nav-text">Dashboard</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
+							<a href="{{ route('bps.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
 						</li>
 					@endif
 					

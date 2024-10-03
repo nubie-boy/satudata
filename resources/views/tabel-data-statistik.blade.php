@@ -49,7 +49,11 @@
         }
 
         table tbody tr td {
-            vertical-align: middle !important;
+            vertical-align: top !important;
+        }
+
+        .blog-area .item .info a.btn {
+            margin-top: 0px !important;
         }
     </style>
 
@@ -149,7 +153,7 @@
                                     <hr>
                                     <p>
                                         <div class="table-responsive">
-											<table id="datable_1" class="table table-hover table-bordered table-striped display" >
+											<table id="datable_1" width="99%" class="table table-hover table-bordered table-striped display" >
                                                 <thead>
                                                     <tr>
                                                         <th>No</th>
@@ -161,12 +165,12 @@
                                                 </thead>
                                                 <tbody>
                                                     @foreach ($data as $item)
-                                                        <tr>
-                                                            <td align="center">{{ $loop->iteration }}</td>
-                                                            <td>{{ $item->jenis_data }}</td>
-                                                            <td align="center">{{ $item->skpd->nama_skpd }}</td>
-                                                            <td align="center">{{ $item->tahun }}</td>
-                                                            <td align="center">
+                                                        <tr align="center">
+                                                            <td>{{ $loop->iteration }}</td>
+                                                            <td align="left">{{ $item->jenis_data }}</td>
+                                                            <td>{{ $item->skpd->nama_skpd }}</td>
+                                                            <td>{{ $item->tahun }}</td>
+                                                            <td>
                                                                 @if ($item->data_attribute->count() > 0)
                                                                     <a href="{{ route('landing.data.statistik', $item->uuid) }}" class="btn btn-outline-info btn-xs">Detail</a>
                                                                 @endif

@@ -31,6 +31,11 @@ class LoginController extends Controller
                     return redirect()->intended('user');
                 } elseif (Auth::user()->role_id == 3) {
                     return redirect()->intended('walidataPendukung');
+                } elseif (Auth::user()->role_id == 4) {
+                    return redirect()->intended('bps');
+                } else {
+                    toastr()->error('Username Atau Password Tidak Ditemukan!');
+                    return redirect()->route('login'); 
                 }
             } else {
                 toastr()->error('Username Atau Password Tidak Ditemukan!');
@@ -47,6 +52,7 @@ class LoginController extends Controller
         $request->session()->flush();
         Auth::logout();
         toastr()->info('Anda Telah Logout');
-        return redirect()->route('landing.index');
+        // return redirect()->route('landing.index');
+        return redirect()->route('login');
     }
 }

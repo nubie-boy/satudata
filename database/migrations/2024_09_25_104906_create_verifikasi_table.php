@@ -17,6 +17,7 @@ class CreateVerifikasiTable extends Migration
             $table->id();
             $table->integer('jenis_data_id');
             $table->string('verifikator');
+            $table->enum('status_verifikasi', ['Belum Verifikasi', 'Sudah Verifikasi', 'Perlu Perbaikan'])->default('Belum Verifikasi');
             $table->longText('keterangan')->nullable();
             $table->timestamps();
         });

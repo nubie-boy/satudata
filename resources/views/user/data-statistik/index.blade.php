@@ -28,8 +28,8 @@
             <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
                 <ol class="breadcrumb">
                     <li><a href="#">Dashboard</a></li>
-                    <li><span>Jenis Data</span< /li>
-                    <li class="active"><span>Statistik</span< /li>
+                    <li><span>Data Statistik</span></li>
+                    <li class="active"><span>Detail</span></li>
                 </ol>
             </div>
             <!-- /Breadcrumb -->
@@ -294,10 +294,10 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($definisi_operasional as $item)
-                                                <tr>
+                                                <tr align="center">
                                                     <td>{{ $loop->iteration }}</td>
-                                                    <td>{{ $item->variabel }}</td>
-                                                    <td>{{ $item->definisi_operasional }}</td>
+                                                    <td align="left">{{ $item->variabel }}</td>
+                                                    <td align="left">{{ $item->definisi_operasional }}</td>
                                                     <td>
 
                                                     @if ($jenis_data->status_verifikasi == "produsen data")

@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{JenisData, Skpd, BidangUrusan};
+use App\Models\{JenisData, Skpd, BidangUrusan, WalidataPendukung};
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\NotifikasiController;
 
 class JenisDataUserController extends Controller
 {
@@ -60,7 +61,7 @@ class JenisDataUserController extends Controller
         $data->update();
 
         toastr()->success('Data Berhasil Diubah');
-        return redirect()->route('user.jenis_data');
+        return redirect()->route('user.data_statistik', $data->uuid);
     }
 
     public function hapus($id)
@@ -82,7 +83,14 @@ class JenisDataUserController extends Controller
     {
         $data = JenisData::where('uuid', $request->uuid)->first();
         $data->status_verifikasi = "walidata pendukung";
-        $data->update();
+
+        // penerima
+        $walidata_pendukung = WalidataPendukung::where('skpd_id', $data->skpd->id)->first();
+
+        if ($data->update()) {
+            $notifikasi = new NotifikasiController;
+            $notifikasi->notif([$request->uuid, 'Admin SKPD', $walidata_pendukung->user_id ,'Permohonan pengajuan data statistik']);
+        }
 
         toastr()->success('Data berhasil diajukan');
         return redirect()->route('user.index');

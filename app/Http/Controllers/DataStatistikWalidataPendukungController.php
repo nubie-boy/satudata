@@ -11,11 +11,18 @@ use App\Models\JenisData;
 use App\Models\Verifikasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\NotifikasiController;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class DataStatistikWalidataPendukungController extends Controller
 {
     public function index($jenis_data_id)
     {
+        // UPDATE STATUS BACA NOTIF
+        $notifikasi = new NotifikasiController;
+        $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
+
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
         $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
         $globalRowSpan  = 0;
@@ -223,7 +230,7 @@ class DataStatistikWalidataPendukungController extends Controller
 
     public function verifikasi(Request $request)
     {
-        $id               = $request->id;
+        $id                = $request->id;
         $status_verifikasi = $request->status_verifikasi;
 
         if ($status_verifikasi == "Sudah Verifikasi") {
@@ -247,6 +254,28 @@ class DataStatistikWalidataPendukungController extends Controller
             $verifikasi->status_verifikasi = $status_verifikasi;
             $verifikasi->keterangan        = $keterangan;
             $verifikasi->save();
+
+            // NOTIFIKASI
+            $notifikasi = new NotifikasiController;
+
+            // PENERIMA NOTIF
+            if ($data_status_verifikasi == "produsen data") {
+                $user_penerima    = $data->skpd->user_id;
+                $keterangan_notif = $status_verifikasi.' : '.$keterangan;
+
+                // ke SKPD jika Perlu Perbaikan
+                $notifikasi->notif([$data->uuid, 'Walidata Pendukung ', $user_penerima, $keterangan_notif]);
+            } else {
+                $user = User::where('role_id', 1)->first();
+                $user_penerima    = $user->id;
+                $keterangan_notif = $status_verifikasi;
+
+                // ke Walidata
+                $notifikasi->notif([$data->uuid, 'Walidata Pendukung '.$data->skpd->nama_skpd, $user_penerima, $keterangan_notif]);
+                
+                // ke SKPD
+                $notifikasi->notif([$data->uuid, 'Walidata Pendukung', $data->skpd->user_id, $keterangan_notif]);
+            }
         }
 
         toastr()->success('Verifikasi Data Berhasil');

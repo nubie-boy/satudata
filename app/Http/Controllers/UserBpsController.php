@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PostUserRequest;
+use App\Http\Requests\PutUserRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -11,7 +12,7 @@ class UserBpsController extends Controller
 {
     public function index()
     {
-        $data = User::orderBy('id', 'DESC')->whereNotIn('role_id', [1,2])->get();
+        $data = User::orderBy('id', 'DESC')->whereNotIn('role_id', [1,2,3])->get();
         return view('admin.data-user-bps.index', compact('data'));
     }
 
@@ -40,7 +41,7 @@ class UserBpsController extends Controller
         return response()->json($get);
     }
 
-    public function update(Request $request, $id)
+    public function update(PutUserRequest $request, $id)
     {
         $cekduplikat = User::where('uuid', '!=', $id)->get();
         foreach ($cekduplikat as $cek) {

@@ -1,0 +1,323 @@
+@extends('layouts.admin')
+@push('css')
+    <style>
+        table thead tr th {
+            text-align: center;
+            color: white !important;
+        }
+
+        table tfoot tr th {
+            text-align: center;
+        }
+    </style>
+
+    <!-- Morris Charts CSS -->
+    {{-- <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/> --}}
+@endpush
+@section('content')
+
+    <div class="container">
+
+        <!-- Title -->
+        <div class="row heading-bg">
+            <div class="col-lg-8 col-md-4 col-sm-4 col-xs-12">
+                <h5 class="txt-dark">Data Statistik <u>{{ $jenis_data->skpd->nama_skpd }}</u> <br>
+                    {{ $jenis_data->jenis_data }}</h5>
+            </div>
+            <!-- Breadcrumb -->
+            <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
+                <ol class="breadcrumb">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><span>Data Statistik</span></li>
+                    <li class="active"><span>Detail</span></li>
+                </ol>
+            </div>
+            <!-- /Breadcrumb -->
+        </div>
+        <!-- /Title -->
+        <!-- Row -->
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <a href="{{ route('bps.index') }}" class="btn btn-info btn-icon left-icon"> <i
+                                    class="fa fa-arrow-circle-left"></i>
+                                Kembali
+                            </a>
+                        </div>
+                        <div style="text-align: right;">
+                            <a href="{{ route('get_pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-danger btn-icon left-icon">
+                                <i class="fa fa-print"></i>
+                                PDF
+                            </a>
+                            <a href="{{ route('get_excel', $jenis_data->uuid) }}" class="btn btn-success btn-icon left-icon">
+                                <i class="fa fa-file-excel-o"></i>
+                                Excel
+                            </a>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Ringkasan Metadata</h6>
+                        </div>
+
+                        @if ($jenis_data->status_verifikasi == "bps")
+                            <div style="text-align: right;">
+                                <button type="button" data-id="{{ $jenis_data->id }}" class="btn btn-primary btn-icon left-icon tombol-verifikasi"> <i class="fa fa-edit"></i>
+                                    Verifikasi
+                                </button>
+                            </div>
+                        @endif
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped display">
+                                    <tr>
+                                        <th>No. Rekomendasi Statistik</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->no_rekomendasi_statistik }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Judul Data</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->jenis_data }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Bidang Urusan</th>
+                                        <td>:</td>
+                                        <td>
+                                            {{ !empty($jenis_data->bidang_urusan) ? $jenis_data->bidang_urusan->bidang_urusan : '' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tahun</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->tahun }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Penyelenggara</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->skpd->nama_skpd }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Alamat Penyelenggara</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->alamat_penyelenggara }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Penanggung Jawab</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->penanggung_jawab }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Jabatan Penanggung Jawab</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->jabatan_penanggung_jawab }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tujuan Kegiatan</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->tujuan_kegiatan }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Frekuensi Penyelenggaraan</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->frekuensi_penyelenggaraan }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Frekuensi Pengumpulan Data</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->frekuensi_pengumpulan_data }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Variabel Utama</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->variabel_utama }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Cakupan Wilayah</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->cakupan_wilayah }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Cara Pengumpulan Data</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->cara_pengumpulan_data }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Petugas Pengumpulan Data</th>
+                                        <td>:</td>
+                                        <td>{{ $jenis_data->petugas_pengumpulan_data }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default border-panel card-view" id="tries">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Data Statistik</h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table id="datable_1" class="table table-bordered table-striped display">
+                                        <thead class="bg-primary">
+                                            <tr>
+                                                <th
+                                                    {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
+                                                    No</th>
+                                                @foreach ($jenis_data->data_attribute as $item)
+                                                    <th
+                                                        @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{ $item->set_colspan }}" @elseif ($jenis_data->globalRowSpan > 0) rowspan="2" @endif>
+                                                        {{ $item->nama_attribute }}</th>
+                                                @endforeach
+                                            </tr>
+
+                                            @if ($jenis_data->globalRowSpan > 0)
+                                                <tr>
+                                                    @foreach ($jenis_data->data_attribute as $key => $attribute)
+                                                        {{-- @if ($attribute->colspan > 0) --}}
+                                                        @foreach ($attribute->attribute_detail as $item)
+                                                            <th>{{ $item->detail_attribute }}</th>
+                                                        @endforeach
+                                                        {{-- @endif --}}
+                                                    @endforeach
+                                                </tr>
+                                            @endif
+
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($result as $key => $item)
+                                                <tr align="center">
+                                                    <td>{{ $key + 1 }}</td>
+                                                    @foreach (explode('--', $item['input']) as $input)
+                                                        <td>{{ $input }}</td>
+                                                    @endforeach
+                                                    
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th>Total</th>
+                                                @if ($sum != null)
+                                                    @foreach ($sum as $jumlah)
+                                                        <th>{{ $jumlah }}</th>
+                                                    @endforeach
+                                                @else
+                                                    <th></th>
+                                                @endif
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default border-panel card-view" id="div_definisi">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Definisi Operasional</h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped display tabel-data">
+                                        <thead class="bg-primary">
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Variabel</th>
+                                                <th>Definisi Operasional</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($definisi_operasional as $item)
+                                                <tr>
+                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td>{{ $item->variabel }}</td>
+                                                    <td>{{ $item->definisi_operasional }}</td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /Col -->
+        </div>
+        <!-- /Row -->
+    </div>
+
+
+    @include('bps.data-statistik.modal-verifikasi')
+    @include('layouts.modal-hapus')
+@endsection
+
+@push('script')
+
+    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
+    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
+
+    <script>
+        // VERIFIKASI
+        $(".tombol-verifikasi").click(function () {
+            var id = $(this).data('id');
+
+            $("#id_verifikasi").val(id);
+            $("#modal-verifikasi").modal('show');
+        });
+
+        // AKTIFKAN REQUIRED KETERANGAN VERIFIKASI
+        $("#status_verifikasi").change(function () {
+            var sts = $(this).val();
+            if (sts == "Perlu Perbaikan") {
+                $("#keterangan").prop('disabled',false);
+                $("#keterangan").prop('required',true);
+            } else {
+                $("#keterangan").prop('disabled',true);
+            }
+        });
+
+        // bar chart
+        let grafik = {!! json_encode($grafik) !!};
+        let nama = {!! json_encode($label) !!};
+
+        let morrislabel = {!! json_encode($morrislabel) !!};
+        let morris = {!! json_encode($datamorris) !!};
+
+        let color_random = {!! json_encode($color_random) !!};
+
+        // console.log(color_random);
+    </script>
+    <script src="{{ asset('assets/dist/js/morris-data-ku.js') }}"></script>
+    <script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js') }}"></script>
+
+    <script>
+        $(".tabel-data").DataTable();
+    </script>
+@endpush

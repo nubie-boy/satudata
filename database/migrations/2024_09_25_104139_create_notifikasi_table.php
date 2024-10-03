@@ -15,9 +15,11 @@ class CreateNotifikasiTable extends Migration
     {
         Schema::create('notifikasi', function (Blueprint $table) {
             $table->id();
-            $table->integer('uuid_jenis_data');
+            $table->string('uuid_jenis_data');
             $table->string('dari');
+            $table->integer('user_id'); // penerima
             $table->longText('keterangan')->nullable();
+            $table->integer('status_baca')->default(0);
             $table->timestamps();
         });
     }

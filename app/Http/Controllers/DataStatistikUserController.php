@@ -6,11 +6,17 @@ use Illuminate\Http\Request;
 use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, Grafik, JenisData};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Http\Controllers\NotifikasiController;
+use Illuminate\Support\Facades\Auth;
 
 class DataStatistikUserController extends Controller
 {
     public function index($jenis_data_id)
     {
+        // UPDATE STATUS BACA NOTIF
+        $notifikasi = new NotifikasiController;
+        $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
+
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
         $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
         $globalRowSpan  = 0;

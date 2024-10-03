@@ -1,0 +1,255 @@
+@extends('layouts.admin')
+
+@push('css')
+    <style>
+        table thead tr th {
+            text-align: center;
+            color: white !important;
+        }
+
+        table tbody tr td {
+            vertical-align: top !important;
+        }
+    </style>
+@endpush
+
+@section('content')
+
+<div class="container">
+				
+    <!-- Title -->
+    <div class="row heading-bg">
+        <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
+            <h5 class="txt-dark">Walidata</h5>
+        </div>
+        <!-- Breadcrumb -->
+        <div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
+            <ol class="breadcrumb">
+            <li><a href="#">Dashboard</a></li>
+            <li class="active"><span>Walidata</span></li>
+            </ol>
+        </div>
+        <!-- /Breadcrumb -->
+    </div>
+    <!-- /Title -->
+				
+    <!-- Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                
+                {{-- <div class="panel-heading">
+                    <div class="pull-left">
+                        <button class="btn btn-primary btn-icon left-icon" data-toggle="modal" data-target="#modal-tambah"> <i class="fa fa-plus-square"></i>
+                            Tambah Data
+                        </button>
+                    </div>
+                    <div class="clearfix"></div>
+                </div> --}}
+
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table id="datable_1" class="table table-bordered table-striped display">
+                                    <thead class="bg-primary">
+                                        <tr>
+                                            <th rowspan="2">No</th>
+                                            <th rowspan="2">Judul Data</th>
+                                            <th rowspan="2">Penyelenggara</th>
+                                            <th rowspan="2">Tahun</th>
+                                            <th colspan="3">Status Verifikasi</th>
+                                            <th rowspan="2">Publish</th>
+                                            <th rowspan="2">Aksi</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Walidata Pendukung</th>
+                                            <th>Walidata</th>
+                                            <th>BPS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($jenis_data as $item)
+                                            <tr @if ($item->status_verifikasi == "walidata") style="background-color: #abf2a2" @endif>
+                                                <td align="center">{{ $loop->iteration }}</td>
+                                                <td>{{ $item->jenis_data }}</td>
+                                                <td>{{ $item->skpd->nama_skpd }}</td>
+                                                <td align="center">{{ $item->tahun }}</td>
+                                                <td>
+                                                    @if ($item->verifikasi->where('verifikator', 'walidata pendukung')->count() > 0)
+                                                        <div class="streamline user-activity">
+
+                                                            @foreach ($item->verifikasi->where('verifikator', 'walidata pendukung') as $verif)
+                                                                <div class="sl-item">
+                                                                    <a href="javascript:void(0)">
+                                                                        <div class="sl-avatar avatar avatar-sm avatar-circle">
+                                                                            <img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+                                                                        </div>
+
+                                                                        
+                                                                        <div class="sl-content">
+
+                                                                            @if ($verif->status_verifikasi == "Perlu Perbaikan")
+                                                                                <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+                                                                            @endif
+
+                                                                            <p class="inline-block">
+                                                                                <span>
+                                                                                    @if ($verif->status_verifikasi == "Perlu Perbaikan")
+                                                                                        {{ $verif->keterangan }}
+                                                                                    @else
+                                                                                        {{ $verif->status_verifikasi }}
+                                                                                    @endif
+                                                                                </span>
+                                                                            </p>
+                                                                            <span class="block txt-grey font-12 capitalize-font">
+                                                                                <i class="fa fa-calendar"></i>
+                                                                                {{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+                                                                                {{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+                                                                            </span>
+                                                                        </div>
+                                                                    </a>
+                                                                </div>
+                                                            @endforeach
+
+                                                        </div>
+                                                    @else
+                                                        Belum Verifikasi
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if ($item->verifikasi->where('verifikator', 'walidata')->count() > 0)
+                                                    <div class="streamline user-activity">
+
+                                                        @foreach ($item->verifikasi->where('verifikator', 'walidata') as $verif)
+                                                            <div class="sl-item">
+                                                                <a href="javascript:void(0)">
+                                                                    <div class="sl-avatar avatar avatar-sm avatar-circle">
+                                                                        <img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+                                                                    </div>
+
+                                                                    
+                                                                    <div class="sl-content">
+
+                                                                        @if ($verif->status_verifikasi == "Perlu Perbaikan")
+                                                                            <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+                                                                        @endif
+
+                                                                        <p class="inline-block">
+                                                                            <span>
+                                                                                @if ($verif->status_verifikasi == "Perlu Perbaikan")
+                                                                                    {{ $verif->keterangan }}
+                                                                                @else
+                                                                                    {{ $verif->status_verifikasi }}
+                                                                                @endif
+                                                                            </span>
+                                                                        </p>
+                                                                        <span class="block txt-grey font-12 capitalize-font">
+                                                                            <i class="fa fa-calendar"></i>
+                                                                            {{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+                                                                            {{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+                                                                        </span>
+                                                                    </div>
+                                                                </a>
+                                                            </div>
+                                                        @endforeach
+
+                                                    </div>
+                                                @else
+                                                    Belum Verifikasi
+                                                @endif
+                                                </td>
+                                                <td>
+                                                    @if ($item->verifikasi->where('verifikator', 'bps')->count() > 0)
+                                                    <div class="streamline user-activity">
+
+                                                        @foreach ($item->verifikasi->where('verifikator', 'bps') as $verif)
+                                                            <div class="sl-item">
+                                                                <a href="javascript:void(0)">
+                                                                    <div class="sl-avatar avatar avatar-sm avatar-circle">
+                                                                        <img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+                                                                    </div>
+
+                                                                    
+                                                                    <div class="sl-content">
+
+                                                                        @if ($verif->status_verifikasi == "Perlu Perbaikan")
+                                                                            <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+                                                                        @endif
+
+                                                                        <p class="inline-block">
+                                                                            <span>
+                                                                                @if ($verif->status_verifikasi == "Perlu Perbaikan")
+                                                                                    {{ $verif->keterangan }}
+                                                                                @else
+                                                                                    {{ $verif->status_verifikasi }}
+                                                                                @endif
+                                                                            </span>
+                                                                        </p>
+                                                                        <span class="block txt-grey font-12 capitalize-font">
+                                                                            <i class="fa fa-calendar"></i>
+                                                                            {{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+                                                                            {{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+                                                                        </span>
+                                                                    </div>
+                                                                </a>
+                                                            </div>
+                                                        @endforeach
+
+                                                    </div>
+                                                @else
+                                                    Belum Verifikasi
+                                                @endif
+                                                </td>
+                                                <td align="center">
+                                                    @if ($item->status_publish == 0)
+                                                        <span class="badge badge-danger"><i class="fa fa-times"></i></span>
+                                                    @else
+                                                        <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                                                    @endif
+                                                </td>
+                                                <td align="center">
+                                                    @if ($item->data_attribute)
+                                                        <a href="{{ route('admin.data_statistik', $item->uuid) }}"
+                                                            class="btn btn-info btn-icon left-icon btn-xs mb-5"><i
+                                                                class="fa fa-bar-chart"></i>Data Statistik</a>
+                                                        
+                                                        <br>
+                                                    @endif
+
+                                                    @if ($item->status_verifikasi == "walidata" && $item->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi') && $item->status_publish == 0)
+                                                        <button type="button" class="btn btn-dark btn-icon left-icon btn-xs tombol-publish" data-id="{{ $item->id }}" data-name="{{ $item->jenis_data }}">
+                                                            <i class="fa fa-send"></i>Publish
+                                                        </button>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>	
+        </div>
+    </div>
+    <!-- /Row -->
+</div>
+
+@include('admin.walidata.modal-publish')
+
+@endsection
+@push('script')
+    <script>
+        $(".tombol-publish").click(function () {
+            var id = $(this).data('id');
+            var name = $(this).data('name');
+
+            $("#id_publish").val(id);
+            $("#name_data").html(name);
+            
+            $("#modal-publish").modal('show');
+        });
+    </script>
+@endpush

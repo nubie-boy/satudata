@@ -28,8 +28,8 @@
             <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
                 <ol class="breadcrumb">
                     <li><a href="#">Dashboard</a></li>
-                    <li><span>Jenis Data</span></li>
-                    <li class="active"><span>Statistik</span></li>
+                    <li><span>Data Statistik</span></li>
+                    <li class="active"><span>Detail</span></li>
                 </ol>
             </div>
             <!-- /Breadcrumb -->

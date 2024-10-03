@@ -15,7 +15,9 @@ use App\Http\Controllers\{
     AttributeUserController,
     AttributeDetailUserController,
     BidangUrusanController,
+    BpsController,
     DataKesehatanController,
+    DataStatistikBpsController,
     DataStatistikUserController,
     DataStatistikWalidataPendukungController,
     EwalidataController,
@@ -28,6 +30,7 @@ use App\Http\Controllers\{
     PublikasiController,
     RumahSewaController,
     UserBpsController,
+    WalidataController,
     WalidataPendukungController
 };
 use App\Http\Middleware\HasValidCaptcha;
@@ -101,11 +104,20 @@ Route::post('/data-kesehatan/view', [LandingController::class, 'data_kesehatan_v
 // API DOWNLOAD DATA EXCEL SATU DATA BANUA (PROVINSI)
 Route::get('/unduh/{jenis_data_id}', [LandingController::class, 'apiUnduhExcel'])->name('landing.apiUnduhExcelIndex');
 
-
+// SUPERADMIN (WALIDATA)
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // PUBLISH DATA STATISTIK
+        Route::post('publish', [WalidataController::class, 'publish'])->name('publish');
+
+        // VERIFIKASI DATA STATISTIK
+        Route::post('verifikasi', [DataStatistikController::class, 'verifikasi'])->name('verifikasi');
+
+         // MENU WALIDATA (PROSES VERIFIKASI DATA STATISTIK)
+         Route::get('walidata/', [WalidataController::class, 'index'])->name('walidataIndex');
 
          // DATA USER WALIDATA PENDUKUNG (SEKRETARIS SKPD)
          Route::get('walidataPendukung/', [WalidataPendukungController::class, 'index'])->name('walidataPendukungIndex');
@@ -235,6 +247,8 @@ Route::middleware(['admin'])->group(function () {
     });
 });
 
+
+
 // SKPD (PRODUSEN DATA)
 Route::middleware(['user'])->group(function () {
     Route::prefix('user')->name('user.')->group(function () {
@@ -295,6 +309,9 @@ Route::middleware(['user'])->group(function () {
     });
 });
 
+
+
+// WALIDATA PENDUKUNG
 Route::middleware(['walidataPendukung'])->group(function () {
     Route::prefix('walidataPendukung')->name('walidataPendukung.')->group(function () {
 
@@ -311,6 +328,28 @@ Route::middleware(['walidataPendukung'])->group(function () {
 
         // VERIFIKASI DATA STATISTIK
         Route::post('verifikasi', [DataStatistikWalidataPendukungController::class, 'verifikasi'])->name('verifikasi');
+    
+    });
+});
+
+
+
+// BPS
+Route::middleware(['bps'])->group(function () {
+    Route::prefix('bps')->name('bps.')->group(function () {
+
+        Route::get('/', [BpsController::class, 'index'])->name('index');
+
+        // PROFIL
+        Route::get('/profil', [BpsController::class, 'profil'])->name('profile.index');
+        Route::put('/profil/edit-username/{id}', [BpsController::class, 'edit_username'])->name('profile.edit.username');
+        Route::put('/profil/edit-password/{id}', [BpsController::class, 'edit_password'])->name('profile.edit.password');
+
+        // DATA STATISTIK
+        Route::get('data-statistik/{jenis_data_id}', [DataStatistikBpsController::class, 'index'])->name('data_statistik');
+
+        // VERIFIKASI DATA STATISTIK
+        Route::post('verifikasi', [DataStatistikBpsController::class, 'verifikasi'])->name('verifikasi');
     
     });
 });

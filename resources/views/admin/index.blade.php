@@ -74,7 +74,8 @@
                                                 <tr>
                                                     <th>Jenis Data</th>
                                                     <th>SKPD</th>
-                                                    <th>tahun</th>
+                                                    <th>Tahun</th>
+                                                    <th>Publish</th>
                                                     <th>Aksi</th>
                                                 </tr>
                                             </thead>
@@ -84,6 +85,13 @@
                                                         <td>{{ $item->jenis_data }}</td>
                                                         <td>{{ $item->skpd->nama_skpd }}</td>
                                                         <td>{{ $item->tahun }}</td>
+                                                        <td align="center">
+                                                            @if ($item->status_publish == 0)
+                                                                <span class="badge badge-danger"><i class="fa fa-times"></i></span>
+                                                            @else
+                                                                <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                                                            @endif
+                                                        </td>
                                                         <td>
                                                             @if ($item->data_attribute)
                                                                 <a href="{{ route('admin.data_statistik', $item->uuid) }}"

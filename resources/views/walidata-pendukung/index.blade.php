@@ -108,7 +108,7 @@
 
 									<div class="table-wrap">
 										<div class="table-responsive">
-											<table id="datable_1" class="table table-hover table-bordered table-striped display">
+											<table id="datable_1" class="table table-bordered table-striped display">
 												<thead class="bg-primary">
 													<tr>
 														<th rowspan="2">No</th>
@@ -116,6 +116,7 @@
 														<th rowspan="2">Penyelenggara</th>
 														<th rowspan="2">Tahun</th>
 														<th colspan="3">Status Verifikasi</th>
+														<th rowspan="2">Publish</th>
 														<th rowspan="2">Aksi</th>
 													</tr>
 													<tr>
@@ -126,7 +127,7 @@
 												</thead>
 												<tbody>
 													@foreach ($jenis_data as $item)
-														<tr>
+													<tr @if ($item->status_verifikasi == "walidata pendukung") style="background-color: #abf2a2" @endif>
 															<td align="center">{{ $loop->iteration }}</td>
 															<td>{{ $item->jenis_data }}</td>
 															<td>{{ $item->skpd->nama_skpd }}</td>
@@ -173,8 +174,97 @@
 																	Belum Verifikasi
 																@endif
 															</td>
-															<td></td>
-															<td></td>
+															<td>
+																@if ($item->verifikasi->where('verifikator', 'walidata')->count() > 0)
+																<div class="streamline user-activity">
+			
+																	@foreach ($item->verifikasi->where('verifikator', 'walidata') as $verif)
+																		<div class="sl-item">
+																			<a href="javascript:void(0)">
+																				<div class="sl-avatar avatar avatar-sm avatar-circle">
+																					<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+																				</div>
+			
+																				
+																				<div class="sl-content">
+			
+																					@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																						<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+																					@endif
+			
+																					<p class="inline-block">
+																						<span>
+																							@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																								{{ $verif->keterangan }}
+																							@else
+																								{{ $verif->status_verifikasi }}
+																							@endif
+																						</span>
+																					</p>
+																					<span class="block txt-grey font-12 capitalize-font">
+																						<i class="fa fa-calendar"></i>
+																						{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+																						{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																					</span>
+																				</div>
+																			</a>
+																		</div>
+																	@endforeach
+			
+																</div>
+															@else
+																Belum Verifikasi
+															@endif
+															</td>
+															<td>
+																@if ($item->verifikasi->where('verifikator', 'bps')->count() > 0)
+																<div class="streamline user-activity">
+			
+																	@foreach ($item->verifikasi->where('verifikator', 'bps') as $verif)
+																		<div class="sl-item">
+																			<a href="javascript:void(0)">
+																				<div class="sl-avatar avatar avatar-sm avatar-circle">
+																					<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+																				</div>
+			
+																				
+																				<div class="sl-content">
+			
+																					@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																						<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+																					@endif
+			
+																					<p class="inline-block">
+																						<span>
+																							@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																								{{ $verif->keterangan }}
+																							@else
+																								{{ $verif->status_verifikasi }}
+																							@endif
+																						</span>
+																					</p>
+																					<span class="block txt-grey font-12 capitalize-font">
+																						<i class="fa fa-calendar"></i>
+																						{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+																						{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																					</span>
+																				</div>
+																			</a>
+																		</div>
+																	@endforeach
+			
+																</div>
+															@else
+																Belum Verifikasi
+															@endif
+															</td>
+															<td align="center">
+																@if ($item->status_publish == 0)
+																	<span class="badge badge-danger"><i class="fa fa-times"></i></span>
+																@else
+																	<span class="badge badge-success"><i class="fa fa-check"></i></span>
+																@endif
+															</td>
 															<td>
 																@if ($item->data_attribute)
 																	<a href="{{ route('walidataPendukung.data_statistik', $item->uuid) }}"
@@ -203,6 +293,7 @@
 											</table>
 										</div>
 									</div>
+									
 								</div>
 							</div>
 						</div>

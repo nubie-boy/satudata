@@ -3,20 +3,28 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, Grafik, JenisData};
+use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, Grafik, JenisData, User, Verifikasi};
 use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Nette\Utils\Json;
 use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\NotifikasiController;
+use Illuminate\Support\Facades\Auth;
 
 class DataStatistikController extends Controller
 {
     public function index($jenis_data_id)
     {
+        // UPDATE STATUS BACA NOTIF
+        $notifikasi = new NotifikasiController;
+        $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
 
         $jenis_data           = JenisData::where('uuid', $jenis_data_id)->first();
         $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
+
+        // CEK VERIFIKASI DARI BPS (JIKA ADA TIDAK PERLU TAMPILKAN TOMBOL VERIFIKASI LAGI)
+        $cek_verif_bps = Verifikasi::where('jenis_data_id', $jenis_data->id)->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')->count();
         
         $globalRowSpan  = 0;
 
@@ -217,7 +225,7 @@ class DataStatistikController extends Controller
         // dd($sum);
 
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional'));
+        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps'));
     }
 
     public function tambah($jenis_data_id)
@@ -338,5 +346,65 @@ class DataStatistikController extends Controller
 
         toastr()->success('Data berhasil diubah');
         return back();
+    }
+
+    // VERIFIKASI
+    public function verifikasi(Request $request)
+    {
+        $id                = $request->id;
+        $status_verifikasi = $request->status_verifikasi;
+
+        if ($status_verifikasi == "Sudah Verifikasi") {
+            $data_status_verifikasi = "bps";
+            $keterangan             = "";
+
+        } else
+        if ($status_verifikasi == "Perlu Perbaikan") {
+            $data_status_verifikasi = "produsen data";
+            $keterangan             = $request->keterangan;
+        }
+        
+        $data                    = JenisData::whereId($id)->first();
+        $data->status_verifikasi = $data_status_verifikasi;
+
+        if ($data->update()) {
+            // SIMPAN KE RIWAYAT VERIFIKASI
+            $verifikasi                    = new Verifikasi;
+            $verifikasi->jenis_data_id     = $id;
+            $verifikasi->verifikator       = "walidata";
+            $verifikasi->status_verifikasi = $status_verifikasi;
+            $verifikasi->keterangan        = $keterangan;
+            $verifikasi->save();
+
+            // NOTIFIKASI
+            $notifikasi = new NotifikasiController;
+
+            // PENERIMA NOTIF
+            if ($data_status_verifikasi == "produsen data") {
+                $user_penerima    = $data->skpd->user_id;
+                $keterangan_notif = $status_verifikasi.' : '.$keterangan;
+
+                // ke SKPD jika Perlu Perbaikan
+                $notifikasi->notif([$data->uuid, 'Walidata ', $user_penerima, $keterangan_notif]);
+            } else {
+                $user_bps         = User::where('role_id', 4)->first();
+                $user_penerima1   = $user_bps->id;
+                
+                $user_penerima2   = $data->skpd->walidata_pendukung->user_id;
+                $keterangan_notif = $status_verifikasi;
+
+                // ke BPS
+                $notifikasi->notif([$data->uuid, 'Walidata', $user_penerima1, $keterangan_notif]);
+
+                // ke Walidata Pendukung
+                $notifikasi->notif([$data->uuid, 'Walidata', $user_penerima2, $keterangan_notif]);
+                
+                // ke SKPD
+                $notifikasi->notif([$data->uuid, 'Walidata', $data->skpd->user_id, $keterangan_notif]);
+            }
+        }
+
+        toastr()->success('Verifikasi Data Berhasil');
+        return redirect()->route('admin.data_statistik', $data->uuid);
     }
 }
