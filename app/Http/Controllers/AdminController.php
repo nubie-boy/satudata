@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{JenisData, Skpd, User};
+use App\Models\{JenisData, Skpd, User, Verifikasi};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -17,6 +17,37 @@ class AdminController extends Controller
         $jenis_data                     = JenisData::get();
         $skpd                           = Skpd::count();
         return view('admin.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini', 'skpd'));
+    }
+
+    public function insertVerif()
+    {
+        $jenis_data = JenisData::orderBy('id', 'DESC')->get();
+        foreach ($jenis_data as $item) {
+
+            $verif = new Verifikasi;
+            $verif->jenis_data_id     = $item->id;
+            $verif->verifikator       = 'walidata pendukung';
+            $verif->status_verifikasi = 'Sudah Verifikasi';
+            $verif->keterangan        = '';
+            $verif->save();
+
+            $verif1 = new Verifikasi;
+            $verif1->jenis_data_id     = $item->id;
+            $verif1->verifikator       = 'walidata';
+            $verif1->status_verifikasi = 'Sudah Verifikasi';
+            $verif1->keterangan        = '';
+            $verif1->save();
+
+            $verif2 = new Verifikasi;
+            $verif2->jenis_data_id     = $item->id;
+            $verif2->verifikator       = 'bps';
+            $verif2->status_verifikasi = 'Sudah Verifikasi';
+            $verif2->keterangan        = '';
+            $verif2->save();
+        }
+
+        toastr()->info("Berhasil");
+        return back();
     }
 
     public function profil()

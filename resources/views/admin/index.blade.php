@@ -120,8 +120,9 @@
                     </div>
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
+                            <a href="{{ route('admin.insertVerif') }}" class="btn btn-info">Insert Verifikasi</a>
                             <!-- Histats.com  (div with counter) -->
-                            <div id="histats_counter"></div>
+                            {{-- <div id="histats_counter"></div> --}}
                         </div>
                     </div>
                 </div>

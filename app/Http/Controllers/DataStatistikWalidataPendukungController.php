@@ -271,7 +271,7 @@ class DataStatistikWalidataPendukungController extends Controller
                 $keterangan_notif = $status_verifikasi;
 
                 // ke Walidata
-                $notifikasi->notif([$data->uuid, 'Walidata Pendukung '.$data->skpd->nama_skpd, $user_penerima, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, 'Walidata Pendukung', $user_penerima, $keterangan_notif]);
                 
                 // ke SKPD
                 $notifikasi->notif([$data->uuid, 'Walidata Pendukung', $data->skpd->user_id, $keterangan_notif]);

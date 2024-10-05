@@ -98,6 +98,12 @@
 									<div class="streamline message-nicescroll-bar">
 
 										@foreach ($query_notif as $val)
+
+											{{-- AMBIL NAMA JENIS DATA DAN NAMA SKPD --}}
+											@php
+												$head_jenis_data = DB::table('jenis_data')->select('jenis_data.jenis_data', 'skpd.nama_skpd')->join('skpd', 'jenis_data.skpd_id', '=', 'skpd.id')->where('jenis_data.uuid', $val->uuid_jenis_data)->first();
+											@endphp
+											{{-- AMBIL NAMA JENIS DATA --}}
 											
 											<div class="sl-item" @if ($val->status_baca == 0) style="background-color: #abf2a2;" @endif>
 
@@ -112,18 +118,23 @@
 												@endif
 
 													<div class="sl-content" style="margin-left: 0px !important;">
-														<span class="inline-block capitalize-font  pull-left head-notifications">
-															{{ $val->dari }}
+														<span class="inline-block font-12 capitalize-font pull-left head-notifications">
+															{{ $val->keterangan }}
 														</span>
-														<span class="inline-block font-11  pull-right notifications-time">
+														<span class="inline-block font-11 pull-right notifications-time">
+															{{ $val->dari }} <br>
 															<i class="fa fa-clock-o"></i>
 															{{ \carbon\carbon::parse($val->created_at)->format('d-m-Y') }} |
 															{{ \carbon\carbon::parse($val->created_at)->format('H:i') }}
 														</span>
+														<span class="truncate font-11">
+															{{ $head_jenis_data->jenis_data }} 
+															@if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3)
+																<br>
+																{{ $head_jenis_data->nama_skpd }}
+															@endif
+														</span>
 														<div class="clearfix"></div>
-														<p class="truncate">
-															{{ $val->keterangan }}
-														</p>
 													</div>
 												</a>	
 											</div>
@@ -137,7 +148,15 @@
 								<li>
 									<div class="notification-box-bottom-wrap">
 										<hr class="light-grey-hr ma-0"/>
-										<a class="block text-center read-all" href="javascript:void(0)"> Lihat Semua </a>
+											@if (Auth::user()->role_id == 1)
+												<a class="block text-center read-all" href="{{ route('admin.indexNotif') }}"> Lihat Semua </a>
+											@elseif	(Auth::user()->role_id == 2)
+												<a class="block text-center read-all" href="{{ route('user.indexNotif') }}"> Lihat Semua </a>
+											@elseif	(Auth::user()->role_id == 3)
+												<a class="block text-center read-all" href="{{ route('walidataPendukung.indexNotif') }}"> Lihat Semua </a>
+											@elseif	(Auth::user()->role_id == 4)
+												<a class="block text-center read-all" href="{{ route('bps.indexNotif') }}"> Lihat Semua </a>
+											@endif
 										<div class="clearfix"></div>
 									</div>
 								</li>

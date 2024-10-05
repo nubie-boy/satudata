@@ -27,6 +27,7 @@ use App\Http\Controllers\{
     KritikSaranController,
     LaporanController,
     LogDownloadFileController,
+    NotifikasiController,
     PublikasiController,
     RumahSewaController,
     UserBpsController,
@@ -104,11 +105,22 @@ Route::post('/data-kesehatan/view', [LandingController::class, 'data_kesehatan_v
 // API DOWNLOAD DATA EXCEL SATU DATA BANUA (PROVINSI)
 Route::get('/unduh/{jenis_data_id}', [LandingController::class, 'apiUnduhExcel'])->name('landing.apiUnduhExcelIndex');
 
+// HAPUS NOTIFIKASI
+Route::delete('notifikasi/hapus/{id}', [NotifikasiController::class, 'hapus'])->name('hapusNotif');
+
+
+
 // SUPERADMIN (WALIDATA)
 Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // iNSERT KE VERIFIKASI
+        Route::get('/insert-verifikasi', [AdminController::class, 'insertVerif'])->name('insertVerif');
+
+        // HALAMAN NOTIFIKASI
+        Route::get('notifikasi', [NotifikasiController::class, 'index_admin'])->name('indexNotif');
 
         // PUBLISH DATA STATISTIK
         Route::post('publish', [WalidataController::class, 'publish'])->name('publish');
@@ -255,6 +267,9 @@ Route::middleware(['user'])->group(function () {
 
         Route::get('/', [UserController::class, 'index'])->name('index');
 
+        // HALAMAN NOTIFIKASI
+        Route::get('notifikasi', [NotifikasiController::class, 'index_user'])->name('indexNotif');
+
         // AJUKAN DATA STATISTIK
         Route::post('ajukan', [JenisDataUserController::class, 'ajukan'])->name('ajukan');
 
@@ -317,6 +332,10 @@ Route::middleware(['walidataPendukung'])->group(function () {
 
         Route::get('/', [WalidataPendukungController::class, 'index'])->name('index');
 
+
+        // HALAMAN NOTIFIKASI
+        Route::get('notifikasi', [NotifikasiController::class, 'index_wp'])->name('indexNotif');
+
         // PROFIL
         Route::get('/profil', [WalidataPendukungController::class, 'profil'])->name('profile.index');
         Route::put('/profil/edit/{uuid}', [WalidataPendukungController::class, 'edit_profil'])->name('profile.edit');
@@ -339,6 +358,10 @@ Route::middleware(['bps'])->group(function () {
     Route::prefix('bps')->name('bps.')->group(function () {
 
         Route::get('/', [BpsController::class, 'index'])->name('index');
+
+        
+        // HALAMAN NOTIFIKASI
+        Route::get('notifikasi', [NotifikasiController::class, 'index_bps'])->name('indexNotif');
 
         // PROFIL
         Route::get('/profil', [BpsController::class, 'profil'])->name('profile.index');
