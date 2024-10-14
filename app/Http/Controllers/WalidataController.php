@@ -15,7 +15,9 @@ class WalidataController extends Controller
                     ->orwhereHas('verifikasi', function ($query) {
                         $query->where('verifikator', 'walidata');
                     })
-                    ->orderBy('tahun', 'DESC')->get();
+                    ->orderBy('tahun', 'DESC')
+                    ->orderBy('updated_at', 'DESC')
+                    ->get();
                     
         return view('admin.walidata.index', compact('jenis_data'));
     }
@@ -38,16 +40,28 @@ class WalidataController extends Controller
             $keterangan_notif = "Data telah di Publish";
 
             // ke BPS
-            $notifikasi->notif([$data->uuid, 'Walidata', $user_penerima1, $keterangan_notif]);
+            $notifikasi->notif([$data->uuid, $data->jenis_data, 'Walidata', $user_penerima1, $keterangan_notif]);
 
             // ke Walidata Pendukung
-            $notifikasi->notif([$data->uuid, 'Walidata', $user_penerima2, $keterangan_notif]);
+            $notifikasi->notif([$data->uuid, $data->jenis_data, 'Walidata', $user_penerima2, $keterangan_notif]);
             
             // ke SKPD
-            $notifikasi->notif([$data->uuid, 'Walidata', $data->skpd->user_id, $keterangan_notif]);
+            $notifikasi->notif([$data->uuid, $data->jenis_data, 'Walidata', $data->skpd->user_id, $keterangan_notif]);
         }
 
         toastr()->success('Data berhasil di publish');
+        return redirect()->back();
+    }
+
+    public function batalPublish(Request $request)
+    {
+        $id = $request->id;
+
+        $data = JenisData::where('id', $id)->first();
+        $data->status_publish = 0;
+        $data->update();
+
+        toastr()->success('Data batal di publish');
         return redirect()->back();
     }
 }

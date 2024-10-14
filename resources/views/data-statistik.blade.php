@@ -250,7 +250,7 @@
                                     </div>
                                     <hr><br>
                                     <div class="table-responsive">
-                                        <table class="table display">
+                                        <table class="table table-bordered table-striped display">
                                             <thead style="background-color: #4ac4f3; color: white;">
                                                 <tr>
                                                     <th>No</th>

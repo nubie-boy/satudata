@@ -50,7 +50,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-4 col-xs-12">
+					{{-- <div class="col-sm-4 col-xs-12">
 						<div class="panel panel-default card-view pa-0" style="background-color: #0092ee; color: white;">
 							<div class="panel-wrapper collapse in">
 								<div class="panel-body pa-0">
@@ -72,8 +72,8 @@
 								</div>
 							</div>
 						</div>
-					</div>
-					<div class="col-sm-4 col-xs-12">
+					</div> --}}
+					<div class="col-sm-6 col-xs-12">
 						<div class="panel panel-default card-view pa-0" style="background-color: #0092ee; color: white;">
 							<div class="panel-wrapper collapse in">
 								<div class="panel-body pa-0">
@@ -96,7 +96,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-4 col-xs-12">
+					<div class="col-sm-6 col-xs-12">
 						<div class="panel panel-default card-view pa-0" style="background-color: #0092ee; color: white;">
 							<div class="panel-wrapper collapse in">
 								<div class="panel-body pa-0">
@@ -105,7 +105,7 @@
 											<div class="row">
 												<div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
 													<span class="txt-light block counter"><span class="counter-anim">{{ $count_data_statistik_tahun_ini }}</span></span>
-													<span class="capitalize-font block">Data Statistik Tahun {{ date('Y') }}</span>
+													<span class="capitalize-font block">Data Statistik Tahun {{ date('Y') - 1 }}</span>
 												</div>
 												<div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
 													<i class="fa fa-bar-chart  data-right-rep-icon"></i>
@@ -160,36 +160,36 @@
 																	<div class="streamline user-activity">
 
 																		@foreach ($item->verifikasi->where('verifikator', 'walidata pendukung') as $verif)
-																			<div class="sl-item">
-																				<a href="javascript:void(0)">
-																					<div class="sl-avatar avatar avatar-sm avatar-circle">
-																						<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
-																					</div>
+																		<div class="sl-item">
+																			<a href="javascript:void(0)">
+																				<div class="sl-avatar avatar avatar-sm avatar-circle">
+																					<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+																				</div>
 
-																					
-																					<div class="sl-content">
+																				
+																				<div class="sl-content">
 
-																						@if ($verif->status_verifikasi == "Perlu Perbaikan")
-																							<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
-																						@endif
+																					@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																						<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+																					@endif
 
-																						<p class="inline-block">
-																							<span>
-																								@if ($verif->status_verifikasi == "Perlu Perbaikan")
-																									{{ $verif->keterangan }}
-																								@else
-																									{{ $verif->status_verifikasi }}
-																								@endif
-																							</span>
-																						</p>
-																						<span class="block txt-grey font-12 capitalize-font">
-																							<i class="fa fa-calendar"></i>
-																							{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
-																							{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																					<p class="inline-block truncate">
+																						<span>
+																							@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																								{{ $verif->keterangan }}
+																							@else
+																								{{ $verif->status_verifikasi }}
+																							@endif
 																						</span>
-																					</div>
-																				</a>
-																			</div>
+																					</p>
+																					<span class="block txt-grey font-12 capitalize-font">
+																						<i class="fa fa-calendar"></i>
+																						{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+																						{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																					</span>
+																				</div>
+																			</a>
+																		</div>
 																		@endforeach
 
 																	</div>
@@ -202,36 +202,36 @@
 																<div class="streamline user-activity">
 			
 																	@foreach ($item->verifikasi->where('verifikator', 'walidata') as $verif)
-																		<div class="sl-item">
-																			<a href="javascript:void(0)">
-																				<div class="sl-avatar avatar avatar-sm avatar-circle">
-																					<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
-																				</div>
-			
-																				
-																				<div class="sl-content">
-			
-																					@if ($verif->status_verifikasi == "Perlu Perbaikan")
-																						<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
-																					@endif
-			
-																					<p class="inline-block">
-																						<span>
-																							@if ($verif->status_verifikasi == "Perlu Perbaikan")
-																								{{ $verif->keterangan }}
-																							@else
-																								{{ $verif->status_verifikasi }}
-																							@endif
-																						</span>
-																					</p>
-																					<span class="block txt-grey font-12 capitalize-font">
-																						<i class="fa fa-calendar"></i>
-																						{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
-																						{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																	<div class="sl-item">
+																		<a href="javascript:void(0)">
+																			<div class="sl-avatar avatar avatar-sm avatar-circle">
+																				<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+																			</div>
+
+																			
+																			<div class="sl-content">
+
+																				@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																					<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+																				@endif
+
+																				<p class="inline-block truncate">
+																					<span>
+																						@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																							{{ $verif->keterangan }}
+																						@else
+																							{{ $verif->status_verifikasi }}
+																						@endif
 																					</span>
-																				</div>
-																			</a>
-																		</div>
+																				</p>
+																				<span class="block txt-grey font-12 capitalize-font">
+																					<i class="fa fa-calendar"></i>
+																					{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+																					{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																				</span>
+																			</div>
+																		</a>
+																	</div>
 																	@endforeach
 			
 																</div>
@@ -244,36 +244,36 @@
 																<div class="streamline user-activity">
 			
 																	@foreach ($item->verifikasi->where('verifikator', 'bps') as $verif)
-																		<div class="sl-item">
-																			<a href="javascript:void(0)">
-																				<div class="sl-avatar avatar avatar-sm avatar-circle">
-																					<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
-																				</div>
-			
-																				
-																				<div class="sl-content">
-			
-																					@if ($verif->status_verifikasi == "Perlu Perbaikan")
-																						<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
-																					@endif
-			
-																					<p class="inline-block">
-																						<span>
-																							@if ($verif->status_verifikasi == "Perlu Perbaikan")
-																								{{ $verif->keterangan }}
-																							@else
-																								{{ $verif->status_verifikasi }}
-																							@endif
-																						</span>
-																					</p>
-																					<span class="block txt-grey font-12 capitalize-font">
-																						<i class="fa fa-calendar"></i>
-																						{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
-																						{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																	<div class="sl-item">
+																		<a href="javascript:void(0)">
+																			<div class="sl-avatar avatar avatar-sm avatar-circle">
+																				<img class="img-responsive img-circle" src="{{ asset('img/rec.png') }}" alt="avatar" style="width: 20px !important; height: 20px !important;">
+																			</div>
+
+																			
+																			<div class="sl-content">
+
+																				@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																					<div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
+																				@endif
+
+																				<p class="inline-block truncate">
+																					<span>
+																						@if ($verif->status_verifikasi == "Perlu Perbaikan")
+																							{{ $verif->keterangan }}
+																						@else
+																							{{ $verif->status_verifikasi }}
+																						@endif
 																					</span>
-																				</div>
-																			</a>
-																		</div>
+																				</p>
+																				<span class="block txt-grey font-12 capitalize-font">
+																					<i class="fa fa-calendar"></i>
+																					{{ \carbon\carbon::parse($verif->created_at)->format('d-m-Y') }} |
+																					{{ \carbon\carbon::parse($verif->created_at)->format('H:i') }}
+																				</span>
+																			</div>
+																		</a>
+																	</div>
 																	@endforeach
 			
 																</div>

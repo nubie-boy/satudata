@@ -124,6 +124,7 @@ Route::middleware(['admin'])->group(function () {
 
         // PUBLISH DATA STATISTIK
         Route::post('publish', [WalidataController::class, 'publish'])->name('publish');
+        Route::post('publish/batal', [WalidataController::class, 'batalPublish'])->name('batalPublish');
 
         // VERIFIKASI DATA STATISTIK
         Route::post('verifikasi', [DataStatistikController::class, 'verifikasi'])->name('verifikasi');

@@ -11,7 +11,9 @@ use App\Models\JenisData;
 use App\Models\Verifikasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\NotifikasiController;
+use App\Http\Controllers\{NotifikasiController, FormVerifikasiController};
+use App\Models\FormPertanyaan;
+use App\Models\FormVerifikasi;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
@@ -37,6 +39,13 @@ class DataStatistikBpsController extends Controller
             return $jenis_data;
             return $item;
         });
+
+
+        $pertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
+
+        // FORM VERIFIKASI
+        $formVerifikasi = FormVerifikasi::where('jenis_data_id', $jenis_data->id)->get();
+        $formPertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
 
         // dd($jenis_data->data_attribute);
 
@@ -225,13 +234,19 @@ class DataStatistikBpsController extends Controller
         // dd($morrislabel);
 
 
-        return view('bps.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+        return view('bps.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'pertanyaan', 'formVerifikasi', 'formPertanyaan'));
     }
 
     public function verifikasi(Request $request)
     {
         $id                = $request->id;
         $status_verifikasi = $request->status_verifikasi;
+        $jawaban_1          = $request->jawaban_1;
+        $jawaban_2          = $request->jawaban_2;
+        $jawaban_3          = $request->jawaban_3;
+        $jawaban_4          = $request->jawaban_4;
+        $jawaban_5          = $request->jawaban_5;
+        $jawaban_6          = $request->jawaban_6;
 
         if ($status_verifikasi == "Sudah Verifikasi") {
             $data_status_verifikasi = "walidata";
@@ -264,7 +279,7 @@ class DataStatistikBpsController extends Controller
                 $keterangan_notif = $status_verifikasi.' : '.$keterangan;
 
                 // ke SKPD jika Perlu Perbaikan
-                $notifikasi->notif([$data->uuid, 'BPS ', $user_penerima, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'BPS ', $user_penerima, $keterangan_notif]);
             } else {
                 $user             = User::where('role_id', 1)->first();
                 $user_penerima1   = $user->id;
@@ -274,14 +289,20 @@ class DataStatistikBpsController extends Controller
                 $keterangan_notif = $status_verifikasi;
 
                 // ke Walidata
-                $notifikasi->notif([$data->uuid, 'BPS', $user_penerima1, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'BPS', $user_penerima1, $keterangan_notif]);
 
                 // ke Walidata Pendukung
-                $notifikasi->notif([$data->uuid, 'BPS', $user_penerima2, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'BPS', $user_penerima2, $keterangan_notif]);
                 
                 // ke SKPD
-                $notifikasi->notif([$data->uuid, 'BPS', $data->skpd->user_id, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'BPS', $data->skpd->user_id, $keterangan_notif]);
             }
+
+            // FORM VERIFIKASI
+            $form_verifikasi = new FormVerifikasiController;
+            $form_verifikasi->simpan([$data->id, 'BPS',
+                $jawaban_1, $jawaban_2, $jawaban_3, $jawaban_4, $jawaban_5, $jawaban_6
+            ]);
         }
 
         toastr()->success('Verifikasi Data Berhasil');

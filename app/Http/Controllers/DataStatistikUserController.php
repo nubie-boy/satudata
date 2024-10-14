@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, Grafik, JenisData};
+use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, FormPertanyaan, FormVerifikasi, Grafik, JenisData, Verifikasi};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Http\Controllers\NotifikasiController;
@@ -31,6 +31,13 @@ class DataStatistikUserController extends Controller
             return $jenis_data;
             return $item;
         });
+
+        // CEK VERIFIKASI PERLU PERBAIKAI (LATEST)
+        $cek_sts_verif = Verifikasi::where('jenis_data_id', $jenis_data->id)->latest()->first();
+
+        // FORM VERIFIKASI
+        $formVerifikasi = FormVerifikasi::where('jenis_data_id', $jenis_data->id)->get();
+        $formPertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
 
         // dd($jenis_data->data_attribute);
 
@@ -219,7 +226,7 @@ class DataStatistikUserController extends Controller
         // dd($morrislabel);
 
 
-        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random'));
+        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'cek_sts_verif', 'formVerifikasi', 'formPertanyaan'));
     }
 
     public function tambah($jenis_data_id)

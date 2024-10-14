@@ -41,10 +41,10 @@
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <a href="{{ route('admin.jenis_data') }}" class="btn btn-default btn-icon left-icon"> <i
+                            <button type="button" onclick="window.history.back()" class="btn btn-default btn-icon left-icon"> <i
                                     class="fa fa-arrow-circle-left"></i>
                                 Kembali
-                            </a>
+                            </button>
                             <a href="{{ route('admin.attribute', $jenis_data->uuid) }}"
                                 class="btn btn-dark btn-icon left-icon"><i class="fa fa-list"></i>Attribute</a>
                         </div>
@@ -60,25 +60,83 @@
                         </div>
                         <div class="clearfix"></div>
                     </div>
-                    {{-- 
-                    <div class="panel-wrapper collapse in">
-                        <div class="panel-body">
-                            <div class="table-wrap">
+                </div>
+
+
+                {{-- FORM VERIFIKASI 6 POIN PERTANYAAN --}}
+                @if ($formVerifikasi->count() > 0)
+                    <div class="panel panel-default border-panel card-view">
+                        <div class="panel-heading">
+                            <div class="pull-left">
+                                <h6 class="panel-title txt-dark">Form Verifikasi</h6>
+                            </div>
+                            <div class="pull-right">
+                                <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                                    <i class="zmdi zmdi-chevron-down" style="font-size: 30px;"></i>
+                                    <i class="zmdi zmdi-chevron-up" style="font-size: 30px;"></i>
+                                </a>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div id="collapse_1" class="panel-wrapper collapse">
+                            <div class="panel-body">
                                 <div class="table-responsive">
-                                    <table class="table table-striped display">
-
-                                        <tr>
-                                            <th>SKPD</th>
-                                            <td>:</td>
-                                            <td>{{ $jenis_data->skpd->nama_skpd }}</td>
-                                        </tr>
-
+                                    <table class="table table-bordered table-striped display">
+                                            <tr>
+                                                <th style="text-align: center" rowspan="2" colspan="2" class="bg-primary">Pertanyaan</th>
+                                                @foreach ($formPertanyaan as $key => $item)
+                                                    <th class="bg-primary">{{ $key+1 .". ".$item->judul }}</th>
+                                                @endforeach
+                                            </tr>
+                                            <tr>
+                                                @foreach ($formPertanyaan as $key => $item)
+                                                    <td style="vertical-align: top !important;">
+                                                        {{ $item->pertanyaan }}
+                                                    </td>
+                                                @endforeach
+                                            </tr>
+                                            <tr>
+                                                <th rowspan="4" class="bg-primary">Verifikator</th>
+                                            </tr>
+                                            <tr align="center">
+                                                <th class="bg-primary">Walidata Pendukung</th>
+                                                @foreach ($formVerifikasi->where('verifikator', 'Walidata Pendukung') as $item)
+                                                    <td>{{ $item->jawaban_1 }}</td>
+                                                    <td>{{ $item->jawaban_2 }}</td>
+                                                    <td>{{ $item->jawaban_3 }}</td>
+                                                    <td>{{ $item->jawaban_4 }}</td>
+                                                    <td>{{ $item->jawaban_5 }}</td>
+                                                    <td>{{ $item->jawaban_6 }}</td>
+                                                @endforeach
+                                            </tr>
+                                            <tr align="center">
+                                                <th class="bg-primary">Walidata</th>
+                                                @foreach ($formVerifikasi->where('verifikator', 'Walidata') as $item)
+                                                    <td>{{ $item->jawaban_1 }}</td>
+                                                    <td>{{ $item->jawaban_2 }}</td>
+                                                    <td>{{ $item->jawaban_3 }}</td>
+                                                    <td>{{ $item->jawaban_4 }}</td>
+                                                    <td>{{ $item->jawaban_5 }}</td>
+                                                    <td>{{ $item->jawaban_6 }}</td>
+                                                @endforeach
+                                            </tr>
+                                            <tr align="center">
+                                                <th class="bg-primary">BPS</th>
+                                                @foreach ($formVerifikasi->where('verifikator', 'BPS') as $item)
+                                                    <td>{{ $item->jawaban_1 }}</td>
+                                                    <td>{{ $item->jawaban_2 }}</td>
+                                                    <td>{{ $item->jawaban_3 }}</td>
+                                                    <td>{{ $item->jawaban_4 }}</td>
+                                                    <td>{{ $item->jawaban_5 }}</td>
+                                                    <td>{{ $item->jawaban_6 }}</td>
+                                                @endforeach
+                                            </tr>
                                     </table>
                                 </div>
                             </div>
                         </div>
-                    </div> --}}
-                </div>
+                    </div>
+                @endif
 
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">

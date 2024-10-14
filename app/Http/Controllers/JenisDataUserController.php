@@ -89,7 +89,7 @@ class JenisDataUserController extends Controller
 
         if ($data->update()) {
             $notifikasi = new NotifikasiController;
-            $notifikasi->notif([$request->uuid, 'Admin SKPD', $walidata_pendukung->user_id ,'Permohonan pengajuan data statistik']);
+            $notifikasi->notif([$request->uuid, $data->jenis_data, 'Admin SKPD', $walidata_pendukung->user_id ,'Permohonan pengajuan data statistik']);
         }
 
         toastr()->success('Data berhasil diajukan');

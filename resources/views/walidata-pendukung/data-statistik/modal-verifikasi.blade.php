@@ -11,6 +11,27 @@
                     <input type="hidden" name="id" id="id_verifikasi">
 
                     <div class="modal-body">
+                    
+                        @foreach ($pertanyaan as $key => $item)
+                            
+                            <div class="form-group">
+                                <label>
+                                    <ol start="{{ $key + 1 }}" style="margin: 0px 14px;">
+                                        <li>
+                                            {{ $item->judul }} <br> 
+                                            {{ $item->pertanyaan }}
+                                        </li>
+                                    </ol>
+                                </label>
+                                <input type="hidden" class="form-control" name="judul_pertanyaan_{{ $key+1 }}" value="{{ $item->judul }}">
+                                <input type="hidden" class="form-control" name="pertanyaan_{{ $key+1 }}" value="{{ $item->pertanyaan }}">
+                                <input type="text" class="form-control" name="jawaban_{{ $key+1 }}" required placeholder="Jawaban">
+                            </div>
+                        
+                        @endforeach
+
+                        
+
                         <div class="form-group">
                             <label>Status Verifikasi</label>
                             <select name="status_verifikasi" id="status_verifikasi" class="form-control" required>

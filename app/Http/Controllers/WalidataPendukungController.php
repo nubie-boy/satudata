@@ -22,15 +22,16 @@ class WalidataPendukungController extends Controller
         $skpd                           = WalidataPendukung::where('user_id', Auth::user()->id)->first();
         $count_data_statistik           = JenisData::where('skpd_id', $skpd->skpd_id)->count();
         $count_data_statistik_publish   = JenisData::where('skpd_id', $skpd->skpd_id)->where('status_publish', 1)->count();
-        $count_data_statistik_tahun_ini = JenisData::where('skpd_id', $skpd->skpd_id)->where('tahun', date('Y'))->count();
+        $count_data_statistik_tahun_ini = JenisData::where('skpd_id', $skpd->skpd_id)->where('tahun', date('Y') - 1)->count();
         $jenis_data                     = JenisData::where('skpd_id', $skpd->skpd_id)
-                                            ->where('status_verifikasi', 'walidata pendukung')
-                                            ->orwhereHas('verifikasi', function (Builder $query) {
-                                                $query->where('verifikator', 'walidata pendukung');
-                                            })
+                                            ->whereNotIn('status_verifikasi', ['produsen data'])
+                                            // ->whereHas('verifikasi', function ($query) {
+                                            //     $query->where('verifikator', 'walidata pendukung');
+                                            // })
                                             // ->orwhere('status_verifikasi', 'walidata')
                                             // ->orwhere('status_verifikasi', 'bps')
                                             ->orderBy('tahun', 'DESC')
+                                            ->orderBy('updated_at', 'DESC')
                                             ->get();
         return view('walidata-pendukung.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini'));
     }

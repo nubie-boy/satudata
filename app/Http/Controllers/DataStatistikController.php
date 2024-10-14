@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, Grafik, JenisData, User, Verifikasi};
+use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, FormPertanyaan, FormVerifikasi, Grafik, JenisData, User, Verifikasi};
 use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Nette\Utils\Json;
 use Illuminate\Support\Facades\Session;
 use App\Http\Controllers\NotifikasiController;
+use App\Http\Controllers\FormVerifikasiController;
 use Illuminate\Support\Facades\Auth;
 
 class DataStatistikController extends Controller
@@ -38,6 +39,13 @@ class DataStatistikController extends Controller
             return $jenis_data;
             return $item;
         });
+
+        // PERTANYAAN
+        $pertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
+
+        // FORM VERIFIKASI
+        $formVerifikasi = FormVerifikasi::where('jenis_data_id', $jenis_data->id)->get();
+        $formPertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
 
         // dd($jenis_data->data_attribute);
 
@@ -225,7 +233,7 @@ class DataStatistikController extends Controller
         // dd($sum);
 
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps'));
+        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'pertanyaan', 'formVerifikasi', 'formPertanyaan'));
     }
 
     public function tambah($jenis_data_id)
@@ -353,6 +361,12 @@ class DataStatistikController extends Controller
     {
         $id                = $request->id;
         $status_verifikasi = $request->status_verifikasi;
+        $jawaban_1          = $request->jawaban_1;
+        $jawaban_2          = $request->jawaban_2;
+        $jawaban_3          = $request->jawaban_3;
+        $jawaban_4          = $request->jawaban_4;
+        $jawaban_5          = $request->jawaban_5;
+        $jawaban_6          = $request->jawaban_6;
 
         if ($status_verifikasi == "Sudah Verifikasi") {
             $data_status_verifikasi = "bps";
@@ -385,7 +399,7 @@ class DataStatistikController extends Controller
                 $keterangan_notif = $status_verifikasi.' : '.$keterangan;
 
                 // ke SKPD jika Perlu Perbaikan
-                $notifikasi->notif([$data->uuid, 'Walidata ', $user_penerima, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'Walidata', $user_penerima, $keterangan_notif]);
             } else {
                 $user_bps         = User::where('role_id', 4)->first();
                 $user_penerima1   = $user_bps->id;
@@ -394,14 +408,20 @@ class DataStatistikController extends Controller
                 $keterangan_notif = $status_verifikasi;
 
                 // ke BPS
-                $notifikasi->notif([$data->uuid, 'Walidata', $user_penerima1, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'Walidata', $user_penerima1, $keterangan_notif]);
 
                 // ke Walidata Pendukung
-                $notifikasi->notif([$data->uuid, 'Walidata', $user_penerima2, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'Walidata', $user_penerima2, $keterangan_notif]);
                 
                 // ke SKPD
-                $notifikasi->notif([$data->uuid, 'Walidata', $data->skpd->user_id, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'Walidata', $data->skpd->user_id, $keterangan_notif]);
             }
+
+            // FORM VERIFIKASI
+            $form_verifikasi = new FormVerifikasiController;
+            $form_verifikasi->simpan([$data->id, 'Walidata',
+                $jawaban_1, $jawaban_2, $jawaban_3, $jawaban_4, $jawaban_5, $jawaban_6
+            ]);
         }
 
         toastr()->success('Verifikasi Data Berhasil');

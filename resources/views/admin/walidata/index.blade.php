@@ -70,7 +70,7 @@
                                     </thead>
                                     <tbody>
                                         @foreach ($jenis_data as $item)
-                                            <tr @if ($item->status_verifikasi == "walidata") style="background-color: #abf2a2" @endif>
+                                            <tr @if ($item->status_verifikasi == "walidata" && $item->status_publish == 0) style="background-color: #abf2a2" @endif>
                                                 <td align="center">{{ $loop->iteration }}</td>
                                                 <td>{{ $item->jenis_data }}</td>
                                                 <td>{{ $item->skpd->nama_skpd }}</td>
@@ -93,7 +93,7 @@
                                                                                 <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                             @endif
 
-                                                                            <p class="inline-block">
+                                                                            <p class="inline-block truncate">
                                                                                 <span>
                                                                                     @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                         {{ $verif->keterangan }}
@@ -135,7 +135,7 @@
                                                                             <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                         @endif
 
-                                                                        <p class="inline-block">
+                                                                        <p class="inline-block truncate">
                                                                             <span>
                                                                                 @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                     {{ $verif->keterangan }}
@@ -177,7 +177,7 @@
                                                                             <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                         @endif
 
-                                                                        <p class="inline-block">
+                                                                        <p class="inline-block truncate">
                                                                             <span>
                                                                                 @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                     {{ $verif->keterangan }}
@@ -217,9 +217,15 @@
                                                         <br>
                                                     @endif
 
-                                                    @if ($item->status_verifikasi == "walidata" && $item->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi') && $item->status_publish == 0)
+                                                    @if ($item->status_verifikasi == "walidata" && count($item->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 && $item->status_publish == 0)
                                                         <button type="button" class="btn btn-dark btn-icon left-icon btn-xs tombol-publish" data-id="{{ $item->id }}" data-name="{{ $item->jenis_data }}">
                                                             <i class="fa fa-send"></i>Publish
+                                                        </button>
+                                                    @endif
+
+                                                    @if ($item->status_publish == 1)
+                                                        <button type="button" class="btn btn-warning btn-icon left-icon btn-xs tombol-batal-publish" data-id="{{ $item->id }}" data-name="{{ $item->jenis_data }}">
+                                                            <i class="fa fa-send"></i>Batal Publish
                                                         </button>
                                                     @endif
                                                 </td>
@@ -238,6 +244,7 @@
 </div>
 
 @include('admin.walidata.modal-publish')
+@include('admin.walidata.modal-batal-publish')
 
 @endsection
 @push('script')
@@ -250,6 +257,16 @@
             $("#name_data").html(name);
             
             $("#modal-publish").modal('show');
+        });
+
+        $(".tombol-batal-publish").click(function () {
+            var id = $(this).data('id');
+            var name = $(this).data('name');
+
+            $("#id_batal_publish").val(id);
+            $("#name_data2").html(name);
+            
+            $("#modal-batal-publish").modal('show');
         });
     </script>
 @endpush

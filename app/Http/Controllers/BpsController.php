@@ -15,12 +15,10 @@ class BpsController extends Controller
     {
         $count_data_statistik           = JenisData::count();
         $count_data_statistik_publish   = JenisData::where('status_publish', 1)->count();
-        $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y'))->count();
-        $jenis_data                     = JenisData::where('status_verifikasi', 'bps')
-                                            ->orwhereHas('verifikasi', function ($query) {
-                                                $query->where('verifikator', 'bps');
-                                            })
+        $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y') - 1)->count();
+        $jenis_data                     = JenisData::whereNotIn('status_verifikasi', ['produsen data'])
                                             ->orderBy('tahun', 'DESC')
+                                            ->orderBy('updated_at', 'DESC')
                                             ->get();
         return view('bps.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini'));
     }

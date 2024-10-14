@@ -93,9 +93,10 @@ class NotifikasiController extends Controller
     {
         $data = new Notifikasi;
         $data->uuid_jenis_data = $value[0];
-        $data->dari            = $value[1];
-        $data->user_id         = $value[2];
-        $data->keterangan      = $value[3];
+        $data->jenis_data      = $value[1];
+        $data->dari            = $value[2];
+        $data->user_id         = $value[3];
+        $data->keterangan      = $value[4];
 
         if ($data->save()) {
             return true;

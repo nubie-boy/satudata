@@ -101,7 +101,7 @@
 
 											{{-- AMBIL NAMA JENIS DATA DAN NAMA SKPD --}}
 											@php
-												$head_jenis_data = DB::table('jenis_data')->select('jenis_data.jenis_data', 'skpd.nama_skpd')->join('skpd', 'jenis_data.skpd_id', '=', 'skpd.id')->where('jenis_data.uuid', $val->uuid_jenis_data)->first();
+												$head_jenis_data = DB::table('jenis_data')->select('skpd.nama_skpd')->leftjoin('skpd', 'jenis_data.skpd_id', '=', 'skpd.id')->where('jenis_data.uuid', $val->uuid_jenis_data)->first();
 											@endphp
 											{{-- AMBIL NAMA JENIS DATA --}}
 											
@@ -118,8 +118,15 @@
 												@endif
 
 													<div class="sl-content" style="margin-left: 0px !important;">
-														<span class="inline-block font-12 capitalize-font pull-left head-notifications">
-															{{ $val->keterangan }}
+														<span class="inline-block font-12 truncate capitalize-font pull-left head-notifications">
+															{{ $val->keterangan }} <br>
+															<span class="text-muted">
+																{{ $val->jenis_data }} 
+																@if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3)
+																	<br>
+																	{{ $head_jenis_data->nama_skpd }}
+																@endif
+															</span>
 														</span>
 														<span class="inline-block font-11 pull-right notifications-time">
 															{{ $val->dari }} <br>
@@ -127,13 +134,13 @@
 															{{ \carbon\carbon::parse($val->created_at)->format('d-m-Y') }} |
 															{{ \carbon\carbon::parse($val->created_at)->format('H:i') }}
 														</span>
-														<span class="truncate font-11">
-															{{ $head_jenis_data->jenis_data }} 
+														{{-- <span class="truncate font-11">
+															{{ $val->jenis_data }} 
 															@if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3)
 																<br>
 																{{ $head_jenis_data->nama_skpd }}
 															@endif
-														</span>
+														</span> --}}
 														<div class="clearfix"></div>
 													</div>
 												</a>	
@@ -164,7 +171,10 @@
 						</li>
 
 						<li class="dropdown auth-drp">
-							<a href="#" class="dropdown-toggle pr-0" data-toggle="dropdown"><img src="{{ asset('img/man-icon.png') }}" alt="user_auth" class="user-auth-img img-circle"/><span class="user-online-status"></span></a>
+							<a href="#" class="dropdown-toggle pr-0" data-toggle="dropdown">
+								<img src="{{ asset('img/man-icon.png') }}" alt="user_auth" class="user-auth-img img-circle"/>
+								<span class="user-online-status"></span>
+							</a>
 							<ul class="dropdown-menu user-auth-dropdown" data-dropdown-in="flipInX" data-dropdown-out="flipOutX">
 								<li>
 									@if (Auth::user()->role_id == 1)
@@ -176,6 +186,17 @@
 									@elseif (Auth::user()->role_id == 4)
 										<a href="{{ route('bps.profile.index') }}"><i class="zmdi zmdi-account"></i><span>Profil</span></a>
 									@endif
+								</li>
+								<li class="divider"></li>
+								<li class="sub-menu show-on-hover">
+									<a href="javascript:void(0)" class="dropdown-toggle pr-0 level-2-drp"><i class="zmdi zmdi-check text-success"></i> 
+										@if (Auth::user()->role->role == "Admin")
+											Walidata
+										@else
+											{{ Auth::user()->role->role }}
+										@endif
+									</a>
+										
 								</li>
 								<li class="divider"></li>
 								<li>
