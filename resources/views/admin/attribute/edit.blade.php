@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h5 class="modal-title">Edit Data Attribute</h5>
+                <h5 class="modal-title">Edit Data Variabel</h5>
             </div>
             
             <form action="" id="form-edit" method="POST">
@@ -15,7 +15,7 @@
 
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>Nama Attribute</label>
+                        <label>Nama Variabel</label>
                         <input type="text" class="form-control" name="nama_attribute" id="nama_attribute" required>
                     </div>
                     
@@ -24,7 +24,7 @@
                         <select name="tipe_data" id="tipe_data" class="form-control" required>
                             <option value="text">Teks</option>
                             <option value="number">Angka</option>
-                            <option value="pilihan">Pilihan</option>
+                            <option value="pilihan">Sub Variabel</option>
                         </select>
                     </div>
 

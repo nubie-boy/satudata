@@ -26,7 +26,7 @@ class UserBpsController extends Controller
 
         $data            = new User;
         $data->username  = $request->username;
-        $data->password  = Hash::make(123);
+        $data->password  = Hash::make('banjarmasin');
         $data->role_id   = 4; // role_id user bps
         $data->save();
 
@@ -70,10 +70,10 @@ class UserBpsController extends Controller
     public function reset($id)
     {
         $data = User::where('uuid', $id)->first();
-        $data->password = Hash::make(123);
+        $data->password = Hash::make('banjarmasin');
         $data->update();
 
-        toastr()->success('Password diubah menjadi 123');
+        toastr()->success('Reset Password berhasil');
         return redirect()->route('admin.userBpsIndex');
     }
 

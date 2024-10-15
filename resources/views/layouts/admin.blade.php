@@ -237,7 +237,7 @@
 							</a>
 							<ul id="data-master" class="collapse collapse-level-1">
 								<li>
-									<a href="{{ route('admin.bidangUrusanIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Bidang Urusan</span></div><div class="clearfix"></div></a>
+									<a href="{{ route('admin.bidangUrusanIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Tema</span></div><div class="clearfix"></div></a>
 								</li>
 
 								<li>

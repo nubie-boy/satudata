@@ -3,14 +3,14 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h5 class="modal-title">Tambah Data Attribute</h5>
+                <h5 class="modal-title">Tambah Sub Variabel</h5>
             </div>
             
             <form id="form-tambah" action="{{ route('admin.attribute_detail_simpan', $item->id) }}" method="POST">
                 @csrf
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>Detail Attribute</label>
+                        <label>Sub Variabel</label>
                         <input type="text" class="form-control" name="detail_attribute" required>
                     </div>
 

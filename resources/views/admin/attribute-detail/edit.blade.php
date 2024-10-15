@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h5 class="modal-title">Tambah Data Attribute</h5>
+                <h5 class="modal-title">Edit Sub Variabel</h5>
             </div>
             
             <form id="form-edit-detail" action="" method="POST">
@@ -11,7 +11,7 @@
                 @method('PUT')
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>Detail Attribute</label>
+                        <label>Sub Variabel</label>
                         <input type="text" class="form-control" name="detail_attribute" id="detail_attribute" required>
                     </div>
 

@@ -138,7 +138,7 @@ class SkpdController extends Controller
 
         $user           = new User;
         $user->username = $request->username;
-        $user->password = Hash::make('123');
+        $user->password = Hash::make('banjarmasin');
         $user->role_id  = 2;
         $user->save();
 
@@ -195,10 +195,10 @@ class SkpdController extends Controller
     public function reset_password_akun($id)
     {
         $data = User::findOrFail($id);
-        $data->password = Hash::make(123);
+        $data->password = Hash::make('banjarmasin');
         $data->update();
 
-        toastr()->success('Password diubah menjadi 123');
+        toastr()->success("Reset Password berhasil");
         return redirect()->route('admin.skpd.index');
     }
 }

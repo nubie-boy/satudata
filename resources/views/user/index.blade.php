@@ -78,15 +78,13 @@
 									<div class="sm-data-box">
 										<div class="container-fluid">
 											<div class="row">
-												<a href="{{ route('user.jenis_data') }}" style="color: white;">
-													<div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
-														<span class="txt-light block counter"><span class="counter-anim">{{ $count_data_statistik_publish }}</span></span>
-														<span class="capitalize-font block">Data Statistik di Publish</span>
-													</div>
-													<div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-														<i class="fa fa-bar-chart  data-right-rep-icon"></i>
-													</div>
-												</a>
+												<div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+													<span class="txt-light block counter"><span class="counter-anim">{{ $count_data_statistik_publish }}</span></span>
+													<span class="capitalize-font block">Data Statistik di Publish</span>
+												</div>
+												<div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+													<i class="fa fa-bar-chart  data-right-rep-icon"></i>
+												</div>
 											</div>
 										</div>
 									</div>
@@ -127,10 +125,10 @@
 							<div class="panel-wrapper collapse in">
 								<div class="panel-body">
 
-									<a href="{{ route('user.jenis_data_tambah') }}" class="btn btn-primary btn-icon left-icon" style="margin-bottom: 15px !important;">
+									{{-- <a href="{{ route('user.jenis_data_tambah') }}" class="btn btn-primary btn-icon left-icon" style="margin-bottom: 15px !important;">
 										<i class="fa fa-plus-square"></i>
 										Tambah Data
-									</a>
+									</a> --}}
 
 									<div class="table-wrap">
 										<div class="table-responsive">

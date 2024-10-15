@@ -72,7 +72,7 @@
                                         <table id="datable_1" class="table table-hover table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Jenis Data</th>
+                                                    <th>Judul Data</th>
                                                     <th>SKPD</th>
                                                     <th>Tahun</th>
                                                     <th>Publish</th>

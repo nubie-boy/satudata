@@ -3,14 +3,14 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h5 class="modal-title">Tambah Data Attribute</h5>
+                <h5 class="modal-title">Tambah Data Variabel</h5>
             </div>
             
             <form id="form-tambah" action="{{ route('admin.attribute_simpan', $jenis_data->id) }}" method="POST">
                 @csrf
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>Nama Attribute</label>
+                        <label>Nama Variabel</label>
                         <input type="text" class="form-control" name="nama_attribute" required>
                     </div>
 
@@ -20,7 +20,7 @@
                             <option value="" disabled>--Pilih--</option>
                             <option value="text">Teks</option>
                             <option value="number">Angka</option>
-                            <option value="pilihan">Pilihan</option>
+                            <option value="pilihan">Sub Variabel</option>
                         </select>
                     </div>
 

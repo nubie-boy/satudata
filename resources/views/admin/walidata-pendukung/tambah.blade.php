@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h5 class="modal-title">Tambah akun Walidata Pendukung</h5>
+                <h5 class="modal-title">Tambah Akun Walidata Pendukung</h5>
             </div>
             <form action="{{ route('admin.walidataPendukungSimpan') }}" method="POST">
                 @csrf

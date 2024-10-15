@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h5 class="modal-title">Edit Akun Walidata Pendukung</h5>
+                <h5 class="modal-title">Edit Username Akun Walidata Pendukung</h5>
             </div>
             
             <form action="" id="form-edit-akun-walidata-pendukung" method="POST">

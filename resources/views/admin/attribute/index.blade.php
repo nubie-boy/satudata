@@ -14,14 +14,14 @@
     <!-- Title -->
     <div class="row heading-bg">
         <div class="col-lg-8 col-md-4 col-sm-4 col-xs-12">
-            <h5 class="txt-dark">Data Attribute</h5>
+            <h5 class="txt-dark">Data Variabel</h5>
         </div>
         <!-- Breadcrumb -->
         <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
             <ol class="breadcrumb">
             <li><a href="#">Dashboard</a></li>
             <li><span>Jenis Data</span</li>
-            <li class="active"><span>Attribute</span</li>
+            <li class="active"><span>Variabel</span</li>
             </ol>
         </div>
         <!-- /Breadcrumb -->
@@ -51,7 +51,7 @@
                             <div class="table-responsive">
                                 <table class="table table-striped display">
                                     <tr>
-                                        <th>Jenis Data</th>
+                                        <th>Judul Data</th>
                                         <td>:</td>
                                         <td>{{ $jenis_data->jenis_data }}</td>
                                     </tr>
@@ -77,7 +77,7 @@
                 <div class="panel-heading">
                     <div class="pull-left">
                         <button type="button" data-toggle="modal" data-target="#modal-tambah" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
-                            Tambah Data Attribute
+                            Tambah Data Variabel
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -91,11 +91,11 @@
                                     <thead class="bg-primary">
                                         <tr>
                                             <th>No</th>
-                                            <th>Nama Attribute</th>
+                                            <th>Nama Variabel</th>
                                             <th>Tipe Data</th>
                                             {{-- <th>Rowspan</th>
                                             <th>Colspan</th> --}}
-                                            <th>Detail Attribute</th>
+                                            <th>Sub Variabel</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
@@ -105,7 +105,13 @@
                                                 <tr>
                                                     <td style="vertical-align: top" align="center">{{ $loop->iteration }}</td>
                                                     <td style="vertical-align: top">{{ $item->nama_attribute }}</td>
-                                                    <td style="vertical-align: top" align="center">{{ $item->tipe_data }}</td>
+                                                    <td style="vertical-align: top" align="center">
+                                                        @if ($item->tipe_data == 'pilihan')
+                                                            sub variabel
+                                                        @else
+                                                            {{ $item->tipe_data }}
+                                                        @endif
+                                                    </td>
                                                     {{-- <td style="vertical-align: top" align="center">{{ $item->rowspan }}</td>
                                                     <td style="vertical-align: top" align="center">{{ $item->colspan }}</td> --}}
                                                     <td style="vertical-align: top">

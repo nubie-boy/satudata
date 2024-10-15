@@ -157,7 +157,7 @@
                                                 <thead>
                                                     <tr>
                                                         <th>No</th>
-                                                        <th>Jenis Data</th>
+                                                        <th>Judul Data</th>
                                                         <th>SKPD</th>
                                                         <th>Tahun</th>
                                                         <th></th>

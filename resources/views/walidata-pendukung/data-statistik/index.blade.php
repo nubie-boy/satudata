@@ -90,7 +90,11 @@
                                             <tr>
                                                 @foreach ($formPertanyaan as $key => $item)
                                                     <td style="vertical-align: top !important;">
-                                                        {{ $item->pertanyaan }}
+                                                        @if ($item->url)
+                                                            {{ $item->tanya }} <a href="{{ $item->url }}" target="_blank" style="color: #0000EE;">{{ $item->url }}</a>
+                                                        @else    
+                                                            {{ $item->tanya }}
+                                                        @endif
                                                     </td>
                                                 @endforeach
                                             </tr>
@@ -167,7 +171,7 @@
                                         <td>{{ $jenis_data->jenis_data }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Bidang Urusan</th>
+                                        <th>Tema</th>
                                         <td>:</td>
                                         <td>
                                             {{ !empty($jenis_data->bidang_urusan) ? $jenis_data->bidang_urusan->bidang_urusan : '' }}

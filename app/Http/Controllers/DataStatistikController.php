@@ -40,12 +40,29 @@ class DataStatistikController extends Controller
             return $item;
         });
 
-        // PERTANYAAN
+        // FORM PERTANYAAN
         $pertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
+        $formPertanyaan = $pertanyaan->map(function ($item) {
+            // CARI LINK DI PERTANYAAN
+            $pattern = '/(https?:\/\/[^\s]+)/i';
+
+            if (preg_match($pattern, $item->pertanyaan, $matches)) {
+                $url = $matches[0];
+
+                $stringWithoutLinks = preg_replace($pattern, '', $item->pertanyaan); //HAPUS DULU TEKS LINK DI DATABASE
+                $link = "<a href='".$url."'>".$url."</a>"; // BUAT LINK BARU
+                $item->url = $url;
+                $item->tanya = $stringWithoutLinks;
+            } else {
+                $item->url = "";
+                $item->tanya = $item->pertanyaan;
+            }
+
+            return $item;
+        });
 
         // FORM VERIFIKASI
         $formVerifikasi = FormVerifikasi::where('jenis_data_id', $jenis_data->id)->get();
-        $formPertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
 
         // dd($jenis_data->data_attribute);
 
@@ -233,7 +250,7 @@ class DataStatistikController extends Controller
         // dd($sum);
 
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'pertanyaan', 'formVerifikasi', 'formPertanyaan'));
+        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'formVerifikasi', 'formPertanyaan'));
     }
 
     public function tambah($jenis_data_id)

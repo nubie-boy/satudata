@@ -24,8 +24,8 @@ class LandingController extends Controller
 {
     public function index()
     {
-        $jenis_data                     = JenisData::where('status_publish', 1)->orderBy("id", "DESC")->take(10)->get();
-        $count_data_statistik           = JenisData::count();
+        $jenis_data                     = JenisData::where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->take(10)->get();
+        $count_data_statistik           = JenisData::where('status_publish', 1)->count();
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);
         $publikasi                      = Publikasi::get()->take(3);
@@ -36,13 +36,13 @@ class LandingController extends Controller
     public function skpd($uuid)
     {
         $skpd       = Skpd::where('uuid', $uuid)->first();
-        $jenis_data = JenisData::where('skpd_id', $skpd->id)->get();
+        $jenis_data = JenisData::where('skpd_id', $skpd->id)->where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
         return view('data-skpd', compact('skpd', 'jenis_data'));
     }
 
     public function tabel_data_statistik()
     {
-        $data = JenisData::where('status_publish', 1)->orderBy("id", "DESC")->get();
+        $data = JenisData::where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
         return view('tabel-data-statistik', compact('data'));
     }
 

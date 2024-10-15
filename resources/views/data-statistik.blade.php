@@ -314,7 +314,7 @@
                                             <td>{{ $jenis_data->jenis_data }}</td>
                                         </tr>
                                         <tr>
-                                            <th>Bidang Urusan</th>
+                                            <th>Tema</th>
                                             <td>:</td>
                                             <td>
                                                 {{ !empty($jenis_data->bidang_urusan) ? $jenis_data->bidang_urusan->bidang_urusan : '' }}

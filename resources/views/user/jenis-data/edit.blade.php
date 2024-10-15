@@ -12,13 +12,14 @@
         <!-- Title -->
         <div class="row heading-bg">
             <div class="col-lg-8 col-md-4 col-sm-4 col-xs-12">
-                <h5 class="txt-dark">Jenis Data</h5>
+                <h5 class="txt-dark">Data Statistik</h5>
             </div>
             <!-- Breadcrumb -->
             <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
                 <ol class="breadcrumb">
                     <li><a href="#">Dashboard</a></li>
-                    <li><span>Jenis Data</span></li>
+                    <li><span>Data Statistik</span></li>
+                    <li><span>Ringkasan Metadata</span></li>
                     <li class="active"><span>Edit</span></li>
                 </ol>
             </div>
@@ -53,7 +54,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Jenis Data</label>
+                                        <label class="control-label mb-10 col-sm-2">Judul Data</label>
                                         <div class="col-sm-10">
                                             <input type="text" class="form-control" name="jenis_data"
                                                 value="{{ $data->jenis_data }}" required>
@@ -61,7 +62,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Bidang Urusan</label>
+                                        <label class="control-label mb-10 col-sm-2">Tema</label>
                                         <div class="col-sm-10">
                                             <select name="bidang_urusan_id" class="form-control select2"
                                                 data-placeholder="Pilih" required>

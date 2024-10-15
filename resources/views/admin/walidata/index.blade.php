@@ -37,15 +37,35 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
-                
-                {{-- <div class="panel-heading">
+
+                <div class="panel-heading">
                     <div class="pull-left">
-                        <button class="btn btn-primary btn-icon left-icon" data-toggle="modal" data-target="#modal-tambah"> <i class="fa fa-plus-square"></i>
-                            Tambah Data
-                        </button>
+                        <h6 class="panel-title txt-dark">Jumlah data : {{ $jenis_data->count() }}</h6>
+                    </div>
+                    <div class="pull-right">
+                        <div class="dropdown  pull-left">
+                            <a class="dropdown-toggle weight-500" id="examplePanelDropdown" data-toggle="dropdown" href="#" aria-expanded="false" role="button" style="font-size: 20px;">
+                                {{-- <i class="zmdi zmdi-eye inline-block mr-5"></i> --}}
+                                <span>Semua Data</span> 
+                                <i class="zmdi zmdi-chevron-down caret-down" style="font-size: 20px;"></i>
+                            </a>
+                            <ul class="dropdown-menu bullet dropdown-menu-right" role="menu">
+                                
+                                <li role="presentation">
+                                    <a href="{{ route('admin.walidataIndexPublish') }}" role="menuitem"><i class="fa fa-check-circle-o" aria-hidden="true"></i> Publish</a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="{{ route('admin.walidataIndexBelumPublish') }}" role="menuitem"><i class="fa fa-times-circle-o" aria-hidden="true"></i> Belum Publish</a>
+                                </li>
+                                <li class="divider" role="presentation"></li>
+                                <li role="presentation">
+                                    <a href="{{ route('admin.walidataIndex') }}" role="menuitem"><i class="fa fa-bar-chart-o" aria-hidden="true"></i> Semua Data</a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="clearfix"></div>
-                </div> --}}
+                </div>
 
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">

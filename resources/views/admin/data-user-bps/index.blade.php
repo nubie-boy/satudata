@@ -5,11 +5,11 @@
 				
     <!-- Title -->
     <div class="row heading-bg">
-        <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
-            <h5 class="txt-dark">Data User BPS (Badan Pusat Statistik)</h5>
+        <div class="col-lg-6 col-md-4 col-sm-4 col-xs-12">
+            <h5 class="txt-dark">Data User BPS (Pembina Data)</h5>
         </div>
         <!-- Breadcrumb -->
-        <div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
+        <div class="col-lg-6 col-sm-8 col-md-8 col-xs-12">
             <ol class="breadcrumb">
             <li><a href="#">Dashboard</a></li>
             <li class="active"><span>Data User BPS</span></li>
@@ -40,7 +40,6 @@
                                         <tr>
                                             <th>No</th>
                                             <th>Username</th>
-                                            <th>Role</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
@@ -49,7 +48,6 @@
                                             <tr>
                                                 <td align="center">{{ $loop->iteration }}</td>
                                                 <td align="left">{{ $item->username }}</td>
-                                                <td align="center">{{ $item->role->role }}</td>
                                                 <td align="center">
                                                     <button type="button" class="btn btn-success btn-icon left-icon tombol-edit" data-uuid="{{ $item->uuid }}" data-route="{{ route('admin.userBpsUpdate', $item->uuid) }}"><i class="fa fa-edit"></i>Edit</button>
 

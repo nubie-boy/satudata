@@ -12,14 +12,34 @@ class WalidataController extends Controller
     public function index()
     {
     $jenis_data = JenisData::where('status_verifikasi', 'walidata')
-                    ->orwhereHas('verifikasi', function ($query) {
-                        $query->where('verifikator', 'walidata');
-                    })
+                    ->whereNotIn('status_verifikasi', ['produsen data'])
                     ->orderBy('tahun', 'DESC')
                     ->orderBy('updated_at', 'DESC')
                     ->get();
                     
         return view('admin.walidata.index', compact('jenis_data'));
+    }
+
+    public function index_publish()
+    {
+    $jenis_data = JenisData::where('status_publish', 1)
+                    ->orderBy('tahun', 'DESC')
+                    ->orderBy('updated_at', 'DESC')
+                    ->get();
+                    
+        return view('admin.walidata.index-publish', compact('jenis_data'));
+    }
+
+    public function index_belum_publish()
+    {
+        $jenis_data = JenisData::where('status_verifikasi', 'walidata')
+                        ->where('status_publish', 0)
+                        ->whereNotIn('status_verifikasi', ['produsen data'])
+                        ->orderBy('tahun', 'DESC')
+                        ->orderBy('updated_at', 'DESC')
+                        ->get();
+                    
+        return view('admin.walidata.index-belum-publish', compact('jenis_data'));
     }
 
     public function publish(Request $request)

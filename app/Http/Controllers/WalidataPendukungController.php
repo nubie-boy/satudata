@@ -124,7 +124,7 @@ class WalidataPendukungController extends Controller
 
         $user           = new User;
         $user->username = $request->username;
-        $user->password = Hash::make('123');
+        $user->password = Hash::make('banjarmasin');
         $user->role_id  = 3;
         $user->save();
 
@@ -181,7 +181,7 @@ class WalidataPendukungController extends Controller
     public function reset($id)
     {
         $data = User::findOrFail($id);
-        $data->password = Hash::make(123);
+        $data->password = Hash::make('banjarmasin');
         $data->update();
 
         toastr()->success('Password diubah menjadi 123');

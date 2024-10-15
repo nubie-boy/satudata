@@ -11,7 +11,7 @@
                 @method('PUT')
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>Bidang Urusan</label>
+                        <label>Tema</label>
                         <input type="text" class="form-control" name="bidang_urusan" id="bidang_urusan" required>
                     </div>
                 </div>

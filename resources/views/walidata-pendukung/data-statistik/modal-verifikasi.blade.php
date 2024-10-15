@@ -12,14 +12,18 @@
 
                     <div class="modal-body">
                     
-                        @foreach ($pertanyaan as $key => $item)
+                        @foreach ($formPertanyaan as $key => $item)
                             
                             <div class="form-group">
                                 <label>
                                     <ol start="{{ $key + 1 }}" style="margin: 0px 14px;">
                                         <li>
                                             {{ $item->judul }} <br> 
-                                            {{ $item->pertanyaan }}
+                                            @if ($item->url)
+                                                {{ $item->tanya }} <a href="{{ $item->url }}" target="_blank" style="color: #0000EE;">{{ $item->url }}</a>
+                                            @else    
+                                                {{ $item->tanya }}
+                                            @endif
                                         </li>
                                     </ol>
                                 </label>

@@ -131,6 +131,8 @@ Route::middleware(['admin'])->group(function () {
 
          // MENU WALIDATA (PROSES VERIFIKASI DATA STATISTIK)
          Route::get('walidata/', [WalidataController::class, 'index'])->name('walidataIndex');
+         Route::get('walidata/publish', [WalidataController::class, 'index_publish'])->name('walidataIndexPublish');
+         Route::get('walidata/belum-publish', [WalidataController::class, 'index_belum_publish'])->name('walidataIndexBelumPublish');
 
          // DATA USER WALIDATA PENDUKUNG (SEKRETARIS SKPD)
          Route::get('walidataPendukung/', [WalidataPendukungController::class, 'index'])->name('walidataPendukungIndex');
@@ -199,11 +201,11 @@ Route::middleware(['admin'])->group(function () {
         Route::put('/profil/edit-password/{uuid}', [AdminController::class, 'edit_password'])->name('profile.edit.password');
 
         // BIDANG URUSAN
-        Route::get('/bidang-urusan/', [BidangUrusanController::class, 'index'])->name('bidangUrusanIndex');
-        Route::post('/bidang-urusan/simpan', [BidangUrusanController::class, 'store'])->name('bidangUrusanSimpan');
-        Route::post('/bidang-urusan/edit', [BidangUrusanController::class, 'edit'])->name('bidangUrusanEdit');
-        Route::put('/bidang-urusan/edit/{id}', [BidangUrusanController::class, 'update'])->name('bidangUrusanUpdate');
-        Route::delete('/bidang-urusan/hapus/{id}', [BidangUrusanController::class, 'destroy'])->name('bidangUrusanHapus');
+        Route::get('/tema/', [BidangUrusanController::class, 'index'])->name('bidangUrusanIndex');
+        Route::post('/tema/simpan', [BidangUrusanController::class, 'store'])->name('bidangUrusanSimpan');
+        Route::post('/tema/edit', [BidangUrusanController::class, 'edit'])->name('bidangUrusanEdit');
+        Route::put('/tema/edit/{id}', [BidangUrusanController::class, 'update'])->name('bidangUrusanUpdate');
+        Route::delete('/tema/hapus/{id}', [BidangUrusanController::class, 'destroy'])->name('bidangUrusanHapus');
 
         // SKPD
         Route::resource('skpd', SkpdController::class);

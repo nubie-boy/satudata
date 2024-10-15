@@ -25,8 +25,6 @@ class DataStatistikWalidataPendukungController extends Controller
         $notifikasi = new NotifikasiController;
         $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
 
-        $pertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
-
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
         $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
         $globalRowSpan  = 0;
@@ -42,9 +40,29 @@ class DataStatistikWalidataPendukungController extends Controller
             return $item;
         });
 
+        // FORM PERTANYAAN
+        $pertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
+        $formPertanyaan = $pertanyaan->map(function ($item) {
+            // CARI LINK DI PERTANYAAN
+            $pattern = '/(https?:\/\/[^\s]+)/i';
+
+            if (preg_match($pattern, $item->pertanyaan, $matches)) {
+                $url = $matches[0];
+
+                $stringWithoutLinks = preg_replace($pattern, '', $item->pertanyaan); //HAPUS DULU TEKS LINK DI DATABASE
+                $link = "<a href='".$url."'>".$url."</a>"; // BUAT LINK BARU
+                $item->url = $url;
+                $item->tanya = $stringWithoutLinks;
+            } else {
+                $item->url = "";
+                $item->tanya = $item->pertanyaan;
+            }
+
+            return $item;
+        });
+
         // FORM VERIFIKASI
         $formVerifikasi = FormVerifikasi::where('jenis_data_id', $jenis_data->id)->get();
-        $formPertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
 
         // dd($jenis_data->data_attribute);
 
@@ -233,7 +251,7 @@ class DataStatistikWalidataPendukungController extends Controller
         // dd($morrislabel);
 
 
-        return view('walidata-pendukung.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'pertanyaan', 'formVerifikasi', 'formPertanyaan'));
+        return view('walidata-pendukung.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'formVerifikasi', 'formPertanyaan'));
     }
 
     public function verifikasi(Request $request)

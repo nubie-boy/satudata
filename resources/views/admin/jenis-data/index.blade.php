@@ -71,7 +71,7 @@
 
                                                         <a href="{{ route('admin.attribute', $item->uuid) }}"
                                                             class="btn btn-dark btn-icon left-icon btn-xs"><i
-                                                                class="fa fa-list"></i>Attribute</a>
+                                                                class="fa fa-list"></i>Variabel</a>
 
                                                         <a href="{{ route('admin.jenis_data_edit', $item->uuid) }}"
                                                             class="btn btn-success btn-icon left-icon btn-xs tombol-edit"><i

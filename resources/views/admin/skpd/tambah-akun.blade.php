@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h5 class="modal-title">Tambah akun SKPD</h5>
+                <h5 class="modal-title">Tambah Akun SKPD</h5>
             </div>
             <form action="{{ route('admin.skpd_tambah_akun') }}" method="POST">
                 @csrf

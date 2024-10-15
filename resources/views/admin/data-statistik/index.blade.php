@@ -46,7 +46,7 @@
                                 Kembali
                             </button>
                             <a href="{{ route('admin.attribute', $jenis_data->uuid) }}"
-                                class="btn btn-dark btn-icon left-icon"><i class="fa fa-list"></i>Attribute</a>
+                                class="btn btn-dark btn-icon left-icon"><i class="fa fa-list"></i>Variabel</a>
                         </div>
                         <div style="text-align: right;">
                             <a href="{{ route('get_pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-danger btn-icon left-icon">
@@ -91,7 +91,11 @@
                                             <tr>
                                                 @foreach ($formPertanyaan as $key => $item)
                                                     <td style="vertical-align: top !important;">
-                                                        {{ $item->pertanyaan }}
+                                                        @if ($item->url)
+                                                            {{ $item->tanya }} <a href="{{ $item->url }}" target="_blank" style="color: #0000EE;">{{ $item->url }}</a>
+                                                        @else    
+                                                            {{ $item->tanya }}
+                                                        @endif
                                                     </td>
                                                 @endforeach
                                             </tr>
@@ -175,7 +179,7 @@
                                         <td>{{ $jenis_data->jenis_data }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Bidang Urusan</th>
+                                        <th>Tema</th>
                                         <td>:</td>
                                         <td>
                                             {{ !empty($jenis_data->bidang_urusan) ? $jenis_data->bidang_urusan->bidang_urusan : '' }}

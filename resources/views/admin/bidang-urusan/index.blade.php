@@ -6,13 +6,13 @@
     <!-- Title -->
     <div class="row heading-bg">
         <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
-            <h5 class="txt-dark">Data Bidang Urusan</h5>
+            <h5 class="txt-dark">Data Tema</h5>
         </div>
         <!-- Breadcrumb -->
         <div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
             <ol class="breadcrumb">
             <li><a href="#">Dashboard</a></li>
-            <li class="active"><span>Bidang Urusan</span></li>
+            <li class="active"><span>Tema</span></li>
             </ol>
         </div>
         <!-- /Breadcrumb -->
@@ -39,7 +39,7 @@
                                     <thead>
                                         <tr>
                                             <th>No</th>
-                                            <th>Bidang Urusan</th>
+                                            <th>Tema</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
