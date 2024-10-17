@@ -9,7 +9,7 @@ class JenisDataController extends Controller
 {
     public function index()
     {
-        $data = JenisData::latest()->get();
+        $data = JenisData::orderBy('tahun', 'DESC')->get();
         return view('admin.jenis-data.index', compact('data'));
     }
 

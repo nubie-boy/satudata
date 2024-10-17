@@ -101,7 +101,7 @@
 
 											{{-- AMBIL NAMA JENIS DATA DAN NAMA SKPD --}}
 											@php
-												$head_nama_skpd = DB::table('skpd')->select('nama_skpd')->where('user_id', $val->user_id)->first();
+												// $head_nama_skpd = DB::table('skpd')->select('nama_skpd')->where('user_id', $val->user_id)->first();
 											@endphp
 											{{-- AMBIL NAMA JENIS DATA --}}
 											
@@ -124,7 +124,7 @@
 																{{ $val->jenis_data }} 
 																@if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3)
 																	<br>
-																	{{ $head_nama_skpd->nama_skpd }}
+																	{{-- {{ $head_nama_skpd->nama_skpd }} --}}
 																@endif
 															</span>
 														</span>
