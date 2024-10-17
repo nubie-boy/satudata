@@ -11,9 +11,7 @@ class WalidataController extends Controller
 {
     public function index()
     {
-    $jenis_data = JenisData::where('status_verifikasi', 'walidata')
-                    ->whereNotIn('status_verifikasi', ['produsen data'])
-                    ->orderBy('tahun', 'DESC')
+    $jenis_data = JenisData::orderBy('tahun', 'DESC')
                     ->orderBy('updated_at', 'DESC')
                     ->get();
                     
@@ -32,9 +30,7 @@ class WalidataController extends Controller
 
     public function index_belum_publish()
     {
-        $jenis_data = JenisData::where('status_verifikasi', 'walidata')
-                        ->where('status_publish', 0)
-                        ->whereNotIn('status_verifikasi', ['produsen data'])
+        $jenis_data = JenisData::where('status_publish', 0)
                         ->orderBy('tahun', 'DESC')
                         ->orderBy('updated_at', 'DESC')
                         ->get();
