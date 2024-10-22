@@ -49,7 +49,7 @@ class AttributeDetailController extends Controller
 
     public function hapus($id)
     {
-        $data = AttributeDetail::whereUuid($id)->delete();
+        $data = AttributeDetail::whereUuid($id)->first();
 
         if ($data->data_statistik()->exists()) {
             toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');

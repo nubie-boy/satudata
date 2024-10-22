@@ -61,7 +61,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Bidang Urusan</label>
+                                        <label class="control-label mb-10 col-sm-2">Tema</label>
                                         <div class="col-sm-10">
                                             <select name="bidang_urusan_id" class="form-control select2"
                                                 data-placeholder="Pilih" required>

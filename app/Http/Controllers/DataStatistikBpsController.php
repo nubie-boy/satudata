@@ -292,18 +292,25 @@ class DataStatistikBpsController extends Controller
             $notifikasi = new NotifikasiController;
 
             // PENERIMA NOTIF
+                $user             = User::where('role_id', 1)->first(); // WALIDATA
+                $user_penerima1   = $user->id;
+                
+                $user_penerima2   = $data->skpd->walidata_pendukung->user_id; // WALIDATA PENDUKUNG
+
             if ($data_status_verifikasi == "produsen data") {
                 $user_penerima    = $data->skpd->user_id;
                 $keterangan_notif = $status_verifikasi.' : '.$keterangan;
 
                 // ke SKPD jika Perlu Perbaikan
                 $notifikasi->notif([$data->uuid, $data->jenis_data, 'BPS ', $user_penerima, $keterangan_notif]);
-            } else {
-                $user             = User::where('role_id', 1)->first();
-                $user_penerima1   = $user->id;
-                
-                $user_penerima2   = $data->skpd->walidata_pendukung->user_id;
 
+                // ke Walidata
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'BPS', $user_penerima1, $keterangan_notif]);
+
+                // ke Walidata Pendukung
+                $notifikasi->notif([$data->uuid, $data->jenis_data, 'BPS', $user_penerima2, $keterangan_notif]);
+                
+            } else {
                 $keterangan_notif = $status_verifikasi;
 
                 // ke Walidata

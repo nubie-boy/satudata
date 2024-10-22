@@ -18,7 +18,7 @@
                                 <label>
                                     <ol start="{{ $key + 1 }}" style="margin: 0px 14px;">
                                         <li>
-                                            {{ $item->judul }} <br> 
+                                            <b class="tebal">{{ $item->judul }}</b> <br>
                                             @if ($item->url)
                                                 {{ $item->tanya }} <a href="{{ $item->url }}" target="_blank" style="color: #0000EE;">{{ $item->url }}</a>
                                             @else    
@@ -29,22 +29,28 @@
                                 </label>
                                 <input type="hidden" class="form-control" name="judul_pertanyaan_{{ $key+1 }}" value="{{ $item->judul }}">
                                 <input type="hidden" class="form-control" name="pertanyaan_{{ $key+1 }}" value="{{ $item->pertanyaan }}">
-                                <input type="text" class="form-control" name="jawaban_{{ $key+1 }}" required placeholder="Jawaban">
+                                {{-- <input type="text" class="form-control" name="jawaban_{{ $key+1 }}" required placeholder="Jawaban"> --}}
+
+                                <select name="jawaban_{{ $key+1 }}" class="form-control" required>
+                                    <option value="" disabled selected>--Pilih Jawaban--</option>
+                                    <option value="Ya">Ya</option>
+                                    <option value="Tidak">Tidak</option>
+                                </select>
                             </div>
                         
                         @endforeach
 
                         <div class="form-group">
-                            <label>Status Verifikasi</label>
+                            <label style="font-weight: bold; color: black;">Status Verifikasi</label>
                             <select name="status_verifikasi" id="status_verifikasi" class="form-control" required>
                                 <option value="" disabled selected>--Pilih--</option>
-                                <option value="Sudah Verifikasi">Sudah Verifikasi</option>
+                                <option value="Sudah Verifikasi">Verifikasi</option>
                                 <option value="Perlu Perbaikan">Perlu Perbaikan</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label>Keterangan</label>
+                            <label style="font-weight: bold; color: black;">Keterangan</label>
                             <textarea name="keterangan" id="keterangan" rows="5" class="form-control" placeholder="Silahkan isi jika Perlu Perbaikan"></textarea>
                         </div>
                     </div>

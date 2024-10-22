@@ -31,17 +31,17 @@ class DefinisiOperasionalController extends Controller
         return response()->json($json);
     }
 
-    public function update(Request $request, $uuid, $jenis_data_id)
+    public function update(Request $request, $uuid)
     {
-        $cekduplikat = DefinisiOperasional::where('variabel', $request->variabel)->where('definisi_operasional', $request->definisi_operasional)->where('jenis_data_id', $jenis_data_id)->where('uuid', '!=', $uuid)->first();
-        if ($cekduplikat) {
-            toastr()->error('Data sudah ada');
-            return redirect()->back()->with('def_focus', true);
-        }
+        // $cekduplikat = DefinisiOperasional::where('variabel', $request->variabel)->where('definisi_operasional', $request->definisi_operasional)->where('jenis_data_id', $jenis_data_id)->where('uuid', '!=', $uuid)->first();
+        // if ($cekduplikat) {
+        //     toastr()->error('Data sudah ada');
+        //     return redirect()->back()->with('def_focus', true);
+        // }
 
         $data = DefinisiOperasional::where('uuid', $uuid)->first();
-        $data->fill($request->all());
-        $data->jenis_data_id = $jenis_data_id;
+        // $data->fill($request->all());
+        $data->definisi_operasional = $request->definisi_operasional;
         $data->update();
 
         toastr()->success('Data Berhasil Diubah');

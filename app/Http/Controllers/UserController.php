@@ -6,6 +6,7 @@ use App\Http\Requests\UserEditProfilRequest;
 use App\Models\JenisData;
 use App\Models\Skpd;
 use App\Models\User;
+use App\Models\Verifikasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -18,7 +19,32 @@ class UserController extends Controller
         $count_data_statistik           = JenisData::where('skpd_id', Auth::user()->skpd->id)->count();
         $count_data_statistik_publish   = JenisData::where('skpd_id', Auth::user()->skpd->id)->where('status_publish', 1)->count();
         $count_data_statistik_tahun_ini = JenisData::where('skpd_id', Auth::user()->skpd->id)->where('tahun', date('Y') - 1)->count();
-        $jenis_data                     = JenisData::where('skpd_id', Auth::user()->skpd->id)->orderBy('updated_at', 'DESC')->orderBy('tahun', 'DESC')->get();
+        $get_jenis_data                 = JenisData::where('skpd_id', Auth::user()->skpd->id)->orderBy('updated_at', 'DESC')->orderBy('tahun', 'DESC')->get();
+        
+        $jenis_data = $get_jenis_data->map(function ($item) {
+            $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
+                            ->orderBy('updated_at', 'DESC')
+                            ->first(); 
+
+            if ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
+                $item->sts_warna = "#abf2a2"; // HIJAU
+
+            } elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && ($cek_verif->verifikator == "walidata" || $cek_verif->verifikator == "walidata pendukung")) {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi != "produsen data") {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi == "produsen data") {
+                $item->sts_warna = "#f7b0b0"; // MERAH
+
+            } elseif (empty($cek_verif)) {
+                $item->sts_warna = "#faee6b"; // KUNING
+            }
+
+            return $item;
+        });
+
         return view('user.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini'));
     }
 

@@ -6,14 +6,42 @@ use App\Models\JenisData;
 use Illuminate\Http\Request;
 use App\Http\Controllers\NotifikasiController;
 use App\Models\User;
+use App\Models\Verifikasi;
+use Carbon\Carbon;
 
 class WalidataController extends Controller
 {
     public function index()
     {
-    $jenis_data = JenisData::orderBy('tahun', 'DESC')
-                    ->orderBy('updated_at', 'DESC')
-                    ->get();
+        $get_jenis_data = JenisData::orderBy('tahun', 'DESC')
+                        ->orderBy('updated_at', 'DESC')
+                        ->get();
+
+        $jenis_data = $get_jenis_data->map(function ($item) {
+            $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
+                            ->orderBy('id', 'DESC')
+                            ->first(); 
+
+            if ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
+                $item->sts_warna = "#abf2a2"; // HIJAU
+
+            } elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && ($cek_verif->verifikator == "walidata" || $cek_verif->verifikator == "walidata pendukung")) {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi != "produsen data") {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi == "produsen data") {
+                $item->sts_warna = "#f7b0b0"; // MERAH
+
+            } elseif (empty($cek_verif)) {
+                $item->sts_warna = "#faee6b"; // KUNING
+            }
+
+            return $item;
+        });
+
+        // dd($jenis_data);
                     
         return view('admin.walidata.index', compact('jenis_data'));
     }

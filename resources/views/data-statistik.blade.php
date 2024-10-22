@@ -225,7 +225,7 @@
                                                     </tr>
                                                 @endforeach
                                             </tbody>
-                                            <tfoot>
+                                            {{-- <tfoot>
                                                 <tr>
                                                     <th></th>
                                                     @if ($sum != null)
@@ -236,7 +236,7 @@
                                                         <th></th>
                                                     @endif
                                                 </tr>
-                                            </tfoot>
+                                            </tfoot> --}}
                                         </table>
                                     </div>
                                     </p>

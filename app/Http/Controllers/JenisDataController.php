@@ -9,7 +9,7 @@ class JenisDataController extends Controller
 {
     public function index()
     {
-        $data = JenisData::orderBy('tahun', 'DESC')->get();
+        $data = JenisData::orderBy('tahun', 'DESC')->orderBy('id', 'DESC')->get();
         return view('admin.jenis-data.index', compact('data'));
     }
 
@@ -61,13 +61,14 @@ class JenisDataController extends Controller
     public function hapus($id)
     {
         $data = JenisData::whereUuid($id)->first();
+        $data->delete();
 
-        if ($data->data_attribute()->exists()) {
-            toastr()->error('Jenis data tidak bisa di hapus karena telah digunakan');
-            return back();
-        } else {
-            $data->delete();
-        }
+        // if ($data->data_attribute()->exists()) {
+        //     toastr()->error('Jenis data tidak bisa di hapus karena telah digunakan');
+        //     return back();
+        // } else {
+        //     $data->delete();
+        // }
 
         toastr()->success('Data berhasil dihapus');
         return redirect()->route('admin.jenis_data');

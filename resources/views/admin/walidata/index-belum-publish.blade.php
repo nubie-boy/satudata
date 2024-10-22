@@ -9,6 +9,7 @@
 
         table tbody tr td {
             vertical-align: top !important;
+            max-width: 150px !important;
         }
     </style>
 @endpush
@@ -113,10 +114,12 @@
                                                                                 <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                             @endif
 
-                                                                            <p class="inline-block truncate">
+                                                                            <p class="inline-block" style="line-height: 1.2">
                                                                                 <span>
                                                                                     @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                         {{ $verif->keterangan }}
+                                                                                    @elseif ($verif->status_verifikasi == "Sudah Verifikasi")
+                                                                                        Verifikasi
                                                                                     @else
                                                                                         {{ $verif->status_verifikasi }}
                                                                                     @endif
@@ -155,10 +158,12 @@
                                                                             <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                         @endif
 
-                                                                        <p class="inline-block truncate">
+                                                                        <p class="inline-block" style="line-height: 1.2">
                                                                             <span>
                                                                                 @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                     {{ $verif->keterangan }}
+                                                                                @elseif ($verif->status_verifikasi == "Sudah Verifikasi")
+                                                                                    Verifikasi
                                                                                 @else
                                                                                     {{ $verif->status_verifikasi }}
                                                                                 @endif
@@ -197,10 +202,12 @@
                                                                             <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                         @endif
 
-                                                                        <p class="inline-block truncate">
+                                                                        <p class="inline-block" style="line-height: 1.2">
                                                                             <span>
                                                                                 @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                     {{ $verif->keterangan }}
+                                                                                @elseif ($verif->status_verifikasi == "Sudah Verifikasi")
+                                                                                    Verifikasi
                                                                                 @else
                                                                                     {{ $verif->status_verifikasi }}
                                                                                 @endif

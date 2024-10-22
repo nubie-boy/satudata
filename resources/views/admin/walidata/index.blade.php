@@ -9,6 +9,7 @@
 
         table tbody tr td {
             vertical-align: top !important;
+            max-width: 150px !important;
         }
     </style>
 @endpush
@@ -83,14 +84,14 @@
                                             <th rowspan="2">Aksi</th>
                                         </tr>
                                         <tr>
-                                            <th>Walidata Pendukung</th>
+                                            <th class="th-table">Walidata Pendukung</th>
                                             <th>Walidata</th>
                                             <th>BPS</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($jenis_data as $item)
-                                            <tr @if ($item->status_verifikasi == "walidata" && $item->status_publish == 0) style="background-color: #abf2a2" @endif>
+                                            <tr style="background-color: {{ $item->sts_warna }}">
                                                 <td align="center">{{ $loop->iteration }}</td>
                                                 <td>{{ $item->jenis_data }}</td>
                                                 <td>{{ $item->skpd->nama_skpd }}</td>
@@ -113,10 +114,12 @@
                                                                                 <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                             @endif
 
-                                                                            <p class="inline-block truncate">
+                                                                            <p class="inline-block" style="line-height: 1.2">
                                                                                 <span>
                                                                                     @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                         {{ $verif->keterangan }}
+                                                                                    @elseif ($verif->status_verifikasi == "Sudah Verifikasi")
+                                                                                        Verifikasi
                                                                                     @else
                                                                                         {{ $verif->status_verifikasi }}
                                                                                     @endif
@@ -155,10 +158,12 @@
                                                                             <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                         @endif
 
-                                                                        <p class="inline-block truncate">
+                                                                        <p class="inline-block" style="line-height: 1.2">
                                                                             <span>
                                                                                 @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                     {{ $verif->keterangan }}
+                                                                                @elseif ($verif->status_verifikasi == "Sudah Verifikasi")
+                                                                                    Verifikasi
                                                                                 @else
                                                                                     {{ $verif->status_verifikasi }}
                                                                                 @endif
@@ -197,10 +202,12 @@
                                                                             <div style="font-style: italic; font-size: 11px;">{{ $verif->status_verifikasi }}</div>
                                                                         @endif
 
-                                                                        <p class="inline-block truncate">
+                                                                        <p class="inline-block" style="line-height: 1.2">
                                                                             <span>
                                                                                 @if ($verif->status_verifikasi == "Perlu Perbaikan")
                                                                                     {{ $verif->keterangan }}
+                                                                                @elseif ($verif->status_verifikasi == "Sudah Verifikasi")
+                                                                                    Verifikasi
                                                                                 @else
                                                                                     {{ $verif->status_verifikasi }}
                                                                                 @endif

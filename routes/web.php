@@ -221,7 +221,7 @@ Route::middleware(['admin'])->group(function () {
          // Definisi Operasional
          Route::post('definisi-operasional/simpan/{id}', [DefinisiOperasionalController::class, 'simpan'])->name('definisi_operasional_simpan');
          Route::post('definisi-operasional/edit', [DefinisiOperasionalController::class, 'edit'])->name('definisi_operasional_edit');
-         Route::put('definisi-operasional/update/{id}/{jenis_data_id}', [DefinisiOperasionalController::class, 'update'])->name('definisi_operasional_update');
+         Route::put('definisi-operasional/update/{id}', [DefinisiOperasionalController::class, 'update'])->name('definisi_operasional_update');
          Route::delete('definisi-operasional/hapus/{id}', [DefinisiOperasionalController::class, 'hapus'])->name('definisi_operasional_hapus');
 
         // Jenis Data

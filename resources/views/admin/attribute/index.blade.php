@@ -133,6 +133,7 @@
                                                                                     </ul>
                                                                                 </th>
                                                                                 <th>{{ $detail->detail_attribute }}</th>
+                                                                                <th>(tipe data : {{ $detail->tipe_data }})</th>
                                                                                 <td align="right">
                                                                                     <button type="button" data-uuid="{{ $detail->uuid }}" data-route="{{ route('admin.attribute_detail_update', [$detail->uuid, $detail->attribute_id]) }}" class="btn btn-success btn-xs tombol-edit-detail">Edit</button>
                                                                                     <button type="button" data-name="{{ $detail->detail_attribute }}" data-route="{{ route('admin.attribute_detail_hapus', $detail->uuid) }}" class="btn btn-danger btn-xs tombol-hapus">Hapus</button>

@@ -339,7 +339,7 @@
                                                 </tr>
                                             @endforeach
                                         </tbody>
-                                        <tfoot>
+                                        {{-- <tfoot>
                                             <tr>
                                                 <th>Total</th>
                                                 @if ($sum != null)
@@ -351,7 +351,7 @@
                                                 @endif
                                                 <th></th>
                                             </tr>
-                                        </tfoot>
+                                        </tfoot> --}}
                                     </table>
                                 </div>
                             </div>
@@ -366,13 +366,13 @@
                         </div>
 
 
-                        @if ($jenis_data->status_verifikasi == "produsen data")
+                        {{-- @if ($jenis_data->status_verifikasi == "produsen data")
                             <div style="text-align: right;">
                                 <button type="button" id="tombol-tambah-definisi" data-route="{{ route('user.definisi_operasional_simpan', $jenis_data->id) }}" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
                                     Tambah data
                                 </button>
                             </div>
-                        @endif
+                        @endif --}}
 
                         <div class="clearfix"></div>
                     </div>
@@ -399,13 +399,13 @@
                                                     <td>
 
                                                     @if ($jenis_data->status_verifikasi == "produsen data")
-                                                        <button type="button" data-route="{{ route('user.definisi_operasional_update', [$item->uuid, $jenis_data->id]) }}" data-uuid="{{ $item->uuid }}" class="btn btn-success btn-xs btn-icon left-icon tombol-edit-definisi"> <i class="fa fa-plus-square"></i>
+                                                        <button type="button" data-route="{{ route('user.definisi_operasional_update', [$item->uuid, $jenis_data->id]) }}" data-uuid="{{ $item->uuid }}" class="btn btn-success btn-xs btn-icon left-icon tombol-edit-definisi"> <i class="fa fa-edit"></i>
                                                             Edit
                                                         </button>
 
-                                                        <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('user.definisi_operasional_hapus', $item->uuid) }}" data-name="Definisi Operasional">
+                                                        {{-- <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('user.definisi_operasional_hapus', $item->uuid) }}" data-name="Definisi Operasional">
                                                             <i class="fa fa-trash"></i> Hapus
-                                                        </button>
+                                                        </button> --}}
                                                     @endif
 
                                                     </td>

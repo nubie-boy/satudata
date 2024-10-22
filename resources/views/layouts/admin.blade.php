@@ -101,7 +101,7 @@
 
 											{{-- AMBIL NAMA JENIS DATA DAN NAMA SKPD --}}
 											@php
-												// $head_nama_skpd = DB::table('skpd')->select('nama_skpd')->where('user_id', $val->user_id)->first();
+												$head_nama_skpd = DB::table('jenis_data')->leftjoin('skpd', 'skpd.id', '=', 'jenis_data.skpd_id')->select('skpd.nama_skpd')->where('jenis_data.uuid', $val->uuid_jenis_data)->first();
 											@endphp
 											{{-- AMBIL NAMA JENIS DATA --}}
 											
@@ -123,8 +123,11 @@
 															<span class="text-muted">
 																{{ $val->jenis_data }} 
 																@if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3)
-																	<br>
-																	{{-- {{ $head_nama_skpd->nama_skpd }} --}}
+																	
+																	@if ($head_nama_skpd)
+																		<br>
+																		{{ $head_nama_skpd->nama_skpd }}
+																	@endif
 																@endif
 															</span>
 														</span>

@@ -12,7 +12,7 @@
 
                         <div class="form-group">
                             <label class="control-label mb-10">Variabel</label>
-                            <input type="text" class="form-control" id="variabel" name="variabel" required>
+                            <input type="text" class="form-control" id="variabel" readonly required>
                         </div>
 
                         <div class="form-group">

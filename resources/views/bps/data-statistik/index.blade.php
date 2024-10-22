@@ -9,6 +9,16 @@
         table tfoot tr th {
             text-align: center;
         }
+
+        ol li::marker {
+            font-weight: bold;
+            color: black;
+        }
+
+        .tebal {
+            font-weight: bold;
+            color: black;
+        }
     </style>
 
     <!-- Morris Charts CSS -->
@@ -293,7 +303,7 @@
                                                 </tr>
                                             @endforeach
                                         </tbody>
-                                        <tfoot>
+                                        {{-- <tfoot>
                                             <tr>
                                                 <th>Total</th>
                                                 @if ($sum != null)
@@ -304,7 +314,7 @@
                                                     <th></th>
                                                 @endif
                                             </tr>
-                                        </tfoot>
+                                        </tfoot> --}}
                                     </table>
                                 </div>
                             </div>
@@ -365,6 +375,9 @@
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
 
     <script>
+        // $(function () {
+        //     $("#modal-verifikasi").modal('show');
+        // })
         // VERIFIKASI
         $(".tombol-verifikasi").click(function () {
             var id = $(this).data('id');

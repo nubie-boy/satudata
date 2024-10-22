@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{DataAttribute, DataStatistik, JenisData};
+use App\Models\{DataAttribute, DataStatistik, DefinisiOperasional, JenisData};
 
 class AttributeController extends Controller
 {
@@ -25,7 +25,15 @@ class AttributeController extends Controller
         $data = new DataAttribute;
         $data->fill($request->all());
         $data->jenis_data_id = $jenis_data_id;
-        $data->save();
+        
+        if ($data->save()) {
+            // SIMPAN KE TABEL DEFINISI OPERASIONAL
+            $defop                       = new DefinisiOperasional;
+            $defop->jenis_data_id        = $jenis_data_id;
+            $defop->variabel             = $request->nama_attribute;
+            $defop->definisi_operasional = "";
+            $defop->save();
+        }
 
         toastr()->success('Data Berhasil Disimpan');
         return back();
@@ -48,7 +56,13 @@ class AttributeController extends Controller
 
         $data = DataAttribute::whereUuid($id)->first();
         $data->fill($request->all());
-        $data->update();
+
+        if ($data->update()) {
+            // UPDATE KE TABEL DEFINISI OPERASIONAL
+            $defop           = DefinisiOperasional::where('jenis_data_id', $request->jenis_data_id)->where('variabel', $request->nama_attribute)->first();
+            $defop->variabel = $request->nama_attribute;
+            $defop->update();
+        }
 
         toastr()->success('Data Berhasil Diubah');
         return back();
@@ -56,24 +70,37 @@ class AttributeController extends Controller
 
     public function hapus($id)
     {
-        $data = DataAttribute::whereUuid($id)->first();
-        $cek = DataStatistik::where('jenis_data_id', $data->jenis_data->id)->where('attribute_id', $data->id)->first();
-
-        if ($cek) {
-            toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
-            return back();
-        } else {
-            $stat = DataStatistik::where('attribute_id', $data->id)->get();
+        $data  = DataAttribute::whereUuid($id)->first();
+        $stat  = DataStatistik::where('attribute_id', $data->id)->get();
+        $defop = DefinisiOperasional::where('jenis_data_id', $data->jenis_data_id)->where('variabel', $data->nama_attribute)->first();
             
-            if ($stat->count() > 0) {
-                
-                $stat->map(function ($item) {
-                    $item->delete();
-                });
+        if ($stat->count() > 0) {
+            
+            $stat->map(function ($item) {
+                $item->delete();
+            });
 
-                }
+            }
+        if ($defop->delete()) {
             $data->delete();
         }
+        // $cek = DataStatistik::where('jenis_data_id', $data->jenis_data->id)->where('attribute_id', $data->id)->first();
+
+        // if ($cek) {
+        //     toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
+        //     return back();
+        // } else {
+        //     $stat = DataStatistik::where('attribute_id', $data->id)->get();
+            
+        //     if ($stat->count() > 0) {
+                
+        //         $stat->map(function ($item) {
+        //             $item->delete();
+        //         });
+
+        //         }
+        //     $data->delete();
+        // }
 
         toastr()->success('Data berhasil dihapus');
         return back();

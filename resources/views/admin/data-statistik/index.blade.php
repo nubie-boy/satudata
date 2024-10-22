@@ -9,6 +9,16 @@
         table tfoot tr th {
             text-align: center;
         }
+
+        ol li::marker {
+            font-weight: bold;
+            color: black;
+        }
+
+        .tebal {
+            font-weight: bold;
+            color: black;
+        }
     </style>
 
     <!-- Morris Charts CSS -->
@@ -316,7 +326,7 @@
                                                 </tr>
                                             @endforeach
                                         </tbody>
-                                        <tfoot>
+                                        {{-- <tfoot>
                                             <tr>
                                                 <th>Total</th>
                                                 @if ($sum != null)
@@ -328,7 +338,7 @@
                                                 @endif
                                                 <th></th>
                                             </tr>
-                                        </tfoot>
+                                        </tfoot> --}}
                                     </table>
                                 </div>
                             </div>
@@ -341,11 +351,11 @@
                         <div class="pull-left">
                             <h6 class="panel-title txt-dark">Definisi Operasional</h6>
                         </div>
-                        <div style="text-align: right;">
+                        {{-- <div style="text-align: right;">
                             <button type="button" id="tombol-tambah-definisi" data-route="{{ route('admin.definisi_operasional_simpan', $jenis_data->id) }}" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
                                 Tambah data
                             </button>
-                        </div>
+                        </div> --}}
                         <div class="clearfix"></div>
                     </div>
 
@@ -364,18 +374,18 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($definisi_operasional as $item)
-                                                <tr>
+                                                <tr align="center">
                                                     <td>{{ $loop->iteration }}</td>
-                                                    <td>{{ $item->variabel }}</td>
-                                                    <td>{{ $item->definisi_operasional }}</td>
+                                                    <td align="left">{{ $item->variabel }}</td>
+                                                    <td align="left">{{ $item->definisi_operasional }}</td>
                                                     <td>
-                                                        <button type="button" data-route="{{ route('admin.definisi_operasional_update', [$item->uuid, $jenis_data->id]) }}" data-uuid="{{ $item->uuid }}" class="btn btn-success btn-xs btn-icon left-icon tombol-edit-definisi"> <i class="fa fa-plus-square"></i>
+                                                        <button type="button" data-route="{{ route('admin.definisi_operasional_update', $item->uuid) }}" data-uuid="{{ $item->uuid }}" class="btn btn-success btn-xs btn-icon left-icon tombol-edit-definisi"> <i class="fa fa-edit"></i>
                                                             Edit
                                                         </button>
 
-                                                        <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('admin.definisi_operasional_hapus', $item->uuid) }}" data-name="Definisi Operasional">
+                                                        {{-- <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus" data-route="{{ route('admin.definisi_operasional_hapus', $item->uuid) }}" data-name="Definisi Operasional">
                                                             <i class="fa fa-trash"></i> Hapus
-                                                        </button>
+                                                        </button> --}}
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -504,6 +514,10 @@
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
 
     <script>
+        // $(function () {
+        //     $("#modal-verifikasi").modal('show');
+        // })
+
         // VERIFIKASI
         $(".tombol-verifikasi").click(function () {
             var id = $(this).data('id');
