@@ -28,7 +28,10 @@ class BpsController extends Controller
                             ->orderBy('updated_at', 'DESC')
                             ->first(); 
 
-            if ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
+            if (empty($cek_verif)) {
+                $item->sts_warna = "#faee6b"; // KUNING
+                
+            }elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
                 $item->sts_warna = "#abf2a2"; // HIJAU
 
             } elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && ($cek_verif->verifikator == "walidata" || $cek_verif->verifikator == "walidata pendukung")) {
@@ -39,9 +42,6 @@ class BpsController extends Controller
 
             } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi == "produsen data") {
                 $item->sts_warna = "#f7b0b0"; // MERAH
-
-            } elseif (empty($cek_verif)) {
-                $item->sts_warna = "#faee6b"; // KUNING
             }
 
             return $item;
