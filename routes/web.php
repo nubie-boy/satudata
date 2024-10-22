@@ -116,6 +116,9 @@ Route::middleware(['admin'])->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
 
+        // RESET SEMUA PASSWORD USER (KECUALI SUPERADMIN) MENJADI = banjarmasin
+        Route::get('/reset-all-password', [AdminController::class, 'reset_all_password'])->name('resetAllPassword');
+
         // iNSERT KE VERIFIKASI
         Route::get('/insert-verifikasi', [AdminController::class, 'insertVerif'])->name('insertVerif');
 

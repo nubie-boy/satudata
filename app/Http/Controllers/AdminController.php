@@ -127,4 +127,18 @@ class AdminController extends Controller
             return back();
         }
     }
+
+    public function reset_all_password()
+    {
+        $get = User::where('role_id', '!=', 1)->get();
+        $data = $get->map(function ($item) {
+            $item->password = Hash::make('banjarmasin');
+            $item->update();
+
+            return true;
+        });
+
+        toastr()->success("Password di reset = banjarmasin");
+        return back();
+    }
 }
