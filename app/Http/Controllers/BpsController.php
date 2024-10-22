@@ -25,7 +25,7 @@ class BpsController extends Controller
         
         $jenis_data = $get_jenis_data->map(function ($item) {
             $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
-                            ->orderBy('updated_at', 'DESC')
+                            ->orderBy('id', 'DESC')
                             ->first(); 
 
             if (empty($cek_verif)) {
