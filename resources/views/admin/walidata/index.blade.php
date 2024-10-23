@@ -11,6 +11,25 @@
             vertical-align: top !important;
             max-width: 150px !important;
         }
+
+        .inline-container {
+			margin-top: 5px;
+			display: inline-block;
+			vertical-align: middle;
+		}
+
+		.inline-image {
+			width: 30px;  /* Adjust the size as needed */
+			height: 30px;
+			vertical-align: middle;  /* Aligns the image with the text */
+		}
+
+		.inline-text {
+			vertical-align: middle;  /* Ensures text stays vertically aligned */
+			font-size: 12px;
+			font-weight: bold;
+			color: black;
+		}
     </style>
 @endpush
 
@@ -254,6 +273,13 @@
                                                         <button type="button" class="btn btn-warning btn-icon left-icon btn-xs tombol-batal-publish" data-id="{{ $item->id }}" data-name="{{ $item->jenis_data }}">
                                                             <i class="fa fa-send"></i>Batal Publish
                                                         </button>
+                                                    @endif
+
+                                                    @if ($item->status_verifikasi == "walidata" && $item->status_publish == 0 && $item->sts_warna != '#abf2a2')
+                                                        <div class="inline-container">
+                                                            <img src="{{ asset('img/warning.png') }}" alt="Image" class="inline-image">
+                                                            <span class="inline-text">PERLU VERIFIKASI</span>
+                                                        </div>
                                                     @endif
                                                 </td>
                                             </tr>

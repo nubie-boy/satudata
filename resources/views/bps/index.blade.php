@@ -20,6 +20,25 @@
 		ul.a {
 			list-style-type: square;
 		}
+
+		.inline-container {
+			margin-top: 5px;
+			display: inline-block;
+			vertical-align: middle;
+		}
+
+		.inline-image {
+			width: 30px;  /* Adjust the size as needed */
+			height: 30px;
+			vertical-align: middle;  /* Aligns the image with the text */
+		}
+
+		.inline-text {
+			vertical-align: middle;  /* Ensures text stays vertically aligned */
+			font-size: 12px;
+			font-weight: bold;
+			color: black;
+		}
     </style>
 @endpush
 @section('content')
@@ -299,6 +318,13 @@
 																			class="fa fa-bar-chart"></i>Data Statistik</a>
 																	
 																	<br>
+																@endif
+
+																@if ($item->status_verifikasi == "bps")
+																	<div class="inline-container">
+																		<img src="{{ asset('img/warning.png') }}" alt="Image" class="inline-image">
+																		<span class="inline-text">PERLU VERIFIKASI</span>
+																	</div>
 																@endif
 		
 		
