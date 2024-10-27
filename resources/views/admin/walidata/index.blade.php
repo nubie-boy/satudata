@@ -10,6 +10,8 @@
         table tbody tr td {
             vertical-align: top !important;
             max-width: 150px !important;
+            white-space: normal !important;
+			word-wrap: break-word;
         }
 
         .inline-container {
