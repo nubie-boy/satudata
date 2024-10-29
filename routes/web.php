@@ -116,6 +116,8 @@ Route::middleware(['admin'])->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
 
+        Route::get('/copy-def-op', [AdminController::class, 'copyDefOp'])->name('copyDefOp');
+
         // RESET SEMUA PASSWORD USER (KECUALI SUPERADMIN) MENJADI = banjarmasin
         Route::get('/reset-all-password', [AdminController::class, 'reset_all_password'])->name('resetAllPassword');
 

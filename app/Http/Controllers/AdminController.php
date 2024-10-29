@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{JenisData, Skpd, User, Verifikasi};
+use App\Models\{JenisData, Skpd, User, Verifikasi, DataAttribute, DefinisiOperasional};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -139,6 +139,22 @@ class AdminController extends Controller
         });
 
         toastr()->success("Password di reset = banjarmasin");
+        return back();
+    }
+
+    public function copyDefOp()
+    {
+        $attr = DataAttribute::get()->map(function ($item) {
+            $cek = DefinisiOperasional::where('jenis_data_id', $item->jenis_data_id)->where('variabel', $item->nama_attribute)->first();
+            if (empty($cek)) {
+                $defop                = new DefinisiOperasional;
+                $defop->jenis_data_id = $item->jenis_data_id;
+                $defop->variabel      = $item->nama_attribute;
+                $defop->save();
+            }
+        });
+
+        toastr()->success("Copy DefOp Berhasil");
         return back();
     }
 }

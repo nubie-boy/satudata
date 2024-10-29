@@ -81,9 +81,12 @@ class AttributeController extends Controller
             });
 
             }
-        if ($defop->delete()) {
-            $data->delete();
+
+        if ($defop->count() > 0) {
+            $defop->delete();
         }
+        
+        $data->delete();
         // $cek = DataStatistik::where('jenis_data_id', $data->jenis_data->id)->where('attribute_id', $data->id)->first();
 
         // if ($cek) {

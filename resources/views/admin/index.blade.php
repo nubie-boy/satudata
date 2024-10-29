@@ -121,6 +121,7 @@
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
                             {{-- <a href="{{ route('admin.insertVerif') }}" class="btn btn-info">Insert Verifikasi</a> --}}
+                            <a href="{{ route('admin.copyDefOp') }}" style="display: none" class="btn btn-info">Copy Nama Attribute ke Def Op</a>
                             <a href="{{ route('admin.resetAllPassword') }}" style="display: none" class="btn btn-info">Reset Semua Password user</a>
                             
                             <!-- Histats.com  (div with counter) -->
