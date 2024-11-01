@@ -17,15 +17,15 @@
                         <hr style="width: 95%;">
 
                         <div class="f-item link" style="margin-top: 4.9vh">
-                            {{-- <h4 class="widget-title">Statistik Pengunjung</h4> --}}
+                            <h4 class="widget-title">Statistik Pengunjung</h4>
 
                             {{-- UMAMI --}}
                             {{-- <a href="https://umami.banjarmasinkota.go.id/share/X54CV8zW5ZclCQFu/satudata.banjarmasinkota.go.id" target="_blank" style="color: white; background-color: #4ac4f3;" class="btn btn-block">Lihat Statistik Pengunjung</a> --}}
 
                             {{-- HISTATS --}}
-                            <a href="https://www.histats.com/viewstats/?sid=4728104&ccid=408" target="_blank" style="color: white; background-color: #4ac4f3;" class="btn btn-block">Lihat Statistik Pengunjung</a>
+                            {{-- <a href="https://www.histats.com/viewstats/?sid=4728104&ccid=408" target="_blank" style="color: white; background-color: #4ac4f3;" class="btn btn-block">Lihat Statistik Pengunjung</a> --}}
 
-                            {{-- <div id="histats_counter"></div> --}}
+                            <div id="histats_counter"></div>
                         </div>
                     </div>
 
@@ -127,7 +127,7 @@
     </footer>
 
    <!-- Histats.com  START  (aync)-->
-   {{-- <script type="text/javascript">var _Hasync= _Hasync|| [];
+   <script type="text/javascript">var _Hasync= _Hasync|| [];
     _Hasync.push(['Histats.start', '1,4728104,4,408,270,55,00011111']);
     _Hasync.push(['Histats.fasi', '1']);
     _Hasync.push(['Histats.track_hits', '']);
@@ -140,5 +140,5 @@
     <noscript>
         <a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4728104&101" alt="free counter with statistics" border="0">
         </a>
-    </noscript> --}}
+    </noscript>
     <!-- Histats.com  END  -->
