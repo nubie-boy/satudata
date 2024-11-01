@@ -30,6 +30,8 @@
     <!-- ========== End Stylesheet ========== -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
+    <script defer src="https://umami.banjarmasinkota.go.id/script.js" data-website-id="207b65a9-c0fb-4638-81df-e2fe561ce495"></script>
+
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>

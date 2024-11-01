@@ -19,6 +19,7 @@
                         <div class="f-item link mt-5">
                             <h4 class="widget-title">Statistik Pengunjung</h4>
 
+                            <iframe src="https://umami.banjarmasinkota.go.id/share/X54CV8zW5ZclCQFu/satudata.banjarmasinkota.go.id" frameborder="0"></iframe>
                             {{-- <div id="histats_counter"></div> --}}
                         </div>
                     </div>
