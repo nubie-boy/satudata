@@ -18,9 +18,13 @@
 
                         <div class="f-item link" style="margin-top: 4.9vh">
                             {{-- <h4 class="widget-title">Statistik Pengunjung</h4> --}}
-                            <a href="https://umami.banjarmasinkota.go.id/share/X54CV8zW5ZclCQFu/satudata.banjarmasinkota.go.id" target="_blank" style="color: white; background-color: #4ac4f3;" class="btn btn-block">Lihat Statistik Pengunjung</a>
 
-                            {{-- <a href="https://umami.banjarmasinkota.go.id/share/X54CV8zW5ZclCQFu/satudata.banjarmasinkota.go.id" target="_blank" style="color: #4ac4f3" class="h4">Statistik Pengunjung</a> --}}
+                            {{-- UMAMI --}}
+                            {{-- <a href="https://umami.banjarmasinkota.go.id/share/X54CV8zW5ZclCQFu/satudata.banjarmasinkota.go.id" target="_blank" style="color: white; background-color: #4ac4f3;" class="btn btn-block">Lihat Statistik Pengunjung</a> --}}
+
+                            {{-- HISTATS --}}
+                            <a href="https://www.histats.com/viewstats/?sid=4728104&ccid=408" target="_blank" style="color: white; background-color: #4ac4f3;" class="btn btn-block">Lihat Statistik Pengunjung</a>
+
                             {{-- <div id="histats_counter"></div> --}}
                         </div>
                     </div>
