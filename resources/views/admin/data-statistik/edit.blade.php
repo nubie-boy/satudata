@@ -50,7 +50,7 @@
                                                 <label
                                                     class="control-label mb-10 text-left">{{ $item->attribute_detail->detail_attribute }}</label>
                                                 <input type="{{ $item->attribute->tipe_data }}"
-                                                    {{ $item->attribute->tipe_data == 'number' ? 'step=.01' : '' }}
+                                                    {{ $item->attribute->tipe_data == 'number' ? 'step=any' : '' }}
                                                     class="form-control" name="input[]" value="{{ $item->input }}">
                                             </div>
                                         @else
@@ -58,7 +58,7 @@
                                                 <label
                                                     class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
                                                 <input type="{{ $item->attribute->tipe_data }}"
-                                                    {{ $item->attribute->tipe_data == 'number' ? 'step=.01' : '' }}
+                                                    {{ $item->attribute->tipe_data == 'number' ? 'step=any' : '' }}
                                                     class="form-control" name="input[]" value="{{ $item->input }}">
                                             </div>
                                         @endif

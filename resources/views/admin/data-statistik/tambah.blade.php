@@ -53,7 +53,7 @@
                                                     <input type="hidden" name="attribute_detail_id[]"
                                                         value="{{ $item->id }}">
                                                     <input type="{{ $item->tipe_data }}"
-                                                        {{ $item->tipe_data == 'number' ? 'step=.01' : '' }}
+                                                        {{ $item->tipe_data == 'number' ? 'step=any' : '' }}
                                                         class="form-control" name="input[]" required>
                                                 </div>
                                             @endforeach
@@ -64,7 +64,7 @@
                                                 <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
                                                 <input type="hidden" name="attribute_detail_id[]" value="">
                                                 <input type="{{ $attribute->tipe_data }}"
-                                                    {{ $attribute->tipe_data == 'number' ? 'step=.01' : '' }}
+                                                    {{ $attribute->tipe_data == 'number' ? 'step=any' : '' }}
                                                     class="form-control" name="input[]" required>
                                             </div>
                                         @endif
