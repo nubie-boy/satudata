@@ -81,6 +81,27 @@
             pointer-events: none;
             -webkit-touch-callout: none;
         }
+
+        textarea::placeholder {
+            color: #ffffff !important;
+            opacity: 0.5 !important;
+            font-style: italic;
+        }
+
+        input::placeholder {
+            font-style: italic;
+        }
+
+        .tabel-span {
+            width: 91%;
+        }
+
+        @media screen and (max-width: 768px) {
+            .tabel-span {
+                width: 100%;  /* Table width for smaller screens */
+                /* table-layout: auto; */
+            }
+        }
     </style>
 
 </head>
@@ -125,6 +146,7 @@
                 <!-- Collect the nav links, forms, and other content for toggling -->
                 <div class="collapse navbar-collapse" id="navbar-menu">
                     <ul class="nav navbar-nav navbar-right" data-in="#" data-out="#">
+                        <li class="d-block d-sm-none"><a href="{{ route('login') }}">Login</a></li>
                         <li>
                             <a href="#beranda" class="smooth-menu">Beranda</a>
                         </li>
@@ -617,7 +639,7 @@
                             <div class="item">
                                 <div class="thumb">
                                     
-                                    <img src="{{ asset('storage/infografis/'. $item->foto) }}" style="height: 400px !important" alt="Image" title="{{ $item->judul }}" class="disable-klik">
+                                    <img src="{{ asset('storage/infografis/'. $item->foto) }}" style="height: 400px !important; width: 100%" alt="Image" title="{{ $item->judul }}" class="disable-klik">
                                         {{-- <div class="hover-cap">{{ $item->judul }}</div> --}}
                                 </div>
                                 <div class="info" style="padding: 5px !important;">

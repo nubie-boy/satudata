@@ -16,7 +16,7 @@
 
                         <hr style="width: 95%;">
 
-                        <div class="f-item link" style="margin-top: 4.9vh">
+                        <div class="f-item link" style="margin-top: 1.5vh">
                             <h4 class="widget-title">Statistik Pengunjung</h4>
 
                             {{-- UMAMI --}}
@@ -28,10 +28,12 @@
                             <div id="histats_counter"></div>
                         </div>
                     </div>
-
-                    <div class="col-lg-6 col-md-6 item" style="left: -20px">
-                        <div class="f-item link">
-                            <h4 class="widget-title" style="margin-bottom: -10px !important;">Kritik dan Saran</h4>
+                    {{-- style="left: -20px" --}}
+                    <div class="col-lg-6 col-md-6 item">
+                        <div class="f-item about" style="border-right: 0px !important;">
+                            <h4 class="widget-title" style="margin-bottom: -10px !important;">
+                                Kritik dan Saran terkait Portal Satu Data Kota Banjarmasin
+                            </h4>
                             <form action="{{ route('kritikSaranSimpan') }}" method="POST">
                                 @csrf
                                 <div class="row">
@@ -58,7 +60,36 @@
                                 {{-- <button type="submit" class="btn btn-block">Kirim</button> --}}
                                 <input type="submit" class="btn btn-block" value="Kirim" style="background: #4ac4f3; color: #ffffff; font-size: 15px;">
                             </form>
+
+                            <br>  
+                            <hr>
+
                         </div>
+
+                        <table  class="tabel-span" border="0" style="margin-top: 2vh">
+                            <tr>
+                                <td width="60%">
+                                    <h5 class="widget-title">
+                                        Apabila ada kritik dan saran terkait Pemerintah Kota Banjarmasin, bisa menuju
+                                        <a href="https://lapor.go.id/" target="_blank" style="color: #4ac4f3; font-style: italic;">Aplikasi E-Lapor</a>
+                                    </h5>
+                                </td>
+                                <td align="right">
+                                    <a href="https://lapor.go.id/" target="_blank">
+                                        <img src="{{ asset('img/lapor.png') }}" style="width: 60%; height: 60%" alt="">
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+
+                        {{-- <h4 class="widget-title" style="margin-top: 2vh; margin-bottom: 0vh">
+                            Apabila ada kritik dan saran terkait Pemerintah Kota Banjarmasin, bisa menuju :
+                        </h4>
+                        <a href="https://lapor.go.id/" target="_blank">
+                            <center>
+                                <img src="{{ asset('img/lapor.png') }}" style="width: 30%; height: 30%" alt="">
+                            </center>
+                        </a> --}}
                     </div>
 
                     <div class="col-lg-3 col-md-6 item">
@@ -104,11 +135,21 @@
         <div class="footer-bottom">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-6">
-                        <p>&copy; Copyright 2021. All Rights Reserved by <a href="#">validthemes</a></p>
+                    <div class="col-lg-10">
+                        <p style="line-height: 1.2; color: #adb5bd">
+                            &copy; Copyright 2021 | Di kembangkan oleh Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin
+                        </p>
                     </div>
-                    <div class="col-lg-6 text-right link">
+                    <div class="col-lg-2">
+                        <p style="color: #283353 !important; opacity: 0 !important;">
+                            &copy; Copyright 2021. All Rights Reserved by <a href="#">validthemes</a>
+                        </p>
+                    </div>
+                    {{-- <div class="col-lg-4 text-right link">
                         <ul>
+                            <li style="line-height: 1.2; color: #adb5bd">
+                                Di kembangkan oleh Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin
+                            </li>
                             <li>
                                 <a href="#">Terms</a>
                             </li>
@@ -119,7 +160,7 @@
                                 <a href="#">Support</a>
                             </li>
                         </ul>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </div>
