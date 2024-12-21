@@ -720,6 +720,9 @@
 
     <!-- Start Footer
     ============================================= -->
+    {{-- MODAL SURVEI KEBUTUHAN DATA STATISTIK --}}
+    @include('layouts.modal-survei')
+
     @include('layouts.landing_footer')
     <!-- End Footer -->
 
@@ -761,6 +764,12 @@
     <script src="{{ asset('assets/axios.js') }}"></script>
 
     <script>
+        // MODAL SURVEI KEBUTUHAN DATA STATISTIK
+        $(function (){
+            $("#modal-survei").modal({backdrop: 'static', keyboard: false});
+            $("#modal-survei").modal('show');
+        });
+
         // PUBLIKASI
         $('.panel-publikasi').click(function() {
             var uuid = $(this).data('id');
