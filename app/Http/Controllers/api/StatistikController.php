@@ -49,6 +49,7 @@ class StatistikController extends Controller
                             "distribution"  =>  [
                                                     [
                                                         "@type"       => "dcat:Distribution",
+                                                        "accessURL"   => route('landing.data.statistik', $item->uuid),
                                                         "downloadURL" => route('landing.apiUnduhExcelIndex', $item->uuid),
                                                         "mediaType"   => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                                                         "format"      => "xlsx",
@@ -60,6 +61,7 @@ class StatistikController extends Controller
                             "issued"        => Carbon::parse($item->created_at)->format('Y-m-d'),
                             "keyword"       => $keyword,
                             "landingPage"   => route('landing.data.statistik', $item->uuid),
+                            "accrualPeriodicity" => (string)$item->frekuensi_penyelenggaraan,
                             "modified"      => Carbon::parse($item->updated_at)->format('Y-m-d'),
                             "publisher"     =>  [
                                                     "@type" => "org:Organization",

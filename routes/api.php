@@ -34,9 +34,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
 });
 
-Route::middleware(['TokenIsVaid'])->group(function () {
-    Route::get('get/statistik-sektoral', [StatistikController::class, 'satuDataBanua']);
-});
+// Route::middleware(['TokenIsVaid'])->group(function () {
+// });
+Route::get('get/statistik-sektoral', [StatistikController::class, 'satuDataBanua']);
 
 
 Route::apiResource('statistik', StatistikController::class);
