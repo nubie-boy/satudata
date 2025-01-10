@@ -60,8 +60,11 @@ class AttributeController extends Controller
         if ($data->update()) {
             // UPDATE KE TABEL DEFINISI OPERASIONAL
             $defop           = DefinisiOperasional::where('jenis_data_id', $request->jenis_data_id)->where('variabel', $request->nama_attribute)->first();
-            $defop->variabel = $request->nama_attribute;
-            $defop->update();
+
+            if ($defop) {
+                $defop->variabel = $request->nama_attribute;
+                $defop->update();
+            }
         }
 
         toastr()->success('Data Berhasil Diubah');

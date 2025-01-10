@@ -25,8 +25,8 @@
                 </div>
 
                 <div class="modal-footer m-auto justify-content-center">
-                    <button type="submit" id="btn-simpan" class="btn btn-primary"><i class="fa fa-save"> Simpan</i></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times-circle"> Tutup</i></button>
+                    <button type="submit" id="btn-simpan" class="btn btn-primary"><i class="fa fa-save"></i> Simpan</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times-circle"></i> Tutup</button>
                 </div>
             </form>
 

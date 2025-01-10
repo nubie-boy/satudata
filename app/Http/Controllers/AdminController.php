@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\{JenisData, Skpd, User, Verifikasi, DataAttribute, DefinisiOperasional};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Symfony\Component\HttpFoundation\Response;
 
 class AdminController extends Controller
 {
@@ -16,6 +18,16 @@ class AdminController extends Controller
         $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y'))->count();
         $jenis_data                     = JenisData::get();
         $skpd                           = Skpd::count();
+        
+        // $jsonData = json_encode($jenis_data, JSON_PRETTY_PRINT);
+
+        // $headers = [
+        //     'Content-Type' => 'application/json',
+        //     'Content-Disposition' => 'attachment; filename="database_export.json"',
+        // ];
+
+        // return response($jsonData, Response::HTTP_OK, $headers);
+
         return view('admin.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini', 'skpd'));
     }
 

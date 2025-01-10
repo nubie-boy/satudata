@@ -58,13 +58,20 @@
                             </a>
                         </div>
                         <div style="text-align: right;">
-                            <a href="{{ route('get_pdf', $jenis_data->uuid) }}" target="_blank" class="btn btn-danger btn-icon left-icon">
-                                <i class="fa fa-print"></i>
+                            <a href="{{ route('get_pdf', $jenis_data->uuid) }}" target="_blank" type="button" class="btn btn-info">
                                 PDF
                             </a>
-                            <a href="{{ route('get_excel', $jenis_data->uuid) }}" class="btn btn-success btn-icon left-icon">
-                                <i class="fa fa-file-excel-o"></i>
+                            <a href="{{ route('get_excel', $jenis_data->uuid) }}" class="btn btn-success">
+                                {{-- <i class="fa fa-file-excel-o"></i> --}}
                                 Excel
+                            </a>
+                            <a href="{{ route('get_json', $jenis_data->uuid) }}" target="_blank" class="btn btn-dark">
+                                {{-- <i class="fa fa-file-code-o"></i> --}}
+                                JSON
+                            </a>
+                            <a href="#" class="btn btn-success">
+                                {{-- <i class="fa fa-file-csv"></i> --}}
+                                CSV
                             </a>
                         </div>
                         <div class="clearfix"></div>

@@ -68,9 +68,10 @@ Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->n
 Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 
-// KHUSUS BAGIAN ADMIN (INTERNAL)
+// KHUSUS BAGIAN ADMIN DAN USER LAIN NYA YANG LOGIN (INTERNAL)
 Route::get('/get/pdf/{uuid}', [LaporanController::class, 'get_pdf'])->name('get_pdf');
 Route::get('/get/excel/{uuid}', [LaporanController::class, 'get_excel'])->name('get_excel');
+Route::get('/get/json/{uuid}', [LaporanController::class, 'get_json'])->name('get_json');
 
 Route::get('/demografi', [LandingController::class, 'demografi'])->name('demografi');
 Route::get('/pariwisata', [LandingController::class, 'pariwisata'])->name('pariwisata');
