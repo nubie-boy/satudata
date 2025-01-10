@@ -70,7 +70,7 @@
                                 {{-- <i class="fa fa-file-code-o"></i> --}}
                                 JSON
                             </a>
-                            <a href="#" class="btn btn-success">
+                            <a href="{{ route('get_csv', $jenis_data->uuid) }}" class="btn btn-success">
                                 {{-- <i class="fa fa-file-csv"></i> --}}
                                 CSV
                             </a>

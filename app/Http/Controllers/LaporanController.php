@@ -127,8 +127,24 @@ class LaporanController extends Controller
             toastr()->error("Required Captcha");
             return redirect()->back();
         }
+    }
 
-        // return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.xlsx');
+    public function csv(Request $request)
+    {
+        if ($request->input('cf-turnstile-response')) {
+            $jenis_data = JenisData::where('uuid', $request->uuid)->first();
+
+            $log = new LogDownloadFile;
+            $log->jenis_data = $jenis_data->jenis_data;
+            $log->email = $request->email;
+            $log->jenis_file = 'CSV';
+            $log->save();
+
+            return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.csv', \Maatwebsite\Excel\Excel::CSV);
+        } else {
+            toastr()->error("Required Captcha");
+            return redirect()->back();
+        }
     }
 
 
@@ -341,6 +357,14 @@ class LaporanController extends Controller
     }
 
 
+    public function get_csv($jenis_data_id)
+    {
+        $jenis_data = JenisData::where('uuid', $jenis_data_id)->first();
+
+        return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.csv', \Maatwebsite\Excel\Excel::CSV);
+    }
+
+
 
     public function get_json($jenis_data_id)
     {
@@ -412,7 +436,7 @@ class LaporanController extends Controller
 
         $jsonData = json_encode($result, JSON_PRETTY_PRINT);
 
-        dd($jsonData);
+        // dd($jsonData);
 
         $headers = [
             'Content-Type' => 'application/json',

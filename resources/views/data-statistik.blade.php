@@ -192,6 +192,7 @@
 
                                         @include('modal-download-file')
                                         @include('modal-download-excel')
+                                        @include('modal-download-csv')
                                         @include('modal-download-json')
 
                                     </div>
@@ -488,6 +489,11 @@
         $("#btn-submit-json").click(function () {
             // toastr.success('File berhasil di download');
             $('#download-json').modal('hide');
+        });
+
+        $("#btn-submit-csv").click(function () {
+            // toastr.success('File berhasil di download');
+            $('#download-csv').modal('hide');
         });
 
         // window.onTurnstileSuccess = function (code) {
