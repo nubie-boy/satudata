@@ -31,6 +31,8 @@
 
     <!-- Data table CSS -->
 	<link href="{{ asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
+    <!-- Fontawesome v6 -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <link href="{{ asset('landing/css/animate.css') }}" rel="stylesheet" />
     <link href="{{ asset('landing/css/bootsnav.css') }}" rel="stylesheet" />
@@ -161,17 +163,22 @@
                                             <span style="font-size: 20px; font-weight: bold;">{{ $jenis_data->jenis_data. ' Tahun ' . $jenis_data->tahun }}</span>
                                         </div>
 
-                                        <div class="col-md-4 mb-3" style="margin-top: -15px">
+                                        <div class="col-md-4 mb-3">
                                             <div style="float: right;">
-                                                {{-- <a href="{{ route('pdf', $jenis_data->uuid) }}" target="_blank"
-                                                    class="btn btn-outline-danger"><i class="fa fa-file-pdf"> PDF</i>
-                                                </a> --}}
-                                                <a href="" class="btn btn-outline-danger" data-toggle="modal" data-target="#download-pdf">
-                                                    <i class="fa fa-file-pdf"></i> PDF
+                                                <a href="" class="btn btn-outline-danger btn-xs" data-toggle="modal" data-target="#download-pdf" data-tooltip="tooltip" data-placement="top" title="Download PDF">
+                                                    <i class="fa fa-file-pdf"></i>
                                                 </a>
 
-                                                <a href="" class="btn btn-outline-success" data-toggle="modal" data-target="#download-excell">
-                                                    <i class="fa fa-file-excel"></i> Excel
+                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-excell" data-tooltip="tooltip" data-placement="top" title="Download Excel">
+                                                    <i class="fa fa-file-excel"></i>
+                                                </a>
+
+                                                <a href="" class="btn btn-outline-dark btn-xs" data-toggle="modal" data-target="#download-json" data-tooltip="tooltip" data-placement="top" title="Download JSON">
+                                                    <i class="fa fa-file-code"></i>
+                                                </a>
+
+                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-csv" data-tooltip="tooltip" data-placement="top" title="Download CSV">
+                                                    <i class="fa fa-file-csv"></i>
                                                 </a>
 
                                                 {{-- <form id="form-excel" action="{{ route('excel') }}"
@@ -185,6 +192,7 @@
 
                                         @include('modal-download-file')
                                         @include('modal-download-excel')
+                                        @include('modal-download-json')
 
                                     </div>
                                     <hr>
@@ -419,6 +427,7 @@
     <!-- jQuery Frameworks
     ============================================= -->
     <script src="{{ asset('landing/js/jquery-1.12.4.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('landing/js/popper.min.js') }}"></script>
     <script src="{{ asset('landing/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('landing/js/jquery.appear.js') }}"></script>
@@ -453,6 +462,11 @@
 	@toastr_render
 
     <script>
+    
+        $(document).ready(function() {
+            $('[data-tooltip="tooltip"]').tooltip();
+        });
+
         $(".tabel-data").DataTable();
 
         // $("#form-download-pdf").submit(function(e) {
@@ -469,6 +483,11 @@
         $("#btn-submit-excell").click(function () {
             // toastr.success('File berhasil di download');
             $('#download-excell').modal('hide');
+        });
+
+        $("#btn-submit-json").click(function () {
+            // toastr.success('File berhasil di download');
+            $('#download-json').modal('hide');
         });
 
         // window.onTurnstileSuccess = function (code) {

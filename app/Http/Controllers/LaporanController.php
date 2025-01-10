@@ -132,12 +132,112 @@ class LaporanController extends Controller
     }
 
 
+    public function json(Request $request)
+    {
+        if ($request->input('cf-turnstile-response')) {
+
+            $jenis_data = JenisData::where('uuid', $request->uuid)->first();
+
+            $log = new LogDownloadFile;
+            $log->jenis_data = $jenis_data->jenis_data;
+            $log->email = $request->email;
+            $log->jenis_file = 'JSON';
+            $log->save();
+
+            $stat = DataStatistik::where('jenis_data_id', $jenis_data->id)
+                    ->get()->groupBy('kode_input');
+
+            $d = $stat->map(function ($item) {
+                foreach ($item as $key => $value) {
+                    
+                    if ($value->attribute_detail) {
+                        $tes[] = [
+                            $value->attribute->nama_attribute => [
+                                $value->attribute_detail->detail_attribute => $value->input,
+                            ],
+                        ];
+                    } 
+                    else {
+                        $tes[] = [
+                            $value->attribute->nama_attribute => $value->input,
+                        ];
+                    }
+                }
+                return $tes;
+            });
+
+
+            // CEK DUPLIKAY KEY
+            $result = [];
+
+            foreach ($d as $date => $entries) {
+                // Initialize an empty array to hold the merged data
+                $mergedData = [];
+
+                // Process each entry
+                foreach ($entries as $entry) {
+                    // Merge the current entry into the mergedData array
+                    foreach ($entry as $key => $value) {
+                        // If key already exists, merge values (if it's an array, merge; else add to the existing value)
+                        if (isset($mergedData[$key]) && is_array($mergedData[$key]) && is_array($value)) {
+                            // Merge arrays if the value is an array
+                            $mergedData[$key] = array_merge($mergedData[$key], $value);
+                        } elseif (isset($mergedData[$key])) {
+                            // If the value is not an array, append the value
+                            $mergedData[$key] .= ' ' . $value;
+                        } else {
+                            // If key does not exist, just add it
+                            $mergedData[$key] = $value;
+                        }
+                    }
+                }
+
+                $result[$date] = [$mergedData];
+            }
+            
+            foreach ($result as $key => $value) {
+                $combined[] = $value;
+            }
+
+            // dd($combined);
+
+            $result = [
+                "Judul data" => $jenis_data->jenis_data,
+                "Produsen data" => $jenis_data->skpd->nama_skpd,
+                "Tahun" => $jenis_data->tahun,
+                "Data" => $combined,
+            ];
+
+            $jsonData = json_encode($result, JSON_PRETTY_PRINT);
+
+            // dd($jsonData);
+
+            $headers = [
+                'Content-Type' => 'application/json',
+                'Content-Disposition' => 'attachment; filename="'.$jenis_data->jenis_data.'.json"',
+            ];
+
+            return response($jsonData, Response::HTTP_OK, $headers);
+
+        } else {
+            toastr()->error("Required Captcha");
+            return redirect()->back();
+        }
+    }
 
 
 
 
 
-    // KHUSUS BAGIAN ADMIN (TANPA ISI EMAIL DAN CAPCTHA) //
+
+
+
+
+
+
+
+
+    //-------------------------------------- KHUSUS BAGIAN ADMIN (TANPA ISI EMAIL DAN CAPCTHA) ----------------------------------------- //
     public function get_pdf($jenis_data_id)
     {
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();

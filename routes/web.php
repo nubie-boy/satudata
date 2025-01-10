@@ -67,6 +67,7 @@ Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->n
 
 Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
+Route::post('/json/{uuid}', [LaporanController::class, 'json'])->name('json');
 
 // KHUSUS BAGIAN ADMIN DAN USER LAIN NYA YANG LOGIN (INTERNAL)
 Route::get('/get/pdf/{uuid}', [LaporanController::class, 'get_pdf'])->name('get_pdf');
