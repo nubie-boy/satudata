@@ -211,6 +211,7 @@
                                                         <th>2020</th>
                                                         <th>2021</th>
                                                         <th>2022</th>
+                                                        <th>2023</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -225,6 +226,7 @@
                                                             <td>{{ $item->data_2020 }}</td>
                                                             <td>{{ $item->data_2021 }}</td>
                                                             <td>{{ $item->data_2022 }}</td>
+                                                            <td>{{ $item->data_2023 }}</td>
                                                         </tr>
                                                     @endforeach
                                                 </tbody>
