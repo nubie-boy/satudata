@@ -404,13 +404,17 @@ class LandingController extends Controller
 
     public function kritik_saran(Request $request)
     {
-        $simpan = new KritikSaran;
-        $simpan->fill($request->all());
+        if ($request->input('cf-turnstile-response')) {
+            $simpan = new KritikSaran;
+            $simpan->fill($request->all());
 
-        if ($simpan->save()) {
-            return redirect()->back()->with('kritiksaransukses', true);
+            if ($simpan->save()) {
+                return redirect()->back()->with('kritiksaransukses', true);
+            } else {
+                return redirect()->back();
+            }
         } else {
-            return redirect()->back();
+            return redirect()->back()->with('kritiksaran_req_captcha', true);
         }
     }
 

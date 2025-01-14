@@ -57,6 +57,14 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <div style="text-align: center;" class="mb-2">
+                                    <div class="cf-turnstile"
+                                        data-sitekey="{{ config('services.cloudflare.turnstile.site_key') }}"
+                                        data-callback="onTurnstileSuccess">
+                                    </div>
+                                  </div>
+
                                 {{-- <button type="submit" class="btn btn-block">Kirim</button> --}}
                                 <input type="submit" class="btn btn-block" value="Kirim" style="background: #4ac4f3; color: #ffffff; font-size: 15px;">
                             </form>

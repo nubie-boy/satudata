@@ -761,6 +761,20 @@
         </script>
     @endif
 
+    @if (Session::has('kritiksaran_req_captcha')) 
+        <script>
+            Swal.fire({
+                title: "Required Captcha",
+                text: " ",
+                icon: "error",
+                showConfirmButton: false,
+                timer: 3000
+            });
+
+            window.location.hash = '#kritiksaran';
+        </script>
+    @endif
+
     <script src="{{ asset('assets/axios.js') }}"></script>
 
     <script>
