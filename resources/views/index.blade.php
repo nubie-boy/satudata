@@ -156,7 +156,7 @@
                         <li class="dropdown dropdown-right">
                             <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Statistik</a>
                             <ul class="dropdown-menu">
-                                <li><a class="smooth-menu" href="#statistik-sektoral">Data Statistik Sektoral</a></li>
+                                <li><a class="smooth-menu" href="#tema-data">Tema Data</a></li>
                                 <li><a href="https://banjarmasinkota.bps.go.id/" target="_blank">Data Statistik Dasar</a></li>
                                 <li><a class="smooth-menu" href="#geospasial">Data Geospasial</a></li>
                             </ul>
@@ -287,28 +287,168 @@
     </div>
     <!-- End About Area -->
 
+
+     <!-- Start TEMA DATA
+    ============================================= -->
+    <div id="tema-data" class="our-features-area text-center relative">
+        <!-- Fixed BG -->
+        <div class="fixed-bg" style="background-image: url({{ asset('landing/img/shape/17.png') }});"></div>
+        <!-- Fixed BG -->
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="site-heading text-center">
+                        <h2 class="area-title">Tema Data</h2>
+                        <div class="devider"></div>
+                        {{-- <p>
+                            Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
+                        </p> --}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="feature-items">
+                <div class="row">
+                    @foreach ($tema as $item)
+                        <!-- Single Item -->
+                        <div class="single-item col-lg-4 col-md-6">
+                            <a href="{{ route('landing.tema_data', $item->uuid) }}" target="_blank">
+                                <div class="item">
+                                    <div class="icon">
+                                        {{-- <i class="flaticon-home"></i> --}}
+                                        <img src="{{ asset('img/capitol.png') }}" width="60" height="60"
+                                            alt="">
+                                    </div>
+                                    <div class="info">
+                                        <h4>{{ $item->bidang_urusan }}</h4>
+                                        {{-- <p>
+                                            Passage weather as up am exposed. And natural related man subject eagerness.
+                                        </p> --}}
+                                    </div>
+                                </div>
+                            </a>
+
+                        </div>
+                        <!-- End Single Item -->
+                    @endforeach
+                </div>
+
+                <a href="{{ route('landing.tabel_data_statistik') }}" class="btn btn-md btn-dark effect wow fadeInUp smooth-menu" data-wow-delay="200ms">
+                    Lihat semua data...
+                </a>
+                <br>
+            </div>
+        </div>
+    </div>
+    <!-- End -->
+
+
+    <!-- Start SKPD
+    ============================================= -->
+    <div id="data_skpd" class="our-features-area text-center default-padding">
+        <!-- Fixed BG -->
+        <div class="fixed-bg" style="background-image: url({{ asset('landing/img/shape/17.png') }});"></div>
+        <!-- Fixed BG -->
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="site-heading text-center">
+                        <h2 class="area-title">Data SKPD</h2>
+                        <div class="devider"></div>
+                        {{-- <p>
+                            Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
+                        </p> --}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="feature-items">
+                <div class="row">
+                    @foreach ($data_skpd as $item)
+                        <!-- Single Item -->
+                        <div class="single-item col-lg-4 col-md-6">
+                            <a href="{{ route('landing.data.skpd', $item->uuid) }}">
+                                <div class="item">
+                                    <div class="icon">
+                                        {{-- <i class="flaticon-home"></i> --}}
+                                        <img src="{{ asset('img/buildings.png') }}" width="60" height="60"
+                                            alt="">
+                                    </div>
+                                    <div class="info">
+                                        <h4>{{ $item->nama_skpd }}</h4>
+                                        {{-- <p>
+                                            Passage weather as up am exposed. And natural related man subject eagerness.
+                                        </p> --}}
+                                    </div>
+                                </div>
+                            </a>
+
+                        </div>
+                        <!-- End Single Item -->
+                    @endforeach
+                </div>
+
+                <a href="{{ route('landing.tabel_data_skpd') }}"
+                    class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">
+                    Lihat Selengkapnya...
+                </a>
+                <br>
+            </div>
+        </div>
+    </div>
+    <!-- End -->
+
+       <!-- Start count skpd dan data statistik
+    ============================================= -->
+    <div class="fun-factor-area text-light mt-5">
+        <div class="container">
+            <div class="fun-fact-items text-center">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 item">
+                        <div class="fun-fact">
+                            <div class="timer" data-to="{{ $count_data_statistik }}" data-speed="2000">
+                                {{ $count_data_statistik }}</div>
+                            <span class="medium">Jumlah Data Statistik</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 item">
+                        <div class="fun-fact">
+                            <div class="timer" data-to="{{ $skpd }}" data-speed="2000">{{ $skpd }}
+                            </div>
+                            <span class="medium">Jumlah Data SKPD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End -->
+
+
     <!-- Star STATISTIK SEKTORAL
     ============================================= -->
-    <div id="statistik-sektoral">
+    {{-- <div id="statistik-sektoral">
         <div class="subscribe-area text-center text-light relative">
             <div class="container">
                 <div class="subscribe-items">
-                    {{-- <i class="flaticon-email"></i> --}}
-                    <!-- Shape -->
+                    <i class="flaticon-email"></i>
+                    
                     <div class="fixed-shape-bottom">
                         <img src="landing/img/shape/14.png" alt="Shape">
                     </div>
-                    <!-- End Shape -->
+                    
                     <div class="row align-center">
                         <div class="col-lg-12">
                             <h2>Data Statistik Sektoral</h2>
-                            {{-- <p>
+                            <p>
                                 Create your free account now and get 30 days free trial <br> No credit card required
-                            </p> --}}
-                            {{-- <form action="#">
+                            </p>
+                            <form action="#">
                                 <input type="email" placeholder="Your Email" class="form-control" name="email">
                                 <button type="submit"> Subscribe <i class="arrow_right"></i></button>  
-                            </form> --}}
+                            </form>
                             <div>
                                 <ul class="list-group">
                                     @foreach ($jenis_data as $item)
@@ -333,21 +473,21 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End STATISTIK SEKTORAL -->
 
     <!-- Star GEOSPASIAL
     ============================================= -->
-    <div id="geospasial" class="mt-5">
-        <div class="subscribe-area text-center text-light relative">
+    <div id="geospasial" style="margin-top: -100px !important;">
+        <div class="subscribe-area text-center text-light default-padding">
             <div class="container">
                 <div class="subscribe-items" style="background: linear-gradient(97deg, rgb(74 128 243) 45%, rgba(0, 184, 255, 1) 100%);">
                     {{-- <i class="flaticon-email"></i> --}}
-                    <!-- Shape -->
-                    <div class="fixed-shape-bottom">
+                    
+                    {{-- <div class="fixed-shape-bottom">
                         <img src="landing/img/shape/12.png" alt="Shape">
-                    </div>
-                    <!-- End Shape -->
+                    </div> --}}
+                    
                     <div class="row align-center">
                         <div class="col-lg-12">
                             <h2>Data Geospasial</h2>
@@ -472,62 +612,6 @@
         </div>
     </div>
     <!-- End GEOSPASIAL -->
-
-    <!-- Start Features
-    ============================================= -->
-    <div id="data_skpd" class="our-features-area text-center default-padding">
-        <!-- Fixed BG -->
-        <div class="fixed-bg" style="background-image: url({{ asset('landing/img/shape/17.png') }});"></div>
-        <!-- Fixed BG -->
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 offset-lg-2">
-                    <div class="site-heading text-center">
-                        <h2 class="area-title">Data SKPD</h2>
-                        <div class="devider"></div>
-                        {{-- <p>
-                            Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
-                        </p> --}}
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="feature-items">
-                <div class="row">
-                    @foreach ($data_skpd as $item)
-                        <!-- Single Item -->
-                        <div class="single-item col-lg-4 col-md-6">
-                            <a href="{{ route('landing.data.skpd', $item->uuid) }}">
-                                <div class="item">
-                                    <div class="icon">
-                                        {{-- <i class="flaticon-home"></i> --}}
-                                        <img src="{{ asset('img/buildings.png') }}" width="60" height="60"
-                                            alt="">
-                                    </div>
-                                    <div class="info">
-                                        <h4>{{ $item->nama_skpd }}</h4>
-                                        {{-- <p>
-                                            Passage weather as up am exposed. And natural related man subject eagerness.
-                                        </p> --}}
-                                    </div>
-                                </div>
-                            </a>
-
-                        </div>
-                        <!-- End Single Item -->
-                    @endforeach
-                </div>
-
-                <a href="{{ route('landing.tabel_data_skpd') }}"
-                    class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">
-                    Lihat Selengkapnya...
-                </a>
-                <br>
-            </div>
-        </div>
-    </div>
-    <!-- End Our Features -->
 
        {{-- UNTUK PUBLIKASI --}}
        <div id="publikasi" class="blog-area default-padding-top bg-gray bottom-less">
@@ -672,32 +756,6 @@
     @include('modal-download-infografis')
     
 
-    <!-- Start Fun Factor Area
-    ============================================= -->
-    <div class="fun-factor-area text-light">
-        <div class="container">
-            <div class="fun-fact-items text-center">
-                <div class="row">
-                    <div class="col-lg-6 col-md-6 item">
-                        <div class="fun-fact">
-                            <div class="timer" data-to="{{ $count_data_statistik }}" data-speed="2000">
-                                {{ $count_data_statistik }}</div>
-                            <span class="medium">Jumlah Data Statistik</span>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 item">
-                        <div class="fun-fact">
-                            <div class="timer" data-to="{{ $skpd }}" data-speed="2000">{{ $skpd }}
-                            </div>
-                            <span class="medium">Jumlah Data SKPD</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End Fun Factor Area -->
-
     <!-- Start Contact Area
     ============================================= -->
     <div id="contact" class="contact-area default-padding">
@@ -780,8 +838,8 @@
     <script>
         // MODAL SURVEI KEBUTUHAN DATA STATISTIK
         $(function (){
-            $("#modal-survei").modal({backdrop: 'static', keyboard: false});
-            $("#modal-survei").modal('show');
+            // $("#modal-survei").modal({backdrop: 'static', keyboard: false});
+            // $("#modal-survei").modal('show');
         });
 
         // PUBLIKASI

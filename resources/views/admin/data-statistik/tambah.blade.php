@@ -57,10 +57,39 @@
                                                         class="form-control" name="input[]" required>
                                                 </div>
                                             @endforeach
+
+                                        @elseif ($attribute->tipe_data == 'skpd')
+                                            <div class="form-group">
+                                                <label class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
+                                                <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                                <input type="hidden" name="attribute_detail_id[]" value="">
+                                                <select name="input[]" class="form-control select2" required data-placeholder="--Pilih--">
+                                                    <option value=""></option>
+                                                    @foreach ($list_skpd as $item)
+                                                        <option value="{{ $item->nama_skpd }}">{{ $item->nama_skpd }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+
+                                        @elseif ($attribute->tipe_data == 'kelurahan')
+                                            <div class="form-group">
+                                                <label class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
+                                                <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                                <input type="hidden" name="attribute_detail_id[]" value="">
+                                                <select name="input[]" class="form-control select2" required data-placeholder="--Pilih--">
+                                                    <option value=""></option>
+                                                    @foreach ($kelurahan as $item)
+                                                        <optgroup label="-- Kecamatan {{ $item['kecamatan'] }} --">
+                                                        @foreach ($item['kelurahan'] as $kel)
+                                                            <option value="{{ $kel }}">{{ $kel }}</option>
+                                                        @endforeach
+                                                    @endforeach
+                                                </select>
+                                            </div>
+
                                         @else
                                             <div class="form-group">
-                                                <label
-                                                    class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
+                                                <label class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
                                                 <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
                                                 <input type="hidden" name="attribute_detail_id[]" value="">
                                                 <input type="{{ $attribute->tipe_data }}"

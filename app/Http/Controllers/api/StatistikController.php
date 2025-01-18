@@ -39,36 +39,36 @@ class StatistikController extends Controller
                 }
 
                 $row = [
-                            "@type"         => "dcat:Dataset",
-                            "accessLevel"   => "public",
-                            "contactPoint"  =>  [
-                                                    "fn"       => "Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin",
-                                                    "hasEmail" => "mailto:diskominfotik@mail.banjarmasinkota.go.id"
-                                                ],
-                            "description"   => "Data tentang ". (string)$item->jenis_data. " Tahun ".$item->tahun,
-                            "distribution"  =>  [
-                                                    [
-                                                        "@type"       => "dcat:Distribution",
-                                                        "accessURL"   => route('landing.data.statistik', $item->uuid),
-                                                        "downloadURL" => route('landing.apiUnduhExcelIndex', $item->uuid),
-                                                        "mediaType"   => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                                                        "format"      => "xlsx",
-                                                        "description" => "Resource berisi ". (string)$item->jenis_data. " Tahun ".$item->tahun,
-                                                        "title"       => (string)$item->jenis_data. " Tahun ".$item->tahun
-                                                    ]
-                                                ],
-                            "identifier"    => (string)$item->uuid,
-                            "issued"        => Carbon::parse($item->created_at)->format('Y-m-d'),
-                            "keyword"       => $keyword,
-                            "landingPage"   => route('landing.data.statistik', $item->uuid),
+                            "@type"              => "dcat:Dataset",
+                            "title"              => (string)$item->jenis_data. " Tahun ".$item->tahun,
+                            "description"        => "Data tentang ". (string)$item->jenis_data. " Tahun ".$item->tahun,
+                            "keyword"            => $keyword,
+                            "theme"              => [(string)$item->bidang_urusan ? $item->bidang_urusan->bidang_urusan : ""],
+                            "issued"             => Carbon::parse($item->created_at)->format('Y-m-d'),
+                            "landingPage"        => route('landing.data.statistik', $item->uuid),
                             "accrualPeriodicity" => (string)$item->frekuensi_penyelenggaraan,
-                            "modified"      => Carbon::parse($item->updated_at)->format('Y-m-d'),
-                            "publisher"     =>  [
-                                                    "@type" => "org:Organization",
-                                                    "name"  => (string)$item->skpd->nama_skpd
-                                                ],
-                            "theme"         => [(string)$item->bidang_urusan ? $item->bidang_urusan->bidang_urusan : ""],
-                            "title"         => (string)$item->jenis_data. " Tahun ".$item->tahun
+                            "publisher"          => [
+                                                        "@type" => "org:Organization",
+                                                        "name"  => (string)$item->skpd->nama_skpd
+                                                    ],
+                            "contactPoint"       => [
+                                                        "fn"       => "Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin",
+                                                        "hasEmail" => "mailto:diskominfotik@mail.banjarmasinkota.go.id"
+                                                    ],
+                            "identifier"         => (string)$item->uuid,
+                            "accessLevel"        => "public",
+                            "modified"           => Carbon::parse($item->updated_at)->format('Y-m-d'),
+                            "distribution"       =>  [
+                                                        [
+                                                            "@type"       => "dcat:Distribution",
+                                                            "title"       => (string)$item->jenis_data. " Tahun ".$item->tahun,
+                                                            "accessURL"   => route('landing.data.statistik', $item->uuid),
+                                                            "downloadURL" => route('landing.apiUnduhExcelIndex', $item->uuid),
+                                                            "description" => "Resource berisi ". (string)$item->jenis_data. " Tahun ".$item->tahun,
+                                                            "mediaType"   => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                                            "format"      => "xlsx",
+                                                        ]
+                                                    ],
                         ];
 
                 return $row;

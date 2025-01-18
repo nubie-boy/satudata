@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AttributeDetail;
+use App\Models\BidangUrusan;
 use App\Models\DataAttribute;
 use App\Models\DataKesehatan;
 use App\Models\DataStatistik;
@@ -30,7 +31,8 @@ class LandingController extends Controller
         $data_skpd                      = Skpd::get()->take(6);
         $publikasi                      = Publikasi::get()->take(3);
         $infografis                     = InfoGrafis::get()->take(3);
-        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis', 'publikasi'));
+        $tema                           = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
+        return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis', 'publikasi', 'tema'));
     }
 
     public function skpd($uuid)
@@ -50,6 +52,14 @@ class LandingController extends Controller
     {
         $data = Skpd::orderBy("id", "DESC")->get();
         return view('tabel-data-skpd', compact('data'));
+    }
+
+    public function tema_data($id)
+    {
+        $tema = BidangUrusan::where('uuid', $id)->first();
+        $data = JenisData::where('bidang_urusan_id', $tema->id)->orderBy("tahun", "DESC")->get();
+       
+        return view('tema-data', compact('data', 'tema'));
     }
 
     // public function fetch_data(Request $request)

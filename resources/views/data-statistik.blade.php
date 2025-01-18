@@ -165,19 +165,19 @@
 
                                         <div class="col-md-4 mb-3">
                                             <div style="float: right;">
-                                                <a href="" class="btn btn-outline-danger btn-xs" data-toggle="modal" data-target="#download-pdf" data-tooltip="tooltip" data-placement="top" title="Download PDF">
+                                                <a href="" class="btn btn-outline-danger btn-xs" data-toggle="modal" data-target="#download-pdf" data-tooltip="tooltip" data-placement="top" title="Unduh PDF">
                                                     <i class="fa fa-file-pdf"></i>
                                                 </a>
 
-                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-excell" data-tooltip="tooltip" data-placement="top" title="Download Excel">
+                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-excell" data-tooltip="tooltip" data-placement="top" title="Unduh Excel">
                                                     <i class="fa fa-file-excel"></i>
                                                 </a>
 
-                                                <a href="" class="btn btn-outline-dark btn-xs" data-toggle="modal" data-target="#download-json" data-tooltip="tooltip" data-placement="top" title="Download JSON">
+                                                <a href="" class="btn btn-outline-dark btn-xs" data-toggle="modal" data-target="#download-json" data-tooltip="tooltip" data-placement="top" title="Unduh JSON">
                                                     <i class="fa fa-file-code"></i>
                                                 </a>
 
-                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-csv" data-tooltip="tooltip" data-placement="top" title="Download CSV">
+                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-csv" data-tooltip="tooltip" data-placement="top" title="Unduh CSV">
                                                     <i class="fa fa-file-csv"></i>
                                                 </a>
 

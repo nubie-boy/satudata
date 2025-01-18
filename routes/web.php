@@ -64,6 +64,7 @@ Route::get('/data-statistik/{id}', [LandingController::class, 'data_statistik'])
 Route::get('/data-skpd/{id}', [LandingController::class, 'skpd'])->name('landing.data.skpd');
 Route::get('/tabel-data-statistik', [LandingController::class, 'tabel_data_statistik'])->name('landing.tabel_data_statistik');
 Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->name('landing.tabel_data_skpd');
+Route::get('/tema-data/{id}', [LandingController::class, 'tema_data'])->name('landing.tema_data');
 
 Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');

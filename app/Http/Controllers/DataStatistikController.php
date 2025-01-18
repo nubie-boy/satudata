@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, FormPertanyaan, FormVerifikasi, Grafik, JenisData, User, Verifikasi};
+use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, FormPertanyaan, FormVerifikasi, Grafik, JenisData, Kecamatan, Kelurahan, ListSkpd, User, Verifikasi};
 use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -256,7 +256,22 @@ class DataStatistikController extends Controller
     public function tambah($jenis_data_id)
     {
         $jenis_data = JenisData::with('data_attribute')->where('uuid', $jenis_data_id)->first();
-        return view('admin.data-statistik.tambah', compact('jenis_data'));
+        $list_skpd = ListSkpd::orderBy('nama_skpd', 'ASC')->get();
+        $get_kecamatan = Kecamatan::get();
+        $kelurahan = $get_kecamatan->map(function ($item) {
+            $data     = Kelurahan::where('kode_kecamatan', $item->kode_kecamatan)->get();
+            $kel_data = $data->map(function ($kel) {
+                return $kel->nama_deskel;
+            });
+            return collect([
+                "kecamatan" => $item->kecamatan,
+                "kelurahan" => $kel_data
+            ]);
+        });
+
+        // dd($kelurahan);
+
+        return view('admin.data-statistik.tambah', compact('jenis_data', 'list_skpd', 'kelurahan'));
     }
 
     public function simpan(Request $request, $jenis_data_id)
@@ -294,6 +309,18 @@ class DataStatistikController extends Controller
     {
         $jenis_data = JenisData::with('data_attribute')->where('uuid', $uuid)->first();
         $statistik  = DataStatistik::with('attribute')->with('attribute_detail')->where('kode_input', $kode_input)->get();
+        $list_skpd = ListSkpd::orderBy('nama_skpd', 'ASC')->get();
+        $get_kecamatan = Kecamatan::get();
+        $kelurahan = $get_kecamatan->map(function ($item) {
+            $data     = Kelurahan::where('kode_kecamatan', $item->kode_kecamatan)->get();
+            $kel_data = $data->map(function ($kel) {
+                return $kel->nama_deskel;
+            });
+            return collect([
+                "kecamatan" => $item->kecamatan,
+                "kelurahan" => $kel_data
+            ]);
+        });
 
         $data = $statistik->map(function ($item) {
             return $item;
@@ -312,7 +339,7 @@ class DataStatistikController extends Controller
         // dd($jenis_data->data_attribute->id, $data);
         // dd($data);
 
-        return view('admin.data-statistik.edit', compact('jenis_data', 'data', 'kode_input'));
+        return view('admin.data-statistik.edit', compact('jenis_data', 'data', 'kode_input', 'list_skpd', 'kelurahan'));
     }
 
     public function update(Request $request, $uuid, $kode_input)

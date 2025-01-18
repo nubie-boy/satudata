@@ -21,6 +21,8 @@
                             <option value="text">Teks</option>
                             <option value="number">Angka</option>
                             <option value="pilihan">Sub Variabel</option>
+                            <option value="skpd">Teks - SKPD</option>
+                            <option value="kelurahan">Teks - Kelurahan</option>
                         </select>
                     </div>
 

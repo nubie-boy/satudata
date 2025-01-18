@@ -41,6 +41,7 @@ class DefinisiOperasionalController extends Controller
 
         $data = DefinisiOperasional::where('uuid', $uuid)->first();
         // $data->fill($request->all());
+        $data->variabel = $request->variabel;
         $data->definisi_operasional = $request->definisi_operasional;
         $data->update();
 

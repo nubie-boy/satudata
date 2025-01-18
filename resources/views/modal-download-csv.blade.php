@@ -3,7 +3,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     {{-- <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button> --}}
-                    <h5 class="modal-title">Download File CSV</h5>
+                    <h5 class="modal-title">Unduh File CSV</h5>
                 </div>
 
                 <form id="form-download-csv" method="POST" action="{{ route('csv') }}">
@@ -25,7 +25,7 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" id="btn-submit-csv" class="btn btn-primary"><i class="fa fa-download"></i> Download</button>
+                        <button type="submit" id="btn-submit-csv" class="btn btn-primary"><i class="fa fa-download"></i> Unduh</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fa fa-times"></i> Batal</button>
                     </div>
 

@@ -45,7 +45,7 @@
                                         @if ($item->attribute_detail)
                                             {{-- @foreach ($jenis_data->data_attribute as $row)
                                             <label class="control-label mb-10 text-left">{{ $row->nama_attribute == $item->attribute->nama_attribute ? $row->nama_attribute : '' }}</label>
-                                        @endforeach --}}
+                                             @endforeach --}}
                                             <div class="form-group">
                                                 <label
                                                     class="control-label mb-10 text-left">{{ $item->attribute_detail->detail_attribute }}</label>
@@ -53,10 +53,33 @@
                                                     {{ $item->attribute->tipe_data == 'number' ? 'step=any' : '' }}
                                                     class="form-control" name="input[]" value="{{ $item->input }}">
                                             </div>
+
+                                        @elseif ($item->attribute->tipe_data == 'skpd')
+                                            <div class="form-group">
+                                                <label class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
+                                                <select name="input[]" class="form-control select2" required>
+                                                    @foreach ($list_skpd as $skpd)
+                                                        <option value="{{ $skpd->nama_skpd }}" {{ $skpd->nama_skpd == $item->input ? 'selected' : '' }}>{{ $skpd->nama_skpd }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+
+                                        @elseif ($item->attribute->tipe_data == 'kelurahan')
+                                            <div class="form-group">
+                                                <label class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
+                                                <select name="input[]" class="form-control select2" required>
+                                                    @foreach ($kelurahan as $kel_data)
+                                                        <optgroup label="-- Kecamatan {{ $kel_data['kecamatan'] }} --">
+                                                        @foreach ($kel_data['kelurahan'] as $kel)
+                                                            <option value="{{ $kel }}" {{ $kel == $item->input ? 'selected' : '' }}>{{ $kel }}</option>
+                                                        @endforeach
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            
                                         @else
                                             <div class="form-group">
-                                                <label
-                                                    class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
+                                                <label class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
                                                 <input type="{{ $item->attribute->tipe_data }}"
                                                     {{ $item->attribute->tipe_data == 'number' ? 'step=any' : '' }}
                                                     class="form-control" name="input[]" value="{{ $item->input }}">
