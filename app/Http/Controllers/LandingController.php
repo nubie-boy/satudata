@@ -459,4 +459,28 @@ class LandingController extends Controller
 
         return view('unduh', compact('data'));
     }
+
+    public function cari(Request $request)
+    {
+        $keyword    = $request->keyword;
+
+        $jenis_data         = JenisData::where('jenis_data', 'LIKE', '%'. $keyword. '%')->get();
+        $jenis_data_terbaru = JenisData::latest()->get()->take(3);
+        $infografis         = infografis::latest()->get()->take(3);
+
+        $get_kat  = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
+        $kategori = $get_kat->map(function ($item) {
+            $jenis_data = JenisData::where('bidang_urusan_id', $item->id)->count();
+
+            return collect([
+                "uuid"   => $item->uuid,
+                "tema"   => $item->bidang_urusan,
+                "jumlah" => $jenis_data
+            ]);
+        });
+
+        // dd($kat);
+
+        return view('pencarian', compact('keyword', 'jenis_data', 'jenis_data_terbaru', 'kategori', 'infografis'));
+    }
 }

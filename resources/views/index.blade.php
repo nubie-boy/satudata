@@ -218,21 +218,30 @@
                             Dinas Komunikasi, Informasi dan Statistik Kota Banjarmasin
                         </p>
 
-                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 12px 12px !important;" data-wow-delay="700ms" href="#statistik-sektoral">
+                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 10px 10px !important;" data-wow-delay="700ms" href="#statistik-sektoral">
                             Statistik Sektoral
                             <i class="fas fa-angle-right"></i>
                         </a>
 
-                        <a class="btn btn-md btn-light effect wow" style="padding: 12px 12px !important;" href="https://banjarmasinkota.bps.go.id/" target="_blank">
+                        <a class="btn btn-md btn-light effect wow" style="padding: 10px 10px !important;" href="https://banjarmasinkota.bps.go.id/" target="_blank">
                             Statistik Dasar
                             <i class="fas fa-angle-right"></i>
                         </a>
 
-                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 12px 12px !important;" href="#geospasial">
+                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 10px 10px !important;" href="#geospasial">
                             Geospasial
                             <i class="fas fa-angle-right"></i>
                         </a>
+
+
+                        <form action="{{ route('landing.cari') }}" method="GET" target="_blank">
+                            @csrf
+                            {{-- @method('GET') --}}
+                            <input type="text" placeholder="Cari data statistik" class="form-control" name="keyword">
+                            <button type="submit"><i class="fa fa-search"></i></button>  
+                        </form>
                     </div>
+
 
                     <div class="col-lg-5 offset-lg-1 thumb wow fadeInRight" data-wow-delay="900ms">
                         <img src="{{ asset('landing/img/illustration/11.png') }}" alt="Thumb">

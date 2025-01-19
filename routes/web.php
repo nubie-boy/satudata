@@ -113,6 +113,9 @@ Route::get('/unduh/{jenis_data_id}', [LandingController::class, 'apiUnduhExcel']
 // HAPUS NOTIFIKASI
 Route::delete('notifikasi/hapus/{id}', [NotifikasiController::class, 'hapus'])->name('hapusNotif');
 
+// CARI DATA STATISTIK
+Route::get('/cari-data-statistik/', [LandingController::class, 'cari'])->name('landing.cari');
+
 
 
 // SUPERADMIN (WALIDATA)
