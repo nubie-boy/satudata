@@ -167,6 +167,7 @@
                         <li>
                             <a class="smooth-menu" href="#data_skpd">SKPD</a>
                         </li>
+
                         <li class="dropdown dropdown-right">
                             <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Integrasi</a>
                             <ul class="dropdown-menu">
@@ -176,12 +177,19 @@
                                 <li><a href="https://tdb.banjarmasinkota.go.id/" target="_blank">Teras Data Berbagi</a></li>
                             </ul>
                         </li>
+
                         <li>
                             <a class="smooth-menu" href="#publikasi">Publikasi</a>
                         </li>
+
                         <li>
                             <a class="smooth-menu" href="#team">Infografis</a>
                         </li>
+
+                        {{-- <li>
+                            <a href="{{ route('landing.jadwalRilisStatistik.index') }}">Jadwal Rilis Statistik</a>
+                        </li> --}}
+
                         <li>
                             <a class="smooth-menu" href="#contact">Kontak</a>
                         </li>

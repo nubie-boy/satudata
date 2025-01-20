@@ -11,6 +11,7 @@ use App\Models\DefinisiOperasional;
 use App\Models\EwaliData;
 use App\Models\Grafik;
 use App\Models\InfoGrafis;
+use App\Models\JadwalRilisStatistik;
 use Illuminate\Http\Request;
 use App\Models\JenisData;
 use App\Models\KritikSaran;
@@ -482,5 +483,12 @@ class LandingController extends Controller
         // dd($kat);
 
         return view('pencarian', compact('keyword', 'jenis_data', 'jenis_data_terbaru', 'kategori', 'infografis'));
+    }
+
+    public function jadwal_rilis_statistik()
+    {
+        $data = JadwalRilisStatistik::latest()->get();
+
+        return view('jadwal-rilis-statistik', compact('data'));
     }
 }

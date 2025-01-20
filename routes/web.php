@@ -24,6 +24,7 @@ use App\Http\Controllers\{
     LandingController,
     DefinisiOperasionalController,
     InfoGrafisController,
+    JadwalRilisStatistikController,
     KritikSaranController,
     LaporanController,
     LogDownloadFileController,
@@ -116,6 +117,9 @@ Route::delete('notifikasi/hapus/{id}', [NotifikasiController::class, 'hapus'])->
 // CARI DATA STATISTIK
 Route::get('/cari-data-statistik/', [LandingController::class, 'cari'])->name('landing.cari');
 
+// JADWAL RILIS STATISTIK
+Route::get('/jadwal-rilis-statistik', [LandingController::class, 'jadwal_rilis_statistik'])->name('landing.jadwalRilisStatistik.index');
+
 
 
 // SUPERADMIN (WALIDATA)
@@ -123,6 +127,15 @@ Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // JADWAL RILIS STATISTIK
+        Route::get('/jadwal-rilis-statistik', [JadwalRilisStatistikController::class, 'index'])->name('jadwalRilisStatistikIndex');
+        Route::get('/jadwal-rilis-statistik/tambah', [JadwalRilisStatistikController::class, 'tambah'])->name('jadwalRilisStatistikTambah');
+        Route::post('/jadwal-rilis-statistik/tambah', [JadwalRilisStatistikController::class, 'simpan'])->name('jadwalRilisStatistikSimpan');
+        Route::get('/jadwal-rilis-statistik/edit/{id}', [JadwalRilisStatistikController::class, 'edit'])->name('jadwalRilisStatistikEdit');
+        Route::put('/jadwal-rilis-statistik/edit/{id}', [JadwalRilisStatistikController::class, 'update'])->name('jadwalRilisStatistikUpdate');
+        Route::delete('/jadwal-rilis-statistik/hapus/{id}', [JadwalRilisStatistikController::class, 'hapus'])->name('jadwalRilisStatistikHapus');
+
 
         Route::get('/copy-def-op', [AdminController::class, 'copyDefOp'])->name('copyDefOp');
 

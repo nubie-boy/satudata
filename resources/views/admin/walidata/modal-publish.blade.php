@@ -21,8 +21,8 @@
                     <form action="{{ route('admin.publish') }}" method="POST" class="d-inline text-center">
                         @csrf
                         <input type="hidden" name="id" id="id_publish">
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-check-circle"> Ya</i></button>
-                        <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times-circle"> Batal</i></button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-check-circle"></i> Ya</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times-circle"></i> Batal</button>
                     </form>
                   </div>
 
