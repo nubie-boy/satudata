@@ -40,7 +40,7 @@
                         </form>
                     @endif
 
-                    @if ($ewalidata->count() <= 0)
+                    {{-- @if ($ewalidata->count() <= 0)
                         <form action="{{ route('admin.GetEwalidata') }}" method="POST" style="display: inline">
                             @csrf
                             @method('GET')
@@ -48,7 +48,18 @@
                                 <i class="fa fa-retweet"></i>Tarik E-Walidata
                             </button>
                         </form>                        
-                    @endif
+                    @endif --}}
+
+                    <div class="btn-group">
+                        <div class="dropdown">
+                            <button aria-expanded="false" data-toggle="dropdown" class="btn btn-primary btn-sm dropdown-toggle" type="button"><i class="fa fa-retweet"></i> Tarik E-walidata <span class="caret"></span></button>
+                            <ul role="menu" class="dropdown-menu">
+                                @for ($i = 2023; $i >= 2020; $i--)
+                                    <li><a href="{{ route('admin.GetEwalidata', $i) }}">{{ $i }}</a></li>
+                                @endfor
+                            </ul>
+                        </div>
+                    </div>
                 </div>
 
                     {{-- @if ($cek == 0)

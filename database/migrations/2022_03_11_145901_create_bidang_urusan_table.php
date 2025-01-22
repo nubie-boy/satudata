@@ -17,6 +17,7 @@ class CreateBidangUrusanTable extends Migration
             $table->increments('id');
             $table->string('uuid');
             $table->text('bidang_urusan');
+            $table->integer('no_urut_tampil');
             $table->timestamps();
         });
     }

@@ -33,6 +33,8 @@
     <link href="{{ asset('landing/css/bootsnav.css')}}" rel="stylesheet" />
     <link href="{{ asset('landing/style.css')}}" rel="stylesheet">
     <link href="{{ asset('landing/css/responsive.css')}}" rel="stylesheet" />
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <!-- ========== End Stylesheet ========== -->
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->

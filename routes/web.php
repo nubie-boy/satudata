@@ -216,7 +216,7 @@ Route::middleware(['admin'])->group(function () {
 
         // E-WALIDATA
         Route::get('/e-walidata', [EwalidataController::class, 'index'])->name('EwalidataIndex');
-        Route::get('/e-walidata/get', [EwalidataController::class, 'getEwaliData'])->name('GetEwalidata');
+        Route::get('/e-walidata/get/{tahun}', [EwalidataController::class, 'getEwaliData'])->name('GetEwalidata');
         Route::get('/e-walidata/update', [EwalidataController::class, 'UpdateEwaliData'])->name('UpdateEwalidata');
         Route::get('/e-walidata/filter', [EwalidataController::class, 'filterEwalidata'])->name('EwalidataFilter');
 

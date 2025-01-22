@@ -32,7 +32,7 @@ class LandingController extends Controller
         $data_skpd                      = Skpd::get()->take(6);
         $publikasi                      = Publikasi::get()->take(3);
         $infografis                     = InfoGrafis::get()->take(3);
-        $tema                           = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
+        $tema                           = BidangUrusan::orderBy('no_urut_tampil', 'ASC')->get();
         return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis', 'publikasi', 'tema'));
     }
 

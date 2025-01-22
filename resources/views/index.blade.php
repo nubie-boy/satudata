@@ -146,16 +146,19 @@
                 <!-- Collect the nav links, forms, and other content for toggling -->
                 <div class="collapse navbar-collapse" id="navbar-menu">
                     <ul class="nav navbar-nav navbar-right" data-in="#" data-out="#">
-                        <li class="d-block d-sm-none"><a href="{{ route('login') }}">Login</a></li>
+                        <li class="d-block d-sm-none"><a href="{{ route('login') }}" style="font-size: 11px !important;">Login</a></li>
                         <li>
-                            <a href="#beranda" class="smooth-menu">Beranda</a>
-                        </li>
-                        <li>
-                            <a class="smooth-menu" href="#tentang">Tentang</a>
+                            <a href="#beranda" class="smooth-menu" style="font-size: 11px !important;">Beranda</a>
                         </li>
                         <li class="dropdown dropdown-right">
-                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Statistik</a>
+                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown" style="font-size: 11px !important;">Statistik</a>
                             <ul class="dropdown-menu">
+                                {{-- <li>
+                                    <a class="smooth-menu" href="#tentang">Tentang</a>
+                                </li> --}}
+                                <li>
+                                    <a class="smooth-menu" href="#data_skpd">Data SKPD</a>
+                                </li>
                                 <li><a class="smooth-menu" href="#tema-data">Tema Data</a></li>
                                 <li><a href="https://banjarmasinkota.bps.go.id/" target="_blank">Data Statistik Dasar</a></li>
                                 <li><a class="smooth-menu" href="#geospasial">Data Geospasial</a></li>
@@ -164,12 +167,10 @@
                         {{-- <li>
                             <a href="https://kadiskominfo.banjarmasinkota.go.id" target="_blank">Teras Data Berbagi</a>
                         </li> --}}
-                        <li>
-                            <a class="smooth-menu" href="#data_skpd">SKPD</a>
-                        </li>
+                        
 
                         <li class="dropdown dropdown-right">
-                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Integrasi</a>
+                            <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown" style="font-size: 11px !important;">Integrasi</a>
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('EwalidataIndex') }}">E-Walidata</a></li>
                                 <li><a href="{{ route('apiRumahSewaIndex') }}">Data Rumah Sewa</a></li>
@@ -179,19 +180,19 @@
                         </li>
 
                         <li>
-                            <a class="smooth-menu" href="#publikasi">Publikasi</a>
+                            <a class="smooth-menu" href="#publikasi" style="font-size: 11px !important;">Publikasi</a>
                         </li>
 
                         <li>
-                            <a class="smooth-menu" href="#team">Infografis</a>
+                            <a class="smooth-menu" href="#team" style="font-size: 11px !important;">Infografis</a>
                         </li>
 
-                        {{-- <li>
-                            <a href="{{ route('landing.jadwalRilisStatistik.index') }}">Jadwal Rilis Statistik</a>
-                        </li> --}}
+                        <li>
+                            <a href="{{ route('landing.jadwalRilisStatistik.index') }}" style="font-size: 11px !important;">Jadwal Rilis Statistik</a>
+                        </li>
 
                         <li>
-                            <a class="smooth-menu" href="#contact">Kontak</a>
+                            <a class="smooth-menu" href="#contact" style="font-size: 11px !important;">Kontak</a>
                         </li>
                         {{-- <li class="dropdown active dropdown-right">
                             <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Visualisasi</a>
@@ -246,7 +247,7 @@
                             @csrf
                             {{-- @method('GET') --}}
                             <input type="text" placeholder="Cari data statistik" class="form-control" name="keyword">
-                            <button type="submit"><i class="fa fa-search"></i></button>  
+                            <button type="submit" style="background: linear-gradient(90deg, rgba(74, 196, 243, 1) 48%, rgba(1, 135, 186, 1) 100%)"><i class="fa fa-search"></i></button>  
                         </form>
                     </div>
 
@@ -351,14 +352,66 @@
                     @endforeach
                 </div>
 
-                <a href="{{ route('landing.tabel_data_statistik') }}" class="btn btn-md btn-dark effect wow fadeInUp smooth-menu" data-wow-delay="200ms">
+                {{-- <a href="{{ route('landing.tabel_data_statistik') }}" class="btn btn-md btn-dark effect wow fadeInUp smooth-menu" data-wow-delay="200ms">
                     Lihat semua data...
-                </a>
+                </a> --}}
                 <br>
             </div>
         </div>
     </div>
     <!-- End -->
+
+
+       <!-- Star STATISTIK SEKTORAL
+    ============================================= -->
+    <div id="statistik-sektoral">
+        <div class="subscribe-area text-center text-light relative">
+            <div class="container">
+                <div class="subscribe-items">
+                    {{-- <i class="flaticon-email"></i>
+                    
+                    <div class="fixed-shape-bottom">
+                        <img src="landing/img/shape/14.png" alt="Shape">
+                    </div> --}}
+                    
+                    <div class="row align-center">
+                        <div class="col-lg-12">
+                            <h2>Data Statistik Sektoral</h2>
+
+                            {{-- <p>
+                                Create your free account now and get 30 days free trial <br> No credit card required
+                            </p>
+                            <form action="#">
+                                <input type="email" placeholder="Your Email" class="form-control" name="email">
+                                <button type="submit"> Subscribe <i class="arrow_right"></i></button>  
+                            </form> --}}
+
+                            <div>
+                                <ul class="list-group">
+                                    @foreach ($jenis_data as $item)
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span
+                                                class="text-dark text-left text-bold">{{ $item->jenis_data . '  Tahun ' . $item->tahun }}</span>
+                                            <span class="badge badge-info badge-pill">
+                                                <a href="{{ route('landing.data.statistik', $item->uuid) }}"> Lihat
+                                                    Data</a>
+                                            </span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <br>
+                            <a href="{{ route('landing.tabel_data_statistik') }}"
+                                class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="200ms">
+                                Lihat Selengkapnya...
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End STATISTIK SEKTORAL -->
 
 
     <!-- Start SKPD
@@ -443,55 +496,6 @@
     </div>
     <!-- End -->
 
-
-    <!-- Star STATISTIK SEKTORAL
-    ============================================= -->
-    {{-- <div id="statistik-sektoral">
-        <div class="subscribe-area text-center text-light relative">
-            <div class="container">
-                <div class="subscribe-items">
-                    <i class="flaticon-email"></i>
-                    
-                    <div class="fixed-shape-bottom">
-                        <img src="landing/img/shape/14.png" alt="Shape">
-                    </div>
-                    
-                    <div class="row align-center">
-                        <div class="col-lg-12">
-                            <h2>Data Statistik Sektoral</h2>
-                            <p>
-                                Create your free account now and get 30 days free trial <br> No credit card required
-                            </p>
-                            <form action="#">
-                                <input type="email" placeholder="Your Email" class="form-control" name="email">
-                                <button type="submit"> Subscribe <i class="arrow_right"></i></button>  
-                            </form>
-                            <div>
-                                <ul class="list-group">
-                                    @foreach ($jenis_data as $item)
-                                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                                            <span
-                                                class="text-dark text-left text-bold">{{ $item->jenis_data . '  Tahun ' . $item->tahun }}</span>
-                                            <span class="badge badge-info badge-pill">
-                                                <a href="{{ route('landing.data.statistik', $item->uuid) }}"> Lihat
-                                                    Data</a>
-                                            </span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                            <br>
-                            <a href="{{ route('landing.tabel_data_statistik') }}"
-                                class="btn btn-md btn-light effect wow fadeInUp smooth-menu" data-wow-delay="200ms">
-                                Lihat Selengkapnya...
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- End STATISTIK SEKTORAL -->
 
     <!-- Star GEOSPASIAL
     ============================================= -->
