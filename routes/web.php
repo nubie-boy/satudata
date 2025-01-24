@@ -115,7 +115,7 @@ Route::get('/unduh/{jenis_data_id}', [LandingController::class, 'apiUnduhExcel']
 Route::delete('notifikasi/hapus/{id}', [NotifikasiController::class, 'hapus'])->name('hapusNotif');
 
 // CARI DATA STATISTIK
-Route::get('/cari-data-statistik/', [LandingController::class, 'cari'])->name('landing.cari');
+Route::get('/cari-data-statistik', [LandingController::class, 'cari'])->name('landing.cari');
 
 // JADWAL RILIS STATISTIK
 Route::get('/jadwal-rilis-statistik', [LandingController::class, 'jadwal_rilis_statistik'])->name('landing.jadwalRilisStatistik.index');

@@ -244,9 +244,8 @@
 
 
                         <form action="{{ route('landing.cari') }}" method="GET" target="_blank">
-                            @csrf
-                            {{-- @method('GET') --}}
-                            <input type="text" placeholder="Cari data statistik" class="form-control" name="keyword">
+                            {{-- @csrf --}}
+                            <input type="text" placeholder="Cari data statistik" class="form-control" name="k" value="{{ request()->query('k') }}">
                             <button type="submit" style="background: linear-gradient(90deg, rgba(74, 196, 243, 1) 48%, rgba(1, 135, 186, 1) 100%)"><i class="fa fa-search"></i></button>  
                         </form>
                     </div>

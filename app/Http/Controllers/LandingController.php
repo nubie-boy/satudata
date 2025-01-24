@@ -463,10 +463,12 @@ class LandingController extends Controller
 
     public function cari(Request $request)
     {
-        $keyword    = $request->keyword;
+        // $keyword    = $request->keyword;
+        $keyword    = $request->query('k');
 
-        $jenis_data         = JenisData::where('jenis_data', 'LIKE', '%'. $keyword. '%')->get();
-        $jenis_data_terbaru = JenisData::latest()->get()->take(3);
+        $jenis_data         = JenisData::where('jenis_data', 'LIKE', '%'. $keyword. '%')->paginate(2);
+        $jenis_data         = $jenis_data->appends(request()->except('page'));
+        $jenis_data_terbaru = JenisData::latest()->where('status_publish', 1)->get()->take(3);
         $infografis         = infografis::latest()->get()->take(3);
 
         $get_kat  = BidangUrusan::orderBy('bidang_urusan', 'ASC')->get();
@@ -480,7 +482,7 @@ class LandingController extends Controller
             ]);
         });
 
-        // dd($kat);
+        // dd($jenis_data->links());
 
         return view('pencarian', compact('keyword', 'jenis_data', 'jenis_data_terbaru', 'kategori', 'infografis'));
     }

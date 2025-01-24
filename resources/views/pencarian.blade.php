@@ -144,6 +144,9 @@
             <div class="blog-items">
                 <div class="row">
                     <div class="blog-content col-lg-8 col-md-12">
+
+                        @if ($jenis_data->count() > 0)
+                            
                         <div class="blog-item-box">
 
                             <!-- Single Item -->
@@ -187,8 +190,18 @@
 
                             @endforeach
                             <!-- End Single Item -->
+
+                            <div style="margin-top: -4em; display: flex; justify-content: space-between;">
+                                <span>Total data : {{ $jenis_data->total() }}</span>
+                                <span>Data per halaman : {{ $jenis_data->perPage() }}</span>
+                            </div>
                             
                         </div>
+
+                        @else
+                            <center><h1>Data tidak ditemukan</h1></center>
+                        @endif
+
                         
                         <!-- Pagination -->
                         {{-- <div class="row">
@@ -204,6 +217,62 @@
                                 </nav>
                             </div>
                         </div> --}}
+                        <div class="row">
+                            <div class="col-md-12 pagi-area text-center">
+                                <nav aria-label="navigation">
+                                    <ul class="pagination">
+
+                                        {{-- PREVIOUS PAGE --}}
+                                        @if ($jenis_data->onFirstPage())
+                                            <li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-angle-double-left"></i></a></li>
+                                        @else
+                                        <li class="page-item">
+                                            <a class="page-link" title="Halaman sebelumnya" href="{{ $jenis_data->previousPageUrl() }}">
+                                                <i class="fas fa-angle-double-left"></i>
+                                            </a>
+                                        </li>
+                                        @endif
+                                        
+
+                                        {{-- PAGINATION LINKS --}}
+                                        @foreach ($jenis_data->links()->elements as $element)
+                                            @if (is_string($element))
+                                                <span class="dots">{{ $element }}</span>
+                                            @elseif (is_array($element))
+                                                @foreach ($element as $page => $url)
+                                                    @if ($page == $jenis_data->currentPage())
+                                                        <li class="page-item active">
+                                                            <a class="page-link" href="javascript:void(0)">{{ $page }}</a>
+                                                        </li>
+                                                    @else
+                                                        <li class="page-item">
+                                                            <a class="page-link" href="{{ $url }}">{{ $page }}</a>
+                                                        </li>
+                                                    @endif
+                                                @endforeach
+                                            @endif
+                                        @endforeach
+
+
+                                        {{-- NEXT PAGE --}}
+                                        @if ($jenis_data->hasMorePages())
+                                            <li class="page-item">
+                                                <a class="page-link" title="Halaman selanjutnya" href="{{ $jenis_data->nextPageUrl() }}">
+                                                    <i class="fas fa-angle-double-right"></i>
+                                                </a>
+                                            </li>
+                                        @else
+                                            <li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-angle-double-right"></i></a></li>
+                                        @endif
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 10px;">
+                            Halaman {{ $jenis_data->currentPage() }} dari {{ $jenis_data->lastPage() }}
+                        </div>
+                
 
                     </div>
 
@@ -213,8 +282,8 @@
                             <div class="sidebar-item search">
                                 <div class="sidebar-info">
                                     <form action="{{ route('landing.cari') }}" method="GET">
-                                        @csrf
-                                        <input type="text" name="keyword" placeholder="Cari data statistik..." required class="form-control">
+                                        {{-- @csrf --}}
+                                        <input type="text" placeholder="Cari data statistik..." class="form-control" name="k" value="{{ request()->query('k') }}">
                                         <button type="submit"><i class="fas fa-search"></i></button>
                                     </form>
                                 </div>
@@ -229,7 +298,7 @@
                                         <li>
                                             <div class="thumb">
                                                 <a href="{{ route('landing.data.statistik', $item->uuid) }}" target="_blank">
-                                                    <img src="{{ asset('img/stat.jpg') }}" alt="Thumb">
+                                                    <img src="{{ asset('img/stat-1.png') }}" alt="Thumb">
                                                 </a>
                                             </div>
                                             <div class="info">
