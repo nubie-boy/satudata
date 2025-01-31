@@ -466,7 +466,7 @@ class LandingController extends Controller
         // $keyword    = $request->keyword;
         $keyword    = $request->query('k');
 
-        $jenis_data         = JenisData::where('jenis_data', 'LIKE', '%'. $keyword. '%')->paginate(2);
+        $jenis_data         = JenisData::where('jenis_data', 'LIKE', '%'. $keyword. '%')->paginate(10);
         $jenis_data         = $jenis_data->appends(request()->except('page'));
         $jenis_data_terbaru = JenisData::latest()->where('status_publish', 1)->get()->take(3);
         $infografis         = infografis::latest()->get()->take(3);
