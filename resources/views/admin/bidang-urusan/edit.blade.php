@@ -6,13 +6,20 @@
                 <h5 class="modal-title">Edit Data</h5>
             </div>
             
-            <form action="" id="form-edit" method="POST">
+            <form action="" id="form-edit" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Tema</label>
                         <input type="text" class="form-control" name="bidang_urusan" id="bidang_urusan" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Icon</label>
+                        <input type="file" name="icon" class="form-control" />
+                        <input type="text" name="icon_lama" id="icon_lama" value="" hidden>
+                        <small style="font-size: 10px; color: red; font-style: italic;">*Kosongkan file jika tidak diubah</small>
                     </div>
                 </div>
                 <div class="modal-footer m-auto justify-content-center">

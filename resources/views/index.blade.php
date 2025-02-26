@@ -261,14 +261,14 @@
     </div>
     <!-- End Banner -->
 
-    <!-- Star About Area
+    <!-- TENTANG
     ============================================= -->
-    <div id="tentang" class="about-area default-padding">
-        <!-- Shape -->
+    {{-- <div id="tentang" class="about-area default-padding">
+       
         <div class="fixed-shape-left">
             <img src="{{ asset('landing/img/shape/9.png') }}" alt="Shape">
         </div>
-        <!-- End Shape -->
+        
         <div class="container">
             <div class="about-items">
                 <div class="row align-center">
@@ -276,7 +276,6 @@
                         <div class="thumb">
                             <img class="wow fadeInLeft" data-wow-delay="300ms"
                                 src="{{ asset('landing/img/illustration/7.png') }}" alt="Thumb">
-                            {{-- <img class="wow fadeInUp" data-wow-delay="500ms" src="{{ asset('landing/img/dashboard/9.png')}}" alt="Thumb"> --}}
                         </div>
                     </div>
                     <div class="col-lg-6 info wow fadeInRight">
@@ -301,8 +300,8 @@
                 </div>
             </div>
         </div>
-    </div>
-    <!-- End About Area -->
+    </div> --}}
+    <!-- TENTANG -->
 
 
      <!-- Start TEMA DATA
@@ -334,8 +333,11 @@
                                 <div class="item">
                                     <div class="icon">
                                         {{-- <i class="flaticon-home"></i> --}}
-                                        <img src="{{ asset('img/capitol.png') }}" width="60" height="60"
-                                            alt="">
+                                        @if ($item->icon)
+                                            <img src="{{ asset('storage/tema/'. $item->icon) }}" width="60" height="60" alt="icon">
+                                        @else
+                                            <img src="{{ asset('img/capitol.png') }}" width="60" height="60">
+                                        @endif
                                     </div>
                                     <div class="info">
                                         <h4>{{ $item->bidang_urusan }}</h4>

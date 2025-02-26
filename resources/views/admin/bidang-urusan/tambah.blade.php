@@ -6,14 +6,20 @@
                 <h5 class="modal-title">Tambah Data</h5>
             </div>
             
-            <form action="{{ route('admin.bidangUrusanSimpan') }}" method="POST">
+            <form action="{{ route('admin.bidangUrusanSimpan') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Tema</label>
                         <input type="text" class="form-control" name="bidang_urusan" required>
                     </div>
+                    
+                    <div class="form-group">
+                        <label>Icon</label>
+                        <input type="file" class="form-control" name="icon" required>
+                    </div>
                 </div>
+
                 <div class="modal-footer m-auto justify-content-center">
                     <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Simpan</button>
                     <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times-circle"></i> Tutup</button>

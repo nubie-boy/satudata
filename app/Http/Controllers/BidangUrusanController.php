@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\BidangUrusan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class BidangUrusanController extends Controller
 {
     public function index()
     {
-        $data = BidangUrusan::orderBy('bidang_urusan')->get();
+        $data = BidangUrusan::latest()->get();
         return view('admin.bidang-urusan.index', compact('data'));
     }
 
@@ -21,11 +22,27 @@ class BidangUrusanController extends Controller
             return back();
         }
 
-        $data            = new BidangUrusan();
-        $data->bidang_urusan = $request->bidang_urusan;
-        $data->save();
+        if ($request->hasFile('icon')) {
+            $foto      = $request->file('icon');
+            $getname   = $foto->getClientOriginalName();
+            $fetch     = explode('.', $getname);
+            $name      = $fetch[0];
+            $date      = date('Y-m-d');
+            $ext       = $foto->getClientOriginalExtension();
+            $namafile  = $name . '-' . $date . '.' . $ext;
+        }
 
-        toastr()->success('Data berhasil disimpan');
+        $data                = new BidangUrusan();
+        $data->bidang_urusan = $request->bidang_urusan;
+        $data->icon          = $namafile;
+        
+        if ($data->save()) {
+            $foto->storeAs('public/tema', $namafile);
+            toastr()->success('Data berhasil disimpan');
+        } else {
+            toastr()->error('Data gagal disimpan');
+        }
+
         return redirect()->route('admin.bidangUrusanIndex');
     }
 
@@ -46,8 +63,29 @@ class BidangUrusanController extends Controller
             }
         }
 
-        $data                = BidangUrusan::where('uuid', $id)->first();
+        $data = BidangUrusan::where('uuid', $id)->first();
+
+        if ($request->hasFile('icon')) {
+            if (!empty($data->icon)) {
+                $image_path  = public_path("storage/tema/" . $data->icon);
+                if (File::exists($image_path)) {
+                    File::delete($image_path);
+                }
+            }
+            $foto      = $request->file('icon');
+            $getname   = $foto->getClientOriginalName();
+            $fetch     = explode('.', $getname);
+            $name      = $fetch[0];
+            $date      = date('Y-m-d');
+            $ext       = $foto->getClientOriginalExtension();
+            $namafile  = $name . '-' . $date . '.' . $ext;
+            $foto->storeAs('public/tema', $namafile);  
+        } else {
+            $namafile = $request->icon_lama;
+        }
+
         $data->bidang_urusan = $request->bidang_urusan;
+        $data->icon          = $namafile;
         $data->update();
 
         toastr()->success('Data berhasil diubah');
@@ -61,8 +99,13 @@ class BidangUrusanController extends Controller
         if ($data->jenis_data()->exists()) {
             toastr()->error('Bidang urusan tidak bisa di hapus karena telah digunakan');
             return back();
-        } else {
-            $data->delete();
+        }
+
+        if ($data->icon) {
+            $image_path  = public_path("storage/tema/" . $data->icon);
+            if (File::delete($image_path)) {
+                $data->delete();
+            }
         }
 
         toastr()->success('Data berhasil dihapus');

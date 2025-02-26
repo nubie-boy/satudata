@@ -40,6 +40,7 @@
                                         <tr>
                                             <th>No</th>
                                             <th>Tema</th>
+                                            <th>Icon</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
@@ -48,6 +49,15 @@
                                             <tr>
                                                 <td align="center">{{ $loop->iteration }}</td>
                                                 <td align="left">{{ $item->bidang_urusan }}</td>
+                                                <td align="center">
+                                                    @if ($item->icon)
+                                                        <a href="{{ asset('storage/tema/'. $item->icon) }}" target="_blank">
+                                                            <img src="{{ asset('storage/tema/'. $item->icon) }}" width="85px" height="85px" alt="img">
+                                                        </a>
+                                                    @else
+                                                        Tidak ada icon
+                                                    @endif
+                                                </td>
                                                 <td align="center">
                                                     <button type="button" class="btn btn-success btn-icon left-icon tombol-edit" data-uuid="{{ $item->uuid }}" data-route="{{ route('admin.bidangUrusanUpdate', $item->uuid) }}"><i class="fa fa-edit"></i>Edit</button>
 
@@ -96,6 +106,7 @@
                                  
                         $('#modal-edit').modal('show');         
                         $('#bidang_urusan').val(data.bidang_urusan);       
+                        $('#icon_lama').val(data.icon);       
                     })
                 });
         });

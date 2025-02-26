@@ -30,7 +30,7 @@ class LandingController extends Controller
         $count_data_statistik           = JenisData::where('status_publish', 1)->count();
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);
-        $publikasi                      = Publikasi::get()->take(3);
+        $publikasi                      = Publikasi::orderBy('tanggal_rilis', 'DESC')->get()->take(3);
         $infografis                     = InfoGrafis::get()->take(3);
         $tema                           = BidangUrusan::orderBy('no_urut_tampil', 'ASC')->get();
         return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis', 'publikasi', 'tema'));
@@ -344,7 +344,7 @@ class LandingController extends Controller
 
     public function publikasi()
     {
-        $data = Publikasi::OrderBy("id", "DESC")->get();
+        $data = Publikasi::OrderBy("tanggal_rilis", "DESC")->get();
         return view("publikasi", compact('data'));
     }
 
