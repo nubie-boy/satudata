@@ -328,7 +328,7 @@
                 <div class="row">
                     @foreach ($tema as $item)
                         <!-- Single Item -->
-                        <div class="single-item col-lg-4 col-md-6">
+                        <div class="single-item col-lg-4 col-md-2">
                             <a href="{{ route('landing.tema_data', $item->uuid) }}" target="_blank">
                                 <div class="item">
                                     <div class="icon">
