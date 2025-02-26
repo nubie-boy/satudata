@@ -231,7 +231,7 @@
                                                         <li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-angle-double-left"></i></a></li>
                                                     @else
                                                     <li class="page-item">
-                                                        <a class="page-link" title="Halaman sebelumnya" href="{{ $jenis_data->previousPageUrl() }}">
+                                                        <a class="page-link" title="Halaman sebelumnya" href="{{ $data->previousPageUrl() }}">
                                                             <i class="fas fa-angle-double-left"></i>
                                                         </a>
                                                     </li>
@@ -261,7 +261,7 @@
                                                     {{-- NEXT PAGE --}}
                                                     @if ($data->hasMorePages())
                                                         <li class="page-item">
-                                                            <a class="page-link" title="Halaman selanjutnya" href="{{ $jenis_data->nextPageUrl() }}">
+                                                            <a class="page-link" title="Halaman selanjutnya" href="{{ $data->nextPageUrl() }}">
                                                                 <i class="fas fa-angle-double-right"></i>
                                                             </a>
                                                         </li>
