@@ -198,13 +198,19 @@
                                     <div style="justify-content: space-between; display: flex;">
                                         <h3>Data Infografis</h3>
 
-                                        <form class="form-inline mb-2">
-                                            <input class="form-control mr-sm-2" style="min-height: 35px" type="text" placeholder="Cari...">
-                                            <button class="btn mb-2 my-sm-0" type="submit" style="background-color: #4ac4f3">
+                                        <form class="form-inline mb-2" action="{{ route('infografisCari') }}" method="GET">
+                                            <input class="form-control mr-sm-2" style="min-height: 35px" type="text" placeholder="Cari judul infografis..." name="k">
+                                            <button class="btn mb-2 my-sm-0" type="submit" style="background-color: #4ac4f3" title="Cari">
                                                 <i class="fa fa-search text-white"></i>
                                             </button>
-                                          </form>
+
+                                            <a href="{{ route('infografisIndex') }}" class="btn btn-success mb-2 my-sm-0 ml-1" title="Tampilkan semua data"><i class="fa fa-list"></i></a>
+                                        </form>
                                     </div>
+
+                                    @if (isset($keyword))
+                                        <h5 style="font-style: italic;">Menampilkan hasil pencarian : <br> <u>{{ $keyword }}</u></h5> 
+                                    @endif
 
                                     <hr>
                                     <div class="row mb-2">
@@ -221,33 +227,66 @@
                                     </div>
                                     <hr>
                                     
-                                    {{-- <div class="table-responsive">
-                                        <table class="table table-bordered" width="100%">
+                                    <div style="margin-top: 2px; display: flex; justify-content: space-between;">
+                                        <span>Total data : {{ $data->total() }}</span>
+                                        <span>Data per halaman : {{ $data->perPage() }}</span>
+                                    </div>
 
-                                            @foreach ($data as $item)
-                                                <tr style="vertical-align: top;">
-                                                    <td>
-                                                        <img src="{{ asset('storage/publikasi/'. $item->file) }}" width="700px" height="280px">
-                                                        <br>
-                                                        <button class="btn btn-primary btn-block mt-2">Unduh Publikasi</button>
-                                                    </td>
-                                                    <td align="justify">
-                                                        <h4 style="text-decoration: underline;">{{ $item->judul }}</h4>
-
-                                                        <small>
-                                                            Tanggal Rilis : {{ \carbon\carbon::parse($item->tanggal_rilis)->translatedFormat('d M Y') }}
-
-                                                            <span class="line-br">Ukuran File : {{ $item->ukuran_file }}</span>
-                                                        </small> 
-                                                        <br>
-
-                                                        <p>{{ $item->deskripsi }}</p>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-
-                                        </table>
-                                    </div> --}}
+                                    <div class="row">
+                                        <div class="col-md-12 pagi-area text-center">
+                                            <nav aria-label="navigation">
+                                                <ul class="pagination">
+            
+                                                    {{-- PREVIOUS PAGE --}}
+                                                    @if ($data->onFirstPage())
+                                                        <li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-angle-double-left"></i></a></li>
+                                                    @else
+                                                    <li class="page-item">
+                                                        <a class="page-link" title="Halaman sebelumnya" href="{{ $jenis_data->previousPageUrl() }}">
+                                                            <i class="fas fa-angle-double-left"></i>
+                                                        </a>
+                                                    </li>
+                                                    @endif
+                                                    
+            
+                                                    {{-- PAGINATION LINKS --}}
+                                                    @foreach ($data->links()->elements as $element)
+                                                        @if (is_string($element))
+                                                            <span class="dots">{{ $element }}</span>
+                                                        @elseif (is_array($element))
+                                                            @foreach ($element as $page => $url)
+                                                                @if ($page == $data->currentPage())
+                                                                    <li class="page-item active">
+                                                                        <a class="page-link" href="javascript:void(0)">{{ $page }}</a>
+                                                                    </li>
+                                                                @else
+                                                                    <li class="page-item">
+                                                                        <a class="page-link" href="{{ $url }}">{{ $page }}</a>
+                                                                    </li>
+                                                                @endif
+                                                            @endforeach
+                                                        @endif
+                                                    @endforeach
+            
+            
+                                                    {{-- NEXT PAGE --}}
+                                                    @if ($data->hasMorePages())
+                                                        <li class="page-item">
+                                                            <a class="page-link" title="Halaman selanjutnya" href="{{ $jenis_data->nextPageUrl() }}">
+                                                                <i class="fas fa-angle-double-right"></i>
+                                                            </a>
+                                                        </li>
+                                                    @else
+                                                        <li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-angle-double-right"></i></a></li>
+                                                    @endif
+                                                </ul>
+                                            </nav>
+                                        </div>
+                                    </div>
+            
+                                    <div style="text-align: center; margin-top: 10px;">
+                                        Halaman {{ $data->currentPage() }} dari {{ $data->lastPage() }}
+                                    </div>
                                                                 
                                 </div>
                             </div>

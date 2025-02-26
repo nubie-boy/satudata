@@ -93,11 +93,13 @@ Route::get('/apiRumahSewa', [LandingController::class, 'apiRumahSewa'])->name('a
 Route::get('/publikasi', [LandingController::class, 'publikasi'])->name('publikasiIndex');
 Route::post('/publikasi/view', [LandingController::class, 'publikasi_view'])->name('publikasiView');
 Route::post('/publikasi-download', [LandingController::class, 'download_publikasi'])->name('publikasiDownload');
+Route::get('/publikasi/cari-data-publikasi', [LandingController::class, 'publikasi_cari'])->name('publikasiCari');
 
 // INFOGRAFIS
 Route::get('/infografis', [LandingController::class, 'infografis'])->name('infografisIndex');
 Route::post('/infografis/view', [LandingController::class, 'infografis_view'])->name('infografisView');
 Route::post('/infografis/download', [LandingController::class, 'infografis_download'])->name('infografisDownload');
+Route::get('/infografis/cari-data-infografis', [LandingController::class, 'infografis_cari'])->name('infografisCari');
 
 // KRITIK SARAN
 Route::post('/kritik-saran/simpan', [LandingController::class, 'kritik_saran'])->name('kritikSaranSimpan');

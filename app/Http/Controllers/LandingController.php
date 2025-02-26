@@ -31,7 +31,7 @@ class LandingController extends Controller
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);
         $publikasi                      = Publikasi::orderBy('tanggal_rilis', 'DESC')->get()->take(3);
-        $infografis                     = InfoGrafis::get()->take(3);
+        $infografis                     = InfoGrafis::orderBy('created_at', 'DESC')->get()->take(3);
         $tema                           = BidangUrusan::orderBy('no_urut_tampil', 'ASC')->get();
         return view('index', compact('jenis_data', 'count_data_statistik', 'skpd', 'data_skpd', 'infografis', 'publikasi', 'tema'));
     }
@@ -344,8 +344,23 @@ class LandingController extends Controller
 
     public function publikasi()
     {
-        $data = Publikasi::OrderBy("tanggal_rilis", "DESC")->get();
+        $data = Publikasi::OrderBy("tanggal_rilis", "DESC")->paginate(5);
+        $data = $data->appends(request()->except('page'));
         return view("publikasi", compact('data'));
+    }
+
+    public function publikasi_cari(Request $request)
+    {
+        $keyword    = $request->query('k');
+
+        if ($request->query('k')) {
+            $data = Publikasi::where('judul', 'LIKE', '%'. $keyword. '%')->OrderBy("tanggal_rilis", "DESC")->paginate(5);
+        } else {
+            $data = Publikasi::OrderBy("tanggal_rilis", "DESC")->paginate(5);
+        }
+        $data = $data->appends(request()->except('page'));
+
+        return view("publikasi", compact('data', 'keyword'));
     }
 
     public function publikasi_view(Request $request)
@@ -378,8 +393,24 @@ class LandingController extends Controller
 
     public function infografis()
     {
-        $data = infografis::OrderBy("id", "DESC")->get();
+        $data = infografis::OrderBy("created_at", "DESC")->paginate(12);
+        $data = $data->appends(request()->except('page'));
+
         return view("infografis", compact('data'));
+    }
+
+    public function infografis_cari(Request $request)
+    {
+        $keyword    = $request->query('k');
+
+        if ($request->query('k')) {
+            $data = infografis::where('judul', 'LIKE', '%'. $keyword. '%')->OrderBy("created_at", "DESC")->paginate(12);
+        } else {
+            $data = infografis::OrderBy("created_at", "DESC")->paginate(12);
+        }
+        $data = $data->appends(request()->except('page'));
+
+        return view("infografis", compact('data', 'keyword'));
     }
 
     public function infografis_download(Request $request)
