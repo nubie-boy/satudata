@@ -62,9 +62,9 @@ Route::post('/login/ceklogin', [LoginController::class, 'ceklogin'])->name('cekl
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/data-statistik/{id}', [LandingController::class, 'data_statistik'])->name('landing.data.statistik');
-Route::get('/data-skpd/{id}', [LandingController::class, 'skpd'])->name('landing.data.skpd');
+Route::get('/data-unit-kerja/{id}', [LandingController::class, 'skpd'])->name('landing.data.skpd');
 Route::get('/tabel-data-statistik', [LandingController::class, 'tabel_data_statistik'])->name('landing.tabel_data_statistik');
-Route::get('/tabel-data-skpd', [LandingController::class, 'tabel_data_skpd'])->name('landing.tabel_data_skpd');
+Route::get('/tabel-data-unit-kerja', [LandingController::class, 'tabel_data_skpd'])->name('landing.tabel_data_unit_kerja');
 Route::get('/tema-data/{id}', [LandingController::class, 'tema_data'])->name('landing.tema_data');
 
 Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
@@ -105,9 +105,9 @@ Route::get('/infografis/cari-data-infografis', [LandingController::class, 'infog
 Route::post('/kritik-saran/simpan', [LandingController::class, 'kritik_saran'])->name('kritikSaranSimpan');
 
 // DATA KESEHATAN
-Route::get('/data-kesehatan', [LandingController::class, 'data_kesehatan'])->name('dataKesehatanIndex');
-Route::get('/data-kesehatan/detail/{id}', [LandingController::class, 'data_kesehatan_detail'])->name('dataKesehatanDetail');
-Route::post('/data-kesehatan/view', [LandingController::class, 'data_kesehatan_view'])->name('dataKesehatanView');
+// Route::get('/data-kesehatan', [LandingController::class, 'data_kesehatan'])->name('dataKesehatanIndex');
+// Route::get('/data-kesehatan/detail/{id}', [LandingController::class, 'data_kesehatan_detail'])->name('dataKesehatanDetail');
+// Route::post('/data-kesehatan/view', [LandingController::class, 'data_kesehatan_view'])->name('dataKesehatanView');
 
 
 // API DOWNLOAD DATA EXCEL SATU DATA BANUA (PROVINSI)
@@ -156,6 +156,7 @@ Route::middleware(['admin'])->group(function () {
 
         // VERIFIKASI DATA STATISTIK
         Route::post('verifikasi', [DataStatistikController::class, 'verifikasi'])->name('verifikasi');
+        Route::post('verifikasi/batal', [DataStatistikController::class, 'batal_verifikasi'])->name('batal_verifikasi');
 
          // MENU WALIDATA (PROSES VERIFIKASI DATA STATISTIK)
          Route::get('walidata/', [WalidataController::class, 'index'])->name('walidataIndex');
@@ -211,6 +212,7 @@ Route::middleware(['admin'])->group(function () {
 
         // LOG FILE DOWNLOAD
         Route::get('/log-file-download', [LogDownloadFileController::class, 'index'])->name('LogFileDownloadIndex');
+        Route::get('/log-file-download/download/excel/{uuid}', [LogDownloadFileController::class, 'download_excel'])->name('LogFileDownloadIndex.dowloadExcel');
         Route::delete('/log-file-download/hapus/{id}', [LogDownloadFileController::class, 'hapus'])->name('LogFileDownloadHapus');
 
         // API RUMAH SEWA (SIP-KAWAN)
@@ -378,6 +380,7 @@ Route::middleware(['walidataPendukung'])->group(function () {
 
         // VERIFIKASI DATA STATISTIK
         Route::post('verifikasi', [DataStatistikWalidataPendukungController::class, 'verifikasi'])->name('verifikasi');
+        Route::post('verifikasi/batal', [DataStatistikWalidataPendukungController::class, 'batal_verifikasi'])->name('batal_verifikasi');
     
     });
 });
@@ -404,6 +407,7 @@ Route::middleware(['bps'])->group(function () {
 
         // VERIFIKASI DATA STATISTIK
         Route::post('verifikasi', [DataStatistikBpsController::class, 'verifikasi'])->name('verifikasi');
+        Route::post('verifikasi/batal', [DataStatistikBpsController::class, 'batal_verifikasi'])->name('batal_verifikasi');
     
     });
 });

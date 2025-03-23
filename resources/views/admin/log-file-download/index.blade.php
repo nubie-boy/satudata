@@ -55,6 +55,9 @@
                                                     <td>{{ \carbon\carbon::parse($item->created_at)->translatedFormat('d F Y') }}</td>
                                                     <td>
                                                         @if ($item->jenis_data_uuid)
+                                                            <a href="{{ route('admin.LogFileDownloadIndex.dowloadExcel', $item->jenis_data_uuid) }}" class="btn btn-success btn-icon left-icon btn-xs">
+                                                            <i class="fa fa-file-excel"></i>Unduh
+                                                        </a>
                                                             <a href="{{ route('admin.data_statistik', $item->jenis_data_uuid) }}" class="btn btn-dark btn-icon left-icon btn-xs">
                                                                 <i class="fa fa-bar-chart"></i>Data Statistik
                                                             </a>

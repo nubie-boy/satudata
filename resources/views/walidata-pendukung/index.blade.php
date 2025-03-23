@@ -329,6 +329,14 @@
 																		<span class="inline-text">PERLU VERIFIKASI</span>
 																	</div>
 																@endif
+
+																@if ($item->status_verifikasi != "walidata pendukung" AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'Walidata')->first() == NULL)
+																	<div style="text-align: right;">
+																		<button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} data-name="{{ $item->jenis_data }}" class="btn btn-dark btn-xs btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
+																			Batal Verifikasi
+																		</button>
+																	</div>
+																@endif
 		
 		
 																{{-- <a href="{{ route('user.jenis_data_edit', $item->uuid) }}"
@@ -363,9 +371,24 @@
 		</div>
 		<!-- /Row -->
 
+		@include('walidata-pendukung.data-statistik.modal-batal-verifikasi')
+
 	</div>
 			
 @endsection
 @push('script')
+	<script>
+		$(".tombol-batal-verifikasi").click(function () {
+            var id = $(this).data('id');
+            var uuid = $(this).data('uuid');
+            var name = $(this).data('name');
+
+            $("#id_verifikasi_batal").val(id);
+            $("#uuid_jenis_data_batal").val(uuid);
+            $("#nama_jenis_data").html(name);
+            $("#modal-batal-verifikasi").modal('show');
+        });
+	</script>
+
 	<script src="{{ asset('assets/dist/js/dashboard-data.js') }}"></script>
 @endpush

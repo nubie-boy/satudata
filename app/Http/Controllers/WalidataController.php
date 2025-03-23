@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\JenisData;
 use Illuminate\Http\Request;
 use App\Http\Controllers\NotifikasiController;
+use App\Models\FormVerifikasi;
+use App\Models\Notifikasi;
 use App\Models\User;
 use App\Models\Verifikasi;
 use Carbon\Carbon;
@@ -41,9 +43,11 @@ class WalidataController extends Controller
             return $item;
         });
 
+        $formVerifikasi = FormVerifikasi::get();
+
         // dd($jenis_data);
                     
-        return view('admin.walidata.index', compact('jenis_data'));
+        return view('admin.walidata.index', compact('jenis_data', 'formVerifikasi'));
     }
 
     public function index_publish()
@@ -62,8 +66,10 @@ class WalidataController extends Controller
                         ->orderBy('tahun', 'DESC')
                         ->orderBy('updated_at', 'DESC')
                         ->get();
+        
+        $formVerifikasi = FormVerifikasi::get();
                     
-        return view('admin.walidata.index-belum-publish', compact('jenis_data'));
+        return view('admin.walidata.index-belum-publish', compact('jenis_data', 'formVerifikasi'));
     }
 
     public function publish(Request $request)
@@ -103,7 +109,15 @@ class WalidataController extends Controller
 
         $data = JenisData::where('id', $id)->first();
         $data->status_publish = 0;
-        $data->update();
+
+        if ($data->update()) {
+            $notif = Notifikasi::where('uuid_jenis_data', $data->uuid)->where('dari', 'Walidata')->where('keterangan', 'Data telah di Publish')->get();
+            if ($notif->count() > 0) {
+                foreach ($notif as $item) {
+                    $item->delete();
+                }
+            }
+        }
 
         toastr()->success('Data batal di publish');
         return redirect()->back();

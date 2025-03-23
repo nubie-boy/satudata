@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, FormPertanyaan, FormVerifikasi, Grafik, JenisData, Kecamatan, Kelurahan, ListSkpd, User, Verifikasi};
+use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, FormPertanyaan, FormVerifikasi, Grafik, JenisData, Kecamatan, Kelurahan, ListSkpd, Notifikasi, User, Verifikasi};
 use GuzzleHttp\Promise\Create;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -470,5 +470,36 @@ class DataStatistikController extends Controller
 
         toastr()->success('Verifikasi Data Berhasil');
         return redirect()->route('admin.data_statistik', $data->uuid);
+    }
+
+    public function batal_verifikasi(Request $request)
+    {
+        $id              = $request->id;
+        $uuid_jenis_data = $request->uuid_jenis_data;
+
+        $data = JenisData::whereId($id)->first();
+        $data->status_verifikasi = 'walidata';
+        
+        if ($data->update()) {
+            $verifikasi = Verifikasi::where('jenis_data_id', $id)->where('verifikator', 'walidata')->latest()->first();
+            if ($verifikasi) {
+                $verifikasi->delete();
+            }
+            
+            $form_verifikasi = FormVerifikasi::where('jenis_data_id', $id)->where('verifikator', 'Walidata')->latest()->first();
+            if ($form_verifikasi) {
+                $form_verifikasi->delete();
+            }
+
+            $notif = Notifikasi::where('uuid_jenis_data', $uuid_jenis_data)->where('dari', 'Walidata')->latest()->get();
+            if ($notif->count() > 0) {
+                foreach ($notif as $item) {
+                    $item->delete();
+                }
+            }
+
+            toastr()->success('Verifikasi Data Berhasil Dibatalkan');
+            return redirect()->route('admin.data_statistik', $uuid_jenis_data);
+        }
     }
 }

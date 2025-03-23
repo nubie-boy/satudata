@@ -187,11 +187,11 @@
                         <div class="panel-body">
                             <div class="table-responsive">
                                 <table class="table table-striped display">
-                                    <tr>
+                                    {{-- <tr>
                                         <th>No. Rekomendasi Statistik</th>
                                         <td>:</td>
                                         <td>{{ $jenis_data->no_rekomendasi_statistik }}</td>
-                                    </tr>
+                                    </tr> --}}
                                     <tr>
                                         <th>Judul Data</th>
                                         <td>:</td>
@@ -235,14 +235,14 @@
                                         <td>{{ $jenis_data->tujuan_kegiatan }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Frekuensi Penyelenggaraan</th>
+                                        <th>Klasifikasi Akses Data</th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->frekuensi_penyelenggaraan }}</td>
+                                        <td>{{ $jenis_data->klasifikasi_akses_data }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Frekuensi Pengumpulan Data</th>
+                                        <th>Frekuensi Pemutakhiran Data/th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->frekuensi_pengumpulan_data }}</td>
+                                        <td>{{ $jenis_data->frekuensi_pemutakhiran_data }}</td>
                                     </tr>
                                     <tr>
                                         <th>Variabel Utama</th>

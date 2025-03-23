@@ -173,6 +173,13 @@
                                 </button>
                             @endif
 
+                            {{-- TOMBOL BATAL VERIFIKASI --}}
+                            @if ($jenis_data->status_verifikasi != "walidata" AND $formVerifikasi->where('verifikator', 'BPS')->first() == NULL)
+                                <button type="button" data-id="{{ $jenis_data->id }}" data-uuid="{{ $jenis_data->uuid }}" data-name="{{ $jenis_data->jenis_data }}" class="btn btn-dark btn-sm btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
+                                    Batal Verifikasi
+                                </button>
+                            @endif
+
                             <a href="{{ route('admin.jenis_data_edit', $jenis_data->uuid) }}"
                                 class="btn btn-success btn-sm btn-icon left-icon"> <i class="fa fa-edit"></i>
                                 Edit Metadata
@@ -185,11 +192,11 @@
                         <div class="panel-body">
                             <div class="table-responsive">
                                 <table class="table table-striped display">
-                                    <tr>
+                                    {{-- <tr>
                                         <th>No. Rekomendasi Statistik</th>
                                         <td>:</td>
                                         <td>{{ $jenis_data->no_rekomendasi_statistik }}</td>
-                                    </tr>
+                                    </tr> --}}
                                     <tr>
                                         <th>Judul Data</th>
                                         <td>:</td>
@@ -233,14 +240,14 @@
                                         <td>{{ $jenis_data->tujuan_kegiatan }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Frekuensi Penyelenggaraan</th>
+                                        <th>Klasifikasi Akses Data</th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->frekuensi_penyelenggaraan }}</td>
+                                        <td>{{ $jenis_data->klasifikasi_akses_data }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Frekuensi Pengumpulan Data</th>
+                                        <th>Frekuensi Pemutakhiran Data/th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->frekuensi_pengumpulan_data }}</td>
+                                        <td>{{ $jenis_data->frekuensi_pemutakhiran_data }}</td>
                                     </tr>
                                     <tr>
                                         <th>Variabel Utama</th>
@@ -502,6 +509,7 @@
 
     @include('layouts.modal-hapus')
     @include('admin.walidata.modal-verifikasi')
+    @include('admin.walidata.modal-batal-verifikasi')
 @endsection
 
 @push('script')
@@ -531,6 +539,18 @@
 
             $("#id_verifikasi").val(id);
             $("#modal-verifikasi").modal('show');
+        });
+
+        // BATAL VERIFIKASI
+        $(".tombol-batal-verifikasi").click(function () {
+            var id = $(this).data('id');
+            var uuid = $(this).data('uuid');
+            var name = $(this).data('name');
+
+            $("#id_verifikasi_batal").val(id);
+            $("#uuid_jenis_data_batal").val(uuid);
+            $("#nama_jenis_data").html(name);
+            $("#modal-batal-verifikasi").modal('show');
         });
 
         // AKTIFKAN REQUIRED KETERANGAN VERIFIKASI

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FormVerifikasi;
 use App\Models\JenisData;
 use App\Models\User;
 use App\Models\Verifikasi;

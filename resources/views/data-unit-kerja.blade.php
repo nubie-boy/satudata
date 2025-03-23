@@ -111,7 +111,7 @@
                     <h1>{{ $skpd->nama_skpd }}</h1>
                     <ul class="breadcrumb">
                         <li><a href="/"><i class="fas fa-home"></i> Beranda</a></li>
-                        <li><a href="#">SKPD</a></li>
+                        <li><a href="#">Unit Kerja</a></li>
                     </ul>
                 </div>
             </div>
@@ -152,7 +152,7 @@
                                                     <tr>
                                                         <th>No</th>
                                                         <th>Judul Data</th>
-                                                        <th>SKPD</th>
+                                                        <th>Unit Kerja</th>
                                                         <th>Tahun</th>
                                                         <th></th>
                                                     </tr>

@@ -45,13 +45,13 @@
                                     @csrf
                                     @method('PUT')
 
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <label class="control-label mb-10 col-sm-2">No. Rekomendasi Statistik</label>
                                         <div class="col-sm-10">
                                             <input type="text" class="form-control" name="no_rekomendasi_statistik"
                                                 value="{{ $data->no_rekomendasi_statistik }}" required>
                                         </div>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="form-group">
                                         <label class="control-label mb-10 col-sm-2">Judul Data</label>
@@ -129,18 +129,31 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Frekuensi Penyelenggaraan</label>
+                                        <label class="control-label mb-10 col-sm-2">Klasifikasi Akses Data</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="frekuensi_penyelenggaraan"
-                                                value="{{ $data->frekuensi_penyelenggaraan }}" required>
+                                            <select name="klasifikasi_akses_data" class="form-control" required>
+                                                <option value="Terbuka" {{ $data->klasifikasi_akses_data == 'Terbuka' ? "selected" : "" }}>Terbuka</option>
+                                                <option value="Terbatas" {{ $data->klasifikasi_akses_data == 'Terbatas' ? "selected" : "" }}>Terbatas</option>
+                                                <option value="Rahasia" {{ $data->klasifikasi_akses_data == 'Rahasia' ? "selected" : "" }}>Rahasia</option>
+                                                <option value="Sangat Rahasia" {{ $data->klasifikasi_akses_data == 'Sangat Rahasia' ? "selected" : "" }}>Sangat Rahasia</option>
+                                            </select>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label mb-10 col-sm-2">Frekuensi Pengumpulan Data</label>
+                                        <label class="control-label mb-10 col-sm-2">Frekuensi Pemutakhiran Data</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" name="frekuensi_pengumpulan_data"
-                                                value="{{ $data->frekuensi_pengumpulan_data }}" required>
+                                            <select name="frekuensi_pemutakhiran_data" class="form-control" required>
+                                                <option value="" selected disabled>-Pilih-</option>
+                                                <option value="Harian" {{ $data->frekuensi_pemutakhiran_data == 'Harian' ? "selected" : "" }}>Harian</option>
+                                                <option value="Mingguan" {{ $data->frekuensi_pemutakhiran_data == 'Mingguan' ? "selected" : "" }}>Mingguan</option>
+                                                <option value="Bulanan" {{ $data->frekuensi_pemutakhiran_data == 'Bulanan' ? "selected" : "" }}>Bulanan</option>
+                                                <option value="Triwulan" {{ $data->frekuensi_pemutakhiran_data == 'Triwulan' ? "selected" : "" }}>Triwulan</option>
+                                                <option value="Semester" {{ $data->frekuensi_pemutakhiran_data == 'Semester' ? "selected" : "" }}>Semester</option>
+                                                <option value="Tahunan" {{ $data->frekuensi_pemutakhiran_data == 'Tahunan' ? "selected" : "" }}>Tahunan</option>
+                                                <option value="3 Tahunan" {{ $data->frekuensi_pemutakhiran_data == '3 Tahunan' ? "selected" : "" }}>3 Tahunan</option>
+                                                <option value="5 Tahunan" {{ $data->frekuensi_pemutakhiran_data == '5 Tahunan' ? "selected" : "" }}>5 Tahunan</option>
+                                            </select>
                                         </div>
                                     </div>
 

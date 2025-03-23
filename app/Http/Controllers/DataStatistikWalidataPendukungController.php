@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\{NotifikasiController, FormVerifikasiController};
 use App\Models\FormPertanyaan;
 use App\Models\FormVerifikasi;
+use App\Models\Notifikasi;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
@@ -319,5 +320,36 @@ class DataStatistikWalidataPendukungController extends Controller
 
         toastr()->success('Verifikasi Data Berhasil');
         return redirect()->route('walidataPendukung.data_statistik', $data->uuid);
+    }
+
+    public function batal_verifikasi(Request $request)
+    {
+        $id              = $request->id;
+        $uuid_jenis_data = $request->uuid_jenis_data;
+
+        $data = JenisData::whereId($id)->first();
+        $data->status_verifikasi = 'walidata pendukung';
+        
+        if ($data->update()) {
+            $verifikasi = Verifikasi::where('jenis_data_id', $id)->where('verifikator', 'walidata pendukung')->latest()->first();
+            if ($verifikasi) {
+                $verifikasi->delete();
+            }
+            
+            $form_verifikasi = FormVerifikasi::where('jenis_data_id', $id)->where('verifikator', 'Walidata Pendukung')->latest()->first();
+            if ($form_verifikasi) {
+                $form_verifikasi->delete();
+            }
+
+            $notif = Notifikasi::where('uuid_jenis_data', $uuid_jenis_data)->where('dari', 'Walidata Pendukung')->get();
+            if ($notif->count() > 0) {
+                foreach ($notif as $item) {
+                    $item->delete();
+                }
+            }
+
+            toastr()->success('Verifikasi Data Berhasil Dibatalkan');
+            return redirect()->route('walidataPendukung.data_statistik', $uuid_jenis_data);
+        }
     }
 }

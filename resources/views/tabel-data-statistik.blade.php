@@ -158,7 +158,7 @@
                                                     <tr>
                                                         <th>No</th>
                                                         <th>Judul Data</th>
-                                                        <th>SKPD</th>
+                                                        <th>Unit Kerja</th>
                                                         <th>Tahun</th>
                                                         <th></th>
                                                     </tr>

@@ -329,18 +329,13 @@
 																	</div>
 																@endif
 		
-		
-																{{-- <a href="{{ route('user.jenis_data_edit', $item->uuid) }}"
-																	class="btn btn-success btn-icon left-icon btn-xs tombol-edit mb-5"><i
-																		class="fa fa-edit"></i>Edit</a>
-																
-																@if ($item->data_statistik->count() > 0)
-																	<br>
-
-																	<a href="#" class="btn btn-dark btn-icon left-icon btn-xs tombol-edit">
-																		<i class="fa fa-send"></i> Ajukan
-																	</a>
-																@endif --}}
+																@if ($item->status_verifikasi != "bps" AND $item->status_publish == 0)
+																	<div style="text-align: right;">
+																		<button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} data-name="{{ $item->jenis_data }}" class="btn btn-dark btn-xs btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
+																			Batal Verifikasi
+																		</button>
+																	</div>
+																@endif
 															</td>
 														</tr>
 													@endforeach
@@ -362,9 +357,25 @@
 		</div>
 		<!-- /Row -->
 
+
+		@include('bps.data-statistik.modal-batal-verifikasi')
+
 	</div>
 			
 @endsection
 @push('script')
+	<script>
+		$(".tombol-batal-verifikasi").click(function () {
+			var id = $(this).data('id');
+			var uuid = $(this).data('uuid');
+			var name = $(this).data('name');
+
+			$("#id_verifikasi_batal").val(id);
+			$("#uuid_jenis_data_batal").val(uuid);
+			$("#nama_jenis_data").html(name);
+			$("#modal-batal-verifikasi").modal('show');
+		});
+	</script>
+
 	<script src="{{ asset('assets/dist/js/dashboard-data.js') }}"></script>
 @endpush

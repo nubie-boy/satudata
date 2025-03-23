@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PostWalidataPendukungRequest;
 use App\Http\Requests\PutWalidataPendukungRequest;
+use App\Models\FormVerifikasi;
 use App\Models\JenisData;
 use App\Models\Skpd;
 use Illuminate\Http\Request;
@@ -58,9 +59,11 @@ class WalidataPendukungController extends Controller
             return $item;
         });
 
+        $formVerifikasi = FormVerifikasi::get();
+
         // dd($jenis_data);
 
-        return view('walidata-pendukung.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini'));
+        return view('walidata-pendukung.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini', 'formVerifikasi'));
     }
 
     public function profil()

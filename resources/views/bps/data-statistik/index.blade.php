@@ -172,17 +172,26 @@
                                 </button>
                             </div>
                         @endif
+
+                        @if ($jenis_data->status_verifikasi != "bps" AND $jenis_data->status_publish == 0)
+                            <div style="text-align: right;">
+                                <button type="button" data-id="{{ $jenis_data->id }}" data-uuid="{{ $jenis_data->uuid }}" data-name="{{ $jenis_data->jenis_data }}" class="btn btn-dark btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
+                                    Batal Verifikasi
+                                </button>
+                            </div>
+                        @endif
+
                         <div class="clearfix"></div>
                     </div>
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="table-responsive">
                                 <table class="table table-striped display">
-                                    <tr>
+                                    {{-- <tr>
                                         <th>No. Rekomendasi Statistik</th>
                                         <td>:</td>
                                         <td>{{ $jenis_data->no_rekomendasi_statistik }}</td>
-                                    </tr>
+                                    </tr> --}}
                                     <tr>
                                         <th>Judul Data</th>
                                         <td>:</td>
@@ -226,14 +235,14 @@
                                         <td>{{ $jenis_data->tujuan_kegiatan }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Frekuensi Penyelenggaraan</th>
+                                        <th>Klasifikasi Akses Data</th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->frekuensi_penyelenggaraan }}</td>
+                                        <td>{{ $jenis_data->klasifikasi_akses_data }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Frekuensi Pengumpulan Data</th>
+                                        <th>Frekuensi Pemutakhiran Data/th>
                                         <td>:</td>
-                                        <td>{{ $jenis_data->frekuensi_pengumpulan_data }}</td>
+                                        <td>{{ $jenis_data->frekuensi_pemutakhiran_data }}</td>
                                     </tr>
                                     <tr>
                                         <th>Variabel Utama</th>
@@ -373,6 +382,7 @@
 
 
     @include('bps.data-statistik.modal-verifikasi')
+    @include('bps.data-statistik.modal-batal-verifikasi')
     @include('layouts.modal-hapus')
 @endsection
 
@@ -392,6 +402,18 @@
             $("#id_verifikasi").val(id);
             $("#modal-verifikasi").modal('show');
         });
+
+        // BATAL VERIFIKASI
+        $(".tombol-batal-verifikasi").click(function () {
+			var id = $(this).data('id');
+			var uuid = $(this).data('uuid');
+			var name = $(this).data('name');
+
+			$("#id_verifikasi_batal").val(id);
+			$("#uuid_jenis_data_batal").val(uuid);
+			$("#nama_jenis_data").html(name);
+			$("#modal-batal-verifikasi").modal('show');
+		});
 
         // AKTIFKAN REQUIRED KETERANGAN VERIFIKASI
         $("#status_verifikasi").change(function () {

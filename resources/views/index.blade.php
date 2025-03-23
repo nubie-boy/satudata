@@ -157,11 +157,12 @@
                                     <a class="smooth-menu" href="#tentang">Tentang</a>
                                 </li> --}}
                                 <li>
-                                    <a class="smooth-menu" href="#data_skpd">Data SKPD</a>
+                                    <a class="smooth-menu" href="#data_skpd">Data Unit Kerja</a>
                                 </li>
                                 <li><a class="smooth-menu" href="#tema-data">Tema Data</a></li>
                                 <li><a href="https://banjarmasinkota.bps.go.id/" target="_blank">Data Statistik Dasar</a></li>
-                                <li><a class="smooth-menu" href="#geospasial">Data Geospasial</a></li>
+                                {{-- <li><a class="smooth-menu" href="#geospasial">Data Geospasial</a></li> --}}
+                                <li><a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank">Data Geospasial</a></li>
                             </ul>
                         </li>
                         {{-- <li>
@@ -174,7 +175,7 @@
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('EwalidataIndex') }}">E-Walidata</a></li>
                                 <li><a href="{{ route('apiRumahSewaIndex') }}">Data Rumah Sewa</a></li>
-                                <li><a href="{{ route('dataKesehatanIndex') }}">Data Kesehatan</a></li>
+                                {{-- <li><a href="{{ route('dataKesehatanIndex') }}">Data Kesehatan</a></li> --}}
                                 <li><a href="https://tdb.banjarmasinkota.go.id/" target="_blank">Teras Data Berbagi</a></li>
                             </ul>
                         </li>
@@ -191,9 +192,10 @@
                             <a href="{{ route('landing.jadwalRilisStatistik.index') }}" style="font-size: 11px !important;">Jadwal Rilis Statistik</a>
                         </li>
 
-                        <li>
+                        {{-- <li>
                             <a class="smooth-menu" href="#contact" style="font-size: 11px !important;">Kontak</a>
-                        </li>
+                        </li> --}}
+
                         {{-- <li class="dropdown active dropdown-right">
                             <a href="#" class="dropdown-toggle smooth-menu" data-toggle="dropdown">Visualisasi</a>
                             <ul class="dropdown-menu">
@@ -227,7 +229,7 @@
                             Dinas Komunikasi, Informasi dan Statistik Kota Banjarmasin
                         </p>
 
-                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 10px 10px !important;" data-wow-delay="700ms" href="#statistik-sektoral">
+                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 10px 10px !important;" data-wow-delay="700ms" href="{{ route('landing.tabel_data_statistik') }}" target="_blank">
                             Statistik Sektoral
                             <i class="fas fa-angle-right"></i>
                         </a>
@@ -237,7 +239,7 @@
                             <i class="fas fa-angle-right"></i>
                         </a>
 
-                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 10px 10px !important;" href="#geospasial">
+                        <a class="btn btn-md btn-light effect wow fadeInUp smooth-menu" style="padding: 10px 10px !important;" href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank">
                             Geospasial
                             <i class="fas fa-angle-right"></i>
                         </a>
@@ -334,17 +336,17 @@
                                     <div class="icon">
                                         {{-- <i class="flaticon-home"></i> --}}
                                         @if ($item->icon)
-                                            <img src="{{ asset('storage/tema/'. $item->icon) }}" width="60" height="60" alt="icon">
+                                            <img src="{{ asset('storage/tema/'. $item->icon) }}" width="150" height="150" alt="icon">
                                         @else
-                                            <img src="{{ asset('img/capitol.png') }}" width="60" height="60">
+                                            <img src="{{ asset('img/capitol.png') }}" width="150" height="150">
                                         @endif
                                     </div>
-                                    <div class="info">
+                                    {{-- <div class="info">
                                         <h4>{{ $item->bidang_urusan }}</h4>
-                                        {{-- <p>
+                                        <p>
                                             Passage weather as up am exposed. And natural related man subject eagerness.
-                                        </p> --}}
-                                    </div>
+                                        </p>
+                                    </div> --}}
                                 </div>
                             </a>
 
@@ -365,27 +367,19 @@
 
        <!-- Star STATISTIK SEKTORAL
     ============================================= -->
-    <div id="statistik-sektoral">
+    {{-- <div id="statistik-sektoral">
         <div class="subscribe-area text-center text-light relative">
             <div class="container">
                 <div class="subscribe-items">
-                    {{-- <i class="flaticon-email"></i>
+                    <i class="flaticon-email"></i>
                     
                     <div class="fixed-shape-bottom">
                         <img src="landing/img/shape/14.png" alt="Shape">
-                    </div> --}}
+                    </div>
                     
                     <div class="row align-center">
                         <div class="col-lg-12">
                             <h2>Data Statistik Sektoral</h2>
-
-                            {{-- <p>
-                                Create your free account now and get 30 days free trial <br> No credit card required
-                            </p>
-                            <form action="#">
-                                <input type="email" placeholder="Your Email" class="form-control" name="email">
-                                <button type="submit"> Subscribe <i class="arrow_right"></i></button>  
-                            </form> --}}
 
                             <div>
                                 <ul class="list-group">
@@ -411,7 +405,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End STATISTIK SEKTORAL -->
 
 
@@ -425,7 +419,7 @@
             <div class="row">
                 <div class="col-lg-8 offset-lg-2">
                     <div class="site-heading text-center">
-                        <h2 class="area-title">Data SKPD</h2>
+                        <h2 class="area-title">Data Unit Kerja</h2>
                         <div class="devider"></div>
                         {{-- <p>
                             Outlived no dwelling denoting in peculiar as he believed. Behaviour excellent middleton be as it curiosity departure ourselves very extreme future. 
@@ -461,7 +455,7 @@
                     @endforeach
                 </div>
 
-                <a href="{{ route('landing.tabel_data_skpd') }}"
+                <a href="{{ route('landing.tabel_data_unit_kerja') }}"
                     class="btn btn-md btn-dark effect wow fadeInUp smooth-menu mb-5" data-wow-delay="200ms">
                     Lihat Selengkapnya...
                 </a>
@@ -488,7 +482,7 @@
                         <div class="fun-fact">
                             <div class="timer" data-to="{{ $skpd }}" data-speed="2000">{{ $skpd }}
                             </div>
-                            <span class="medium">Jumlah Data SKPD</span>
+                            <span class="medium">Jumlah Data Unit Kerja</span>
                         </div>
                     </div>
                 </div>
@@ -500,15 +494,15 @@
 
     <!-- Star GEOSPASIAL
     ============================================= -->
-    <div id="geospasial" style="margin-top: -100px !important;">
+    {{-- <div id="geospasial" style="margin-top: -100px !important;">
         <div class="subscribe-area text-center text-light default-padding">
             <div class="container">
                 <div class="subscribe-items" style="background: linear-gradient(97deg, rgb(74 128 243) 45%, rgba(0, 184, 255, 1) 100%);">
-                    {{-- <i class="flaticon-email"></i> --}}
+                    <i class="flaticon-email"></i>
                     
-                    {{-- <div class="fixed-shape-bottom">
+                    <div class="fixed-shape-bottom">
                         <img src="landing/img/shape/12.png" alt="Shape">
-                    </div> --}}
+                    </div>
                     
                     <div class="row align-center">
                         <div class="col-lg-12">
@@ -632,7 +626,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End GEOSPASIAL -->
 
        {{-- UNTUK PUBLIKASI --}}
@@ -780,7 +774,7 @@
 
     <!-- Start Contact Area
     ============================================= -->
-    <div id="contact" class="contact-area default-padding">
+    {{-- <div id="contact" class="contact-area default-padding">
         <div class="container-fluid">
             <div class="site-heading text-center">
                 <h2 class="area-title">Kontak</h2>
@@ -795,7 +789,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- End Contact Area -->
 
     <!-- Start Footer

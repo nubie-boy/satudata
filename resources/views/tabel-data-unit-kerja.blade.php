@@ -110,10 +110,10 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-md-12">
-                    <h1>Data SKPD</h1>
+                    <h1>Data Unit Kerja</h1>
                     <ul class="breadcrumb">
                         <li><a href="/"><i class="fas fa-home"></i> Beranda</a></li>
-                        <li><a href="#">Data SKPD</a></li>
+                        <li><a href="#">Data Unit Kerja</a></li>
                     </ul>
                 </div>
             </div>
@@ -144,7 +144,7 @@
                                     </div> --}}
                                     
                                     <h3>
-                                        Tabel Data SKPD
+                                        Tabel Data Unit Kerja
                                     </h3>
                                     <hr>
                                     <p>

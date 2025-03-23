@@ -40,7 +40,7 @@ class LandingController extends Controller
     {
         $skpd       = Skpd::where('uuid', $uuid)->first();
         $jenis_data = JenisData::where('skpd_id', $skpd->id)->where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
-        return view('data-skpd', compact('skpd', 'jenis_data'));
+        return view('data-unit-kerja', compact('skpd', 'jenis_data'));
     }
 
     public function tabel_data_statistik()
@@ -52,7 +52,7 @@ class LandingController extends Controller
     public function tabel_data_skpd()
     {
         $data = Skpd::orderBy("id", "DESC")->get();
-        return view('tabel-data-skpd', compact('data'));
+        return view('tabel-data-unit-kerja', compact('data'));
     }
 
     public function tema_data($id)

@@ -1,4 +1,4 @@
- <footer class="bg-dark text-light">
+<footer class="bg-dark text-light">
         <div class="container" id="kritiksaran">
             <div class="f-items default-padding">
                 <div class="row">
@@ -130,6 +130,16 @@
                                         <div class="content">
                                             <strong>Telepon:</strong>
                                             <a href="tel:2151234567">-</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="icon">
+                                            <i class="fas fa-instagram"></i>
+                                            {{-- <img src="{{ asset('img/instagram.png') }}" width="20px" height="20px" alt=""> --}}
+                                        </div>
+                                        <div class="content">
+                                            <strong>Instagram:</strong>
+                                            <a href="https://www.instagram.com/diskominfotikbanjarmasin" target="_blank">diskominfotikbanjarmasin</a>
                                         </div>
                                     </li>
                                 </ul>

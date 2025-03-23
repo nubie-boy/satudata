@@ -178,7 +178,7 @@
                                                 </ul>
                                             </div>
                                             <h3>
-                                                <a href="#">{{ $item->jenis_data }}</a>
+                                                <a href="{{ route('landing.data.statistik', $item->uuid) }}">{{ $item->jenis_data }}</a>
                                             </h3>
                                             <p>
                                                 {{ $item->tujuan_kegiatan }}
