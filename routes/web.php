@@ -212,8 +212,8 @@ Route::middleware(['admin'])->group(function () {
 
         // LOG FILE DOWNLOAD
         Route::get('/log-file-download', [LogDownloadFileController::class, 'index'])->name('LogFileDownloadIndex');
-        Route::get('/log-file-download/download/excel/{uuid}', [LogDownloadFileController::class, 'download_excel'])->name('LogFileDownloadIndex.dowloadExcel');
         Route::delete('/log-file-download/hapus/{id}', [LogDownloadFileController::class, 'hapus'])->name('LogFileDownloadHapus');
+        Route::get('/log-file-download/excel', [LogDownloadFileController::class, 'excel'])->name('LogFileDownloadIndex.excel');
 
         // API RUMAH SEWA (SIP-KAWAN)
         Route::get('/rumah-sewa', [RumahSewaController::class, 'index'])->name('rumahSewaIndex');

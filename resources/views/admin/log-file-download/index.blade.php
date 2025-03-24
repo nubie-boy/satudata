@@ -30,6 +30,15 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <a href="{{ route('admin.LogFileDownloadIndex.excel') }}" class="btn btn-success btn-icon left-icon"> <i
+                                    class="fa fa-file-excel"></i>
+                                Unduh Data
+                            </a>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="table-wrap">
@@ -55,9 +64,9 @@
                                                     <td>{{ \carbon\carbon::parse($item->created_at)->translatedFormat('d F Y') }}</td>
                                                     <td>
                                                         @if ($item->jenis_data_uuid)
-                                                            <a href="{{ route('admin.LogFileDownloadIndex.dowloadExcel', $item->jenis_data_uuid) }}" class="btn btn-success btn-icon left-icon btn-xs">
-                                                            <i class="fa fa-file-excel"></i>Unduh
-                                                        </a>
+                                                            {{-- <a href="{{ route('admin.LogFileDownloadIndex.dowloadExcel', $item->jenis_data_uuid) }}" class="btn btn-success btn-icon left-icon btn-xs">
+                                                                <i class="fa fa-file-excel"></i>Unduh
+                                                            </a> --}}
                                                             <a href="{{ route('admin.data_statistik', $item->jenis_data_uuid) }}" class="btn btn-dark btn-icon left-icon btn-xs">
                                                                 <i class="fa fa-bar-chart"></i>Data Statistik
                                                             </a>
