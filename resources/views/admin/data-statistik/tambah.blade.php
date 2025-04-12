@@ -52,9 +52,10 @@
                                                         value="{{ $attribute->id }}">
                                                     <input type="hidden" name="attribute_detail_id[]"
                                                         value="{{ $item->id }}">
-                                                    <input type="{{ $item->tipe_data }}"
+                                                    {{-- <input type="{{ $item->tipe_data }}"
                                                         {{ $item->tipe_data == 'number' ? 'step=any' : '' }}
-                                                        class="form-control" name="input[]" required>
+                                                        class="form-control" name="input[]" required> --}}
+                                                    <input type="text" class="form-control {{ $item->tipe_data == 'number' ? 'money' : '' }}" name="input[]" required>
                                                 </div>
                                             @endforeach
 
@@ -92,9 +93,11 @@
                                                 <label class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
                                                 <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
                                                 <input type="hidden" name="attribute_detail_id[]" value="">
-                                                <input type="{{ $attribute->tipe_data }}"
+                                                {{-- <input type="{{ $attribute->tipe_data }}"
                                                     {{ $attribute->tipe_data == 'number' ? 'step=any' : '' }}
-                                                    class="form-control" name="input[]" required>
+                                                    class="form-control" name="input[]" required> --}}
+                                                
+                                                <input type="text" class="form-control {{ $attribute->tipe_data == 'number' ? 'money' : '' }}" name="input[]" required>
                                             </div>
                                         @endif
                                     @endforeach

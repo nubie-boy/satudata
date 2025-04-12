@@ -471,6 +471,11 @@
 	<!-- Piety JavaScript -->
 	<script src="{{ asset('vendors/bower_components/peity/jquery.peity.min.js') }}"></script>
 	<script src="{{ asset('assets/dist/js/peity-data.js') }}"></script>
+
+
+    {{-- mask js --}}
+    <script src="{{ asset('assets/jquery.mask.js') }}"></script>
+
 	
 	<!-- Chartist JavaScript -->
 	<script src="{{ asset('vendors/bower_components/chartist/dist/chartist.min.js') }}"></script>

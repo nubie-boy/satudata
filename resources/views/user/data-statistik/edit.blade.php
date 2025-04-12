@@ -49,16 +49,16 @@
                                             <div class="form-group">
                                                 <label
                                                     class="control-label mb-10 text-left">{{ $item->attribute_detail->detail_attribute }}</label>
-                                                <input type="text" class="form-control" step=".01" name="input[]"
-                                                    value="{{ $item->input }}">
+                                                <input type="text" class="form-control {{ $item->attribute_detail->tipe_data == 'number' ? 'money' : '' }}" name="input[]" value="{{ $item->input }}">
                                             </div>
                                         @else
                                             <div class="form-group">
                                                 <label
                                                     class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
-                                                <input type="text" step=".01" class="form-control" name="input[]"
+                                                <input type="text" class="form-control {{ $item->attribute->tipe_data == 'number' ? 'money' : '' }}" name="input[]"
                                                     value="{{ $item->input }}">
                                             </div>
+
                                         @endif
                                     @endforeach
 
@@ -111,6 +111,12 @@
     </div>
 @endsection
 @push('script')
+    <script>
+        $(document).ready(function(){
+            $('.money').mask('000.000.000.000.000', {reverse: true});
+        });
+    </script>
+
     <script>
         $("form").submit(function(e) {
             $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');

@@ -120,7 +120,7 @@ class DataStatistikController extends Controller
         $sum = $getsum->map(function ($item) {
             if ($item != null) {
                 $d = $item->toArray();
-                return array_sum($d);
+                return number_format(array_sum($d), 0, ',', '.');
             } else {
                 return '-';
             }
@@ -405,12 +405,9 @@ class DataStatistikController extends Controller
     {
         $id                = $request->id;
         $status_verifikasi = $request->status_verifikasi;
-        $jawaban_1          = $request->jawaban_1;
-        $jawaban_2          = $request->jawaban_2;
-        $jawaban_3          = $request->jawaban_3;
-        $jawaban_4          = $request->jawaban_4;
-        $jawaban_5          = $request->jawaban_5;
-        $jawaban_6          = $request->jawaban_6;
+        $jawaban_1         = $request->jawaban_1;
+        $jawaban_2         = $request->jawaban_2;
+        $jawaban_3         = $request->jawaban_3;
 
         if ($status_verifikasi == "Sudah Verifikasi") {
             $data_status_verifikasi = "bps";
@@ -464,7 +461,7 @@ class DataStatistikController extends Controller
             // FORM VERIFIKASI
             $form_verifikasi = new FormVerifikasiController;
             $form_verifikasi->simpan([$data->id, 'Walidata',
-                $jawaban_1, $jawaban_2, $jawaban_3, $jawaban_4, $jawaban_5, $jawaban_6
+                $jawaban_1, $jawaban_2, $jawaban_3
             ]);
         }
 

@@ -124,9 +124,6 @@
                                                     <td>{{ $item->jawaban_1 }}</td>
                                                     <td>{{ $item->jawaban_2 }}</td>
                                                     <td>{{ $item->jawaban_3 }}</td>
-                                                    <td>{{ $item->jawaban_4 }}</td>
-                                                    <td>{{ $item->jawaban_5 }}</td>
-                                                    <td>{{ $item->jawaban_6 }}</td>
                                                 @endforeach
                                             </tr>
                                             <tr align="center">
@@ -135,9 +132,6 @@
                                                     <td>{{ $item->jawaban_1 }}</td>
                                                     <td>{{ $item->jawaban_2 }}</td>
                                                     <td>{{ $item->jawaban_3 }}</td>
-                                                    <td>{{ $item->jawaban_4 }}</td>
-                                                    <td>{{ $item->jawaban_5 }}</td>
-                                                    <td>{{ $item->jawaban_6 }}</td>
                                                 @endforeach
                                             </tr>
                                             <tr align="center">
@@ -146,9 +140,6 @@
                                                     <td>{{ $item->jawaban_1 }}</td>
                                                     <td>{{ $item->jawaban_2 }}</td>
                                                     <td>{{ $item->jawaban_3 }}</td>
-                                                    <td>{{ $item->jawaban_4 }}</td>
-                                                    <td>{{ $item->jawaban_5 }}</td>
-                                                    <td>{{ $item->jawaban_6 }}</td>
                                                 @endforeach
                                             </tr>
                                     </table>
@@ -313,13 +304,19 @@
                                                 <tr align="center">
                                                     <td>{{ $key + 1 }}</td>
                                                     @foreach (explode('--', $item['input']) as $input)
-                                                        <td>{{ $input }}</td>
+                                                        <td>
+                                                            @if (is_numeric($input))
+                                                                {{ number_format($input, 0, ',', '.') }}
+                                                            @else
+                                                                {{ $input }}
+                                                            @endif
+                                                        </td>
                                                     @endforeach
                                                     
                                                 </tr>
                                             @endforeach
                                         </tbody>
-                                        {{-- <tfoot>
+                                        <tfoot>
                                             <tr>
                                                 <th>Total</th>
                                                 @if ($sum != null)
@@ -330,10 +327,20 @@
                                                     <th></th>
                                                 @endif
                                             </tr>
-                                        </tfoot> --}}
+                                        </tfoot>
                                     </table>
                                 </div>
                             </div>
+
+                            <br><br>
+                            <table class="table" width="20%" style="margin-left: 10px;">
+                                <tr style="font-weight: bold; color: black; font-size: 20px">
+                                    <td style="width: 11%">Catatan</td>
+                                    <td style="width: 1%">:</td>
+                                    <td style="width: 50%">{{ $jenis_data->catatan }}</td>
+                                </tr>
+                            </table>
+                            
                         </div>
                     </div>
                 </div>

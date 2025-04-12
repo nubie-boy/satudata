@@ -47,11 +47,11 @@
                                             <label class="control-label mb-10 text-left">{{ $row->nama_attribute == $item->attribute->nama_attribute ? $row->nama_attribute : '' }}</label>
                                              @endforeach --}}
                                             <div class="form-group">
-                                                <label
-                                                    class="control-label mb-10 text-left">{{ $item->attribute_detail->detail_attribute }}</label>
-                                                <input type="{{ $item->attribute->tipe_data }}"
+                                                <label class="control-label mb-10 text-left">{{ $item->attribute_detail->detail_attribute }}</label>
+                                                {{-- <input type="{{ $item->attribute->tipe_data }}"
                                                     {{ $item->attribute->tipe_data == 'number' ? 'step=any' : '' }}
-                                                    class="form-control" name="input[]" value="{{ $item->input }}">
+                                                    class="form-control" name="input[]" value="{{ $item->input }}"> --}}
+                                                    <input type="text" class="form-control {{ $item->attribute_detail->tipe_data == 'number' ? 'money' : '' }}" name="input[]" value="{{ $item->input }}">
                                             </div>
 
                                         @elseif ($item->attribute->tipe_data == 'skpd')
@@ -80,9 +80,11 @@
                                         @else
                                             <div class="form-group">
                                                 <label class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
-                                                <input type="{{ $item->attribute->tipe_data }}"
+                                                {{-- <input type="{{ $item->attribute->tipe_data }}"
                                                     {{ $item->attribute->tipe_data == 'number' ? 'step=any' : '' }}
-                                                    class="form-control" name="input[]" value="{{ $item->input }}">
+                                                    class="form-control" name="input[]" value="{{ $item->input }}"> --}}
+                                                <input type="text" class="form-control {{ $item->attribute->tipe_data == 'number' ? 'money' : '' }}" name="input[]"
+                                                    value="{{ $item->input }}">
                                             </div>
                                         @endif
                                     @endforeach
@@ -136,6 +138,12 @@
     </div>
 @endsection
 @push('script')
+    <script>
+        $(document).ready(function(){
+            $('.money').mask('000.000.000.000.000', {reverse: true});
+        });
+    </script>
+
     <script>
         $("form").submit(function(e) {
             $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');

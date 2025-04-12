@@ -326,7 +326,13 @@
                                                 <tr align="center">
                                                     <td>{{ $key + 1 }}</td>
                                                     @foreach (explode('--', $item['input']) as $input)
-                                                        <td>{{ $input }}</td>
+                                                        <td>
+                                                            @if (is_numeric($input))
+                                                                {{ number_format($input, 0, ',', '.') }}
+                                                            @else
+                                                                {{ $input }}
+                                                            @endif
+                                                        </td>
                                                     @endforeach
                                                     <td>
 
@@ -346,7 +352,7 @@
                                                 </tr>
                                             @endforeach
                                         </tbody>
-                                        {{-- <tfoot>
+                                        <tfoot>
                                             <tr>
                                                 <th>Total</th>
                                                 @if ($sum != null)
@@ -358,10 +364,23 @@
                                                 @endif
                                                 <th></th>
                                             </tr>
-                                        </tfoot> --}}
+                                        </tfoot>
                                     </table>
                                 </div>
                             </div>
+                            
+                            <br><br>
+                            <table class="table" width="20%" style="margin-left: 10px;">
+                                <tr style="font-weight: bold; color: black; font-size: 20px">
+                                    <td style="width: 11%">Catatan</td>
+                                    <td style="width: 1%">:</td>
+                                    <td style="width: 50%">{{ $jenis_data->catatan }}</td>
+                                    <td>
+                                        <button class="btn btn-success btn-icon left-icon btn-xs tombol-edit-catatan" data-uuid="{{ $jenis_data->uuid }}"><i class="fa fa-edit"></i>Edit</button>
+                                    </td>
+                                </tr>
+                            </table>
+
                         </div>
                     </div>
                 </div>
@@ -428,6 +447,7 @@
 
                 @include('user.data-statistik.modal-tambah-definisi')
                 @include('user.data-statistik.modal-edit-definisi')
+                @include('user.data-statistik.modal-edit-catatan')
 
                 {{-- <div class="panel panel-default border-panel card-view" id="triesGrafik">
                     <div class="panel-heading">
@@ -587,6 +607,23 @@
         $("#form-edit").submit(function(e) {
             $("#btn-update").attr("disabled", true);
         });
+
+        // EDIT CATATAN
+        $('.tombol-edit-catatan').click(function() {
+            var uuid = $(this).data('uuid');
+
+            axios.post('{{ route('user.editCatatan') }}', {
+                    id: uuid
+                })
+                .then(function(response) {
+                    let data = response.data;
+
+                    $('#edit-catatan').modal('show');
+
+                    $('#catatan').val(data.catatan);
+                });
+        });
+
 
         // EDIT DEFINISI OPERASIONAL
         $('.tombol-edit-definisi').click(function() {

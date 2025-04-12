@@ -306,6 +306,10 @@ Route::middleware(['user'])->group(function () {
         // AJUKAN DATA STATISTIK
         Route::post('ajukan', [JenisDataUserController::class, 'ajukan'])->name('ajukan');
 
+        // CATATAN
+        Route::post('data-statistik/catatan/edit', [JenisDataUserController::class, 'edit_catatan'])->name('editCatatan');
+        Route::put('data-statistik/catatan/update/{uuid}', [JenisDataUserController::class, 'update_catatan'])->name('updateCatatan');
+
 
         // Definisi Operasional
         Route::post('definisi-operasional/simpan/{id}', [DefinisiOperasionalController::class, 'simpan'])->name('definisi_operasional_simpan');

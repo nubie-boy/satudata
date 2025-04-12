@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{BidangUrusan, JenisData, Skpd};
+use App\Models\{BidangUrusan, FormVerifikasi, JenisData, Notifikasi, Skpd, Verifikasi};
 
 class JenisDataController extends Controller
 {
@@ -61,6 +61,31 @@ class JenisDataController extends Controller
     public function hapus($id)
     {
         $data = JenisData::whereUuid($id)->first();
+
+        // HAPUS JAWABAN DI FORM VERIFIKASI
+        $form_verif = FormVerifikasi::where('jenis_data_id', $data->id)->get();
+        if ($form_verif->count() > 0) {
+            foreach ($form_verif as $item) {
+                $item->delete();
+            }
+        }
+
+        // HAPUS VERIFIKASI
+        $verif = Verifikasi::where('jenis_data_id', $data->id)->get();
+        if ($verif->count() > 0) {
+            foreach ($verif as $item) {
+                $item->delete();
+            }
+        }
+
+        // HAPUS NOTIFIKASI
+        $notif = Notifikasi::where('uuid_jenis_data', $id)->get();
+        if ($notif->count() > 0) {
+            foreach ($notif as $item) {
+                $item->delete();
+            }
+        }
+
         $data->delete();
 
         // if ($data->data_attribute()->exists()) {
