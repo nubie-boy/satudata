@@ -240,7 +240,7 @@
                                         <td>{{ $jenis_data->klasifikasi_akses_data }}</td>
                                     </tr>
                                     <tr>
-                                        <th>Frekuensi Pemutakhiran Data/th>
+                                        <th>Frekuensi Pemutakhiran Data</th>
                                         <td>:</td>
                                         <td>{{ $jenis_data->frekuensi_pemutakhiran_data }}</td>
                                     </tr>
