@@ -355,11 +355,11 @@
                             </div>
 
                             <br><br>
-                            <table class="table" width="20%" style="margin-left: 10px;">
-                                <tr style="font-weight: bold; color: black; font-size: 20px">
-                                    <td style="width: 11%">Catatan</td>
+                            <table width="98%">
+                                <tr style="font-weight: bold; color: black;">
+                                    <td style="width: 2%">Catatan</td>
                                     <td style="width: 1%">:</td>
-                                    <td style="width: 50%">{{ $jenis_data->catatan }}</td>
+                                    <td style="width: 50%; text-align: justify;">{{ $jenis_data->catatan }}</td>
                                 </tr>
                             </table>
 

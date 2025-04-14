@@ -39,7 +39,8 @@ class LandingController extends Controller
     public function skpd($uuid)
     {
         $skpd       = Skpd::where('uuid', $uuid)->first();
-        $jenis_data = JenisData::where('skpd_id', $skpd->id)->where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
+        // $jenis_data = JenisData::where('skpd_id', $skpd->id)->where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
+        $jenis_data = JenisData::where('skpd_id', $skpd->id)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
         return view('data-unit-kerja', compact('skpd', 'jenis_data'));
     }
 

@@ -12,7 +12,7 @@
 
                         <div class="form-group">
                             <label class="control-label mb-10">Catatan</label>
-                            <textarea class="form-control" id="catatan" name="catatan" rows="3" required></textarea>
+                            <textarea class="form-control" id="catatan" name="catatan" rows="3"></textarea>
                         </div>
 
                     </div>

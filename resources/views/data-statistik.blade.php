@@ -256,7 +256,16 @@
                                     </div>
                                     </p>
 
-                                    <br>
+                                    
+                                    <table width="98%">
+                                        <tr style="font-weight: bold; color: black; vertical-align: top;">
+                                            <td style="width: 2%">Catatan</td>
+                                            <td style="width: 1%">:</td>
+                                            <td style="width: 50%; text-align: justify;">{{ $jenis_data->catatan }}</td>
+                                        </tr>
+                                    </table>
+
+                                    <br><br>
 
                                     <div class="mb-1">
                                         <span style="font-size: 20px; font-weight: bold;">

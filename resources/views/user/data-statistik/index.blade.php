@@ -9,6 +9,10 @@
         table tfoot tr th {
             text-align: center;
         }
+
+        .custom-btn {
+            padding: 3px 10px !important;
+        }
     </style>
 
     <!-- Morris Charts CSS -->
@@ -370,14 +374,15 @@
                             </div>
                             
                             <br><br>
-                            <table class="table" width="20%" style="margin-left: 10px;">
-                                <tr style="font-weight: bold; color: black; font-size: 20px">
-                                    <td style="width: 11%">Catatan</td>
+                            <div style="margin-bottom: 5px;">
+                                <button class="btn btn-success btn-icon left-icon custom-btn tombol-edit-catatan" data-uuid="{{ $jenis_data->uuid }}"><i class="fa fa-edit" ></i>Edit Catatan</button>
+                            </div>
+
+                            <table width="98%">
+                                <tr style="font-weight: bold; color: black;">
+                                    <td style="width: 2%">Catatan</td>
                                     <td style="width: 1%">:</td>
-                                    <td style="width: 50%">{{ $jenis_data->catatan }}</td>
-                                    <td>
-                                        <button class="btn btn-success btn-icon left-icon btn-xs tombol-edit-catatan" data-uuid="{{ $jenis_data->uuid }}"><i class="fa fa-edit"></i>Edit</button>
-                                    </td>
+                                    <td style="width: 50%; text-align: justify;">{{ $jenis_data->catatan }}</td>
                                 </tr>
                             </table>
 
