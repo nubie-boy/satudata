@@ -313,7 +313,7 @@
 																	<span class="badge badge-success"><i class="fa fa-check"></i></span>
 																@endif
 															</td>
-															<td>
+															<td align="center">
 																@if ($item->data_attribute)
 																	<a href="{{ route('bps.data_statistik', $item->uuid) }}"
 																		class="btn btn-info btn-icon left-icon btn-xs mb-5"><i
@@ -329,7 +329,7 @@
 																	</div>
 																@endif
 		
-																@if ($item->status_verifikasi != "bps" AND $item->status_publish == 0)
+																@if ($item->status_verifikasi != "bps" AND $item->status_publish == 0 AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'BPS')->first() != NULL)
 																	<div style="text-align: right;">
 																		<button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} data-name="{{ $item->jenis_data }}" class="btn btn-dark btn-xs btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
 																			Batal Verifikasi

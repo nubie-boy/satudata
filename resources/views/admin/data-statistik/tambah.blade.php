@@ -124,6 +124,13 @@
     </div>
 @endsection
 @push('script')
+
+    <script>
+        $(document).ready(function(){
+            $('.money').mask('000.000.000.000.000', {reverse: true});
+        });
+    </script>
+    
     <script>
         $("form").submit(function(e) {
             $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');

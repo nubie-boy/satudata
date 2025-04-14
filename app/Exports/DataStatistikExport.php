@@ -4,14 +4,46 @@ namespace App\Exports;
 
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Events\AfterSheet;
+use Maatwebsite\Excel\Concerns\WithTitle;
 use App\Models\{DataStatistik, JenisData};
 use Illuminate\Support\Facades\DB;
 
-class DataStatistikExport implements FromView
+class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithTitle
 {
+    protected $uuid;
+    protected $title;
+
+    public function __construct($uuid, $title)
+    {
+        $this->uuid = $uuid;
+        $this->title = $title;
+
+        // $jenis_data       = JenisData::where('uuid', $uuid)->first();
+        // $this->sheetTitle = $jenis_data ? $jenis_data->jenis_data : 'Data Statistik';
+    }
+
+    public function title(): string
+    {
+        return substr(preg_replace('/[:\\?\\*\\/\\[\\]]/', '', $this->title), 0, 31);
+    }
+
+    public function angkaKeAbjad($angka)
+    {
+        $hasil = '';
+        while ($angka > 0) {
+            $angka--; // Karena abjad dimulai dari 0 = A
+            $hasil = chr(65 + ($angka % 26)) . $hasil;
+            $angka = intval($angka / 26);
+        }
+        return $hasil;
+    }
+
     public function view(): View
     {
-        $jenis_data_id  = request()->uuid;
+        $jenis_data_id  = $this->uuid;
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
         $globalRowSpan = 0;
 
@@ -87,13 +119,86 @@ class DataStatistikExport implements FromView
             $sum = $getsum->map(function ($item) {
                 if ($item != null) {
                     $d = $item->toArray();
-                    return array_sum($d);
+                    return number_format(array_sum($d), 0, ',', ',');
                 } else {
-                    return '-';
+                    return ' ';
                 }
             });
         }
 
         return view('cetak.data-excel', compact('jenis_data', 'result', 'sum'));
+    }
+
+    public function registerEvents(): array
+    {
+        $jenis_data_id  = $this->uuid;
+        $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+
+        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
+            ->groupBy('kode_input')
+            ->get()
+            ->map(function ($row) {
+                $result = explode(',', $row->input);
+                foreach ($result as $item) {
+                    [$key, $value] = $item;
+                    $row->{$key} = $value;
+                }
+                return collect($row);
+            });
+
+        $jumlah_kolom = $jenis_data->data_attribute->count() + 1;
+        $heading = $this->angkaKeAbjad($jumlah_kolom);
+
+        return [
+            AfterSheet::class => function(AfterSheet $event) use ($result, $heading) {
+                $jumlah_baris = $result->count() + 5;
+                $cellRange = 'A4:'. $heading . $jumlah_baris; // Asumsikan kolom A-C
+
+                $event->sheet->getDelegate()->getStyle($cellRange)->applyFromArray([
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                            'color' => ['argb' => '000000'],
+                        ],
+                    ],
+                    'font' => [
+                        'size' => 12,
+                    ],
+                ]);
+
+
+                // ATUR JUDUL DAN NAMA SKPD
+                $cell_judul = 'A1:'.$heading.'1';
+                $cell_skpd  = 'A2:'.$heading.'2';
+
+                $sheet = $event->sheet->getDelegate();
+
+                // 1. Merge cell A1 sampai C1
+                $sheet->mergeCells($cell_judul);
+                $sheet->mergeCells($cell_skpd);
+
+                // 2. Center dan besarkan teks judul
+                $sheet->getStyle('A1')->applyFromArray([
+                    'font' => [
+                        'bold' => true,
+                        'size' => 16,
+                    ],
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                    ],
+                ]);
+
+                $sheet->getStyle('A2')->applyFromArray([
+                    'font' => [
+                        'bold' => true,
+                        'size' => 14,
+                    ],
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                    ],
+                ]);
+            },
+        ];
     }
 }

@@ -164,7 +164,7 @@
                         @endif
                         
 
-                        @if ($jenis_data->status_verifikasi != "walidata pendukung" AND $formVerifikasi->where('verifikator', 'Walidata')->first() == NULL)
+                        @if ($jenis_data->status_verifikasi != "walidata pendukung" AND $formVerifikasi->where('verifikator', 'Walidata')->first() == NULL AND $formVerifikasi->where('verifikator', 'Walidata Pendukung')->first() != NULL)
                             <div style="text-align: right;">
                                 <button type="button" data-id="{{ $jenis_data->id }}" data-uuid="{{ $jenis_data->uuid }}" data-name="{{ $jenis_data->jenis_data }}" class="btn btn-dark btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
                                     Batal Verifikasi

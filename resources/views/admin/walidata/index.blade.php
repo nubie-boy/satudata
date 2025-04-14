@@ -266,7 +266,7 @@
                                                     @endif
 
                                                     @if ($item->status_verifikasi == "walidata" && count($item->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 && $item->status_publish == 0)
-                                                        <button type="button" class="btn btn-dark btn-icon left-icon btn-xs tombol-publish" data-id="{{ $item->id }}" data-name="{{ $item->jenis_data }}">
+                                                        <button type="button" class="btn btn-dark btn-xs btn-icon left-icon btn-xs tombol-publish" data-id="{{ $item->id }}" data-name="{{ $item->jenis_data }}">
                                                             <i class="fa fa-send"></i>Publish
                                                         </button>
                                                     @endif
@@ -284,10 +284,18 @@
                                                         </div>
                                                     @endif
 
-                                                    @if ($item->status_verifikasi != "walidata" AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'BPS')->first() == NULL)
+                                                    @if ($item->status_verifikasi != "walidata" AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'BPS')->first() == NULL && $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'Walidata')->first() != NULL)
                                                         <div style="text-align: right;">
                                                             <button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} data-name="{{ $item->jenis_data }}" class="btn btn-dark btn-xs btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
                                                                 Batal Verifikasi
+                                                            </button>
+                                                        </div>
+                                                    @endif
+
+                                                    @if (count($item->verifikasi->where('verifikator', 'walidata pendukung')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 || count($item->verifikasi->where('verifikator', 'walidata')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 || count($item->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 AND $item->status_publish == 0)
+                                                        <div style="margin-top: 5px;">
+                                                            <button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} data-name="{{ $item->jenis_data }}" class="btn btn-xs btn-icon left-icon tombol-reset-verifikasi" style="background-color: #006A71;"> <i class="fa fa-retweet"></i>
+                                                                Reset Verifikasi
                                                             </button>
                                                         </div>
                                                     @endif
@@ -309,6 +317,7 @@
 @include('admin.walidata.modal-publish')
 @include('admin.walidata.modal-batal-publish')
 @include('admin.walidata.modal-batal-verifikasi')
+@include('admin.walidata.modal-reset-verifikasi')
 
 @endsection
 @push('script')
@@ -342,6 +351,18 @@
             $("#uuid_jenis_data_batal").val(uuid);
             $("#nama_jenis_data").html(name);
             $("#modal-batal-verifikasi").modal('show');
+        });
+
+		$(".tombol-reset-verifikasi").click(function () {
+            var id = $(this).data('id');
+            var uuid = $(this).data('uuid');
+            var name = $(this).data('name');
+
+            $("#id_reset").val(id);
+            $("#uuid_reset").val(uuid);
+            $("#name_data_reset").html(name);
+
+            $("#modal-reset-verifikasi").modal('show');
         });
     </script>
 @endpush

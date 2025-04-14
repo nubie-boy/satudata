@@ -48,7 +48,9 @@ class BpsController extends Controller
             return $item;
         });
 
-        return view('bps.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini'));
+        $formVerifikasi = FormVerifikasi::get();
+
+        return view('bps.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini', 'formVerifikasi'));
     }
 
     public function profil()

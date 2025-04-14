@@ -330,12 +330,10 @@
 																	</div>
 																@endif
 
-																@if ($item->status_verifikasi != "walidata pendukung" AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'Walidata')->first() == NULL)
-																	<div style="text-align: right;">
+																@if ($item->status_verifikasi != "walidata pendukung" AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'Walidata')->first() == NULL AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'Walidata Pendukung')->first() != NULL)
 																		<button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} data-name="{{ $item->jenis_data }}" class="btn btn-dark btn-xs btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
 																			Batal Verifikasi
 																		</button>
-																	</div>
 																@endif
 		
 		

@@ -289,11 +289,17 @@ class DataStatistikController extends Controller
         }
 
         foreach ($d as $item) {
+            if (is_numeric($item[3])) {
+                $replace = str_replace('.', '', $item[3]);
+            } else {
+                $replace = $item[3];
+            }
+
             $data                      = new DataStatistik;
             $data->jenis_data_id       = $item[0];
             $data->attribute_id        = $item[1];
             $data->attribute_detail_id = $item[2];
-            $data->input               = $item[3];
+            $data->input               = $replace;
             $data->kode_input          = $item[4];
             $data->save();
         }
@@ -345,9 +351,17 @@ class DataStatistikController extends Controller
     public function update(Request $request, $uuid, $kode_input)
     {
         $input = $request->input;
+        foreach ($input as $item) {
+            if (is_numeric($item)) {
+                $value[] = str_replace('.', '', $item);
+            } else {
+                $value[] = $item;
+            }
+        }
+
         $data = DataStatistik::where('kode_input', $kode_input)->get();
-        $get = $data->map(function ($item, $key) use ($input) {
-            $item->input = $input[$key];
+        $get = $data->map(function ($item, $key) use ($value) {
+            $item->input = $value[$key];
             $item->update();
         });
 
@@ -496,6 +510,42 @@ class DataStatistikController extends Controller
             }
 
             toastr()->success('Verifikasi Data Berhasil Dibatalkan');
+            return redirect()->route('admin.data_statistik', $uuid_jenis_data);
+        }
+    }
+
+
+    public function reset_verifikasi(Request $request)
+    {
+        $id              = $request->id;
+        $uuid_jenis_data = $request->uuid;
+
+        $data = JenisData::whereId($id)->first();
+        $data->status_verifikasi = 'produsen data';
+        
+        if ($data->update()) {
+            $verifikasi = Verifikasi::where('jenis_data_id', $id)->get();
+            if ($verifikasi->count() > 0) {
+                foreach ($verifikasi as $item) {
+                    $item->delete();
+                }
+            }
+            
+            $form_verifikasi = FormVerifikasi::where('jenis_data_id', $id)->get();
+            if ($form_verifikasi->count() > 0) {
+                foreach ($form_verifikasi as $item) {
+                    $item->delete();
+                }
+            }
+
+            $notif = Notifikasi::where('uuid_jenis_data', $uuid_jenis_data)->get();
+            if ($notif->count() > 0) {
+                foreach ($notif as $item) {
+                    $item->delete();
+                }
+            }
+
+            toastr()->success('Reset Verifikasi Berhasil');
             return redirect()->route('admin.data_statistik', $uuid_jenis_data);
         }
     }

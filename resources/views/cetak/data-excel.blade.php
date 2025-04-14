@@ -44,8 +44,8 @@
 
     <center>
         <div style="text-align: center;">
-            <label style="font-size: 18px;"><b><u>{{ $jenis_data->jenis_data }}</u></b></label> <br>
-            <label>{{ $jenis_data->skpd->nama_skpd }}</label>
+            <label style="font-size: 50px;"><b><u>{{ $jenis_data->jenis_data }} Tahun {{ $jenis_data->tahun }}</u></b></label> <br>
+            <label style="font-size: 20px;">{{ $jenis_data->skpd->nama_skpd }}</label>
         </div>
     </center>
 
@@ -68,7 +68,7 @@
                     @foreach ($jenis_data->data_attribute as $key => $attribute)
                         {{-- @if ($attribute->colspan > 0) --}}
                         @foreach ($attribute->attribute_detail as $item)
-                            <th  style="text-align: center;">{{ $item->detail_attribute }}</th>
+                            <th style="text-align: center;">{{ $item->detail_attribute }}</th>
                         @endforeach
                         {{-- @endif --}}
                     @endforeach
@@ -81,7 +81,13 @@
                 <tr align="center">
                     <td style="text-align: center;">{{ $key + 1 }}</td>
                     @foreach (explode('--', $item['input']) as $input)
-                        <td>{{ $input }}</td>
+                        <td style="{{ is_numeric($input) ? 'text-align: right' : ''  }}">
+                            @if (is_numeric($input))
+                                {{ number_format($input, 0, ',', ',') }}
+                            @else
+                                {{ $input }}
+                            @endif
+                        </td>
                     @endforeach
                 </tr>
             @endforeach
@@ -91,7 +97,7 @@
                 <th></th>
                 @if ($sum != null)
                     @foreach ($sum as $jumlah)
-                            <th>{{ $jumlah }}</th>
+                        <th style="text-align: right;">{{ $jumlah }}</th>
                     @endforeach
                 @else
                     @for ($i = 0; $i <= $sum->count() ; $i++)

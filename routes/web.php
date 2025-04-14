@@ -67,6 +67,7 @@ Route::get('/tabel-data-statistik', [LandingController::class, 'tabel_data_stati
 Route::get('/tabel-data-unit-kerja', [LandingController::class, 'tabel_data_skpd'])->name('landing.tabel_data_unit_kerja');
 Route::get('/tema-data/{id}', [LandingController::class, 'tema_data'])->name('landing.tema_data');
 
+// PUBLIC
 Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 Route::post('/csv', [LaporanController::class, 'csv'])->name('csv');
@@ -157,6 +158,9 @@ Route::middleware(['admin'])->group(function () {
         // VERIFIKASI DATA STATISTIK
         Route::post('verifikasi', [DataStatistikController::class, 'verifikasi'])->name('verifikasi');
         Route::post('verifikasi/batal', [DataStatistikController::class, 'batal_verifikasi'])->name('batal_verifikasi');
+
+        // RESET VERIFIKASI
+        Route::post('verifikasi/reset', [DataStatistikController::class, 'reset_verifikasi'])->name('reset_verifikasi');
 
          // MENU WALIDATA (PROSES VERIFIKASI DATA STATISTIK)
          Route::get('walidata/', [WalidataController::class, 'index'])->name('walidataIndex');

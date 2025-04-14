@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\DataStatistikExport;
+use App\Exports\{DataStatistikExport, MultiSheetExport};
 use App\Models\{DataStatistik, JenisData, LogDownloadFile};
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -122,7 +122,7 @@ class LaporanController extends Controller
             $log->jenis_file = 'Excel';
             $log->save();
 
-            return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.xlsx');
+            return Excel::download(new MultiSheetExport($jenis_data->id, $jenis_data->uuid, $jenis_data->uuid), $jenis_data->jenis_data . '.xlsx');
         } else {
             toastr()->error("Required Captcha");
             return redirect()->back();
@@ -140,7 +140,7 @@ class LaporanController extends Controller
             $log->jenis_file = 'CSV';
             $log->save();
 
-            return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.csv', \Maatwebsite\Excel\Excel::CSV);
+            return Excel::download(new MultiSheetExport($jenis_data->id, $jenis_data->uuid, $jenis_data->uuid), $jenis_data->jenis_data . '.csv', \Maatwebsite\Excel\Excel::CSV);
         } else {
             toastr()->error("Required Captcha");
             return redirect()->back();
@@ -353,7 +353,8 @@ class LaporanController extends Controller
     {
         $jenis_data = JenisData::where('uuid', $jenis_data_id)->first();
 
-        return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.xlsx');
+        // return Excel::download(new DataStatistikExport($jenis_data_id), $jenis_data->jenis_data . '.xlsx');
+        return Excel::download(new MultiSheetExport($jenis_data->id, $jenis_data->uuid, $jenis_data->uuid), $jenis_data->jenis_data . '.xlsx');
     }
 
 
@@ -361,7 +362,7 @@ class LaporanController extends Controller
     {
         $jenis_data = JenisData::where('uuid', $jenis_data_id)->first();
 
-        return Excel::download(new DataStatistikExport, $jenis_data->jenis_data . '.csv', \Maatwebsite\Excel\Excel::CSV);
+        return Excel::download(new MultiSheetExport($jenis_data->id, $jenis_data->uuid, $jenis_data->uuid), $jenis_data->jenis_data . '.csv', \Maatwebsite\Excel\Excel::CSV);
     }
 
 

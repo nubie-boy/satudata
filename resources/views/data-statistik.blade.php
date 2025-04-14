@@ -229,12 +229,18 @@
                                                     <tr align="center">
                                                         <td>{{ $key + 1 }}</td>
                                                         @foreach (explode('--', $item['input']) as $input)
-                                                            <td>{{ $input }}</td>
+                                                            <td>
+                                                                @if (is_numeric($input))
+                                                                    {{ number_format($input, 0, ',', '.') }}
+                                                                @else
+                                                                    {{ $input }}
+                                                                @endif
+                                                            </td>
                                                         @endforeach
                                                     </tr>
                                                 @endforeach
                                             </tbody>
-                                            {{-- <tfoot>
+                                            <tfoot>
                                                 <tr>
                                                     <th></th>
                                                     @if ($sum != null)
@@ -245,7 +251,7 @@
                                                         <th></th>
                                                     @endif
                                                 </tr>
-                                            </tfoot> --}}
+                                            </tfoot>
                                         </table>
                                     </div>
                                     </p>
