@@ -113,51 +113,47 @@ class LandingController extends Controller
 
         // SUM DATA
         if ($jenis_data->globalRowSpan > 0) {
-            $getsum = DataStatistik::select('attribute_detail_id')
-                ->where('jenis_data_id', $jenis_data->id)
-                ->groupBy('attribute_detail_id')
+            $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
                 ->get()
-                ->map(function ($item) {
-                    $rows = DB::select("
-                        SELECT kode_input, SUM(CASE WHEN a.tipe_data = 'number' THEN d.input ELSE 0 END) as jumlah
-                        FROM data_statistik d
-                        INNER JOIN attribute_detail a ON d.attribute_detail_id = a.id
-                        WHERE d.attribute_detail_id = ?
-                        GROUP BY kode_input, d.attribute_detail_id
-                    ", [$item->attribute_detail_id]);
-        
-                    $jumlahTotal = array_sum(array_column($rows, 'jumlah'));
-                    return $jumlahTotal > 0 ? $jumlahTotal : null;
-                });
+                ->map(function ($item, $key) {
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute_detail AS a ON d.attribute_detail_id = a.id WHERE d.attribute_detail_id = '$item->attribute_detail_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_detail_id");
 
+                    $data = DataStatistik::hydrate($coba);
+                    if (count($data) > 0) {
+                        $get = $data->map(function ($row) {
+                            return $row->jumlah;
+                        });
+                    } else {
+                        $get = NULL;
+                    }
+                    return $get;
+                });
         } else {
-            $getsum = DataStatistik::select('attribute_id')
-                ->where('jenis_data_id', $jenis_data->id)
-                ->groupBy('attribute_id')
+            $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
                 ->get()
-                ->map(function ($item) {
-                    $rows = DB::select("
-                        SELECT kode_input, SUM(CASE WHEN a.tipe_data = 'number' THEN d.input ELSE 0 END) as jumlah
-                        FROM data_statistik d
-                        INNER JOIN attribute a ON d.attribute_id = a.id
-                        WHERE d.attribute_id = ?
-                        GROUP BY kode_input, d.attribute_id
-                    ", [$item->attribute_id]);
-        
-                    $jumlahTotal = array_sum(array_column($rows, 'jumlah'));
-                    return $jumlahTotal > 0 ? $jumlahTotal : null;
+                ->map(function ($item, $key) {
+                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute AS a ON d.attribute_id = a.id WHERE d.attribute_id = '$item->attribute_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_id");
+
+                    $data = DataStatistik::hydrate($coba);
+                    if (count($data) > 0) {
+                        $get = $data->map(function ($row) {
+                            return $row->jumlah;
+                        });
+                    } else {
+                        $get = NULL;
+                    }
+                    return $get;
                 });
         }
 
-        // Akumulasi total termasuk kolom "Jumlah"
-        $totalJumlah = $getsum->filter()->sum();
-            
         $sum = $getsum->map(function ($item) {
-            return $item !== null ? format_rupiah($item) : '-';
+            if ($item != null) {
+                $d = $item->toArray();
+                return format_rupiah(array_sum($d));
+            } else {
+                return '-';
+            }
         });
-        
-        // Tambahkan kolom "Jumlah" di akhir
-        // $sum->push(format_rupiah($totalJumlah));
 
 
 
