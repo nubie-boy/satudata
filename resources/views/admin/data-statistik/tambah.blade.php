@@ -52,10 +52,13 @@
                                                         value="{{ $attribute->id }}">
                                                     <input type="hidden" name="attribute_detail_id[]"
                                                         value="{{ $item->id }}">
-                                                    {{-- <input type="{{ $item->tipe_data }}"
-                                                        {{ $item->tipe_data == 'number' ? 'step=any' : '' }}
-                                                        class="form-control" name="input[]" required> --}}
-                                                    <input type="text" class="form-control {{ $item->tipe_data == 'number' ? 'money' : '' }}" name="input[]" required>
+                                                    
+                                                    @if ($item->tipe_data == 'number')
+                                                        <input type="text" class="form-control money" required>
+                                                        <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                    @else
+                                                        <input type="text" class="form-control" name="input[]" required>
+                                                    @endif
                                                 </div>
                                             @endforeach
 
@@ -93,11 +96,14 @@
                                                 <label class="control-label mb-10 text-left">{{ $attribute->nama_attribute }}</label>
                                                 <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
                                                 <input type="hidden" name="attribute_detail_id[]" value="">
-                                                {{-- <input type="{{ $attribute->tipe_data }}"
-                                                    {{ $attribute->tipe_data == 'number' ? 'step=any' : '' }}
-                                                    class="form-control" name="input[]" required> --}}
                                                 
-                                                <input type="text" class="form-control {{ $attribute->tipe_data == 'number' ? 'money' : '' }}" name="input[]" required>
+                                                @if ($attribute->tipe_data == 'number')
+                                                    <input type="text" class="form-control money" required>
+                                                    <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                @else
+                                                    <input type="text" class="form-control" name="input[]" required>
+                                                @endif
+                                                    
                                             </div>
                                         @endif
                                     @endforeach
@@ -126,12 +132,38 @@
 @push('script')
 
     <script>
-        $(document).ready(function(){
-            $('.money').mask('000.000.000.000.000', {reverse: true});
+        // FORMAT ANGKA DESIMAL DAN RUPIAH
+        document.querySelectorAll('.money').forEach(function(input) {
+            input.addEventListener('input', function () {
+                let value = this.value.replace(/[^0-9,]/g, '');
+                let parts = value.split(',');
+
+                let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+                this.value = parts[1] !== undefined ? number + ',' + parts[1] : number;
+
+                // Kirim ke input lain angka murninya
+                const cleanVal = value.replace(',', '.'); // ubah koma ke titik
+                const floatVal = parseFloat(cleanVal);
+
+                // Cari input target terdekat
+                const hiddenInput = this.closest('div')?.querySelector('.rupiahasli');
+                if (hiddenInput) {
+                    hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
+                }
+            });
+
+            input.addEventListener('blur', function () {
+                let val = this.value.replace(/[^0-9,]/g, '');
+                if (val) {
+                    let parts = val.split(',');
+                    let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    this.value = number + (parts[1] !== undefined ? ',' + parts[1] : '');
+                }
+            });
         });
-    </script>
-    
-    <script>
+
+        
         $("form").submit(function(e) {
             $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
             $("#btn-submit").attr("disabled", true);

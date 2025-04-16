@@ -8,6 +8,7 @@ use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\AfterSheet;
 use Maatwebsite\Excel\Concerns\WithTitle;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use App\Models\{DataStatistik, JenisData};
 use Illuminate\Support\Facades\DB;
 
@@ -154,50 +155,80 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                 $jumlah_baris = $result->count() + 5;
                 $cellRange = 'A4:'. $heading . $jumlah_baris; // Asumsikan kolom A-C
 
-                $event->sheet->getDelegate()->getStyle($cellRange)->applyFromArray([
-                    'borders' => [
-                        'allBorders' => [
-                            'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                            'color' => ['argb' => '000000'],
-                        ],
-                    ],
-                    'font' => [
-                        'size' => 12,
-                    ],
-                ]);
-
+                // $event->sheet->getDelegate()->getStyle($cellRange)->applyFromArray([
+                //     'borders' => [
+                //         'allBorders' => [
+                //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                //             'color' => ['argb' => '000000'],
+                //         ],
+                //     ],
+                //     'font' => [
+                //         'size' => 12,
+                //     ],
+                // ]);
 
                 // ATUR JUDUL DAN NAMA SKPD
-                $cell_judul = 'A1:'.$heading.'1';
-                $cell_skpd  = 'A2:'.$heading.'2';
+                // $cell_judul = 'A1:'.$heading.'1';
+                // $cell_skpd  = 'A2:'.$heading.'2';
+                $cell_judul = 'A1:J1';
+                $cell_skpd  = 'A2:J2';
+                $cell_catatan = 'A'.($jumlah_baris + 2).':J'.($jumlah_baris + 2);
+                $text_cell_catatan = 'A'.($jumlah_baris + 3).':J'.($jumlah_baris + 3);
 
                 $sheet = $event->sheet->getDelegate();
 
                 // 1. Merge cell A1 sampai C1
                 $sheet->mergeCells($cell_judul);
                 $sheet->mergeCells($cell_skpd);
+                $sheet->mergeCells($cell_catatan);
+                $sheet->mergeCells($text_cell_catatan);
 
-                // 2. Center dan besarkan teks judul
+                // JUDUL DATA
                 $sheet->getStyle('A1')->applyFromArray([
                     'font' => [
                         'bold' => true,
                         'size' => 16,
                     ],
                     'alignment' => [
-                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
                         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
                     ],
                 ]);
 
+                // PRODUSEN DATA (SKPD)
                 $sheet->getStyle('A2')->applyFromArray([
                     'font' => [
                         'bold' => true,
                         'size' => 14,
                     ],
                     'alignment' => [
-                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
                     ],
                 ]);
+
+                // CATATAN
+                $sheet->getStyle($cell_catatan)->applyFromArray([
+                    'font' => [
+                        'bold' => true,
+                        'size' => 14,
+                    ],
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                    ],
+                ]);
+
+                // TEKS CATATAN
+                $sheet->getStyle($text_cell_catatan)->applyFromArray([
+                    'font' => [
+                        'size' => 12,
+                    ],
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                    ],
+                ]);                
             },
         ];
     }

@@ -317,7 +317,7 @@
                                                     @foreach (explode('--', $item['input']) as $input)
                                                         <td>
                                                             @if (is_numeric($input))
-                                                                {{ number_format($input, 0, ',', '.') }}
+                                                                {{ format_rupiah($input) }}
                                                             @else
                                                                 {{ $input }}
                                                             @endif

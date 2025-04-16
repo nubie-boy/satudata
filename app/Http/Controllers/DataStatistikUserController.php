@@ -94,7 +94,7 @@ class DataStatistikUserController extends Controller
         $sum = $getsum->map(function ($item) {
             if ($item != null) {
                 $d = $item->toArray();
-                return number_format(array_sum($d), 0, ',', '.');
+                return format_rupiah(array_sum($d));
             } else {
                 return '-';
             }
@@ -250,17 +250,12 @@ class DataStatistikUserController extends Controller
         }
 
         foreach ($d as $item) {
-            if (is_numeric($item[3])) {
-                $replace = str_replace('.', '', $item[3]);
-            } else {
-                $replace = $item[3];
-            }
 
             $data                      = new DataStatistik;
             $data->jenis_data_id       = $item[0];
             $data->attribute_id        = $item[1];
             $data->attribute_detail_id = $item[2];
-            $data->input               = $replace;
+            $data->input               = $item[3];
             $data->kode_input          = $item[4];
             $data->save();
         }
@@ -297,19 +292,10 @@ class DataStatistikUserController extends Controller
     public function update(Request $request, $uuid, $kode_input)
     {
         $input = $request->input;
-        foreach ($input as $item) {
-            if (is_numeric($item)) {
-                $value[] = str_replace('.', '', $item);
-            } else {
-                $value[] = $item;
-            }
-        }
-
-        // dd($value);
 
         $data = DataStatistik::where('kode_input', $kode_input)->get();
-        $get = $data->map(function ($item, $key) use ($value) {
-            $item->input = $value[$key];
+        $get = $data->map(function ($item, $key) use ($input) {
+            $item->input = $input[$key];
             $item->update();
         });
 

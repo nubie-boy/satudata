@@ -105,6 +105,19 @@
                     @endfor
                 @endif
             </tr>
+                
+            <tr>
+                @for ($i = 0; $i <= $sum->count() ; $i++)
+                    <th></th>
+                @endfor
+            </tr>
+
+            <tr>
+                <td>Catatan :</td>
+            </tr>
+            <tr>
+                <td>{{ $jenis_data->catatan }}</td>
+            </tr>
         </tfoot>
     </table>
 

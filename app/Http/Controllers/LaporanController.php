@@ -90,7 +90,7 @@ class LaporanController extends Controller
             $sum = $getsum->map(function ($item) {
                 if ($item != null) {
                     $d = $item->toArray();
-                    return number_format(array_sum($d), 0, ',', '.');
+                    return format_rupiah(array_sum($d));
                 } else {
                     return '-';
                 }
@@ -307,7 +307,7 @@ class LaporanController extends Controller
             $sum = $getsum->map(function ($item) {
                 if ($item != null) {
                     $d = $item->toArray();
-                    return array_sum($d);
+                    return format_rupiah(array_sum($d));
                 } else {
                     return '-';
                 }
@@ -332,7 +332,7 @@ class LaporanController extends Controller
             $sum = $getsum->map(function ($item) {
                 if ($item != null) {
                     $d = $item->toArray();
-                    return array_sum($d);
+                    return format_rupiah(array_sum($d));
                 } else {
                     return '-';
                 }
