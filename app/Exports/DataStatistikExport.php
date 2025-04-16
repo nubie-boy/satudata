@@ -9,7 +9,7 @@ use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\AfterSheet;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
-use App\Models\{DataStatistik, JenisData};
+use App\Models\{DataAttribute, DataStatistik, JenisData};
 use Illuminate\Support\Facades\DB;
 
 class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithTitle
@@ -74,56 +74,60 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                 return collect($row);
             });
 
+
+
         // SUM DATA
         if ($jenis_data->globalRowSpan > 0) {
-            $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
+            $getsum = DataStatistik::select('attribute_detail_id')
+                ->where('jenis_data_id', $jenis_data->id)
+                ->groupBy('attribute_detail_id')
                 ->get()
-                ->map(function ($item, $key) {
-                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_detail_id = '$item->attribute_detail_id' AND input > 0.0 GROUP BY kode_input AND attribute_detail_id");
-
-                    $data = DataStatistik::hydrate($coba);
-                    if (count($data) > 0) {
-                        $get = $data->map(function ($row) {
-                            return $row->jumlah;
-                        });
-                    } else {
-                        $get = NULL;
-                    }
-                    return $get;
+                ->map(function ($item) {
+                    $rows = DB::select("
+                        SELECT kode_input, SUM(CASE WHEN a.tipe_data = 'number' THEN d.input ELSE 0 END) as jumlah
+                        FROM data_statistik d
+                        INNER JOIN attribute_detail a ON d.attribute_detail_id = a.id
+                        WHERE d.attribute_detail_id = ?
+                        GROUP BY kode_input, d.attribute_detail_id
+                    ", [$item->attribute_detail_id]);
+        
+                    $jumlahTotal = array_sum(array_column($rows, 'jumlah'));
+                    return $jumlahTotal > 0 ? $jumlahTotal : null;
                 });
 
+            // Akumulasi total termasuk kolom "Jumlah"
+            $totalJumlah = $getsum->filter()->sum();
+            
             $sum = $getsum->map(function ($item) {
-                if ($item != null) {
-                    $d = $item->toArray();
-                    return array_sum($d);
-                } else {
-                    return '-';
-                }
+                return $item !== null ? format_rupiah($item) : '-';
             });
-        } else {
-            $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
-                ->get()
-                ->map(function ($item, $key) {
-                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik WHERE attribute_id = '$item->attribute_id' AND input > 0.0 GROUP BY kode_input AND attribute_id");
+            
+            // Tambahkan kolom "Jumlah" di akhir
+            $sum->push(format_rupiah($totalJumlah));
 
-                    $data = DataStatistik::hydrate($coba);
-                    if (count($data) > 0) {
-                        $get = $data->map(function ($row) {
-                            return $row->jumlah;
-                        });
-                    } else {
-                        $get = NULL;
-                    }
-                    return $get;
+        } else {
+            $getsum = DataStatistik::select('attribute_id')
+                ->where('jenis_data_id', $jenis_data->id)
+                ->groupBy('attribute_id')
+                ->get()
+                ->map(function ($item) {
+                    $rows = DB::select("
+                        SELECT kode_input, SUM(CASE WHEN a.tipe_data = 'number' THEN d.input ELSE 0 END) as jumlah
+                        FROM data_statistik d
+                        INNER JOIN attribute a ON d.attribute_id = a.id
+                        WHERE d.attribute_id = ?
+                        GROUP BY kode_input, d.attribute_id
+                    ", [$item->attribute_id]);
+        
+                    $jumlahTotal = array_sum(array_column($rows, 'jumlah'));
+                    return $jumlahTotal > 0 ? $jumlahTotal : null;
                 });
 
+            // Akumulasi total termasuk kolom "Jumlah"
+            $totalJumlah = $getsum->filter()->sum();
+            
             $sum = $getsum->map(function ($item) {
-                if ($item != null) {
-                    $d = $item->toArray();
-                    return number_format(array_sum($d), 0, ',', ',');
-                } else {
-                    return ' ';
-                }
+                return $item !== null ? format_rupiah($item) : '-';
             });
         }
 
@@ -134,6 +138,12 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
     {
         $jenis_data_id  = $this->uuid;
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+
+        $cek_attribute_detail = DataAttribute::where('jenis_data_id', $jenis_data->id)
+        ->get()
+        ->filter(function ($item) {
+            return $item->attribute_detail->isNotEmpty();
+        });
 
         $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
             ->groupBy('kode_input')
@@ -147,25 +157,35 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                 return collect($row);
             });
 
-        $jumlah_kolom = $jenis_data->data_attribute->count() + 1;
-        $heading = $this->angkaKeAbjad($jumlah_kolom);
+        if ($cek_attribute_detail->count() > 0) {
+            $jumlah_kolom = $jenis_data->data_attribute->count() + 3;
+            $heading = $this->angkaKeAbjad($jumlah_kolom);
+            $jumlah_baris = $result->count() + 6;
+        } else {
+            $jumlah_kolom = $jenis_data->data_attribute->count() + 1;
+            $heading = $this->angkaKeAbjad($jumlah_kolom);
+            $jumlah_baris = $result->count() + 5;
+        }
 
         return [
-            AfterSheet::class => function(AfterSheet $event) use ($result, $heading) {
-                $jumlah_baris = $result->count() + 5;
+            AfterSheet::class => function(AfterSheet $event) use ($result, $heading, $jumlah_baris) {
                 $cellRange = 'A4:'. $heading . $jumlah_baris; // Asumsikan kolom A-C
 
-                // $event->sheet->getDelegate()->getStyle($cellRange)->applyFromArray([
-                //     'borders' => [
-                //         'allBorders' => [
-                //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                //             'color' => ['argb' => '000000'],
-                //         ],
-                //     ],
-                //     'font' => [
-                //         'size' => 12,
-                //     ],
-                // ]);
+                $event->sheet->getDelegate()->getStyle($cellRange)->applyFromArray([
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                            'color' => ['argb' => '000000'],
+                        ],
+                    ],
+                    'font' => [
+                        'size' => 12,
+                    ],
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                    ],
+                ]);
 
                 // ATUR JUDUL DAN NAMA SKPD
                 // $cell_judul = 'A1:'.$heading.'1';
