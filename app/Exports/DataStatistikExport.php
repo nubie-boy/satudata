@@ -95,16 +95,6 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                     return $jumlahTotal > 0 ? $jumlahTotal : null;
                 });
 
-            // Akumulasi total termasuk kolom "Jumlah"
-            $totalJumlah = $getsum->filter()->sum();
-            
-            $sum = $getsum->map(function ($item) {
-                return $item !== null ? format_rupiah($item) : '-';
-            });
-            
-            // Tambahkan kolom "Jumlah" di akhir
-            $sum->push(format_rupiah($totalJumlah));
-
         } else {
             $getsum = DataStatistik::select('attribute_id')
                 ->where('jenis_data_id', $jenis_data->id)
@@ -122,14 +112,17 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                     $jumlahTotal = array_sum(array_column($rows, 'jumlah'));
                     return $jumlahTotal > 0 ? $jumlahTotal : null;
                 });
-
-            // Akumulasi total termasuk kolom "Jumlah"
-            $totalJumlah = $getsum->filter()->sum();
-            
-            $sum = $getsum->map(function ($item) {
-                return $item !== null ? format_rupiah($item) : '-';
-            });
         }
+
+        // Akumulasi total termasuk kolom "Jumlah"
+        $totalJumlah = $getsum->filter()->sum();
+            
+        $sum = $getsum->map(function ($item) {
+            return $item !== null ? format_rupiah($item) : '-';
+        });
+        
+        // Tambahkan kolom "Jumlah" di akhir
+        // $sum->push(format_rupiah($totalJumlah));
 
         return view('cetak.data-excel', compact('jenis_data', 'result', 'sum'));
     }
