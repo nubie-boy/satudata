@@ -57,7 +57,7 @@
                             </div>
                         </div>
                     </div>
-
+                    
                     <div class="col-sm-12 col-xs-12">
                         <div class="panel panel-primary border-panel card-view">
                             <div class="panel-heading">
@@ -69,7 +69,7 @@
                             <div class="panel-wrapper collapse in">
                                 <div class="panel-body">
                                     <div class="table-responsive">
-                                        <table id="datable_1" class="table table-hover table-striped">
+                                        <table id="datable_1" class="table table-hover display">
                                             <thead>
                                                 <tr>
                                                     <th>Judul Data</th>
@@ -138,6 +138,13 @@
     </div>
 @endsection
 @push('script')
+
+<script>
+    $('#datable_1').DataTable({
+        ordering: false
+    });
+</script>
+
     <script src="{{ asset('assets/dist/js/dashboard-data.js') }}"></script>
 
     <!-- Histats.com  START  (aync)-->

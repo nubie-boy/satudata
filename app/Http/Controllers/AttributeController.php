@@ -22,6 +22,41 @@ class AttributeController extends Controller
             return back();
         }
 
+        if ($request->tipe_data == 'kecamatan') {
+            $data1 = new DataAttribute;
+            $data1->fill($request->all());
+            $data1->nama_attribute = 'Kode Wilayah Kecamatan';
+            $data1->tipe_data = 'text';
+            $data1->jenis_data_id = $jenis_data_id;
+
+            if ($data1->save()) {
+                // SIMPAN KE TABEL DEFINISI OPERASIONAL
+                $defop                       = new DefinisiOperasional;
+                $defop->jenis_data_id        = $jenis_data_id;
+                $defop->variabel             = $data1->nama_attribute;
+                $defop->definisi_operasional = "";
+                $defop->save();
+            }
+        } elseif ($request->tipe_data == 'kelurahan') {
+            $arr = ['Kode Wilayah Kecamatan', 'Kecamatan', 'Kode Wilayah Kelurahan'];
+            foreach ($arr as $item) {
+                $data1 = new DataAttribute;
+                $data1->fill($request->all());
+                $data1->nama_attribute = $item;
+                $data1->tipe_data = 'text';
+                $data1->jenis_data_id = $jenis_data_id;
+
+                if ($data1->save()) {
+                    // SIMPAN KE TABEL DEFINISI OPERASIONAL
+                    $defop                       = new DefinisiOperasional;
+                    $defop->jenis_data_id        = $jenis_data_id;
+                    $defop->variabel             = $item;
+                    $defop->definisi_operasional = "";
+                    $defop->save();
+                }
+            }
+        }
+
         $data = new DataAttribute;
         $data->fill($request->all());
         $data->jenis_data_id = $jenis_data_id;
@@ -85,7 +120,7 @@ class AttributeController extends Controller
 
             }
 
-        if ($defop->count() > 0) {
+        if ($defop && $defop->count() > 0) {
             $defop->delete();
         }
         

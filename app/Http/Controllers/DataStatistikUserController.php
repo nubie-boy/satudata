@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, FormPertanyaan, FormVerifikasi, Grafik, JenisData, Verifikasi};
+use App\Models\{
+    AttributeDetail, DataAttribute, DataStatistik, DefinisiOperasional, 
+    FormPertanyaan, FormVerifikasi, Grafik, JenisData, 
+    Verifikasi, ListSkpd, Kecamatan, Kelurahan
+};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Http\Controllers\NotifikasiController;
@@ -31,6 +35,15 @@ class DataStatistikUserController extends Controller
             return $jenis_data;
             return $item;
         });
+
+         // HITUNG DATA STATISTIK UNTUK FUNGSI TOMBOL MUAT DATA
+         $count_data_stat = DataStatistik::where('jenis_data_id', $jenis_data->id)->count();
+
+         // CEK TIPE DATA ATTRIBUTE UNTUK TAMPIL TOMBOL MUAT DATA
+         $cek_tipe_data_attr = DataAttribute::with('attribute_detail')
+         ->where('jenis_data_id', $jenis_data->id)
+         ->get()
+         ->keyBy('tipe_data');
 
         // CEK VERIFIKASI PERLU PERBAIKAI (LATEST)
         $cek_sts_verif = Verifikasi::where('jenis_data_id', $jenis_data->id)->latest()->first();
@@ -226,7 +239,7 @@ class DataStatistikUserController extends Controller
         // dd($morrislabel);
 
 
-        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'cek_sts_verif', 'formVerifikasi', 'formPertanyaan'));
+        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'cek_sts_verif', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr'));
     }
 
     public function tambah($jenis_data_id)
@@ -265,6 +278,190 @@ class DataStatistikUserController extends Controller
 
         toastr()->success('Data Berhasil Disimpan');
         return redirect()->route('user.data_statistik', $jenis_data->uuid)->with('autofocus', true);
+    }
+
+    public function muat_data_tipe($uuid)
+    {
+        $jenis_data = JenisData::where('uuid', $uuid)->first();
+        $attribute  = DataAttribute::with('attribute_detail')->where('jenis_data_id', $jenis_data->id)->get();
+
+        $cari_tipe_skpd      = $attribute->where('tipe_data', 'skpd')->first();
+        $cari_tipe_kecamatan = $attribute->where('tipe_data', 'kecamatan')->first();
+        $cari_tipe_kelurahan = $attribute->where('tipe_data', 'kelurahan')->first();
+
+        $arr = [];
+
+        // SKPD
+        if ($cari_tipe_skpd) {
+            $skpd = ListSkpd::select('nama_skpd')->orderBy('nama_skpd', 'ASC')->get();
+
+            foreach ($skpd as $input) {
+                $timestamp = date('Y-m-d H:i:s');
+            
+                foreach ($attribute as $attr) {
+                    if ($attr->tipe_data == 'skpd') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->nama_skpd,
+                            $timestamp
+                        ];
+                    } elseif ($attr->attribute_detail->count()) {
+                        foreach ($attr->attribute_detail as $detail) {
+                            $arr[] = [
+                                $jenis_data->id,
+                                $attr->id,
+                                $detail->id,
+                                $detail->tipe_data == 'number' ? 0 : '',
+                                $timestamp
+                            ];
+                        }
+                    } else {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $attr->tipe_data == 'number' ? 0 : '',
+                            $timestamp
+                        ];
+                    }
+                }
+            
+                sleep(1);
+            }
+
+            
+        // KECAMATAN
+        } elseif ($cari_tipe_kecamatan) {
+            $kecamatan  = Kecamatan::get();
+
+            foreach ($kecamatan as $input) {
+                $timestamp = date('Y-m-d H:i:s');
+            
+                foreach ($attribute as $attr) {
+                    if ($attr->tipe_data == 'kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kecamatan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->attribute_detail->count()) {
+                        foreach ($attr->attribute_detail as $detail) {
+                            $arr[] = [
+                                $jenis_data->id,
+                                $attr->id,
+                                $detail->id,
+                                $detail->tipe_data == 'number' ? 0 : '',
+                                $timestamp
+                            ];
+                        }
+                    } elseif ($attr->nama_attribute == 'Kode Wilayah Kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kode_kecamatan,
+                            $timestamp
+                        ];
+    
+                    } else {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $attr->tipe_data == 'number' ? 0 : '',
+                            $timestamp
+                        ];
+                    }
+                }
+            
+                sleep(1);
+            }
+
+        // KELURAHAN
+        } elseif ($cari_tipe_kelurahan) {
+            $kelurahan  = Kelurahan::take(2)->get();
+
+            foreach ($kelurahan as $input) {
+                $timestamp = date('Y-m-d H:i:s');
+            
+                foreach ($attribute as $attr) {
+                    if ($attr->tipe_data == 'kelurahan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kelurahan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->attribute_detail->count()) {
+                        foreach ($attr->attribute_detail as $detail) {
+                            $arr[] = [
+                                $jenis_data->id,
+                                $attr->id,
+                                $detail->id,
+                                $detail->tipe_data == 'number' ? 0 : '',
+                                $timestamp
+                            ];
+                        }
+                    } elseif ($attr->nama_attribute == 'Kode Wilayah Kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kode_kecamatan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->nama_attribute == 'Kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kecamatan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->nama_attribute == 'Kode Wilayah Kelurahan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kode_kelurahan,
+                            $timestamp
+                        ];
+
+                    } else {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $attr->tipe_data == 'number' ? 0 : '',
+                            $timestamp
+                        ];
+                    }
+                }
+            
+                sleep(1);
+            }
+        }
+
+        // dd($arr);
+      
+        foreach ($arr as $item) {
+            $data                      = new DataStatistik;
+            $data->jenis_data_id       = $item[0];
+            $data->attribute_id        = $item[1];
+            $data->attribute_detail_id = $item[2];
+            $data->input               = $item[3];
+            $data->kode_input          = $item[4];
+            $data->save();
+        }
+
+        toastr()->success('Data Berhasil Disimpan');
+        return redirect()->route('user.data_statistik', $jenis_data->uuid)->with('autofocus', true);
+
     }
 
     public function edit($uuid, $kode_input)

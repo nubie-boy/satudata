@@ -482,7 +482,7 @@
                         <div class="fun-fact">
                             <div class="timer" data-to="{{ $skpd }}" data-speed="2000">{{ $skpd }}
                             </div>
-                            <span class="medium">Jumlah Data Unit Kerja</span>
+                            <span class="medium">Jumlah Unit Kerja</span>
                         </div>
                     </div>
                 </div>

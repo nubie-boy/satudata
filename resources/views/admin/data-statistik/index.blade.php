@@ -273,6 +273,14 @@
                                 class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
                                 Tambah Data
                             </a>
+
+                            @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')) && $count_data_stat <= 0)
+                                <a href="{{ route('admin.muatDataTipe', $jenis_data->uuid) }}"
+                                    class="btn btn-dark btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                    Muat Data
+                                </a>
+                            @endif
+
                         </div>
                         <div class="clearfix"></div>
                     </div>
@@ -349,6 +357,10 @@
                                                 @endif
                                                 <th></th>
                                             </tr>
+
+                                            {{-- @for ($i = 0; $i <= $result->count() ; $i++)
+                                            <th></th>
+                                            @endfor --}}
                                         </tfoot>
                                     </table>
                                 </div>

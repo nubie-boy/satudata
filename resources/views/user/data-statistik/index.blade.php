@@ -280,14 +280,21 @@
                             <h6 class="panel-title txt-dark">Data Statistik</h6>
                         </div>
 
-                        @if ($jenis_data->status_verifikasi == "produsen data")
-                            <div style="text-align: right;">
+                        <div style="text-align: right;">
+                            @if ($jenis_data->status_verifikasi == "produsen data")
                                 <a href="{{ route('user.data_statistik_tambah', $jenis_data->uuid) }}"
                                     class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
                                     Tambah Data
                                 </a>
-                            </div>
-                        @endif
+                            @endif
+
+                            @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')) && $count_data_stat <= 0)
+                                <a href="{{ route('user.muatDataTipe', $jenis_data->uuid) }}"
+                                    class="btn btn-dark btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                    Muat Data
+                                </a>
+                            @endif
+                        </div>
 
                         <div class="clearfix"></div>
                     </div>

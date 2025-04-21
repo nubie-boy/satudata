@@ -151,7 +151,7 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
             });
 
         if ($cek_attribute_detail->count() > 0) {
-            $jumlah_kolom = $jenis_data->data_attribute->count() + 3;
+            $jumlah_kolom = $jenis_data->data_attribute->count() + 2;
             $heading = $this->angkaKeAbjad($jumlah_kolom);
             $jumlah_baris = $result->count() + 6;
         } else {

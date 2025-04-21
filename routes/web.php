@@ -36,6 +36,7 @@ use App\Http\Controllers\{
     WalidataPendukungController
 };
 use App\Http\Middleware\HasValidCaptcha;
+use App\Models\DataStatistik;
 use App\Models\InfoGrafis;
 
 /*
@@ -130,6 +131,9 @@ Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // MUAT DATA TIPE TERTENTU DI ATTRIBUTE DATA STATISTIK
+        Route::get('/jenis-data/data-statistik/tipe/muat-data/{uuid}', [DataStatistikController::class, 'muat_data_tipe'])->name('muatDataTipe');
 
         // JADWAL RILIS STATISTIK
         Route::get('/jadwal-rilis-statistik', [JadwalRilisStatistikController::class, 'index'])->name('jadwalRilisStatistikIndex');
@@ -303,6 +307,9 @@ Route::middleware(['user'])->group(function () {
     Route::prefix('user')->name('user.')->group(function () {
 
         Route::get('/', [UserController::class, 'index'])->name('index');
+
+        // MUAT DATA TIPE TERTENTU DI ATTRIBUTE DATA STATISTIK
+        Route::get('/jenis-data/data-statistik/tipe/muat-data/{uuid}', [DataStatistikUserController::class, 'muat_data_tipe'])->name('muatDataTipe');
 
         // HALAMAN NOTIFIKASI
         Route::get('notifikasi', [NotifikasiController::class, 'index_user'])->name('indexNotif');

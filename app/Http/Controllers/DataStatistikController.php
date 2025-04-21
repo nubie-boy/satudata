@@ -24,6 +24,15 @@ class DataStatistikController extends Controller
         $jenis_data           = JenisData::where('uuid', $jenis_data_id)->first();
         $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
 
+        // HITUNG DATA STATISTIK UNTUK FUNGSI TOMBOL MUAT DATA
+        $count_data_stat = DataStatistik::where('jenis_data_id', $jenis_data->id)->count();
+
+        // CEK TIPE DATA ATTRIBUTE UNTUK TAMPIL TOMBOL MUAT DATA
+        $cek_tipe_data_attr = DataAttribute::with('attribute_detail')
+        ->where('jenis_data_id', $jenis_data->id)
+        ->get()
+        ->keyBy('tipe_data');
+
         // CEK VERIFIKASI DARI BPS (JIKA ADA TIDAK PERLU TAMPILKAN TOMBOL VERIFIKASI LAGI)
         $cek_verif_bps = Verifikasi::where('jenis_data_id', $jenis_data->id)->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')->count();
         
@@ -80,8 +89,70 @@ class DataStatistikController extends Controller
             return collect($row);
         });
 
+        $tes = DataStatistik::with('attribute')->where('jenis_data_id', $jenis_data->id)->get();
+        $c = $tes->groupBy('kode_input')->map(function ($item, $key) {
+            foreach ($item as $row) {
+               $tipe_data = $row->attribute->tipe_data;
+               if ($tipe_data == "pilihan") {
+                    $d[] = [
+                        'input' => $row->input,
+                        'tipe_data' => $row->attribute_detail->tipe_data
+                    ];
+               } else {
+                    $d[] = [
+                        'input' => $row->input,
+                        'tipe_data' => $row->attribute->tipe_data
+                    ];
+               }
+            }
+            
+            return $d;
+        });
+
+        $atad = $c->map(function ($item, $key) {
+            foreach ($item as $k => $val) {
+                $tipe = $val['tipe_data'];
+                if ($tipe == 'number') {
+                    $t[] = $val['input'];
+                } else {
+                    $t[] = '-';
+                }
+            }
+            return $t;
+        });
+
+        // dd($atad);
+
+
+        // $testes = [];
+
+        // foreach ($result as $row) {
+        //     $inputs = explode('--', $row['input']);
+
+        //     foreach ($inputs as $i => $val) {
+                
+        //         $cleanVal = str_replace(',', '.', $val);
+
+        //         if (is_numeric($cleanVal)) {
+                    
+        //             $testes[$i] = isset($testes[$i]) && is_numeric($testes[$i])
+        //                 ? $testes[$i] + (float)$cleanVal
+        //                 : (float)$cleanVal;
+        //         } else {
+        //             $testes[$i] = "-";
+        //         }
+        //     }
+        // }
+
+        // // Convert ke int kalau bisa (opsional, biar hasilnya kayak 35 bukan 35.0)
+        // $testes = array_map(function ($v) {
+        //     return is_numeric($v) ? (int)$v : $v;
+        // }, $testes);
+
+
         // SUM DATA
         // cek tipe data int di mysql REGEXP '^-?[0-9]+$'
+
         if ($jenis_data->globalRowSpan > 0) {
             $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
                 ->get()
@@ -125,52 +196,7 @@ class DataStatistikController extends Controller
             }
         });
 
-        // if ($jenis_data->globalRowSpan > 0) {
-        //     $getsum = DataStatistik::select('attribute_detail_id')
-        //         ->where('jenis_data_id', $jenis_data->id)
-        //         ->groupBy('attribute_detail_id')
-        //         ->get()
-        //         ->map(function ($item) {
-        //             $rows = DB::select("
-        //                 SELECT kode_input, SUM(CASE WHEN a.tipe_data = 'number' THEN d.input ELSE 0 END) as jumlah
-        //                 FROM data_statistik d
-        //                 INNER JOIN attribute_detail a ON d.attribute_detail_id = a.id
-        //                 WHERE d.attribute_detail_id = ?
-        //                 GROUP BY kode_input, d.attribute_detail_id
-        //             ", [$item->attribute_detail_id]);
-        
-        //             $jumlahTotal = array_sum(array_column($rows, 'jumlah'));
-        //             return $jumlahTotal > 0 ? $jumlahTotal : null;
-        //         });
-
-        // } else {
-        //     $getsum = DataStatistik::select('attribute_id')
-        //         ->where('jenis_data_id', $jenis_data->id)
-        //         ->groupBy('attribute_id')
-        //         ->get()
-        //         ->map(function ($item) {
-        //             $rows = DB::select("
-        //                 SELECT kode_input, SUM(CASE WHEN a.tipe_data = 'number' THEN d.input ELSE 0 END) as jumlah
-        //                 FROM data_statistik d
-        //                 INNER JOIN attribute a ON d.attribute_id = a.id
-        //                 WHERE d.attribute_id = ?
-        //                 GROUP BY kode_input, d.attribute_id
-        //             ", [$item->attribute_id]);
-        
-        //             $jumlahTotal = array_sum(array_column($rows, 'jumlah'));
-        //             return $jumlahTotal > 0 ? $jumlahTotal : null;
-        //         });
-        // }
-
-        // // Akumulasi total termasuk kolom "Jumlah"
-        // $totalJumlah = $getsum->filter()->sum();
-            
-        // $sum = $getsum->map(function ($item) {
-        //     return $item !== null ? format_rupiah($item) : '-';
-        // });
-        
-        // Tambahkan kolom "Jumlah" di akhir
-        // $sum->push(format_rupiah($totalJumlah));
+    
         
 
         // GRAFIK BAR CHART DINAMIS
@@ -297,7 +323,7 @@ class DataStatistikController extends Controller
         // dd($sum);
 
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'formVerifikasi', 'formPertanyaan'));
+        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr'));
     }
 
     public function tambah($jenis_data_id)
@@ -335,6 +361,8 @@ class DataStatistikController extends Controller
             }
         }
 
+        dd($d);
+
         foreach ($d as $item) {
             $data                      = new DataStatistik;
             $data->jenis_data_id       = $item[0];
@@ -349,6 +377,191 @@ class DataStatistikController extends Controller
 
         toastr()->success('Data Berhasil Disimpan');
         return redirect()->route('admin.data_statistik', $jenis_data->uuid)->with('autofocus', true);
+    }
+
+
+    public function muat_data_tipe($uuid)
+    {
+        $jenis_data = JenisData::where('uuid', $uuid)->first();
+        $attribute  = DataAttribute::with('attribute_detail')->where('jenis_data_id', $jenis_data->id)->get();
+
+        $cari_tipe_skpd      = $attribute->where('tipe_data', 'skpd')->first();
+        $cari_tipe_kecamatan = $attribute->where('tipe_data', 'kecamatan')->first();
+        $cari_tipe_kelurahan = $attribute->where('tipe_data', 'kelurahan')->first();
+
+        $arr = [];
+
+        // SKPD
+        if ($cari_tipe_skpd) {
+            $skpd = ListSkpd::select('nama_skpd')->orderBy('nama_skpd', 'ASC')->get();
+
+            foreach ($skpd as $input) {
+                $timestamp = date('Y-m-d H:i:s');
+            
+                foreach ($attribute as $attr) {
+                    if ($attr->tipe_data == 'skpd') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->nama_skpd,
+                            $timestamp
+                        ];
+                    } elseif ($attr->attribute_detail->count()) {
+                        foreach ($attr->attribute_detail as $detail) {
+                            $arr[] = [
+                                $jenis_data->id,
+                                $attr->id,
+                                $detail->id,
+                                $detail->tipe_data == 'number' ? 0 : '',
+                                $timestamp
+                            ];
+                        }
+                    } else {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $attr->tipe_data == 'number' ? 0 : '',
+                            $timestamp
+                        ];
+                    }
+                }
+            
+                sleep(1);
+            }
+
+            
+        // KECAMATAN
+        } elseif ($cari_tipe_kecamatan) {
+            $kecamatan  = Kecamatan::get();
+
+            foreach ($kecamatan as $input) {
+                $timestamp = date('Y-m-d H:i:s');
+            
+                foreach ($attribute as $attr) {
+                    if ($attr->tipe_data == 'kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kecamatan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->attribute_detail->count()) {
+                        foreach ($attr->attribute_detail as $detail) {
+                            $arr[] = [
+                                $jenis_data->id,
+                                $attr->id,
+                                $detail->id,
+                                $detail->tipe_data == 'number' ? 0 : '',
+                                $timestamp
+                            ];
+                        }
+                    } elseif ($attr->nama_attribute == 'Kode Wilayah Kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kode_kecamatan,
+                            $timestamp
+                        ];
+    
+                    } else {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $attr->tipe_data == 'number' ? 0 : '',
+                            $timestamp
+                        ];
+                    }
+                }
+            
+                sleep(1);
+            }
+
+        // KELURAHAN
+        } elseif ($cari_tipe_kelurahan) {
+            $kelurahan  = Kelurahan::take(5)->get();
+
+            foreach ($kelurahan as $input) {
+                $timestamp = date('Y-m-d H:i:s');
+            
+                foreach ($attribute as $attr) {
+                    if ($attr->tipe_data == 'kelurahan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kelurahan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->attribute_detail->count()) {
+                        foreach ($attr->attribute_detail as $detail) {
+                            $arr[] = [
+                                $jenis_data->id,
+                                $attr->id,
+                                $detail->id,
+                                $detail->tipe_data == 'number' ? 0 : '',
+                                $timestamp
+                            ];
+                        }
+                    } elseif ($attr->nama_attribute == 'Kode Wilayah Kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kode_kecamatan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->nama_attribute == 'Kecamatan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kecamatan,
+                            $timestamp
+                        ];
+                    } elseif ($attr->nama_attribute == 'Kode Wilayah Kelurahan') {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $input->kode_kelurahan,
+                            $timestamp
+                        ];
+
+                    } else {
+                        $arr[] = [
+                            $jenis_data->id,
+                            $attr->id,
+                            null,
+                            $attr->tipe_data == 'number' ? 0 : '',
+                            $timestamp
+                        ];
+                    }
+                }
+            
+                sleep(1);
+            }
+        }
+
+        // dd($arr);
+      
+        foreach ($arr as $item) {
+            $data                      = new DataStatistik;
+            $data->jenis_data_id       = $item[0];
+            $data->attribute_id        = $item[1];
+            $data->attribute_detail_id = $item[2];
+            $data->input               = $item[3];
+            $data->kode_input          = $item[4];
+            $data->save();
+        }
+
+        toastr()->success('Data Berhasil Disimpan');
+        return redirect()->route('admin.data_statistik', $jenis_data->uuid)->with('autofocus', true);
+
     }
 
     public function edit($uuid, $kode_input)
