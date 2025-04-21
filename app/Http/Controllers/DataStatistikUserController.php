@@ -383,7 +383,7 @@ class DataStatistikUserController extends Controller
 
         // KELURAHAN
         } elseif ($cari_tipe_kelurahan) {
-            $kelurahan  = Kelurahan::take(2)->get();
+            $kelurahan  = Kelurahan::get();
 
             foreach ($kelurahan as $input) {
                 $timestamp = date('Y-m-d H:i:s');
