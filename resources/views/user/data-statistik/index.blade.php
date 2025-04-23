@@ -288,12 +288,12 @@
                                 </a>
                             @endif
 
-                            @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')) && $count_data_stat <= 0)
+                            {{-- @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')) && $count_data_stat <= 0)
                                 <a href="{{ route('user.muatDataTipe', $jenis_data->uuid) }}"
                                     class="btn btn-dark btn-icon left-icon"> <i class="fa fa-plus-square"></i>
                                     Muat Data
                                 </a>
-                            @endif
+                            @endif --}}
                         </div>
 
                         <div class="clearfix"></div>

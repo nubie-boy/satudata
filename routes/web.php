@@ -314,7 +314,7 @@ Route::middleware(['user'])->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('index');
 
         // MUAT DATA TIPE TERTENTU DI ATTRIBUTE DATA STATISTIK
-        Route::get('/jenis-data/data-statistik/tipe/muat-data/{uuid}', [DataStatistikUserController::class, 'muat_data_tipe'])->name('muatDataTipe');
+        // Route::get('/jenis-data/data-statistik/tipe/muat-data/{uuid}', [DataStatistikUserController::class, 'muat_data_tipe'])->name('muatDataTipe');
 
         // HALAMAN NOTIFIKASI
         Route::get('notifikasi', [NotifikasiController::class, 'index_user'])->name('indexNotif');
