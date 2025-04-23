@@ -241,7 +241,22 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
                         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
                     ],
-                ]);                
+                ]);    
+                
+                // Mengatur wrap text dan tinggi baris untuk cell catatan
+                // Mengambil isi cell dan menghitung jumlah karakter
+                $sheet->getStyle($text_cell_catatan)->getAlignment()->setWrapText(true);
+                $sheet->getStyle($text_cell_catatan)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
+
+                $catatan_value = $sheet->getCell('A' . ($jumlah_baris + 3))->getValue(); // Ambil dari kolom A (bisa diganti jika cell awalnya beda)
+                $jumlah_karakter = strlen($catatan_value);
+
+                if ($jumlah_karakter > 70) {
+                    $sheet->getRowDimension($jumlah_baris + 3)->setRowHeight(80); // Bisa disesuaikan tinggi barisnya
+                } else {
+                    $sheet->getRowDimension($jumlah_baris + 3)->setRowHeight(30); // Bisa disesuaikan tinggi barisnya
+                }
+
             },
         ];
     }
