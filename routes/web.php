@@ -133,7 +133,12 @@ Route::middleware(['admin'])->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
 
         // MUAT DATA TIPE TERTENTU DI ATTRIBUTE DATA STATISTIK
-        Route::get('/jenis-data/data-statistik/tipe/muat-data/{uuid}', [DataStatistikController::class, 'muat_data_tipe'])->name('muatDataTipe');
+        Route::get('/jenis-data/data-statistik/tipe/muat-data-update/{uuid}', [DataStatistikController::class, 'muat_data_tipe_update'])->name('muatDataTipe');
+
+
+        // CATATAN
+        Route::post('data-statistik/catatan/edit', [JenisDataController::class, 'edit_catatan'])->name('editCatatan');
+        Route::put('data-statistik/catatan/update/{uuid}', [JenisDataController::class, 'update_catatan'])->name('updateCatatan');
 
         // JADWAL RILIS STATISTIK
         Route::get('/jadwal-rilis-statistik', [JadwalRilisStatistikController::class, 'index'])->name('jadwalRilisStatistikIndex');

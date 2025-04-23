@@ -54,7 +54,7 @@
                                                 @endif
                                             </div>
 
-                                        @elseif ($item->attribute->tipe_data == 'skpd')
+                                        {{-- @elseif ($item->attribute->tipe_data == 'skpd')
                                             <div class="form-group">
                                                 <label class="control-label mb-10 text-left">{{ $item->attribute->nama_attribute }}</label>
                                                 <select name="input[]" class="form-control select2" required>
@@ -75,7 +75,7 @@
                                                         @endforeach
                                                     @endforeach
                                                 </select>
-                                            </div>
+                                            </div> --}}
                                             
                                         @else
                                             <div class="form-group">

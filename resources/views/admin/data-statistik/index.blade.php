@@ -274,7 +274,7 @@
                                 Tambah Data
                             </a>
 
-                            @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')) && $count_data_stat <= 0)
+                            @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')))
                                 <a href="{{ route('admin.muatDataTipe', $jenis_data->uuid) }}"
                                     class="btn btn-dark btn-icon left-icon"> <i class="fa fa-plus-square"></i>
                                     Muat Data
@@ -367,6 +367,10 @@
                             </div>
 
                             <br><br>
+                            <div style="margin-bottom: 5px;">
+                                <button class="btn btn-success btn-icon left-icon custom-btn tombol-edit-catatan" data-uuid="{{ $jenis_data->uuid }}"><i class="fa fa-edit" ></i>Edit Catatan</button>
+                            </div>
+
                             <table width="98%">
                                 <tr style="font-weight: bold; color: black;">
                                     <td style="width: 2%">Catatan</td>
@@ -432,6 +436,7 @@
 
                 @include('admin.data-statistik.modal-tambah-definisi')
                 @include('admin.data-statistik.modal-edit-definisi')
+                @include('admin.data-statistik.modal-edit-catatan')
 
                 {{-- <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
@@ -551,6 +556,22 @@
         // $(function () {
         //     $("#modal-verifikasi").modal('show');
         // })
+
+         // EDIT CATATAN
+         $('.tombol-edit-catatan').click(function() {
+            var uuid = $(this).data('uuid');
+
+            axios.post('{{ route('admin.editCatatan') }}', {
+                    id: uuid
+                })
+                .then(function(response) {
+                    let data = response.data;
+
+                    $('#edit-catatan').modal('show');
+
+                    $('#catatan').val(data.catatan);
+                });
+        });
 
         // VERIFIKASI
         $(".tombol-verifikasi").click(function () {

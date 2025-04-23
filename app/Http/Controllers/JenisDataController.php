@@ -98,4 +98,21 @@ class JenisDataController extends Controller
         toastr()->success('Data berhasil dihapus');
         return redirect()->route('admin.jenis_data');
     }
+
+    public function edit_catatan(Request $request)
+    {
+        $data = JenisData::select('catatan')->where('uuid', $request->input('id'))->first();
+
+        return response()->json($data);
+    }
+
+    public function update_catatan(Request $request, $uuid)
+    {
+        $data = JenisData::where('uuid', $uuid)->first();
+        $data->catatan = $request->catatan;
+        $data->update();
+
+        toastr()->success('Data berhasil diubah');
+        return redirect()->back();
+    }
 }
