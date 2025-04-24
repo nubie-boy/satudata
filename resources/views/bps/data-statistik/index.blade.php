@@ -333,13 +333,10 @@
                             </div>
 
                             <br><br>
-                            <table width="98%">
-                                <tr style="font-weight: bold; color: black;">
-                                    <td style="width: 2%">Catatan</td>
-                                    <td style="width: 1%">:</td>
-                                    <td style="width: 50%; text-align: justify;">{{ $jenis_data->catatan }}</td>
-                                </tr>
-                            </table>
+                            <div style="color: black; word-wrap: break-word; white-space: normal;">
+                                <span style="font-weight: bold;">Catatan :</span> <br>
+                                <span style="text-align: justify;">{{ $jenis_data->catatan }}</span>
+                            </div>
                             
                         </div>
                     </div>

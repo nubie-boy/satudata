@@ -52,7 +52,7 @@ class DataStatistikController extends Controller
                                     $jenis_data->id,
                                     $attr->id,
                                     $detail->id,
-                                    $detail->tipe_data == 'number' ? NULL : '',
+                                    ' ',
                                     $timestamp
                                 ];
                             }
@@ -61,7 +61,7 @@ class DataStatistikController extends Controller
                                 $jenis_data->id,
                                 $attr->id,
                                 null,
-                                $attr->tipe_data == 'number' ? NULL : '',
+                                ' ',
                                 $timestamp
                             ];
                         }
@@ -93,7 +93,7 @@ class DataStatistikController extends Controller
                                     $jenis_data->id,
                                     $attr->id,
                                     $detail->id,
-                                    $detail->tipe_data == 'number' ? NULL : '',
+                                    ' ',
                                     $timestamp
                                 ];
                             }
@@ -111,7 +111,7 @@ class DataStatistikController extends Controller
                                 $jenis_data->id,
                                 $attr->id,
                                 null,
-                                $attr->tipe_data == 'number' ? NULL : '',
+                                ' ',
                                 $timestamp
                             ];
                         }
@@ -142,7 +142,7 @@ class DataStatistikController extends Controller
                                     $jenis_data->id,
                                     $attr->id,
                                     $detail->id,
-                                    $detail->tipe_data == 'number' ? NULL : '',
+                                    ' ',
                                     $timestamp
                                 ];
                             }
@@ -176,7 +176,7 @@ class DataStatistikController extends Controller
                                 $jenis_data->id,
                                 $attr->id,
                                 null,
-                                $attr->tipe_data == 'number' ? NULL : '',
+                                ' ',
                                 $timestamp
                             ];
                         }
@@ -246,7 +246,7 @@ class DataStatistikController extends Controller
                                     $jenis_data->id,
                                     $attr->id,
                                     $detail->id,
-                                    $detail->tipe_data == 'number' ? NULL : '',
+                                    ' ',
                                     $timestamp
                                 ];
                             }
@@ -255,7 +255,7 @@ class DataStatistikController extends Controller
                                 $jenis_data->id,
                                 $attr->id,
                                 null,
-                                $attr->tipe_data == 'number' ? NULL : '',
+                                ' ',
                                 $timestamp
                             ];
                         }
@@ -287,7 +287,7 @@ class DataStatistikController extends Controller
                                     $jenis_data->id,
                                     $attr->id,
                                     $detail->id,
-                                    $detail->tipe_data == 'number' ? NULL : '',
+                                    ' ',
                                     $timestamp
                                 ];
                             }
@@ -305,7 +305,7 @@ class DataStatistikController extends Controller
                                 $jenis_data->id,
                                 $attr->id,
                                 null,
-                                $attr->tipe_data == 'number' ? NULL : '',
+                                ' ',
                                 $timestamp
                             ];
                         }
@@ -336,7 +336,7 @@ class DataStatistikController extends Controller
                                     $jenis_data->id,
                                     $attr->id,
                                     $detail->id,
-                                    $detail->tipe_data == 'number' ? NULL : '',
+                                    ' ',
                                     $timestamp
                                 ];
                             }
@@ -370,7 +370,7 @@ class DataStatistikController extends Controller
                                 $jenis_data->id,
                                 $attr->id,
                                 null,
-                                $attr->tipe_data == 'number' ? NULL : '',
+                                ' ',
                                 $timestamp
                             ];
                         }
