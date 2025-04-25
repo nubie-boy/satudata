@@ -291,7 +291,7 @@ Route::middleware(['admin'])->group(function () {
 
         // Input Data Statistik
         Route::get('jenis-data/data-statistik/{jenis_data_id}', [DataStatistikController::class, 'index'])->name('data_statistik');
-        Route::get('jenis-data/data-statistik/tambah/{jenis_data_id}', [DataStatistikController::class, 'tambah'])->name('data_statistik_tambah');
+        // Route::get('jenis-data/data-statistik/tambah/{jenis_data_id}', [DataStatistikController::class, 'tambah'])->name('data_statistik_tambah');
         Route::post('jenis-data/data-statistik/simpan/{attribute_detail_id}', [DataStatistikController::class, 'simpan'])->name('data_statistik_simpan');
         Route::get('jenis-data/data-statistik/edit/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'edit'])->name('data_statistik_edit');
         Route::put('jenis-data/data-statistik/update/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'update'])->name('data_statistik_update');

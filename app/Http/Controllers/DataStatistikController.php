@@ -738,17 +738,54 @@ class DataStatistikController extends Controller
 
     public function simpan(Request $request, $jenis_data_id)
     {
-        $kode_input = date('Y-m-d H:i:s');
+        // $kode_input = date('Y-m-d H:i:s');
 
-        foreach ($request->all()['attribute_id'] as $key1 => $att) {
-            foreach ($request->all()['attribute_detail_id'] as $key2 => $att_detail) {
-                foreach ($request->all()['input'] as $key3 => $input) {
-                    if (($key1 == $key2) && ($key2 == $key3)) {
-                        $d[] = [$jenis_data_id, $att, $att_detail, $input, $kode_input];
-                    }
-                }
+        // foreach ($request->all()['attribute_id'] as $key1 => $att) {
+        //     foreach ($request->all()['attribute_detail_id'] as $key2 => $att_detail) {
+        //         foreach ($request->all()['input'] as $key3 => $input) {
+        //             if (($key1 == $key2) && ($key2 == $key3)) {
+        //                 $d[] = [$jenis_data_id, $att, $att_detail, $input, $kode_input];
+        //             }
+        //         }
+        //     }
+        // }
+
+        $d = [];
+
+        $attribute_ids = $request->attribute_id;
+        $detail_ids    = $request->attribute_detail_id;
+        $inputs        = $request->input;
+        $form_groups   = $request->form_group;
+
+        // Gabungkan semua input ke dalam satu array data
+        $gabungan = [];
+        foreach ($attribute_ids as $i => $attr_id) {
+            $gabungan[] = [
+                'attribute_id' => $attr_id,
+                'attribute_detail_id' => $detail_ids[$i] ?? null,
+                'input' => $inputs[$i] ?? null,
+                'group' => $form_groups[$i] ?? 0
+            ];
+        }
+
+        // Kelompokkan berdasarkan group
+        $grouped = collect($gabungan)->groupBy('group');
+
+        foreach ($grouped as $group => $items) {
+            $kode_input = date('Y-m-d H:i:s') . $group;
+
+            foreach ($items as $item) {
+                $d[] = [
+                    $jenis_data_id,
+                    $item['attribute_id'],
+                    $item['attribute_detail_id'],
+                    $item['input'],
+                    $kode_input
+                ];
             }
         }
+
+        // dd($d);
 
         foreach ($d as $item) {
             $data                      = new DataStatistik;

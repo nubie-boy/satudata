@@ -19,6 +19,33 @@
             font-weight: bold;
             color: black;
         }
+
+        .form-inline .form-group {
+            display: inline-block;
+            margin-right: 15px;
+            /* vertical-align: top; */
+        }
+
+        .form-inline .form-group label {
+            display: block;
+            /* margin-bottom: 5px; */
+        }
+
+        .form-inline .form-group input {
+            margin-bottom: 15px;
+        }
+
+        .form-scroll-wrapper {
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 10px;
+            /* border: 1px solid #ccc;
+            border-radius: 5px; */
+        }
+
+        /* #form-wrapper {
+            padding: 10px;
+        } */
     </style>
 
     <!-- Morris Charts CSS -->
@@ -266,13 +293,14 @@
                     </div>
                 </div>
 
+                {{-- TAMBAH DATA LANGSUNNG DI FORM --}}
                 <div class="panel panel-default border-panel card-view" id="tries">
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <a href="{{ route('admin.data_statistik_tambah', $jenis_data->uuid) }}"
+                            <button type="button" onclick="tambahForm()"
                                 class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
                                 Tambah Data
-                            </a>
+                            </button>
 
                             @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')))
                                 <a href="{{ route('admin.muatDataTipe', $jenis_data->uuid) }}"
@@ -281,8 +309,90 @@
                                 </a>
                             @endif
 
+                            <button type="button" id="toggleTombol" style="display: none" onclick="triggerSimpan()"
+                                class="btn btn-success btn-icon left-icon"> <i class="fa fa-save"></i>
+                                Simpan
+                            </button>
+
+                            <button type="button" id="hapusSemuaForm" onclick="hapusSemuaForm()" style="display: none"
+                                class="btn btn-danger btn-icon left-icon"> <i class="fa fa-trash"></i>
+                                Hapus Semua Form
+                            </button>
+                            <p id="jumlahForm" class="mt-2 text-info">Jumlah Form: 0</p>
+
                         </div>
                         <div class="clearfix"></div>
+                    </div>
+
+
+                    {{-- FORM UNTUK DI CLONE --}}
+                    <div id="form-template" style="display: none">
+                        <div class="form-template" style="background-color: gainsboro; padding: 10px;">
+                            @foreach ($jenis_data->data_attribute as $attribute)
+                                @if ($attribute->tipe_data == 'pilihan')
+                                    <div class="form-group">
+                                        <label class="control-label mb-5 text-left">{{ $attribute->nama_attribute }}</label>
+                                    </div>
+
+
+                                    @foreach ($attribute->attribute_detail as $item)
+                                        <div class="form-group">
+                                            <label
+                                                class="control-label mb-5 text-left">{{ $item->detail_attribute }}</label>
+                                            <input type="hidden" name="attribute_id[]"
+                                                value="{{ $attribute->id }}">
+                                            <input type="hidden" name="attribute_detail_id[]"
+                                                value="{{ $item->id }}">
+                                            
+                                            @if ($item->tipe_data == 'number')
+                                                <input type="text" class="form-control money" required>
+                                                <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                            @else
+                                                <input type="text" class="form-control" name="input[]" required>
+                                            @endif
+
+                                            {{-- UNTUK MENGHITUNG JUMLAH FORM KETIKA SIMPAN DATA --}}
+                                            <input type="hidden" name="form_group[]" value="0">
+                                        </div>
+                                    @endforeach
+
+                                @else
+                                    <div class="form-group">
+                                        <label class="control-label mb-5 text-left">{{ $attribute->nama_attribute }}</label>
+                                        <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                        <input type="hidden" name="attribute_detail_id[]" value="">
+                                        
+                                        @if ($attribute->tipe_data == 'number')
+                                            <input type="text" class="form-control money" required>
+                                            <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                        @else
+                                            <input type="text" class="form-control" name="input[]" required>
+                                        @endif
+
+
+                                        {{-- UNTUK MENGHITUNG JUMLAH FORM KETIKA SIMPAN DATA --}}
+                                        <input type="hidden" name="form_group[]" value="0">
+                                            
+                                    </div>
+                                @endif
+                            @endforeach
+
+                            <div class="form-group" style="margin-top: 10px">
+                                <button type="button" class="btn btn-danger btn-sm" onclick="hapusForm(this)">Hapus</button>
+                            </div>
+
+                            <hr style="height: 2px; background-color: #ffffff; border: none; margin-bottom: 2px; margin-top: 0px;">
+                        </div>
+                    </div>
+
+
+                    <div class="form-wrap form-scroll-wrapper mt-10">
+                            <form action="{{ route('admin.data_statistik_simpan', $jenis_data->id) }}" method="POST" class="form-inline">
+                            @csrf
+                            <div class="form-block" id="form-wrapper"></div>
+
+                            <button type="submit" id="btnSimpan" style="display: none" class="btn btn-success">Simpan</button>
+                        </form>
                     </div>
 
                     <div class="panel-wrapper collapse in">
@@ -318,7 +428,8 @@
                                             @endif
 
                                         </thead>
-                                        <tbody>
+
+                                        <tbody id="tableBody">
                                             @foreach ($result as $key => $item)
                                                 <tr align="center">
                                                     <td>{{ $key + 1 }}</td>
@@ -372,14 +483,18 @@
                             </div>
 
                             <div style="color: black; word-wrap: break-word; white-space: normal;">
-                               <span style="font-weight: bold;">Catatan :</span> <br>
-                               <span style="text-align: justify;">{{ $jenis_data->catatan }}</span>
+                                <span style="font-weight: bold;">Catatan :</span> <br>
+                                <span style="text-align: justify;">{{ $jenis_data->catatan }}</span>
                             </div>
 
                         </div>
                     </div>
                 </div>
 
+
+
+
+                {{-- DEFINISI OPERASIONAL --}}
                 <div class="panel panel-default border-panel card-view" id="div_definisi">
                     <div class="panel-heading">
                         <div class="pull-left">
@@ -553,6 +668,129 @@
         // $(function () {
         //     $("#modal-verifikasi").modal('show');
         // })
+
+        function hapusSemuaForm() {
+            const wrapper = document.getElementById('form-wrapper');
+            const semuaForm = wrapper.querySelectorAll('.form-template');
+
+            if (confirm('Yakin ingin menghapus semua form?')) {
+                wrapper.innerHTML = ''; // hapus semua isi form-wrapper
+                updateJumlahForm();     // update jumlah form di tampilan
+            }
+        }
+
+
+        function updateJumlahForm() {
+            const count = document.querySelectorAll('#form-wrapper .form-template').length;
+            document.getElementById('jumlahForm').textContent = `Jumlah Form: ${count}`;
+
+            // document.getElementById('count_form').value = count;
+            
+            // TOMBOL TRIGGER SIMPAN
+            const tombol = document.getElementById('toggleTombol');
+            if (count > 0) {
+                tombol.style.display = 'inline-block';
+            } else {
+                tombol.style.display = 'none';
+            }
+
+            // TOMBOL HAPUS SEMUA FORM
+            const tombol_hapus = document.getElementById('hapusSemuaForm');
+            if (count > 0) {
+                tombol_hapus.style.display = 'inline-block';
+            } else {
+                tombol_hapus.style.display = 'none';
+            }
+        }
+
+        function triggerSimpan() {
+
+            if (confirm('Yakin ingin menyimpan data?')) {
+                document.getElementById('btnSimpan').click();
+            }
+        }
+
+        function tambahForm() {
+            const template = document.querySelector('#form-template .form-template');
+            const wrapper = document.getElementById('form-wrapper');
+            const clone = template.cloneNode(true);
+
+            if (!template || !wrapper) {
+                console.error('Template atau wrapper tidak ditemukan!');
+                return;
+            }
+            // Kosongkan semua input yang bukan hidden
+            clone.querySelectorAll('input').forEach(input => {
+                if (input.type !== 'hidden') input.value = '';
+            });
+
+            // Tentukan nomor form ke-n
+            const formIndex = document.querySelectorAll('#form-wrapper .form-template').length;
+
+            // Update form_group di clone
+            clone.querySelectorAll('input[name="form_group[]"]').forEach(input => {
+                input.value = formIndex;
+            });
+
+            wrapper.appendChild(clone);
+            aktifkanFormatUang();
+            updateJumlahForm();
+
+            // Scroll otomatis ke kanan
+            // wrapper.parentElement.scrollLeft = wrapper.scrollWidth;
+        }
+
+        function hapusForm(button) {
+            const block = button.closest('.form-template');
+            const allForms = document.querySelectorAll('#form-wrapper .form-template');
+
+            // Hapus form block
+            if (confirm('Yakin ingin menghapus data ini?')) {
+                block.remove();
+                updateJumlahForm();
+            }
+        }
+
+
+
+
+        // FORMAT ANGKA DESIMAL DAN RUPIAH
+        function aktifkanFormatUang() {
+            document.querySelectorAll('.money').forEach(function(input) {
+                // Hindari duplikasi event listener
+                input.removeEventListener('input', formatMoney);
+                input.removeEventListener('blur', formatBlur);
+                input.addEventListener('input', formatMoney);
+                input.addEventListener('blur', formatBlur);
+            });
+        }
+
+        function formatMoney() {
+            let value = this.value.replace(/[^0-9,]/g, '');
+            let parts = value.split(',');
+
+            let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            this.value = parts[1] !== undefined ? number + ',' + parts[1] : number;
+
+            const cleanVal = value.replace(',', '.'); // ubah koma ke titik
+            const floatVal = parseFloat(cleanVal);
+
+            const hiddenInput = this.closest('div')?.querySelector('.rupiahasli');
+            if (hiddenInput) {
+                hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
+            }
+        }
+
+        function formatBlur() {
+            let val = this.value.replace(/[^0-9,]/g, '');
+            if (val) {
+                let parts = val.split(',');
+                let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                this.value = number + (parts[1] !== undefined ? ',' + parts[1] : '');
+            }
+        }
+
+
 
          // EDIT CATATAN
          $('.tombol-edit-catatan').click(function() {
