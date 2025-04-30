@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\AttributeDetail;
+use App\Models\DataStatistik;
 
 class AttributeDetailController extends Controller
 {
@@ -51,12 +52,17 @@ class AttributeDetailController extends Controller
     {
         $data = AttributeDetail::whereUuid($id)->first();
 
-        if ($data->data_statistik()->exists()) {
-            toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
-            return back();
-        } else {
-            $data->delete();
+        $stat  = DataStatistik::where('attribute_detail_id', $data->id)->get();
+            
+        if ($stat->count() > 0) {
+            
+            $stat->map(function ($item) {
+                $item->delete();
+            });
+
         }
+
+        $data->delete();
 
         toastr()->success('Data berhasil dihapus');
         return back();

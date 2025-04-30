@@ -60,20 +60,22 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
         });
 
         // SHOW DATA
-       $tes_tampil = DB::table('data_statistik')
-       ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
-       ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
-       ->select(
-           'data_statistik.kode_input',
-           'data_statistik.input',
-           'data_statistik.attribute_id',
-           'data_statistik.attribute_detail_id',
-           DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
-       )
-       ->where('data_statistik.jenis_data_id', $jenis_data->id)
-       ->orderBy('data_statistik.kode_input')
-       ->orderBy('data_statistik.id')
-       ->get();
+        $tes_tampil = DB::table('data_statistik')
+            ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
+            ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
+            ->select(
+                'data_statistik.urutan',
+                'data_statistik.kode_input',
+                'data_statistik.input',
+                'data_statistik.attribute_id',
+                'data_statistik.attribute_detail_id',
+                DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
+            )
+            ->where('data_statistik.jenis_data_id', $jenis_data->id)
+            ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
+            ->orderBy('data_statistik.kode_input')
+            ->orderBy('data_statistik.id')
+            ->get();
 
         $result = $tes_tampil->groupBy('kode_input')->map(function ($items, $kodeInput) {
             $inputString = $items->pluck('input')->implode('--');

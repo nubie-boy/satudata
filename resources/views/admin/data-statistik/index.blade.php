@@ -43,9 +43,9 @@
             border-radius: 5px; */
         }
 
-        /* #form-wrapper {
-            padding: 10px;
-        } */
+        .drag-handle {
+            cursor: move;
+        }
     </style>
 
     <!-- Morris Charts CSS -->
@@ -64,8 +64,8 @@
             <div class="col-lg-4 col-sm-8 col-md-8 col-xs-12">
                 <ol class="breadcrumb">
                     <li><a href="#">Dashboard</a></li>
-                    <li><span>Jenis Data</span< /li>
-                    <li class="active"><span>Statistik</span< /li>
+                    <li><span>Jenis Data</span></li>
+                    <li class="active"><span>Statistik</span></li>
                 </ol>
             </div>
             <!-- /Breadcrumb -->
@@ -316,9 +316,10 @@
                     {{-- FORM UNTUK DI CLONE FORMAT TABEL --}}
                     <template id="form-template1">
                         <tr align="center" class="form-row">
+                            <td><i class="fa fa-bars"></i></td>
                             <td class="no-urut"></td>
                     
-                            @foreach ($jenis_data->data_attribute as $attribute)
+                            @foreach ($jenis_data->data_attribute->sortBy('urutan') as $attribute)
                                 @if (count($attribute->attribute_detail) > 0)
                                     @foreach ($attribute->attribute_detail as $detail)
                                         <td>
@@ -368,11 +369,12 @@
                                         <table id="datable_custom" class="table table-bordered table-striped display">
                                             <thead class="bg-primary">
                                                 <tr>
+                                                    <th>#</th>
                                                     <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
                                                         No
                                                     </th>
 
-                                                    @foreach ($jenis_data->data_attribute as $item)
+                                                    @foreach ($jenis_data->data_attribute->sortBy('urutan') as $item)
                                                         <th
                                                             @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{ $item->set_colspan }}" @elseif ($jenis_data->globalRowSpan > 0) rowspan="2" @endif>
                                                             {{ $item->nama_attribute }}
@@ -400,8 +402,11 @@
 
                                             <tbody id="tableBody">
                                                 @foreach ($result as $key => $item)
-                                                    <tr align="center">
-                                                        <td>{{ $key + 1 }}</td>
+                                                    <tr align="center" data-kode-input="{{ $item['kode_input'] }}">
+                                                        <td class="drag-handle" align="center">
+                                                            <i class="fa fa-bars"></i>
+                                                        </td>
+                                                        <td class="no-urut-sort">0</td>
 
                                                         @foreach ($item['raw_inputs'] as $index => $dataInput)
                                                             <td>
@@ -436,7 +441,7 @@
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <th>Total</th>
+                                                    <th colspan="2">Total</th>
                                                     @foreach ($sum as $index => $value)
                                                         @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
                                                             <th>{{ format_rupiah($value) }}</th>
@@ -667,20 +672,97 @@
     <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
 
+    <!-- sortable -->
+	<script src="{{ asset('assets/dist/js/jquery-ui.min.js') }}"></script>
+	<script src="{{ asset('assets/dist/js/sortable.min.js') }}"></script>
+
     <script>
-        // Jalankan sekali saat pertama kali halaman dimuat
-        document.addEventListener('DOMContentLoaded', function() {
+        $(function () {
             aktifkanFormatUang();
+            enableSortable();
+            updateNomorUrutSort();
         });
 
-        let dataTable = null;
+        // INISIASI SORTABLE
+            let sortableInstance = null;
 
-        $(document).ready(function () {
-            dataTable = $('#datable_custom').DataTable();
-        });
+            document.addEventListener('DOMContentLoaded', function () {
+                const tableBody = document.getElementById('tableBody');
 
+                // Inisialisasi Sortable
+                sortableInstance = new Sortable(tableBody, {
+                    animation: 150,
+                    handle: 'td', // atau gunakan .drag-handle jika ingin handle khusus
+                    onEnd: function () {
+                        const rows = document.querySelectorAll('#tableBody tr');
+                        const urutanBaru = [];
 
+                        rows.forEach((row, index) => {
+                            const kodeInput = row.dataset.kodeInput;
+                            if (kodeInput) {
+                                urutanBaru.push({ kode_input: kodeInput, urutan: index + 1 });
+                            }
+                        });
+
+                        // Kirim via AJAX
+                        fetch("{{ route('admin.data_statistik_urutkan', $jenis_data->id) }}", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                            },
+                            body: JSON.stringify({ data: urutanBaru })
+                        })
+                        .then(res => res.json())
+                        .then(response => {
+                            console.log("Urutan berhasil disimpan:", response);
+                            updateNomorUrutSort();
+                        })
+                        .catch(err => {
+                            console.error("Gagal menyimpan urutan:", err);
+                        });
+                    }
+                });
+            });
+
+            // Fungsi untuk men-disable sortable
+            function disableSortable() {
+                if (sortableInstance) {
+                    sortableInstance.option("disabled", true);
+                    // console.log('Sortable disabled');
+                }
+            }
+
+            // Fungsi untuk men-enable sortable
+            function enableSortable() {
+                if (sortableInstance) {
+                    sortableInstance.option("disabled", false);
+                    // console.log('Sortable enabled');
+                }
+            }
+
+            // Fungsi update nomor urut
+            function updateNomorUrutSort() {
+                const rows = document.querySelectorAll('#tableBody tr');
+                rows.forEach((row, index) => {
+                    const cell = row.querySelector('td.no-urut-sort');
+                    if (cell) {
+                        cell.textContent = index + 1;
+                    }
+                });
+            }
+        // INISIASI SORTABLE
+    </script>
+
+    <script>
         // TAMBAH LANGSUNG KE TABEL -------------------------------------------------------------------
+           
+            let dataTable = null;
+
+            $(document).ready(function () {
+                dataTable = $('#datable_custom').DataTable();
+            });
+        
             // Nomor urut untuk tampilan dimulai dari jumlah data lama
             let displayCounter = {{ count($result) }}; // Untuk kolom "No" (melanjutkan)
             let formGroupIndex = 0; // Untuk input form_group[], dari 0
@@ -688,6 +770,10 @@
             function tambahFormTabel() {
                 const template = document.getElementById('form-template1');
                 const clone = template.content.cloneNode(true);
+
+                // Nonaktifkan sortable
+                disableSortable();
+                updateNomorUrutSort();
 
                 // Update tampilan nomor urut (kolom "No")
                 const noUrutCell = clone.querySelector('.no-urut');
@@ -757,6 +843,11 @@
                 displayCounter = startingNo + rows.length;
                 formGroupIndex = rows.length;
 
+                if (formGroupIndex == 0) {
+                    document.getElementById('btnBatalTambah').style.display = 'none';
+                    enableSortable();
+                }
+
                 toggleSimpanButton();
             }
 
@@ -776,12 +867,17 @@
             }
         // TAMBAH LANGSUNG KE TABEL --------------------------------------------------------------------------
 
+
+
         // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
             function editFormTabel() {
                 // Nonaktifkan DataTable
                 if (dataTable) {
                     dataTable.destroy(); // menghentikan instance DataTable
                 }
+
+
+                disableSortable();
                 
                 // Tampilkan semua input tersembunyi
                 document.querySelectorAll('.edit-input').forEach(input => {
@@ -823,6 +919,8 @@
                     input.style.display = 'none';
                 });
 
+                enableSortable();
+
                 // Kembalikan span ke tampil
                 document.querySelectorAll('.display-span').forEach(span => {
                     span.style.display = 'inline';
@@ -852,43 +950,43 @@
 
 
         // FORMAT ANGKA DESIMAL DAN RUPIAH
-        // Jalankan ini setelah setiap clone
-        function aktifkanFormatUang() {
-            document.querySelectorAll('.money').forEach(function(input) {
-                input.removeEventListener('input', formatMoney);
-                input.removeEventListener('blur', formatBlur);
-                input.addEventListener('input', formatMoney);
-                input.addEventListener('blur', formatBlur);
-            });
-        }
-
-        function formatMoney(e) {
-            let value = this.value.replace(/[^0-9,]/g, '');
-            let parts = value.split(',');
-
-            // Format ribuan
-            let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-            this.value = parts[1] !== undefined ? number + ',' + parts[1] : number;
-
-            // Ambil nilai numerik asli
-            const cleanVal = value.replace(/\./g, '').replace(',', '.');
-            const floatVal = parseFloat(cleanVal);
-
-            // Update nilai ke input hidden di baris yang sama
-            const hiddenInput = this.closest('td')?.querySelector('.rupiahasli');
-            if (hiddenInput) {
-                hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
+            // Jalankan ini setelah setiap clone
+            function aktifkanFormatUang() {
+                document.querySelectorAll('.money').forEach(function(input) {
+                    input.removeEventListener('input', formatMoney);
+                    input.removeEventListener('blur', formatBlur);
+                    input.addEventListener('input', formatMoney);
+                    input.addEventListener('blur', formatBlur);
+                });
             }
-        }
 
-        function formatBlur(e) {
-            let val = this.value.replace(/[^0-9,]/g, '');
-            if (val) {
-                let parts = val.split(',');
+            function formatMoney(e) {
+                let value = this.value.replace(/[^0-9,]/g, '');
+                let parts = value.split(',');
+
+                // Format ribuan
                 let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-                this.value = number + (parts[1] !== undefined ? ',' + parts[1] : '');
+                this.value = parts[1] !== undefined ? number + ',' + parts[1] : number;
+
+                // Ambil nilai numerik asli
+                const cleanVal = value.replace(/\./g, '').replace(',', '.');
+                const floatVal = parseFloat(cleanVal);
+
+                // Update nilai ke input hidden di baris yang sama
+                const hiddenInput = this.closest('td')?.querySelector('.rupiahasli');
+                if (hiddenInput) {
+                    hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
+                }
             }
-        }
+
+            function formatBlur(e) {
+                let val = this.value.replace(/[^0-9,]/g, '');
+                if (val) {
+                    let parts = val.split(',');
+                    let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    this.value = number + (parts[1] !== undefined ? ',' + parts[1] : '');
+                }
+            }
 
 
 

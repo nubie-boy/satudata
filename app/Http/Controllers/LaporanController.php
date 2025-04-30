@@ -34,6 +34,7 @@ class LaporanController extends Controller
        ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
        ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
        ->select(
+           'data_statistik.urutan',
            'data_statistik.kode_input',
            'data_statistik.input',
            'data_statistik.attribute_id',
@@ -41,6 +42,7 @@ class LaporanController extends Controller
            DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
        )
        ->where('data_statistik.jenis_data_id', $jenis_data->id)
+       ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
        ->orderBy('data_statistik.kode_input')
        ->orderBy('data_statistik.id')
        ->get();
@@ -264,6 +266,7 @@ class LaporanController extends Controller
        ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
        ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
        ->select(
+           'data_statistik.urutan',
            'data_statistik.kode_input',
            'data_statistik.input',
            'data_statistik.attribute_id',
@@ -271,6 +274,7 @@ class LaporanController extends Controller
            DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
        )
        ->where('data_statistik.jenis_data_id', $jenis_data->id)
+       ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
        ->orderBy('data_statistik.kode_input')
        ->orderBy('data_statistik.id')
        ->get();

@@ -281,6 +281,7 @@ Route::middleware(['admin'])->group(function () {
         Route::post('jenis-data/attribute/edit', [AttributeController::class, 'edit'])->name('attribute_edit');
         Route::put('jenis-data/attribute/update/{id}', [AttributeController::class, 'update'])->name('attribute_update');
         Route::delete('jenis-data/attribute/hapus/{id}', [AttributeController::class, 'hapus'])->name('attribute_hapus');
+        Route::post('jenis-data/attribute/urutkan', [AttributeController::class, 'urutkan'])->name('attribute_urutkan');
 
         // Detail Attribute jenis data
         Route::post('jenis-data/attribute/detail/simpan/{attribute_id}', [AttributeDetailController::class, 'simpan'])->name('attribute_detail_simpan');
@@ -298,6 +299,8 @@ Route::middleware(['admin'])->group(function () {
         // Route::put('jenis-data/data-statistik/update/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'update'])->name('data_statistik_update');
         Route::delete('jenis-data/data-statistik/hapus/{id}', [DataStatistikController::class, 'hapus'])->name('data_statistik_hapus');
         // Route::get('jenis-data/data-statistik/cetak/{id}', [DataStatistikController::class, 'cetak'])->name('data_statistik_cetak');
+
+        Route::post('jenis-data/data-statistik/urutkan/{id}', [DataStatistikController::class, 'urutkan'])->name('data_statistik_urutkan');
 
         // input setting tampil grafik
         Route::post('jenis-data/data-statistik/grafik/{jenis_data_id}', [DataStatistikController::class, 'simpan_grafik'])->name('data_statistik_simpan_grafik');

@@ -10,7 +10,7 @@ class AttributeController extends Controller
     public function index($id)
     {
         $jenis_data = JenisData::whereUuid($id)->first();
-        $data = DataAttribute::where('jenis_data_id', $jenis_data->id)->get();
+        $data = DataAttribute::where('jenis_data_id', $jenis_data->id)->orderBy('urutan', 'ASC')->get();
         return view('admin.attribute.index', compact('data', 'jenis_data'));
     }
 
@@ -118,32 +118,24 @@ class AttributeController extends Controller
                 $item->delete();
             });
 
-            }
+        }
 
-        if ($defop && $defop->count() > 0) {
+        if ($defop) {
             $defop->delete();
         }
         
         $data->delete();
-        // $cek = DataStatistik::where('jenis_data_id', $data->jenis_data->id)->where('attribute_id', $data->id)->first();
-
-        // if ($cek) {
-        //     toastr()->error('Data attribute tidak bisa di hapus karena telah digunakan');
-        //     return back();
-        // } else {
-        //     $stat = DataStatistik::where('attribute_id', $data->id)->get();
-            
-        //     if ($stat->count() > 0) {
-                
-        //         $stat->map(function ($item) {
-        //             $item->delete();
-        //         });
-
-        //         }
-        //     $data->delete();
-        // }
 
         toastr()->success('Data berhasil dihapus');
         return back();
+    }
+
+    public function urutkan(Request $request)
+    {
+        foreach ($request->data as $item) {
+            DataAttribute::where('id', $item['id'])->update(['urutan' => $item['urutan']]);
+        }
+
+        return response()->json(['status' => 'success']);
     }
 }

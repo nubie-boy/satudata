@@ -483,6 +483,7 @@ class DataStatistikController extends Controller
             ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
             ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
             ->select(
+                'data_statistik.urutan',
                 'data_statistik.kode_input',
                 'data_statistik.input',
                 'data_statistik.attribute_id',
@@ -490,6 +491,7 @@ class DataStatistikController extends Controller
                 DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
             )
             ->where('data_statistik.jenis_data_id', $jenis_data->id)
+            ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
             ->orderBy('data_statistik.kode_input')
             ->orderBy('data_statistik.id')
             ->get();
@@ -503,6 +505,7 @@ class DataStatistikController extends Controller
                     'attribute_id' => $item->attribute_id,
                     'attribute_detail_id' => $item->attribute_detail_id,
                     'tipe_data' => $item->tipe_data,
+                    'urutan' => $item->urutan,
                 ];
             })->toArray();
         
@@ -886,6 +889,18 @@ class DataStatistikController extends Controller
 
         toastr()->success('Data Berhasil Diubah');
         return redirect()->route('admin.data_statistik', $jenis_data->uuid)->with('autofocus', true);
+    }
+
+    public function urutkan(Request $request, $id)
+    {
+        foreach ($request->data as $item) {
+            DataStatistik::where('kode_input', $item['kode_input'])
+            ->where('jenis_data_id', $id)
+            ->update(['urutan' => $item['urutan']]);
+        }
+
+        return response()->json(['status' => 'success']);
+        // return response()->json($request->data);
     }
 
     public function hapus($id)

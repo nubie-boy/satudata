@@ -5,6 +5,10 @@
             text-align: center;
             color: white !important;
         }
+
+        .drag-handle {
+            cursor: move;
+        }
     </style>
 @endpush
 @section('content')
@@ -90,6 +94,7 @@
                                 <table id="datable_1" class="table table-bordered table-striped display">
                                     <thead class="bg-primary">
                                         <tr>
+                                            <th>#</th>
                                             <th>No</th>
                                             <th>Nama Variabel</th>
                                             <th>Tipe Data</th>
@@ -99,11 +104,14 @@
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="tableBody">
                                         @if ($data)
                                             @foreach ($data as $item)
-                                                <tr>
-                                                    <td style="vertical-align: top" align="center">{{ $loop->iteration }}</td>
+                                                <tr data-nomor-urut="{{ $item->id }}">
+                                                    <td class="drag-handle" align="center">
+                                                        <i class="fa fa-bars"></i>
+                                                    </td>
+                                                    <td style="vertical-align: top" align="center" class="no-urut-sort">1</td>
                                                     <td style="vertical-align: top">{{ $item->nama_attribute }}</td>
                                                     <td style="vertical-align: top" align="center">
                                                         @if ($item->tipe_data == 'pilihan')
@@ -172,6 +180,63 @@
 @endsection
 
 @push('script')
+
+	<!-- sortable -->
+        <script src="{{ asset('assets/dist/js/sortable.min.js') }}"></script>
+
+        <script>
+            $(function () {
+                updateNomorUrutSort();
+            });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                handle: '.drag-handle',
+
+                new Sortable(document.getElementById('tableBody'), {
+                    animation: 150,
+                    handle: 'td',
+                    onEnd: function () {
+                        // Ambil urutan terbaru saat drop selesai
+                        const rows = document.querySelectorAll('#tableBody tr');
+                        const urutanBaru = [];
+
+                        rows.forEach((row, index) => {
+                            const nomorUrut = row.dataset.nomorUrut;
+                            if (nomorUrut) {
+                                urutanBaru.push({ id: nomorUrut, urutan: index + 1 });
+                            }
+                        });
+
+                        // Kirim ke backend via fetch
+                        fetch("{{ route('admin.attribute_urutkan') }}", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                            },
+                            body: JSON.stringify({ data: urutanBaru })
+                        })
+                        .then(res => res.json())
+                        .then(response => {
+                            console.log("Urutan berhasil disimpan:", response);
+                        })
+                        .catch(err => {
+                            console.error("Gagal menyimpan urutan:", err);
+                        });
+
+                        updateNomorUrutSort();
+                    }
+                });
+            });
+
+            function updateNomorUrutSort() {
+                $('#tableBody tr').each(function (index) {
+                    $(this).find('.no-urut-sort').text(index + 1);
+                });
+            }
+        </script>
+    <!-- sortable -->
+
     <script src="{{ asset('assets/axios.js') }}"></script>
 
     <script>
