@@ -465,125 +465,121 @@ class DataStatistikController extends Controller
         // dd($jenis_data->data_attribute);
 
         // SHOW DATA
-        $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
-        ->groupBy('kode_input')
-        ->get()
-        ->map(function ($row) {
-            // $result = explode(',', $row->input);
-            foreach ($row as $item) {
-                [$key, $value] = $item;
-                $row->{$key} = $value;
-            }
+        // $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
+        // ->groupBy('kode_input')
+        // ->get()
+        // ->map(function ($row) {
+        //     // $result = explode(',', $row->input);
+        //     foreach ($row as $item) {
+        //         [$key, $value] = $item;
+        //         $row->{$key} = $value;
+        //     }
             
-            return collect($row);
-        });
+        //     return collect($row);
+        // });
 
-        $tes = DataStatistik::with('attribute')->where('jenis_data_id', $jenis_data->id)->get();
-        $c = $tes->groupBy('kode_input')->map(function ($item, $key) {
-            foreach ($item as $row) {
-               $tipe_data = $row->attribute->tipe_data;
-               if ($tipe_data == "pilihan") {
-                    $d[] = [
-                        'input' => $row->input,
-                        'tipe_data' => $row->attribute_detail->tipe_data
-                    ];
-               } else {
-                    $d[] = [
-                        'input' => $row->input,
-                        'tipe_data' => $row->attribute->tipe_data
-                    ];
-               }
-            }
-            
-            return $d;
-        });
+        // SHOW DATA TES
+        $tes_tampil = DB::table('data_statistik')
+            ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
+            ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
+            ->select(
+                'data_statistik.kode_input',
+                'data_statistik.input',
+                'data_statistik.attribute_id',
+                'data_statistik.attribute_detail_id',
+                DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
+            )
+            ->where('data_statistik.jenis_data_id', $jenis_data->id)
+            ->orderBy('data_statistik.kode_input')
+            ->orderBy('data_statistik.id')
+            ->get();
 
-        $atad = $c->map(function ($item, $key) {
-            foreach ($item as $k => $val) {
-                $tipe = $val['tipe_data'];
-                if ($tipe == 'number') {
-                    $t[] = $val['input'];
-                } else {
-                    $t[] = '-';
+        $result = $tes_tampil->groupBy('kode_input')->map(function ($items, $kodeInput) {
+            $inputString = $items->pluck('input')->implode('--');
+        
+            $rawInputs = $items->map(function ($item) {
+                return [
+                    'value' => $item->input,
+                    'attribute_id' => $item->attribute_id,
+                    'attribute_detail_id' => $item->attribute_detail_id,
+                    'tipe_data' => $item->tipe_data,
+                ];
+            })->toArray();
+        
+            return [
+                'kode_input' => $kodeInput,
+                'input' => $inputString,
+                'raw_inputs' => $rawInputs
+            ];
+        })->values();
+
+        $sum = [];
+        $tipeDataKolom = [];
+
+        foreach ($tes_tampil->groupBy('kode_input') as $rows) {
+            foreach ($rows->values() as $index => $row) {
+                // Catat tipe_data per kolom
+                $tipeDataKolom[$index] = $row->tipe_data;
+
+                if (!isset($sum[$index])) {
+                    $sum[$index] = 0;
+                }
+
+                if ($row->tipe_data === 'number' && is_numeric($row->input)) {
+                    $sum[$index] += (float) $row->input;
                 }
             }
-            return $t;
-        });
-
-        // dd($atad);
+        }
 
 
-        // $testes = [];
-
-        // foreach ($result as $row) {
-        //     $inputs = explode('--', $row['input']);
-
-        //     foreach ($inputs as $i => $val) {
-                
-        //         $cleanVal = str_replace(',', '.', $val);
-
-        //         if (is_numeric($cleanVal)) {
-                    
-        //             $testes[$i] = isset($testes[$i]) && is_numeric($testes[$i])
-        //                 ? $testes[$i] + (float)$cleanVal
-        //                 : (float)$cleanVal;
-        //         } else {
-        //             $testes[$i] = "-";
-        //         }
-        //     }
-        // }
-
-        // // Convert ke int kalau bisa (opsional, biar hasilnya kayak 35 bukan 35.0)
-        // $testes = array_map(function ($v) {
-        //     return is_numeric($v) ? (int)$v : $v;
-        // }, $testes);
+        // dd($result, $sum_tes);
 
 
         // SUM DATA
         // cek tipe data int di mysql REGEXP '^-?[0-9]+$'
 
-        if ($jenis_data->globalRowSpan > 0) {
-            $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
-                ->get()
-                ->map(function ($item, $key) {
-                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute_detail AS a ON d.attribute_detail_id = a.id WHERE d.attribute_detail_id = '$item->attribute_detail_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_detail_id");
+        // if ($jenis_data->globalRowSpan > 0) {
+        //     $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
+        //         ->get()
+        //         ->map(function ($item, $key) {
+        //             $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute_detail AS a ON d.attribute_detail_id = a.id WHERE d.attribute_detail_id = '$item->attribute_detail_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_detail_id");
 
-                    $data = DataStatistik::hydrate($coba);
-                    if (count($data) > 0) {
-                        $get = $data->map(function ($row) {
-                            return $row->jumlah;
-                        });
-                    } else {
-                        $get = NULL;
-                    }
-                    return $get;
-                });
-        } else {
-            $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
-                ->get()
-                ->map(function ($item, $key) {
-                    $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute AS a ON d.attribute_id = a.id WHERE d.attribute_id = '$item->attribute_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_id");
+        //             $data = DataStatistik::hydrate($coba);
+        //             if (count($data) > 0) {
+        //                 $get = $data->map(function ($row) {
+        //                     return $row->jumlah;
+        //                 });
+        //             } else {
+        //                 $get = NULL;
+        //             }
+        //             return $get;
+        //         });
+        // } else {
+        //     $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
+        //         ->get()
+        //         ->map(function ($item, $key) {
+        //             $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute AS a ON d.attribute_id = a.id WHERE d.attribute_id = '$item->attribute_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_id");
 
-                    $data = DataStatistik::hydrate($coba);
-                    if (count($data) > 0) {
-                        $get = $data->map(function ($row) {
-                            return $row->jumlah;
-                        });
-                    } else {
-                        $get = NULL;
-                    }
-                    return $get;
-                });
-        }
+        //             $data = DataStatistik::hydrate($coba);
+        //             if (count($data) > 0) {
+        //                 $get = $data->map(function ($row) {
+        //                     return $row->jumlah;
+        //                 });
+        //             } else {
+        //                 $get = NULL;
+        //             }
+        //             return $get;
+        //         });
+        // }
 
-        $sum = $getsum->map(function ($item) {
-            if ($item != null) {
-                $d = $item->toArray();
-                return format_rupiah(array_sum($d));
-            } else {
-                return '-';
-            }
-        });
+        // $sum = $getsum->map(function ($item) {
+        //     if ($item != null) {
+        //         $d = $item->toArray();
+        //         return format_rupiah(array_sum($d));
+        //     } else {
+        //         return '-';
+        //     }
+        // });
 
     
         
@@ -712,7 +708,7 @@ class DataStatistikController extends Controller
         // dd($sum);
 
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr'));
+        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr', 'tes_tampil'));
     }
 
     public function tambah($jenis_data_id)
@@ -738,18 +734,6 @@ class DataStatistikController extends Controller
 
     public function simpan(Request $request, $jenis_data_id)
     {
-        // $kode_input = date('Y-m-d H:i:s');
-
-        // foreach ($request->all()['attribute_id'] as $key1 => $att) {
-        //     foreach ($request->all()['attribute_detail_id'] as $key2 => $att_detail) {
-        //         foreach ($request->all()['input'] as $key3 => $input) {
-        //             if (($key1 == $key2) && ($key2 == $key3)) {
-        //                 $d[] = [$jenis_data_id, $att, $att_detail, $input, $kode_input];
-        //             }
-        //         }
-        //     }
-        // }
-
         $d = [];
 
         $attribute_ids = $request->attribute_id;
@@ -785,7 +769,7 @@ class DataStatistikController extends Controller
             }
         }
 
-        // dd($d);
+        // dd($inputs, $d);
 
         foreach ($d as $item) {
             $data                      = new DataStatistik;
@@ -824,34 +808,84 @@ class DataStatistikController extends Controller
             return $item;
         });
 
-        // $data = $jenis_data->data_attribute->map(function ($item) {
-        //     $stat  = DataStatistik::with('attribute')->with('attribute_detail')->where('jenis_data_id', $item->jenis_data_id)->where('attribute_id', $item->id)->first();
-
-        //     $result = [
-        //         "form" => $item
-        //     ];
-
-        //     return $result;
-        // });
-
-        // dd($jenis_data->data_attribute->id, $data);
-        // dd($data);
-
         return view('admin.data-statistik.edit', compact('jenis_data', 'data', 'kode_input', 'list_skpd', 'kelurahan'));
     }
 
-    public function update(Request $request, $uuid, $kode_input)
+    public function update(Request $request, $id)
     {
-        $input = $request->input;
+        $d = [];
 
-        $data = DataStatistik::where('kode_input', $kode_input)->get();
-        $get = $data->map(function ($item, $key) use ($input) {
-            $item->input = $input[$key];
-            $item->update();
-        });
+        $attribute_ids = $request->attribute_id_edit;
+        $detail_ids    = $request->attribute_detail_id_edit;
+        $inputs        = $request->input_edit;
+        $form_groups   = $request->form_group_edit;
+
+        // Gabungkan semua input ke dalam satu array data
+        $gabungan = [];
+        foreach ($attribute_ids as $i => $attr_id) {
+            $gabungan[] = [
+                'attribute_id' => $attr_id,
+                'attribute_detail_id' => $detail_ids[$i] ?? null,
+                'input' => $inputs[$i] ?? null,
+                'group' => $form_groups[$i] ?? 0
+            ];
+        }
+
+        // Kelompokkan berdasarkan group
+        $grouped = collect($gabungan)->groupBy('group');
+
+        // Ambil semua kode_input lama, diurutkan berdasar waktu input (id)
+        $kode_inputs_lama = DataStatistik::where('jenis_data_id', $id)
+            ->select('kode_input')
+            ->groupBy('kode_input')
+            ->orderByRaw('min(id)') // jaga urutan aslinya
+            ->pluck('kode_input')
+            ->values();
+
+        foreach ($grouped as $group => $items) {
+            $kode_input = $kode_inputs_lama[$group] ?? date('Y-m-d H:i:s') . $group;
+
+            foreach ($items as $item) {
+                $d[] = [
+                    $id,
+                    $item['attribute_id'],
+                    $item['attribute_detail_id'],
+                    $item['input'],
+                    $kode_input
+                ];
+            }
+        }
+
+        $cek_data = DataStatistik::where('jenis_data_id', $id)->get();
+
+        if ($cek_data->count() > 0) {
+            $cek_data->map(function ($item) {
+                $item->delete();
+            });
+        }
+
+        foreach ($d as $item) {
+            $data                      = new DataStatistik;
+            $data->jenis_data_id       = $item[0];
+            $data->attribute_id        = $item[1];
+            $data->attribute_detail_id = $item[2];
+            $data->input               = $item[3];
+            $data->kode_input          = $item[4];
+            $data->save();
+        }
+
+        $jenis_data = JenisData::where('id', $id)->first();
+
+        // $input = $request->input;
+
+        // $data = DataStatistik::where('kode_input', $kode_input)->get();
+        // $get = $data->map(function ($item, $key) use ($input) {
+        //     $item->input = $input[$key];
+        //     $item->update();
+        // });
 
         toastr()->success('Data Berhasil Diubah');
-        return redirect()->route('admin.data_statistik', $uuid)->with('autofocus', true);
+        return redirect()->route('admin.data_statistik', $jenis_data->uuid)->with('autofocus', true);
     }
 
     public function hapus($id)

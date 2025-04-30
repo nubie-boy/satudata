@@ -45,6 +45,16 @@
 	<!-- Custom CSS -->
 	<link href="{{ asset('assets/dist/css/style.css')}}" rel="stylesheet" type="text/css">
 
+	@if (Auth::user()->role_id == 1)
+		<style>
+			@media (min-width: 1025px) {
+				.horizontal-nav .fixed-sidebar-left>.slimScrollDiv {
+					max-width: 1369px !important;
+				}
+			}
+		</style>
+	@endif
+
 	@toastr_css
 
 	@stack('css')
@@ -218,6 +228,9 @@
 				</div>
 			</nav>
 			<!-- /Top Menu Items -->
+			
+
+
 			
 			<!-- Left Sidebar Menu -->
 			<div class="fixed-sidebar-left">

@@ -3,21 +3,19 @@
 if (!function_exists('format_rupiah')) {
 
     function format_rupiah($angka) {
-        // Format angka ke 10 digit desimal
-        $formatted = number_format($angka, 10, '.', '');
-        $parts = explode('.', $formatted);
-
-        $rupiah = number_format((float)$parts[0], 0, ',', '.');
-
-        // Bersihkan nol di akhir desimal
+        // Pastikan angka dalam format float
+        $angka = (float) $angka;
+    
+        // Pisahkan bagian bulat dan desimal
+        $parts = explode('.', number_format($angka, 10, '.', ''));
+    
+        // Format bagian bulat ke format ribuan Indonesia
+        $rupiah = number_format($parts[0], 0, ',', '.');
+    
+        // Ambil desimal tanpa trailing zero
         $desimal = rtrim($parts[1], '0');
-
-        // Jika ada desimal (tidak kosong setelah trimming), tampilkan
-        if ($desimal !== '') {
-            return $rupiah . ',' . $desimal;
-        }
-
-        // Jika tidak ada desimal, tampilkan tanpa koma
-        return $rupiah;
-    }
+    
+        // Gabungkan jika masih ada desimal yang tersisa
+        return $desimal !== '' ? $rupiah . ',' . $desimal : $rupiah;
+    }    
 }

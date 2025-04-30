@@ -80,12 +80,13 @@
             @foreach ($result as $key => $item)
                 <tr align="center">
                     <td style="text-align: center;">{{ $key + 1 }}</td>
-                    @foreach (explode('--', $item['input']) as $input)
-                        <td style="{{ is_numeric($input) ? 'text-align: right' : ''  }}">
-                            @if (is_numeric($input))
-                                {{ number_format($input, 0, ',', ',') }}
+
+                    @foreach ($item['raw_inputs'] as $index => $dataInput)
+                        <td style="{{ $dataInput['tipe_data'] == 'number' ? 'text-align: right' : '' }}">
+                            @if ($dataInput['tipe_data'] == 'number')
+                                {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}
                             @else
-                                {{ $input }}
+                                {{ $dataInput['value'] }}
                             @endif
                         </td>
                     @endforeach
@@ -95,19 +96,17 @@
         <tfoot>
             <tr>
                 <th></th>
-                @if ($sum != null)
-                    @foreach ($sum as $jumlah)
-                        <th style="text-align: right;">{{ $jumlah }}</th>
-                    @endforeach
-                @else
-                    @for ($i = 0; $i <= $sum->count() ; $i++)
-                        <th></th>
-                    @endfor
-                @endif
+                @foreach ($sum as $index => $value)
+                    @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
+                        <th>{{ format_rupiah($value) }}</th>
+                    @else
+                        <th>-</th>
+                    @endif
+                @endforeach
             </tr>
                 
             <tr>
-                @for ($i = 0; $i <= $sum->count() ; $i++)
+                @for ($i = 0; $i <= count($sum) ; $i++)
                     <th></th>
                 @endfor
             </tr>

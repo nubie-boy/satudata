@@ -90,8 +90,14 @@
             @foreach ($result as $key => $item)
                 <tr align="center">
                     <td>{{ $key + 1 }}</td>
-                    @foreach (explode('--', $item['input']) as $input)
-                        <td>{{ $input }}</td>
+                    @foreach ($item['raw_inputs'] as $index => $dataInput)
+                        <td>
+                            @if ($dataInput['tipe_data'] == 'number')
+                                {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}
+                            @else
+                                {{ $dataInput['value'] }}
+                            @endif
+                        </td>
                     @endforeach
                 </tr>
             @endforeach
@@ -99,13 +105,13 @@
         <tfoot>
             <tr>
                 <th></th>
-                @if ($sum != null)
-                    @foreach ($sum as $jumlah)
-                        <th>{{ $jumlah }}</th>
-                    @endforeach
-                @else
-                    <th></th>
-                @endif
+                @foreach ($sum as $index => $value)
+                    @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
+                        <th>{{ format_rupiah($value) }}</th>
+                    @else
+                        <th>-</th>
+                    @endif
+                @endforeach
             </tr>
         </tfoot>
     </table>
