@@ -409,18 +409,43 @@ class DataStatistikController extends Controller
         // CEK VERIFIKASI DARI BPS (JIKA ADA TIDAK PERLU TAMPILKAN TOMBOL VERIFIKASI LAGI)
         $cek_verif_bps = Verifikasi::where('jenis_data_id', $jenis_data->id)->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')->count();
         
-        $globalRowSpan  = 0;
+        // $globalRowSpan  = 0;
 
-        $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
+        // $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
+        //     $countAttributeDetail = $item->attribute_detail->count();
+        //     if ($countAttributeDetail > 0) {
+        //         $item['set_colspan'] = $countAttributeDetail;
+        //         $globalRowSpan = 2;
+        //         $jenis_data['globalRowSpan'] = $globalRowSpan;
+        //     }
+        //     return $jenis_data;
+        //     return $item;
+        // });
+
+        $globalRowSpan = 0;
+        $totalThCount = 0;
+
+        $jenis_data->data_attribute->map(function ($item) use (&$globalRowSpan, &$totalThCount, $jenis_data) {
             $countAttributeDetail = $item->attribute_detail->count();
             if ($countAttributeDetail > 0) {
                 $item['set_colspan'] = $countAttributeDetail;
                 $globalRowSpan = 2;
-                $jenis_data['globalRowSpan'] = $globalRowSpan;
+            } else {
+                $item['set_colspan'] = 0;
             }
-            return $jenis_data;
             return $item;
         });
+
+        // Hitung jumlah kolom th pada baris pertama
+        $baseTh = 3; // kolom default: '#', 'No', 'Aksi'
+        $colspanCount = $jenis_data->data_attribute->reduce(function ($carry, $item) {
+            return $carry + ($item->set_colspan > 0 ? $item->set_colspan : 1);
+        }, 0);
+
+        $totalThCount = $baseTh + $colspanCount;
+        $jenis_data['globalRowSpan'] = $globalRowSpan;
+        $jenis_data['totalThCount'] = $totalThCount;
+
 
         // FORM PERTANYAAN
         $pertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
@@ -458,9 +483,9 @@ class DataStatistikController extends Controller
         // MUAT DATA UNTUK TIPE TEKS - SKPD/KECAMATAN/KELURAHAN
         $data_stat = DataStatistik::where('jenis_data_id', $jenis_data->id)->get()->count();
 
-        if ($data_stat == 0) { 
-            $this->muat_data_tipe($jenis_data_id);
-        }
+        // if ($data_stat == 0) { 
+        //     $this->muat_data_tipe($jenis_data_id);
+        // }
 
         // dd($jenis_data->data_attribute);
 
@@ -533,7 +558,6 @@ class DataStatistikController extends Controller
                 }
             }
         }
-
 
         // dd($result, $sum_tes);
 
@@ -711,7 +735,7 @@ class DataStatistikController extends Controller
         // dd($sum);
 
 
-        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr', 'tes_tampil'));
+        return view('admin.data-statistik.index', compact('jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'definisi_operasional', 'cek_verif_bps', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr', 'totalThCount'));
     }
 
     public function tambah($jenis_data_id)
@@ -905,10 +929,21 @@ class DataStatistikController extends Controller
 
     public function hapus($id)
     {
-        DataStatistik::where('kode_input', $id)->delete();
+        // VIA AJAX
+        $hapus = DataStatistik::where('kode_input', $id)->get();
+        if ($hapus) {
+            $hapus->map(function ($item) {
+                $item->delete();
+            });
+            return response()->json(['success' => true]);
+        } else {
+            return response()->json(['success' => false], 404);
+        }
 
-        toastr()->success('Data berhasil dihapus');
-        return back()->with('autofocus', true);
+        // DataStatistik::where('kode_input', $id)->delete();
+
+        // toastr()->success('Data berhasil dihapus');
+        // return back()->with('autofocus', true);
     }
 
     public function simpan_grafik(Request $request, $jenis_data_id)

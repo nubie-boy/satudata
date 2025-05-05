@@ -46,6 +46,10 @@
         .drag-handle {
             cursor: move;
         }
+
+        tr td.dataTables_empty {
+            display: none !important;
+        }
     </style>
 
     <!-- Morris Charts CSS -->
@@ -310,52 +314,7 @@
                         </div>
 
                         <div class="clearfix"></div>
-                    </div>
-     
-                    
-                    {{-- FORM UNTUK DI CLONE FORMAT TABEL --}}
-                    <template id="form-template1">
-                        <tr align="center" class="form-row">
-                            <td><i class="fa fa-bars"></i></td>
-                            <td class="no-urut"></td>
-                    
-                            @foreach ($jenis_data->data_attribute->sortBy('urutan') as $attribute)
-                                @if (count($attribute->attribute_detail) > 0)
-                                    @foreach ($attribute->attribute_detail as $detail)
-                                        <td>
-                                            @if ($detail->tipe_data == 'number')
-                                                <input type="text" class="form-control money" required style="width: 100%">
-                                                <input type="hidden" class="form-control rupiahasli" name="input[]" required>
-                                            @else
-                                                <input type="text" class="form-control" name="input[]" required style="width: 100%">
-                                            @endif
-                                            <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
-                                            <input type="hidden" name="attribute_detail_id[]" value="{{ $detail->id }}">
-                                            <input type="hidden" name="form_group[]" class="form-group-field" value="0">
-                                        </td>
-                                    @endforeach
-                                @else
-                                    <td>
-                                        @if ($attribute->tipe_data == 'number')
-                                            <input type="text" class="form-control money" required style="width: 100%">
-                                            <input type="hidden" class="form-control rupiahasli" name="input[]" required>
-                                        @else
-                                            <input type="text" class="form-control" name="input[]" required style="width: 100%">
-                                        @endif
-                                        <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
-                                        <input type="hidden" name="attribute_detail_id[]" value="">
-                                        <input type="hidden" name="form_group[]" class="form-group-field" value="0">
-                                    </td>
-                                @endif
-                            @endforeach
-                    
-                            <td>
-                                <button type="button" class="btn btn-danger btn-xs" onclick="hapusFormTabel(this)">
-                                    <i class="fa fa-trash"></i> Hapus
-                                </button>
-                            </td>
-                        </tr>
-                    </template>                    
+                    </div>               
                     
 
                     {{-- TABEL DATA --}}
@@ -369,7 +328,7 @@
                                         <table id="datable_custom" class="table table-bordered table-striped display">
                                             <thead class="bg-primary">
                                                 <tr>
-                                                    <th>#</th>
+                                                    <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>#</th>
                                                     <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
                                                         No
                                                     </th>
@@ -402,7 +361,7 @@
 
                                             <tbody id="tableBody">
                                                 @foreach ($result as $key => $item)
-                                                    <tr align="center" data-kode-input="{{ $item['kode_input'] }}">
+                                                    <tr align="center" data-kode-input="{{ $item['kode_input'] }}" id="row-{{ $item['kode_input'] }}">
                                                         <td class="drag-handle" align="center">
                                                             <i class="fa fa-bars"></i>
                                                         </td>
@@ -411,7 +370,9 @@
                                                         @foreach ($item['raw_inputs'] as $index => $dataInput)
                                                             <td>
                                                                 @if ($dataInput['tipe_data'] == 'number')
-                                                                    <span class="display-span">{{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}</span>
+                                                                    <span class="display-span cell-number" data-index="{{ $index }}">
+                                                                        {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}
+                                                                    </span>
                                                                     <input type="text" class="form-control money edit-input" value="{{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}" style="display: none;" required style="width: 100%">
                                                                     <input type="hidden" class="form-control rupiahasli edit-input" name="input_edit[]" value="{{ $dataInput['value'] }}" style="display: none;" required>
                                                                 @else
@@ -430,21 +391,69 @@
                                                                 class="btn btn-success btn-icon left-icon btn-xs"><i
                                                                     class="fa fa-edit"></i>Edit</a> --}}
 
-                                                            <button type="button"
-                                                                class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus"
-                                                                data-route="{{ route('admin.data_statistik_hapus', $item['kode_input']) }}"
-                                                                data-name="Data Statistik"><i
-                                                                    class="fa fa-trash"></i>Hapus</button>
+                                                            <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus-datastat" data-route="{{ route('admin.data_statistik_hapus', $item['kode_input']) }}" data-kodeInput="{{ $item['kode_input'] }}" style="display: none;">
+                                                                <i class="fa fa-trash"></i>Hapus</button>
                                                         </td>
                                                     </tr>
                                                 @endforeach
                                             </tbody>
+
+                                            <tbody id="manualFormBody">
+                                                 {{-- FORM UNTUK DI CLONE FORMAT TABEL --}}
+                                                <template id="form-template1">
+                                                    <tr align="center" class="form-row">
+                                                        <td><i class="fa fa-bars"></i></td>
+                                                        <td class="no-urut"></td>
+                                                
+                                                        @foreach ($jenis_data->data_attribute->sortBy('urutan') as $attribute)
+                                                            @if (count($attribute->attribute_detail) > 0)
+                                                                @foreach ($attribute->attribute_detail as $detail)
+                                                                    <td>
+                                                                        @if ($detail->tipe_data == 'number')
+                                                                            <input type="text" class="form-control money" required style="width: 100%">
+                                                                            <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                                        @else
+                                                                            <input type="text" class="form-control" name="input[]" required style="width: 100%">
+                                                                        @endif
+                                                                        <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                                                        <input type="hidden" name="attribute_detail_id[]" value="{{ $detail->id }}">
+                                                                        <input type="hidden" name="form_group[]" class="form-group-field" value="0">
+                                                                    </td>
+                                                                @endforeach
+                                                            @else
+                                                                <td>
+                                                                    @if ($attribute->tipe_data == 'number')
+                                                                        <input type="text" class="form-control money" required style="width: 100%">
+                                                                        <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                                    @else
+                                                                        <input type="text" class="form-control" name="input[]" required style="width: 100%">
+                                                                    @endif
+                                                                    <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                                                    <input type="hidden" name="attribute_detail_id[]" value="">
+                                                                    <input type="hidden" name="form_group[]" class="form-group-field" value="0">
+                                                                </td>
+                                                            @endif
+                                                        @endforeach
+                                                
+                                                        <td>
+                                                            <button type="button" class="btn btn-danger btn-xs" onclick="hapusFormTabel(this)">
+                                                                <i class="fa fa-trash"></i> Hapus
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </template>   
+                                            </tbody>
+
                                             <tfoot>
                                                 <tr>
-                                                    <th colspan="2">Total</th>
+                                                    @if ($sum)
+                                                        <th colspan="2">Total</th>
+                                                    @else
+                                                        <th colspan="{{ $totalThCount - 1  }}"></th>
+                                                    @endif
                                                     @foreach ($sum as $index => $value)
                                                         @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
-                                                            <th>{{ format_rupiah($value) }}</th>
+                                                            <th data-role="footer-sum" data-index="{{ $index }}">{{ format_rupiah($value) }}</th>
                                                         @else
                                                             <th>-</th>
                                                         @endif
@@ -651,7 +660,7 @@
     </div>
 
 
-    @include('layouts.modal-hapus')
+    @include('admin.data-statistik.hapus')
     @include('admin.walidata.modal-verifikasi')
     @include('admin.walidata.modal-batal-verifikasi')
 @endsection
@@ -683,11 +692,24 @@
             updateNomorUrutSort();
         });
 
+        let dataTable = null;
+        let latestUrutan = [];
+
+        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX
+            let selectedKodeInput = null;
+            let selectedRoute = null;
+        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX
+
         // INISIASI SORTABLE
             let sortableInstance = null;
 
             document.addEventListener('DOMContentLoaded', function () {
                 const tableBody = document.getElementById('tableBody');
+                
+                // Inisialisasi DataTable
+                dataTable = $('#datable_custom').DataTable({
+                    retrive: true
+                });
 
                 // Inisialisasi Sortable
                 sortableInstance = new Sortable(tableBody, {
@@ -704,6 +726,8 @@
                             }
                         });
 
+                        latestUrutan = [...urutanBaru]; // Simpan urutan terakhir
+
                         // Kirim via AJAX
                         fetch("{{ route('admin.data_statistik_urutkan', $jenis_data->id) }}", {
                             method: "POST",
@@ -715,8 +739,10 @@
                         })
                         .then(res => res.json())
                         .then(response => {
-                            console.log("Urutan berhasil disimpan:", response);
+                            console.log("Urutan berhasil disimpan:", response);   
+
                             updateNomorUrutSort();
+
                         })
                         .catch(err => {
                             console.error("Gagal menyimpan urutan:", err);
@@ -748,21 +774,143 @@
                     const cell = row.querySelector('td.no-urut-sort');
                     if (cell) {
                         cell.textContent = index + 1;
+
+                        // Opsional: highlight perubahan
+                        cell.style.transition = 'background-color 0.5s';
+                        cell.style.backgroundColor = '#ffff99';
+                        setTimeout(() => {
+                            cell.style.backgroundColor = '';
+                        }, 500);
+                    }
+                });
+            }
+
+            function reorderTableRowsByUrutan(urutanBaru) {
+                const tbody = document.getElementById('tableBody');
+                const currentRows = Array.from(tbody.querySelectorAll('tr'));
+                const rowMap = {};
+
+                // Buat map berdasarkan data-kode-input
+                currentRows.forEach(row => {
+                    const kodeInput = row.dataset.kodeInput;
+                    if (kodeInput) {
+                        rowMap[kodeInput] = row;
+                    }
+                });
+
+                // Susun ulang baris berdasarkan urutanBaru
+                urutanBaru.forEach(item => {
+                    const row = rowMap[item.kode_input];
+                    if (row) {
+                        tbody.appendChild(row); // Memindahkan elemen ke urutan baru
                     }
                 });
             }
         // INISIASI SORTABLE
+
+
+
+         // HAPUS DATA VIA AJAX
+            // Saat tombol hapus diklik, buka modal dan simpan data
+            $('#tableBody').on('click', '.tombol-hapus-datastat', function () {
+                selectedKodeInput = $(this).data('kodeinput');
+                selectedRoute = $(this).data('route');
+
+                // Simpan elemen tr juga (optional)
+                $('#modal-hapus').data('triggeringTr', $(this).closest('tr'));
+
+                $('#modal-hapus').modal('show');
+            });
+
+            // Event klik tombol YA pada modal (hanya sekali tiap buka modal)
+            $('#btnHapusData').off('click').on('click', function () {
+                if (!selectedKodeInput || !selectedRoute) return;
+
+                $.ajax({
+                    url: selectedRoute,
+                    type: 'DELETE',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            const row = $('#modal-hapus').data('triggeringTr');
+
+                            // Cek apakah baris berasal dari DataTables (tbody: tableBody)
+                            if (row.closest('tbody').attr('id') === 'tableBody') {
+                                // Gunakan DataTables API untuk menghapus
+                                dataTable.row(row).remove().draw(false);
+                            }
+                            updateFooterSum(); 
+                            updateNomorUrutSort();
+
+                            toastr.success('Data berhasil dihapus');
+                        } else {
+                            toastr.error('Gagal menghapus data');
+                        }
+                    },
+                    error: function () {
+                        toastr.warning('Terjadi kesalahan saat menghapus.');
+                    },
+                    complete: function () {
+                        $('#modal-hapus').modal('hide');
+                        selectedKodeInput = null;
+                        selectedRoute = null;
+                        $('#modal-hapus').removeData('triggeringTr');
+                    }
+                });
+            });
+         // HAPUS DATA VIA AJAX
+
+        // FOOTER SUM
+            function updateFooterSum() {
+                const sumPerIndex = {};
+
+                // Loop semua baris di tableBody
+                $('#tableBody tr').each(function () {
+                    $(this).find('.cell-number').each(function () {
+                        const index = $(this).data('index');
+                        let value = $(this).text().replace(/[^\d,-]/g, '').replace(',', '.'); // bersihkan format rupiah
+                        value = parseFloat(value);
+
+                        if (!isNaN(value)) {
+                            if (!sumPerIndex[index]) sumPerIndex[index] = 0;
+                            sumPerIndex[index] += value;
+                        }
+                    });
+                });
+
+                // Update footer berdasarkan data-index
+                $('[data-role="footer-sum"]').each(function () {
+                    const index = $(this).data('index');
+                    const value = sumPerIndex[index] || 0;
+                    $(this).text(formatRupiah(value));
+                });
+            }
+
+            function formatRupiah(angka) {
+                angka = parseFloat(angka);
+
+                if (isNaN(angka)) return '0';
+
+                // Pecah menjadi bagian bulat dan desimal, maksimal 10 digit desimal
+                let [intPart, decimalPart] = angka.toFixed(10).split('.');
+
+                // Format bagian bulat dengan tanda titik (.)
+                let formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+                // Hilangkan trailing zero dari desimal
+                decimalPart = decimalPart.replace(/0+$/, '');
+
+                // Gabungkan
+                return decimalPart ? `${formattedInt},${decimalPart}` : formattedInt;
+            }
+        // FOOTER SUM
     </script>
 
     <script>
         // TAMBAH LANGSUNG KE TABEL -------------------------------------------------------------------
-           
-            let dataTable = null;
-
-            $(document).ready(function () {
-                dataTable = $('#datable_custom').DataTable();
-            });
-        
+                  
             // Nomor urut untuk tampilan dimulai dari jumlah data lama
             let displayCounter = {{ count($result) }}; // Untuk kolom "No" (melanjutkan)
             let formGroupIndex = 0; // Untuk input form_group[], dari 0
@@ -773,6 +921,7 @@
 
                 // Nonaktifkan sortable
                 disableSortable();
+
                 updateNomorUrutSort();
 
                 // Update tampilan nomor urut (kolom "No")
@@ -786,20 +935,22 @@
                     input.value = formGroupIndex;
                 });
 
-                document.getElementById('tableBody').appendChild(clone);
+                // document.getElementById('tableBody').appendChild(clone);
+                document.getElementById('manualFormBody').appendChild(clone);
 
                 // Naikkan nomor dan index
                 displayCounter++;
                 formGroupIndex++;
 
                 document.getElementById('btnBatalTambah').style.display = 'inline-block';
+                $('.tombol-hapus-datastat').show();
 
                 aktifkanFormatUang();
                 toggleSimpanButton();
             }
 
             function batalTambahFormTabel() {
-                const rows = document.querySelectorAll('#tableBody .form-row');
+                const rows = document.querySelectorAll('#manualFormBody .form-row');
 
                 rows.forEach(row => {
                     row.remove();
@@ -823,7 +974,7 @@
             }
 
             function resetCloneRows() {
-                const rows = document.querySelectorAll('#tableBody .form-row');
+                const rows = document.querySelectorAll('#manualFormBody .form-row');
                 let startingNo = {{ count($result) }}; // Nomor urut awal dari data lama
                 formGroupIndex = 0; // Ulangi dari 0 untuk form_group[]
 
@@ -845,6 +996,7 @@
 
                 if (formGroupIndex == 0) {
                     document.getElementById('btnBatalTambah').style.display = 'none';
+                    $('.tombol-hapus-datastat').hide();
                     enableSortable();
                 }
 
@@ -852,7 +1004,7 @@
             }
 
             function toggleSimpanButton() {
-                const hasCloneRows = document.querySelectorAll('#tableBody .form-row').length > 0;
+                const hasCloneRows = document.querySelectorAll('#manualFormBody .form-row').length > 0;
                 const simpanButton = document.getElementById('btnSimpanSemua');
 
                 if (hasCloneRows) {
@@ -863,6 +1015,7 @@
                     simpanButton.style.display = 'none';
 
                     document.getElementById('btnEditTabel').style.display = 'inline-block';
+
                 }
             }
         // TAMBAH LANGSUNG KE TABEL --------------------------------------------------------------------------
@@ -870,12 +1023,16 @@
 
 
         // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
-            function editFormTabel() {
+            function editFormTabel() {                
                 // Nonaktifkan DataTable
                 if (dataTable) {
-                    dataTable.destroy(); // menghentikan instance DataTable
+                    dataTable.destroy();
                 }
 
+                if (latestUrutan.length > 0) {
+                    reorderTableRowsByUrutan(latestUrutan);
+                    updateNomorUrutSort();
+                }
 
                 disableSortable();
                 
@@ -909,8 +1066,10 @@
                 document.getElementById('btnBatalEdit').style.display = 'inline-block';
                 document.getElementById('btnSimpanSemua').style.display = 'inline-block';
                 document.getElementById('btnTambahTabel').style.display = 'none';
+                document.getElementById('btnEditTabel').style.display = 'none';
 
                 aktifkanFormatUang();
+                $('.tombol-hapus-datastat').show();
             }
 
             function batalEditFormTabel() {
@@ -941,9 +1100,11 @@
                 document.getElementById('btnBatalEdit').style.display = 'none';
                 document.getElementById('btnSimpanSemua').style.display = 'none';
                 document.getElementById('btnTambahTabel').style.display = 'inline-block';
+                document.getElementById('btnEditTabel').style.display = 'inline-block';
                 
                 // Aktifkan kembali DataTable
                 dataTable = $('#datable_custom').DataTable();
+                $('.tombol-hapus-datastat').hide();
             }
         // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
 
