@@ -692,7 +692,7 @@
             updateNomorUrutSort();
         });
 
-        let dataTable = null;
+        // let dataTable = null;
         let latestUrutan = [];
 
         // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX
@@ -707,9 +707,9 @@
                 const tableBody = document.getElementById('tableBody');
                 
                 // Inisialisasi DataTable
-                dataTable = $('#datable_custom').DataTable({
-                    retrive: true
-                });
+                // dataTable = $('#datable_custom').DataTable({
+                //     retrive: true
+                // });
 
                 // Inisialisasi Sortable
                 sortableInstance = new Sortable(tableBody, {
@@ -780,7 +780,7 @@
                         cell.style.backgroundColor = '#ffff99';
                         setTimeout(() => {
                             cell.style.backgroundColor = '';
-                        }, 500);
+                        }, 800);
                     }
                 });
             }
@@ -838,8 +838,9 @@
 
                             // Cek apakah baris berasal dari DataTables (tbody: tableBody)
                             if (row.closest('tbody').attr('id') === 'tableBody') {
-                                // Gunakan DataTables API untuk menghapus
-                                dataTable.row(row).remove().draw(false);
+                                // dataTable.row(row).remove().draw(false);
+
+                                row.remove();
                             }
                             updateFooterSum(); 
                             updateNomorUrutSort();
@@ -1025,9 +1026,9 @@
         // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
             function editFormTabel() {                
                 // Nonaktifkan DataTable
-                if (dataTable) {
-                    dataTable.destroy();
-                }
+                // if (dataTable) {
+                //     dataTable.destroy();
+                // }
 
                 if (latestUrutan.length > 0) {
                     reorderTableRowsByUrutan(latestUrutan);
@@ -1103,7 +1104,7 @@
                 document.getElementById('btnEditTabel').style.display = 'inline-block';
                 
                 // Aktifkan kembali DataTable
-                dataTable = $('#datable_custom').DataTable();
+                // dataTable = $('#datable_custom').DataTable();
                 $('.tombol-hapus-datastat').hide();
             }
         // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------

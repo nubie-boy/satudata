@@ -483,9 +483,9 @@ class DataStatistikController extends Controller
         // MUAT DATA UNTUK TIPE TEKS - SKPD/KECAMATAN/KELURAHAN
         $data_stat = DataStatistik::where('jenis_data_id', $jenis_data->id)->get()->count();
 
-        // if ($data_stat == 0) { 
-        //     $this->muat_data_tipe($jenis_data_id);
-        // }
+        if ($data_stat == 0) { 
+            $this->muat_data_tipe($jenis_data_id);
+        }
 
         // dd($jenis_data->data_attribute);
 
