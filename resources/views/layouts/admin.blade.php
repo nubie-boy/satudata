@@ -9,7 +9,7 @@
 	<meta name="author" content="hencework"/>
 	
 	<!-- Favicon -->
-	<link rel="shortcut icon" href="favicon.ico">
+	{{-- <link rel="shortcut icon" href="favicon.ico"> --}}
 	<link rel="icon"  href="{{ asset('img/logo-pemko.png') }}" type="image/x-icon">
 	
 	<!-- Data table CSS -->

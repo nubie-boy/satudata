@@ -398,8 +398,8 @@
                                                 @endforeach
                                             </tbody>
 
+                                            {{-- TEMPLATE UNTUK DI CLONE FORMAT TABEL --}}
                                             <tbody id="manualFormBody">
-                                                 {{-- FORM UNTUK DI CLONE FORMAT TABEL --}}
                                                 <template id="form-template1">
                                                     <tr align="center" class="form-row">
                                                         <td><i class="fa fa-bars"></i></td>
@@ -443,14 +443,16 @@
                                                     </tr>
                                                 </template>   
                                             </tbody>
+                                            {{-- TEMPLATE UNTUK DI CLONE FORMAT TABEL --}}
 
                                             <tfoot>
-                                                <tr>
-                                                    @if ($sum)
-                                                        <th colspan="2">Total</th>
+                                                <tr id="footerRow">
+                                                    {{-- @if ($sum)
+                                                        <th class="footerRowSpan" colspan="2">Total</th>
                                                     @else
-                                                        <th colspan="{{ $totalThCount - 1  }}"></th>
-                                                    @endif
+                                                        <th class="footerRowSpan" colspan="{{ $totalThCount - 1  }}"></th>
+                                                    @endif --}}
+                                                    <th class="footerRowSpan"></th>
                                                     @foreach ($sum as $index => $value)
                                                         @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
                                                             <th data-role="footer-sum" data-index="{{ $index }}">{{ format_rupiah($value) }}</th>
@@ -472,7 +474,7 @@
                                                             class="btn btn-info btn-sm"> <i class="fa fa-edit"></i>
                                                             Edit Data
                                                         </button>
-
+                                                        
                                                         <button type="button" id="btnBatalEdit" onclick="batalEditFormTabel()" class="btn btn-dark btn-sm" style="display: none;">
                                                             <i class="fa fa-times-circle"></i> Batal Edit
                                                         </button>
@@ -482,7 +484,13 @@
                                                             <button type="submit" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;">
                                                                 <i class="fa fa-save"></i> Simpan
                                                             </button>
+
+                                                            <button type="button" data-toggle="modal" data-target="#modal-hapus-semua" id="btnHapusSemua" class="btn btn-danger btn-sm">
+                                                                <i class="fa fa-trash"></i> Hapus Semua Data
+                                                            </button>
                                                         </div>
+                                                        
+
                                                     </th>
                                                 </tr>
                                             </tfoot>
@@ -559,6 +567,7 @@
                         </div>
                     </div>
                 </div>
+                {{-- DEFINISI OPERASIONAL --}}
 
                 @include('admin.data-statistik.modal-tambah-definisi')
                 @include('admin.data-statistik.modal-edit-definisi')
@@ -661,6 +670,7 @@
 
 
     @include('admin.data-statistik.hapus')
+    @include('admin.data-statistik.hapus-semua')
     @include('admin.walidata.modal-verifikasi')
     @include('admin.walidata.modal-batal-verifikasi')
 @endsection
@@ -678,9 +688,6 @@
         </script>
     @endif
 
-    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
-    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
-
     <!-- sortable -->
 	<script src="{{ asset('assets/dist/js/jquery-ui.min.js') }}"></script>
 	<script src="{{ asset('assets/dist/js/sortable.min.js') }}"></script>
@@ -690,17 +697,19 @@
             aktifkanFormatUang();
             enableSortable();
             updateNomorUrutSort();
+            cekDanTriggerTombolEdit();
+            tfootTh();
         });
 
         // let dataTable = null;
         let latestUrutan = [];
 
-        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX
+        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX  --------------------------------------------------------------------------
             let selectedKodeInput = null;
             let selectedRoute = null;
-        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX
+        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX  --------------------------------------------------------------------------
 
-        // INISIASI SORTABLE
+        // INISIASI SORTABLE  --------------------------------------------------------------------------
             let sortableInstance = null;
 
             document.addEventListener('DOMContentLoaded', function () {
@@ -714,7 +723,7 @@
                 // Inisialisasi Sortable
                 sortableInstance = new Sortable(tableBody, {
                     animation: 150,
-                    handle: 'td', // atau gunakan .drag-handle jika ingin handle khusus
+                    handle: '.drag-handle',
                     onEnd: function () {
                         const rows = document.querySelectorAll('#tableBody tr');
                         const urutanBaru = [];
@@ -742,6 +751,7 @@
                             console.log("Urutan berhasil disimpan:", response);   
 
                             updateNomorUrutSort();
+                            updateFormGroupOrder();
 
                         })
                         .catch(err => {
@@ -785,6 +795,28 @@
                 });
             }
 
+            function updateFormGroupOrder() {
+                const rows = document.querySelectorAll('#tableBody tr');
+                const groupMap = new Map();
+                let groupIndex = 0;
+
+                rows.forEach(row => {
+                    const kodeInput = row.getAttribute('data-kode-input');
+
+                    // Beri index baru hanya jika belum ada untuk kodeInput ini
+                    if (!groupMap.has(kodeInput)) {
+                        groupMap.set(kodeInput, groupIndex);
+                        groupIndex++;
+                    }
+
+                    const groupInputs = row.querySelectorAll('input[name="form_group_edit[]"]');
+                    groupInputs.forEach(input => {
+                        input.value = groupMap.get(kodeInput);
+                    });
+                });
+            }
+
+
             function reorderTableRowsByUrutan(urutanBaru) {
                 const tbody = document.getElementById('tableBody');
                 const currentRows = Array.from(tbody.querySelectorAll('tr'));
@@ -806,113 +838,10 @@
                     }
                 });
             }
-        // INISIASI SORTABLE
+        // INISIASI SORTABLE  --------------------------------------------------------------------------
+        
 
-
-
-         // HAPUS DATA VIA AJAX
-            // Saat tombol hapus diklik, buka modal dan simpan data
-            $('#tableBody').on('click', '.tombol-hapus-datastat', function () {
-                selectedKodeInput = $(this).data('kodeinput');
-                selectedRoute = $(this).data('route');
-
-                // Simpan elemen tr juga (optional)
-                $('#modal-hapus').data('triggeringTr', $(this).closest('tr'));
-
-                $('#modal-hapus').modal('show');
-            });
-
-            // Event klik tombol YA pada modal (hanya sekali tiap buka modal)
-            $('#btnHapusData').off('click').on('click', function () {
-                if (!selectedKodeInput || !selectedRoute) return;
-
-                $.ajax({
-                    url: selectedRoute,
-                    type: 'DELETE',
-                    data: {
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            const row = $('#modal-hapus').data('triggeringTr');
-
-                            // Cek apakah baris berasal dari DataTables (tbody: tableBody)
-                            if (row.closest('tbody').attr('id') === 'tableBody') {
-                                // dataTable.row(row).remove().draw(false);
-
-                                row.remove();
-                            }
-                            updateFooterSum(); 
-                            updateNomorUrutSort();
-
-                            toastr.success('Data berhasil dihapus');
-                        } else {
-                            toastr.error('Gagal menghapus data');
-                        }
-                    },
-                    error: function () {
-                        toastr.warning('Terjadi kesalahan saat menghapus.');
-                    },
-                    complete: function () {
-                        $('#modal-hapus').modal('hide');
-                        selectedKodeInput = null;
-                        selectedRoute = null;
-                        $('#modal-hapus').removeData('triggeringTr');
-                    }
-                });
-            });
-         // HAPUS DATA VIA AJAX
-
-        // FOOTER SUM
-            function updateFooterSum() {
-                const sumPerIndex = {};
-
-                // Loop semua baris di tableBody
-                $('#tableBody tr').each(function () {
-                    $(this).find('.cell-number').each(function () {
-                        const index = $(this).data('index');
-                        let value = $(this).text().replace(/[^\d,-]/g, '').replace(',', '.'); // bersihkan format rupiah
-                        value = parseFloat(value);
-
-                        if (!isNaN(value)) {
-                            if (!sumPerIndex[index]) sumPerIndex[index] = 0;
-                            sumPerIndex[index] += value;
-                        }
-                    });
-                });
-
-                // Update footer berdasarkan data-index
-                $('[data-role="footer-sum"]').each(function () {
-                    const index = $(this).data('index');
-                    const value = sumPerIndex[index] || 0;
-                    $(this).text(formatRupiah(value));
-                });
-            }
-
-            function formatRupiah(angka) {
-                angka = parseFloat(angka);
-
-                if (isNaN(angka)) return '0';
-
-                // Pecah menjadi bagian bulat dan desimal, maksimal 10 digit desimal
-                let [intPart, decimalPart] = angka.toFixed(10).split('.');
-
-                // Format bagian bulat dengan tanda titik (.)
-                let formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-
-                // Hilangkan trailing zero dari desimal
-                decimalPart = decimalPart.replace(/0+$/, '');
-
-                // Gabungkan
-                return decimalPart ? `${formattedInt},${decimalPart}` : formattedInt;
-            }
-        // FOOTER SUM
-    </script>
-
-    <script>
-        // TAMBAH LANGSUNG KE TABEL -------------------------------------------------------------------
-                  
-            // Nomor urut untuk tampilan dimulai dari jumlah data lama
+        // TAMBAH LANGSUNG KE TABEL ------------------------------------------------------------------- 
             let displayCounter = {{ count($result) }}; // Untuk kolom "No" (melanjutkan)
             let formGroupIndex = 0; // Untuk input form_group[], dari 0
 
@@ -958,7 +887,9 @@
                 });
 
                 // Reset ulang nomor urut dan indeks form_group
+                cekDanTriggerTombolEdit();
                 resetCloneRows();
+
 
                 // Sembunyikan tombol batal tambah & simpan
                 document.getElementById('btnBatalTambah').style.display = 'none';
@@ -967,16 +898,21 @@
 
             function hapusFormTabel(button) {
                 const row = button.closest('tr');
+
                 if (row) {
                     row.remove();
                 }
 
+                cekDanTriggerTombolEdit();
+                updateNomorUrutSort();
                 resetCloneRows(); // Reset ulang nomor urut dan form_group hanya untuk clone
             }
 
             function resetCloneRows() {
                 const rows = document.querySelectorAll('#manualFormBody .form-row');
-                let startingNo = {{ count($result) }}; // Nomor urut awal dari data lama
+                // let startingNo = {{ count($result) }};
+
+                let startingNo = document.querySelectorAll('#tableBody tr').length;
                 formGroupIndex = 0; // Ulangi dari 0 untuk form_group[]
 
                 rows.forEach((row, index) => {
@@ -1007,20 +943,49 @@
             function toggleSimpanButton() {
                 const hasCloneRows = document.querySelectorAll('#manualFormBody .form-row').length > 0;
                 const simpanButton = document.getElementById('btnSimpanSemua');
+                const hapusButton = document.getElementById('btnHapusSemua');
+                const tombolEdit = document.getElementById('btnEditTabel');
 
                 if (hasCloneRows) {
                     simpanButton.style.display = 'inline-block';
-
-                    document.getElementById('btnEditTabel').style.display = 'none';
+                    hapusButton.style.display = 'none';
+                    tombolEdit.style.display = 'none';
                 } else {
                     simpanButton.style.display = 'none';
-
-                    document.getElementById('btnEditTabel').style.display = 'inline-block';
-
+                    hapusButton.style.display = 'inline-block';
                 }
             }
         // TAMBAH LANGSUNG KE TABEL --------------------------------------------------------------------------
 
+
+
+        // TRIGGER TOMBOL EDIT DATA
+            function cekDanTriggerTombolEdit() {
+                const tombolEdit = document.getElementById('btnEditTabel');
+                const tombolBatalEdit = document.getElementById('btnBatalEdit');
+                const hapusButton = document.getElementById('btnHapusSemua');
+
+                const rowCount = $('#manualFormBody tr').length;
+                const rows = $('#tableBody tr').length;
+
+                if (rowCount > 0 && tombolBatalEdit.style.display == 'inline-block') {
+                    tombolEdit.style.display = 'none';
+                    hapusButton.style.display = 'none';
+                } else if (rowCount > 0 && rows === 0 && tombolBatalEdit.style.display == 'inline-block') {
+                    tombolEdit.style.display = 'none';
+                    hapusButton.style.display = 'none';
+                } else if (rowCount === 0 && rows === 0 && tombolBatalEdit.style.display == 'none') {
+                    tombolEdit.style.display = 'none';
+                    hapusButton.style.display = 'none';
+                } else if (rowCount === 0 && rows > 0 && tombolBatalEdit.style.display == 'none') {
+                    tombolEdit.style.display = 'inline-block';
+                    hapusButton.style.display = 'inline-block';
+                } else if (rowCount > 0 && rows > 0 && tombolBatalEdit.style.display == 'inline-block') {
+                    tombolEdit.style.display = 'none';
+                    hapusButton.style.display = 'inline-block';
+                }
+            }
+        // TRIGGER TOMBOL EDIT DATA
 
 
         // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
@@ -1068,6 +1033,7 @@
                 document.getElementById('btnSimpanSemua').style.display = 'inline-block';
                 document.getElementById('btnTambahTabel').style.display = 'none';
                 document.getElementById('btnEditTabel').style.display = 'none';
+                document.getElementById('btnHapusSemua').style.display = 'none';
 
                 aktifkanFormatUang();
                 $('.tombol-hapus-datastat').show();
@@ -1102,12 +1068,174 @@
                 document.getElementById('btnSimpanSemua').style.display = 'none';
                 document.getElementById('btnTambahTabel').style.display = 'inline-block';
                 document.getElementById('btnEditTabel').style.display = 'inline-block';
+                document.getElementById('btnHapusSemua').style.display = 'inline-block';
                 
                 // Aktifkan kembali DataTable
                 // dataTable = $('#datable_custom').DataTable();
                 $('.tombol-hapus-datastat').hide();
             }
         // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
+
+
+
+        // HAPUS DATA VIA AJAX  --------------------------------------------------------------------------
+            // Saat tombol hapus diklik, buka modal dan simpan data
+            $('#tableBody').on('click', '.tombol-hapus-datastat', function () {
+                selectedKodeInput = $(this).data('kodeinput');
+                selectedRoute = $(this).data('route');
+
+                // Simpan elemen tr juga (optional)
+                $('#modal-hapus').data('triggeringTr', $(this).closest('tr'));
+
+                $('#modal-hapus').modal('show');
+            });
+
+            // Event klik tombol YA pada modal (hanya sekali tiap buka modal)
+            $('#btnHapusData').off('click').on('click', function () {
+                if (!selectedKodeInput || !selectedRoute) return;
+
+                $.ajax({
+                    url: selectedRoute,
+                    type: 'DELETE',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            const row = $('#modal-hapus').data('triggeringTr');
+
+                            // Cek apakah baris berasal dari DataTables (tbody: tableBody)
+                            if (row.closest('tbody').attr('id') === 'tableBody') {
+                                // dataTable.row(row).remove().draw(false);
+                                row.remove();
+                            }
+
+                            cekDanTriggerTombolEdit();
+                            updateNomorUrutSort();
+                            updateFooterSum(); 
+
+
+                            if ($('#tableBody tr').length === 0) {
+                                displayCounter = 0;      // reset nomor urut
+                                formGroupIndex = 0;
+
+                                const batalEditButton = $('#btnBatalEdit');
+                                const simpanButton = $('#btnSimpanSemua');
+                                if (batalEditButton.css('display') === 'inline-block' && $('#tableBody tr').length === 0) {
+                                    batalEditButton.hide();  // Menyembunyikan tombol jika tidak ada baris di tabel
+                                    simpanButton.hide();
+                                    document.getElementById('btnTambahTabel').style.display = 'inline-block';
+                                }
+                            }
+
+                            toastr.success('Data berhasil dihapus');
+                        } else {
+                            toastr.error('Gagal menghapus data');
+                        }
+                    },
+                    error: function () {
+                        toastr.warning('Terjadi kesalahan saat menghapus.');
+                    },
+                    complete: function () {
+                        $('#modal-hapus').modal('hide');
+                        selectedKodeInput = null;
+                        selectedRoute = null;
+                        $('#modal-hapus').removeData('triggeringTr');
+                    }
+                });
+            });
+         // HAPUS DATA VIA AJAX --------------------------------------------------------------------------
+
+
+
+
+        // FOOTER SUM  --------------------------------------------------------------------------
+            window.totalThCount = @json($totalThCount);
+
+            function tfootTh() {
+                const rowCount = $('#tableBody tr').length;
+                const footerRow = $('#footerRow');
+                const totalThCount = window.totalThCount || 1;
+
+                const existingFooterTh = footerRow.find('th.footerRowSpan');
+                let newTh;
+
+                if (rowCount === 0) {
+                    newTh = $('<th>', {
+                        class: 'footerRowSpan',
+                        colspan: totalThCount - 1,
+                        text: ''
+                    });
+                } else {
+                    newTh = $('<th>', {
+                        class: 'footerRowSpan',
+                        colspan: 2,
+                        text: 'Total'
+                    });
+                }
+
+                if (existingFooterTh.length) {
+                    existingFooterTh.first().replaceWith(newTh);
+                } else {
+                    footerRow.prepend(newTh);
+                }
+            }
+
+            function updateFooterSum() {
+                const sumPerIndex = {};
+
+                 $('#tableBody tr').each(function () {
+                    $(this).find('.cell-number').each(function () {
+                        const index = $(this).data('index');
+                        let value = $(this).text().replace(/[^\d,-]/g, '').replace(',', '.'); // format ke angka desimal
+                        value = parseFloat(value);
+
+                        if (!isNaN(value)) {
+                            if (!sumPerIndex[index]) sumPerIndex[index] = 0;
+                            sumPerIndex[index] += value;
+                        }
+                    });
+                });
+
+                const rowCount = $('#tableBody tr').length;
+                const footerRow = $('#footerRow');
+
+                if (rowCount === 0) {
+                    footerRow.find('th[data-role="footer-sum"]').remove();
+                    footerRow.find('th').filter(function () {
+                        return $(this).text().trim() === '-';
+                    }).remove();
+                } else {
+                    // Data ada: update isi th[data-role="footer-sum"]
+                    $('[data-role="footer-sum"]').each(function () {
+                        const index = $(this).data('index');
+                        const value = sumPerIndex[index] || 0;
+                        $(this).text(formatRupiah(value));
+                    });
+                }
+
+                tfootTh();
+            }
+
+
+            function formatRupiah(angka) {
+                angka = parseFloat(angka);
+
+                if (isNaN(angka)) return '0';
+
+                // Pecah menjadi bagian bulat dan desimal, maksimal 10 digit desimal
+                let [intPart, decimalPart] = angka.toFixed(10).split('.');
+
+                // Format bagian bulat dengan tanda titik (.)
+                let formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+                // Hilangkan trailing zero dari desimal
+                decimalPart = decimalPart.replace(/0+$/, '');
+
+                // Gabungkan
+                return decimalPart ? `${formattedInt},${decimalPart}` : formattedInt;
+            }
+        // FOOTER SUM  --------------------------------------------------------------------------
 
 
 
@@ -1225,8 +1353,10 @@
         // console.log(color_random);
     </script>
     
+    {{-- <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
+    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
     <script src="{{ asset('assets/dist/js/morris-data-ku.js') }}"></script>
-    <script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js') }}"></script>
+    <script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js') }}"></script> --}}
 
     <script src="{{ asset('assets/axios.js') }}"></script>
 

@@ -299,8 +299,9 @@ Route::middleware(['admin'])->group(function () {
         // Route::put('jenis-data/data-statistik/update/{jenis_data_uuid}/{kode_input}', [DataStatistikController::class, 'update'])->name('data_statistik_update');
         Route::delete('jenis-data/data-statistik/hapus/{id}', [DataStatistikController::class, 'hapus'])->name('data_statistik_hapus');
         // Route::get('jenis-data/data-statistik/cetak/{id}', [DataStatistikController::class, 'cetak'])->name('data_statistik_cetak');
-
+        
         Route::post('jenis-data/data-statistik/urutkan/{id}', [DataStatistikController::class, 'urutkan'])->name('data_statistik_urutkan');
+        Route::delete('jenis-data/data-statistik/hapus_semua/{id}', [DataStatistikController::class, 'hapusSemua'])->name('data_statistik_hapus_semua');
 
         // input setting tampil grafik
         Route::post('jenis-data/data-statistik/grafik/{jenis_data_id}', [DataStatistikController::class, 'simpan_grafik'])->name('data_statistik_simpan_grafik');

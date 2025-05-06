@@ -946,6 +946,19 @@ class DataStatistikController extends Controller
         // return back()->with('autofocus', true);
     }
 
+    public function hapusSemua($id)
+    {
+        // DataStatistik::where('jenis_data_id', $id)->delete();
+        $hapus = DataStatistik::where('jenis_data_id', $id)->delete();
+
+        if ($hapus) {
+            toastr()->success('Data berhasil dihapus');
+        } else {
+            toastr()->error('Data gagal dihapus');
+        }
+        return back()->with('autofocus', true);
+    }
+
     public function simpan_grafik(Request $request, $jenis_data_id)
     {
         $jenis_data     = JenisData::findOrFail($jenis_data_id);
