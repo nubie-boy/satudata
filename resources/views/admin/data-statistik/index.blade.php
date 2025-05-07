@@ -937,22 +937,27 @@
                     enableSortable();
                 }
 
+                const hapusButton = document.getElementById('btnHapusSemua');
+                if (startingNo > 0) {
+                    hapusButton.style.display = 'inline-block';
+                } else {
+                    hapusButton.style.display = 'none';
+
+                }
+
                 toggleSimpanButton();
             }
 
             function toggleSimpanButton() {
                 const hasCloneRows = document.querySelectorAll('#manualFormBody .form-row').length > 0;
                 const simpanButton = document.getElementById('btnSimpanSemua');
-                const hapusButton = document.getElementById('btnHapusSemua');
                 const tombolEdit = document.getElementById('btnEditTabel');
 
                 if (hasCloneRows) {
                     simpanButton.style.display = 'inline-block';
-                    hapusButton.style.display = 'none';
                     tombolEdit.style.display = 'none';
                 } else {
                     simpanButton.style.display = 'none';
-                    hapusButton.style.display = 'inline-block';
                 }
             }
         // TAMBAH LANGSUNG KE TABEL --------------------------------------------------------------------------
@@ -1285,7 +1290,7 @@
             var uuid = $(this).data('uuid');
 
             axios.post('{{ route('admin.editCatatan') }}', {
-                    id: uuid
+                    id: uuid,
                 })
                 .then(function(response) {
                     let data = response.data;
@@ -1387,6 +1392,7 @@
 
                     $('#variabel').val(data.variabel).change();
                     $('#definisi_operasional').val(data.definisi_operasional).change();
+                    $('#attribute_id_edit').val(data.attribute_id).change();
                 });
         });
 
