@@ -698,6 +698,7 @@
             enableSortable();
             updateNomorUrutSort();
             cekDanTriggerTombolEdit();
+            triggerTombolHapusSemua();
             tfootTh();
         });
 
@@ -873,6 +874,7 @@
                 formGroupIndex++;
 
                 document.getElementById('btnBatalTambah').style.display = 'inline-block';
+                document.getElementById('btnHapusSemua').style.display = 'none';
                 $('.tombol-hapus-datastat').show();
 
                 aktifkanFormatUang();
@@ -888,6 +890,7 @@
 
                 // Reset ulang nomor urut dan indeks form_group
                 cekDanTriggerTombolEdit();
+                triggerTombolHapusSemua();
                 resetCloneRows();
 
 
@@ -904,6 +907,7 @@
                 }
 
                 cekDanTriggerTombolEdit();
+                triggerTombolHapusSemua();
                 updateNomorUrutSort();
                 resetCloneRows(); // Reset ulang nomor urut dan form_group hanya untuk clone
             }
@@ -937,14 +941,6 @@
                     enableSortable();
                 }
 
-                const hapusButton = document.getElementById('btnHapusSemua');
-                if (startingNo > 0) {
-                    hapusButton.style.display = 'inline-block';
-                } else {
-                    hapusButton.style.display = 'none';
-
-                }
-
                 toggleSimpanButton();
             }
 
@@ -963,31 +959,43 @@
         // TAMBAH LANGSUNG KE TABEL --------------------------------------------------------------------------
 
 
+        // TRIGGER TOMBOL HAPUS SEMUA DATA
+            function triggerTombolHapusSemua() {
+                const rowsClone = $('#manualFormBody tr').length;
+                const rowsTable = $('#tableBody tr').length;
+                const hapusButton = document.getElementById('btnHapusSemua');
+
+                if (rowsTable === 0 && rowsClone === 0) {
+                    hapusButton.style.display = 'none';
+                } else
+                if (rowsTable > 0 && rowsClone === 0) {
+                    hapusButton.style.display = 'inline-block';
+                } else
+                if (rowsTable > 0 && rowsClone > 0) {
+                    hapusButton.style.display = 'none';
+                }
+            }
+        // TRIGGER TOMBOL HAPUS SEMUA DATA
+
 
         // TRIGGER TOMBOL EDIT DATA
             function cekDanTriggerTombolEdit() {
                 const tombolEdit = document.getElementById('btnEditTabel');
                 const tombolBatalEdit = document.getElementById('btnBatalEdit');
-                const hapusButton = document.getElementById('btnHapusSemua');
 
                 const rowCount = $('#manualFormBody tr').length;
                 const rows = $('#tableBody tr').length;
 
                 if (rowCount > 0 && tombolBatalEdit.style.display == 'inline-block') {
                     tombolEdit.style.display = 'none';
-                    hapusButton.style.display = 'none';
                 } else if (rowCount > 0 && rows === 0 && tombolBatalEdit.style.display == 'inline-block') {
                     tombolEdit.style.display = 'none';
-                    hapusButton.style.display = 'none';
                 } else if (rowCount === 0 && rows === 0 && tombolBatalEdit.style.display == 'none') {
                     tombolEdit.style.display = 'none';
-                    hapusButton.style.display = 'none';
                 } else if (rowCount === 0 && rows > 0 && tombolBatalEdit.style.display == 'none') {
                     tombolEdit.style.display = 'inline-block';
-                    hapusButton.style.display = 'inline-block';
                 } else if (rowCount > 0 && rows > 0 && tombolBatalEdit.style.display == 'inline-block') {
                     tombolEdit.style.display = 'none';
-                    hapusButton.style.display = 'inline-block';
                 }
             }
         // TRIGGER TOMBOL EDIT DATA
