@@ -348,11 +348,9 @@
                                                 @if ($jenis_data->globalRowSpan > 0)
                                                     <tr>
                                                         @foreach ($jenis_data->data_attribute as $key => $attribute)
-                                                            {{-- @if ($attribute->colspan > 0) --}}
                                                             @foreach ($attribute->attribute_detail as $item)
                                                                 <th>{{ $item->detail_attribute }}</th>
                                                             @endforeach
-                                                            {{-- @endif --}}
                                                         @endforeach
                                                     </tr>
                                                 @endif
@@ -447,11 +445,6 @@
 
                                             <tfoot>
                                                 <tr id="footerRow">
-                                                    {{-- @if ($sum)
-                                                        <th class="footerRowSpan" colspan="2">Total</th>
-                                                    @else
-                                                        <th class="footerRowSpan" colspan="{{ $totalThCount - 1  }}"></th>
-                                                    @endif --}}
                                                     <th class="footerRowSpan"></th>
                                                     @foreach ($sum as $index => $value)
                                                         @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
@@ -944,6 +937,30 @@
                 toggleSimpanButton();
             }
 
+            function resetCloneRowsEventEdit() {
+                const rows = document.querySelectorAll('#manualFormBody .form-row');
+                // let startingNo = {{ count($result) }};
+
+                let startingNo = document.querySelectorAll('#tableBody tr').length;
+                formGroupIndex = 0; // Ulangi dari 0 untuk form_group[]
+
+                rows.forEach((row, index) => {
+                    // Perbarui tampilan nomor urut
+                    const noCell = row.querySelector('.no-urut');
+                    if (noCell) {
+                        noCell.textContent = startingNo + index + 1;
+                    }
+
+                    // Set ulang form_group[] mulai dari 0
+                    row.querySelectorAll('.form-group-field').forEach(input => {
+                        input.value = index;
+                    });
+                });
+
+                displayCounter = startingNo + rows.length;
+                formGroupIndex = rows.length;
+            }
+
             function toggleSimpanButton() {
                 const hasCloneRows = document.querySelectorAll('#manualFormBody .form-row').length > 0;
                 const simpanButton = document.getElementById('btnSimpanSemua');
@@ -1059,6 +1076,7 @@
                 });
 
                 enableSortable();
+                resetCloneRows();
 
                 // Kembalikan span ke tampil
                 document.querySelectorAll('.display-span').forEach(span => {
@@ -1126,6 +1144,7 @@
                             cekDanTriggerTombolEdit();
                             updateNomorUrutSort();
                             updateFooterSum(); 
+                            resetCloneRowsEventEdit()
 
 
                             if ($('#tableBody tr').length === 0) {

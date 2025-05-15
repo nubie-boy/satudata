@@ -10,7 +10,11 @@ class AttributeController extends Controller
     public function index($id)
     {
         $jenis_data = JenisData::whereUuid($id)->first();
-        $data = DataAttribute::where('jenis_data_id', $jenis_data->id)->orderBy('urutan', 'ASC')->get();
+        // $data = DataAttribute::where('jenis_data_id', $jenis_data->id)->orderBy('urutan', 'ASC')->get();
+        $data = DataAttribute::where('jenis_data_id', $jenis_data->id)
+            ->orderByRaw('CASE WHEN urutan IS NULL OR urutan = 0 THEN 1 ELSE 0 END')
+            ->orderBy('urutan', 'asc')
+            ->get();
         return view('admin.attribute.index', compact('data', 'jenis_data'));
     }
 

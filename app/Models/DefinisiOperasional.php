@@ -17,4 +17,9 @@ class DefinisiOperasional extends Model
     {
         return $this->belongsTo(JenisData::class);
     }
+
+    public function attribute()
+    {
+        return $this->belongsTo(DataAttribute::class);
+    }
 }

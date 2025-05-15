@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DataAttribute;
 use App\Models\DefinisiOperasional;
 use Illuminate\Http\Request;
 
@@ -40,8 +41,19 @@ class DefinisiOperasionalController extends Controller
         // }
 
         $data = DefinisiOperasional::where('uuid', $uuid)->first();
+
+        if ($request->attribute_id) {
+            $attribute_id = $request->attribute_id;
+        } else {
+            $get = DataAttribute::where('jenis_data_id', $data->jenis_data_id)->where('nama_attribute', $request->variabel)->first();
+            $attribute_id = $get->id;        
+        }
+
+        // dd($attribute_id);
+
         // $data->fill($request->all());
-        $data->variabel = $request->variabel;
+        $data->attribute_id         = $attribute_id;
+        $data->variabel             = $request->variabel;
         $data->definisi_operasional = $request->definisi_operasional;
         $data->update();
 

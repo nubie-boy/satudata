@@ -13,6 +13,47 @@
         .custom-btn {
             padding: 3px 10px !important;
         }
+
+        ol li::marker {
+            font-weight: bold;
+            color: black;
+        }
+
+        .tebal {
+            font-weight: bold;
+            color: black;
+        }
+
+        .form-inline .form-group {
+            display: inline-block;
+            margin-right: 15px;
+            /* vertical-align: top; */
+        }
+
+        .form-inline .form-group label {
+            display: block;
+            /* margin-bottom: 5px; */
+        }
+
+        .form-inline .form-group input {
+            margin-bottom: 15px;
+        }
+
+        .form-scroll-wrapper {
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 10px;
+            /* border: 1px solid #ccc;
+            border-radius: 5px; */
+        }
+
+        .drag-handle {
+            cursor: move;
+        }
+
+        tr td.dataTables_empty {
+            display: none !important;
+        }
     </style>
 
     <!-- Morris Charts CSS -->
@@ -280,104 +321,180 @@
                             <h6 class="panel-title txt-dark">Data Statistik</h6>
                         </div>
 
-                        <div style="text-align: right;">
-                            @if ($jenis_data->status_verifikasi == "produsen data")
-                                <a href="{{ route('user.data_statistik_tambah', $jenis_data->uuid) }}"
-                                    class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
-                                    Tambah Data
-                                </a>
-                            @endif
-
-                            {{-- @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')) && $count_data_stat <= 0)
-                                <a href="{{ route('user.muatDataTipe', $jenis_data->uuid) }}"
-                                    class="btn btn-dark btn-icon left-icon"> <i class="fa fa-plus-square"></i>
-                                    Muat Data
-                                </a>
-                            @endif --}}
-                        </div>
-
                         <div class="clearfix"></div>
                     </div>
 
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="table-wrap">
-                                <div class="table-responsive">
-                                    <table id="datable_1" class="table table-bordered table-striped display">
-                                        <thead class="bg-primary">
+                                <form id="formDataStatistik" action="{{ route('user.data_statistik_simpan', $jenis_data->id) }}" method="POST" class="form-inline">
+                                @csrf
+                                    <div class="table-responsive">
+                                        <table id="datable_custom" class="table table-bordered table-striped display">
+                                            <thead class="bg-primary">
                                             <tr>
-                                                <th
-                                                    {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
-                                                    No</th>
-                                                @foreach ($jenis_data->data_attribute as $item)
-                                                    <th
-                                                        @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{ $item->set_colspan }}" @elseif ($jenis_data->globalRowSpan > 0) rowspan="2" @endif>
-                                                        {{ $item->nama_attribute }}</th>
-                                                @endforeach
-                                                <th
-                                                    {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
-                                                    Aksi</th>
-                                            </tr>
+                                                    <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>#</th>
+                                                    <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
+                                                        No
+                                                    </th>
 
-                                            @if ($jenis_data->globalRowSpan > 0)
-                                                <tr>
-                                                    @foreach ($jenis_data->data_attribute as $key => $attribute)
-                                                        {{-- @if ($attribute->colspan > 0) --}}
-                                                        @foreach ($attribute->attribute_detail as $item)
-                                                            <th>{{ $item->detail_attribute }}</th>
+                                                    @foreach ($jenis_data->data_attribute->sortBy('urutan') as $item)
+                                                        <th
+                                                            @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{ $item->set_colspan }}" @elseif ($jenis_data->globalRowSpan > 0) rowspan="2" @endif>
+                                                            {{ $item->nama_attribute }}
+                                                        </th>
+                                                    @endforeach
+
+                                                    <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
+                                                        Aksi
+                                                    </th>
+                                                </tr>
+
+                                                @if ($jenis_data->globalRowSpan > 0)
+                                                    <tr>
+                                                        @foreach ($jenis_data->data_attribute as $key => $attribute)
+                                                            @foreach ($attribute->attribute_detail as $item)
+                                                                <th>{{ $item->detail_attribute }}</th>
+                                                            @endforeach
                                                         @endforeach
-                                                        {{-- @endif --}}
-                                                    @endforeach
-                                                </tr>
-                                            @endif
+                                                    </tr>
+                                                @endif
 
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($result as $key => $item)
-                                                <tr align="center">
-                                                    <td>{{ $key + 1 }}</td>
-                                                    @foreach ($item['raw_inputs'] as $index => $dataInput)
-                                                        <td>
-                                                            @if ($dataInput['tipe_data'] == 'number')
-                                                                {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}
-                                                            @else
-                                                                {{ $dataInput['value'] }}
-                                                            @endif
+                                            </thead>
+
+                                            <tbody id="tableBody">
+                                                @foreach ($result as $key => $item)
+                                                    <tr align="center" data-kode-input="{{ $item['kode_input'] }}" id="row-{{ $item['kode_input'] }}">
+                                                        <td class="drag-handle" align="center">
+                                                            <i class="fa fa-bars"></i>
                                                         </td>
-                                                    @endforeach
-                                                    <td>
+                                                        <td class="no-urut-sort">0</td>
 
-                                                    @if ($jenis_data->status_verifikasi == "produsen data")
-                                                        <a href="{{ route('user.data_statistik_edit', [$jenis_data->uuid, $item['kode_input']]) }}"
-                                                            class="btn btn-success btn-icon left-icon btn-xs"><i
-                                                                class="fa fa-edit"></i>Edit</a>
+                                                        @foreach ($item['raw_inputs'] as $index => $dataInput)
+                                                            <td>
+                                                                @if ($dataInput['tipe_data'] == 'number')
+                                                                    <span class="display-span cell-number" data-index="{{ $index }}">
+                                                                        {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}
+                                                                    </span>
+                                                                    <input type="text" class="form-control money edit-input" value="{{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}" style="display: none;" required style="width: 100%">
+                                                                    <input type="hidden" class="form-control rupiahasli edit-input" name="input_edit[]" value="{{ $dataInput['value'] }}" style="display: none;" required>
+                                                                @else
+                                                                    <span class="display-span">{{ $dataInput['value'] }}</span>
+                                                                    <input type="text" class="form-control edit-input" name="input_edit[]" value="{{ $dataInput['value'] }}" style="display: none;" required style="width: 100%">
+                                                                @endif
 
-                                                        <button type="button"
-                                                            class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus"
-                                                            data-route="{{ route('user.data_statistik_hapus', $item['kode_input']) }}"
-                                                            data-name="Data Statistik"><i
-                                                                class="fa fa-trash"></i>Hapus</button>
-                                                    @endif
-                                                    
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                        
-                                        <tfoot>
-                                            <tr>
-                                                <th></th>
-                                                @foreach ($sum as $index => $value)
-                                                    @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
-                                                        <th>{{ format_rupiah($value) }}</th>
-                                                    @else
-                                                        <th>-</th>
-                                                    @endif
+                                                                <input type="hidden" name="attribute_id_edit[]" value="{{ $dataInput['attribute_id'] }}">
+                                                                <input type="hidden" name="attribute_detail_id_edit[]" value="{{ $dataInput['attribute_detail_id'] }}">
+                                                                <input type="hidden" name="form_group_edit[]" class="form-group-field" value="{{ $key }}">
+                                                            </td>
+                                                        @endforeach
+
+                                                        <td>
+                                                            {{-- <a href="{{ route('user.data_statistik_edit', [$jenis_data->uuid, $item['kode_input']]) }}"
+                                                                class="btn btn-success btn-icon left-icon btn-xs"><i
+                                                                    class="fa fa-edit"></i>Edit</a> --}}
+
+                                                            <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus-datastat" data-route="{{ route('user.data_statistik_hapus', $item['kode_input']) }}" data-kodeInput="{{ $item['kode_input'] }}" style="display: none;">
+                                                                <i class="fa fa-trash"></i>Hapus</button>
+                                                        </td>
+                                                    </tr>
                                                 @endforeach
-                                            </tr>
-                                        </tfoot>
-                                    </table>
-                                </div>
+                                            </tbody>
+
+                                            {{-- TEMPLATE UNTUK DI CLONE FORMAT TABEL --}}
+                                            <tbody id="manualFormBody">
+                                                <template id="form-template1">
+                                                    <tr align="center" class="form-row">
+                                                        <td><i class="fa fa-bars"></i></td>
+                                                        <td class="no-urut"></td>
+                                                
+                                                        @foreach ($jenis_data->data_attribute->sortBy('urutan') as $attribute)
+                                                            @if (count($attribute->attribute_detail) > 0)
+                                                                @foreach ($attribute->attribute_detail as $detail)
+                                                                    <td>
+                                                                        @if ($detail->tipe_data == 'number')
+                                                                            <input type="text" class="form-control money" required style="width: 100%">
+                                                                            <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                                        @else
+                                                                            <input type="text" class="form-control" name="input[]" required style="width: 100%">
+                                                                        @endif
+                                                                        <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                                                        <input type="hidden" name="attribute_detail_id[]" value="{{ $detail->id }}">
+                                                                        <input type="hidden" name="form_group[]" class="form-group-field" value="0">
+                                                                    </td>
+                                                                @endforeach
+                                                            @else
+                                                                <td>
+                                                                    @if ($attribute->tipe_data == 'number')
+                                                                        <input type="text" class="form-control money" required style="width: 100%">
+                                                                        <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                                    @else
+                                                                        <input type="text" class="form-control" name="input[]" required style="width: 100%">
+                                                                    @endif
+                                                                    <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
+                                                                    <input type="hidden" name="attribute_detail_id[]" value="">
+                                                                    <input type="hidden" name="form_group[]" class="form-group-field" value="0">
+                                                                </td>
+                                                            @endif
+                                                        @endforeach
+                                                
+                                                        <td>
+                                                            <button type="button" class="btn btn-danger btn-xs" onclick="hapusFormTabel(this)">
+                                                                <i class="fa fa-trash"></i> Hapus
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </template>   
+                                            </tbody>
+                                            {{-- TEMPLATE UNTUK DI CLONE FORMAT TABEL --}}
+                                            
+                                            <tfoot>
+                                                <tr id="footerRow">
+                                                    <th class="footerRowSpan"></th>
+                                                    @foreach ($sum as $index => $value)
+                                                        @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
+                                                            <th data-role="footer-sum" data-index="{{ $index }}">{{ format_rupiah($value) }}</th>
+                                                        @else
+                                                            <th>-</th>
+                                                        @endif
+                                                    @endforeach
+                                                    <th>
+                                                        <button type="button" id="btnTambahTabel" onclick="tambahFormTabel()"
+                                                            class="btn btn-primary btn-sm"> <i class="fa fa-plus-square"></i>
+                                                            Tambah Data
+                                                        </button>
+
+                                                        <button type="button" id="btnBatalTambah" onclick="batalTambahFormTabel()" class="btn btn-dark btn-sm" style="display: none;">
+                                                            <i class="fa fa-times-circle"></i> Batal Tambah
+                                                        </button>
+
+                                                        <button type="button" id="btnEditTabel" onclick="editFormTabel()"
+                                                            class="btn btn-info btn-sm"> <i class="fa fa-edit"></i>
+                                                            Edit Data
+                                                        </button>
+                                                        
+                                                        <button type="button" id="btnBatalEdit" onclick="batalEditFormTabel()" class="btn btn-dark btn-sm" style="display: none;">
+                                                            <i class="fa fa-times-circle"></i> Batal Edit
+                                                        </button>
+
+                                                        <br>
+                                                        <div style="margin-top: 2px;">
+                                                            <button type="submit" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;">
+                                                                <i class="fa fa-save"></i> Simpan
+                                                            </button>
+
+                                                            <button type="button" data-toggle="modal" data-target="#modal-hapus-semua" id="btnHapusSemua" class="btn btn-danger btn-sm">
+                                                                <i class="fa fa-trash"></i> Hapus Semua Data
+                                                            </button>
+                                                        </div>
+                                                        
+
+                                                    </th>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </form>
                             </div>
                             
                             <br><br>
@@ -551,7 +668,8 @@
     </div>
 
 
-    @include('layouts.modal-hapus')
+    @include('user.data-statistik.hapus')
+    @include('user.data-statistik.hapus-semua')
 @endsection
 
 @push('script')
@@ -572,6 +690,641 @@
             window.location.hash = '#triesGrafik';
         </script>
     @endif
+
+    <!-- sortable -->
+	<script src="{{ asset('assets/dist/js/jquery-ui.min.js') }}"></script>
+	<script src="{{ asset('assets/dist/js/sortable.min.js') }}"></script>
+
+    <script>
+         $(function () {
+            aktifkanFormatUang();
+            enableSortable();
+            updateNomorUrutSort();
+            cekDanTriggerTombolEdit();
+            triggerTombolHapusSemua();
+            tfootTh();
+        });
+
+        // let dataTable = null;
+        let latestUrutan = [];
+
+        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX  --------------------------------------------------------------------------
+            let selectedKodeInput = null;
+            let selectedRoute = null;
+        // UNTUK KEBUTUHAN HAPUS LANGSUNG VIA AJAX  --------------------------------------------------------------------------
+
+        // INISIASI SORTABLE  --------------------------------------------------------------------------
+            let sortableInstance = null;
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const tableBody = document.getElementById('tableBody');
+                
+                // Inisialisasi DataTable
+                // dataTable = $('#datable_custom').DataTable({
+                //     retrive: true
+                // });
+
+                // Inisialisasi Sortable
+                sortableInstance = new Sortable(tableBody, {
+                    animation: 150,
+                    handle: '.drag-handle',
+                    onEnd: function () {
+                        const rows = document.querySelectorAll('#tableBody tr');
+                        const urutanBaru = [];
+
+                        rows.forEach((row, index) => {
+                            const kodeInput = row.dataset.kodeInput;
+                            if (kodeInput) {
+                                urutanBaru.push({ kode_input: kodeInput, urutan: index + 1 });
+                            }
+                        });
+
+                        latestUrutan = [...urutanBaru]; // Simpan urutan terakhir
+
+                        // Kirim via AJAX
+                        fetch("{{ route('user.data_statistik_urutkan', $jenis_data->id) }}", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                            },
+                            body: JSON.stringify({ data: urutanBaru })
+                        })
+                        .then(res => res.json())
+                        .then(response => {
+                            console.log("Urutan berhasil disimpan:", response);   
+
+                            updateNomorUrutSort();
+                            updateFormGroupOrder();
+
+                        })
+                        .catch(err => {
+                            console.error("Gagal menyimpan urutan:", err);
+                        });
+                    }
+                });
+            });
+
+            // Fungsi untuk men-disable sortable
+            function disableSortable() {
+                if (sortableInstance) {
+                    sortableInstance.option("disabled", true);
+                    // console.log('Sortable disabled');
+                }
+            }
+
+            // Fungsi untuk men-enable sortable
+            function enableSortable() {
+                if (sortableInstance) {
+                    sortableInstance.option("disabled", false);
+                    // console.log('Sortable enabled');
+                }
+            }
+
+            // Fungsi update nomor urut
+            function updateNomorUrutSort() {
+                const rows = document.querySelectorAll('#tableBody tr');
+                rows.forEach((row, index) => {
+                    const cell = row.querySelector('td.no-urut-sort');
+                    if (cell) {
+                        cell.textContent = index + 1;
+
+                        // Opsional: highlight perubahan
+                        cell.style.transition = 'background-color 0.5s';
+                        cell.style.backgroundColor = '#ffff99';
+                        setTimeout(() => {
+                            cell.style.backgroundColor = '';
+                        }, 800);
+                    }
+                });
+            }
+
+            function updateFormGroupOrder() {
+                const rows = document.querySelectorAll('#tableBody tr');
+                const groupMap = new Map();
+                let groupIndex = 0;
+
+                rows.forEach(row => {
+                    const kodeInput = row.getAttribute('data-kode-input');
+
+                    // Beri index baru hanya jika belum ada untuk kodeInput ini
+                    if (!groupMap.has(kodeInput)) {
+                        groupMap.set(kodeInput, groupIndex);
+                        groupIndex++;
+                    }
+
+                    const groupInputs = row.querySelectorAll('input[name="form_group_edit[]"]');
+                    groupInputs.forEach(input => {
+                        input.value = groupMap.get(kodeInput);
+                    });
+                });
+            }
+
+
+            function reorderTableRowsByUrutan(urutanBaru) {
+                const tbody = document.getElementById('tableBody');
+                const currentRows = Array.from(tbody.querySelectorAll('tr'));
+                const rowMap = {};
+
+                // Buat map berdasarkan data-kode-input
+                currentRows.forEach(row => {
+                    const kodeInput = row.dataset.kodeInput;
+                    if (kodeInput) {
+                        rowMap[kodeInput] = row;
+                    }
+                });
+
+                // Susun ulang baris berdasarkan urutanBaru
+                urutanBaru.forEach(item => {
+                    const row = rowMap[item.kode_input];
+                    if (row) {
+                        tbody.appendChild(row); // Memindahkan elemen ke urutan baru
+                    }
+                });
+            }
+        // INISIASI SORTABLE  --------------------------------------------------------------------------
+        
+
+        // TAMBAH LANGSUNG KE TABEL ------------------------------------------------------------------- 
+            let displayCounter = {{ count($result) }}; // Untuk kolom "No" (melanjutkan)
+            let formGroupIndex = 0; // Untuk input form_group[], dari 0
+
+            function tambahFormTabel() {
+                const template = document.getElementById('form-template1');
+                const clone = template.content.cloneNode(true);
+
+                // Nonaktifkan sortable
+                disableSortable();
+
+                updateNomorUrutSort();
+
+                // Update tampilan nomor urut (kolom "No")
+                const noUrutCell = clone.querySelector('.no-urut');
+                if (noUrutCell) {
+                    noUrutCell.textContent = displayCounter + 1;
+                }
+
+                // Set form_group[] mulai dari 0, 1, 2, dst.
+                clone.querySelectorAll('.form-group-field').forEach(input => {
+                    input.value = formGroupIndex;
+                });
+
+                // document.getElementById('tableBody').appendChild(clone);
+                document.getElementById('manualFormBody').appendChild(clone);
+
+                // Naikkan nomor dan index
+                displayCounter++;
+                formGroupIndex++;
+
+                document.getElementById('btnBatalTambah').style.display = 'inline-block';
+                document.getElementById('btnHapusSemua').style.display = 'none';
+                $('.tombol-hapus-datastat').show();
+
+                aktifkanFormatUang();
+                toggleSimpanButton();
+            }
+
+            function batalTambahFormTabel() {
+                const rows = document.querySelectorAll('#manualFormBody .form-row');
+
+                rows.forEach(row => {
+                    row.remove();
+                });
+
+                // Reset ulang nomor urut dan indeks form_group
+                cekDanTriggerTombolEdit();
+                triggerTombolHapusSemua();
+                resetCloneRows();
+
+
+                // Sembunyikan tombol batal tambah & simpan
+                document.getElementById('btnBatalTambah').style.display = 'none';
+                document.getElementById('btnSimpanSemua').style.display = 'none';
+            }
+
+            function hapusFormTabel(button) {
+                const row = button.closest('tr');
+
+                if (row) {
+                    row.remove();
+                }
+
+                cekDanTriggerTombolEdit();
+                triggerTombolHapusSemua();
+                updateNomorUrutSort();
+                resetCloneRows(); // Reset ulang nomor urut dan form_group hanya untuk clone
+            }
+
+            function resetCloneRows() {
+                const rows = document.querySelectorAll('#manualFormBody .form-row');
+                // let startingNo = {{ count($result) }};
+
+                let startingNo = document.querySelectorAll('#tableBody tr').length;
+                formGroupIndex = 0; // Ulangi dari 0 untuk form_group[]
+
+                rows.forEach((row, index) => {
+                    // Perbarui tampilan nomor urut
+                    const noCell = row.querySelector('.no-urut');
+                    if (noCell) {
+                        noCell.textContent = startingNo + index + 1;
+                    }
+
+                    // Set ulang form_group[] mulai dari 0
+                    row.querySelectorAll('.form-group-field').forEach(input => {
+                        input.value = index;
+                    });
+                });
+
+                displayCounter = startingNo + rows.length;
+                formGroupIndex = rows.length;
+
+                if (formGroupIndex == 0) {
+                    document.getElementById('btnBatalTambah').style.display = 'none';
+                    $('.tombol-hapus-datastat').hide();
+                    enableSortable();
+                }
+
+                toggleSimpanButton();
+            }
+
+            function resetCloneRowsEventEdit() {
+                const rows = document.querySelectorAll('#manualFormBody .form-row');
+                // let startingNo = {{ count($result) }};
+
+                let startingNo = document.querySelectorAll('#tableBody tr').length;
+                formGroupIndex = 0; // Ulangi dari 0 untuk form_group[]
+
+                rows.forEach((row, index) => {
+                    // Perbarui tampilan nomor urut
+                    const noCell = row.querySelector('.no-urut');
+                    if (noCell) {
+                        noCell.textContent = startingNo + index + 1;
+                    }
+
+                    // Set ulang form_group[] mulai dari 0
+                    row.querySelectorAll('.form-group-field').forEach(input => {
+                        input.value = index;
+                    });
+                });
+
+                displayCounter = startingNo + rows.length;
+                formGroupIndex = rows.length;
+            }
+
+            function toggleSimpanButton() {
+                const hasCloneRows = document.querySelectorAll('#manualFormBody .form-row').length > 0;
+                const simpanButton = document.getElementById('btnSimpanSemua');
+                const tombolEdit = document.getElementById('btnEditTabel');
+
+                if (hasCloneRows) {
+                    simpanButton.style.display = 'inline-block';
+                    tombolEdit.style.display = 'none';
+                } else {
+                    simpanButton.style.display = 'none';
+                }
+            }
+        // TAMBAH LANGSUNG KE TABEL --------------------------------------------------------------------------
+
+
+        // TRIGGER TOMBOL HAPUS SEMUA DATA
+            function triggerTombolHapusSemua() {
+                const rowsClone = $('#manualFormBody tr').length;
+                const rowsTable = $('#tableBody tr').length;
+                const hapusButton = document.getElementById('btnHapusSemua');
+
+                if (rowsTable === 0 && rowsClone === 0) {
+                    hapusButton.style.display = 'none';
+                } else
+                if (rowsTable > 0 && rowsClone === 0) {
+                    hapusButton.style.display = 'inline-block';
+                } else
+                if (rowsTable > 0 && rowsClone > 0) {
+                    hapusButton.style.display = 'none';
+                }
+            }
+        // TRIGGER TOMBOL HAPUS SEMUA DATA
+
+
+        // TRIGGER TOMBOL EDIT DATA
+            function cekDanTriggerTombolEdit() {
+                const tombolEdit = document.getElementById('btnEditTabel');
+                const tombolBatalEdit = document.getElementById('btnBatalEdit');
+
+                const rowCount = $('#manualFormBody tr').length;
+                const rows = $('#tableBody tr').length;
+
+                if (rowCount > 0 && tombolBatalEdit.style.display == 'inline-block') {
+                    tombolEdit.style.display = 'none';
+                } else if (rowCount > 0 && rows === 0 && tombolBatalEdit.style.display == 'inline-block') {
+                    tombolEdit.style.display = 'none';
+                } else if (rowCount === 0 && rows === 0 && tombolBatalEdit.style.display == 'none') {
+                    tombolEdit.style.display = 'none';
+                } else if (rowCount === 0 && rows > 0 && tombolBatalEdit.style.display == 'none') {
+                    tombolEdit.style.display = 'inline-block';
+                } else if (rowCount > 0 && rows > 0 && tombolBatalEdit.style.display == 'inline-block') {
+                    tombolEdit.style.display = 'none';
+                }
+            }
+        // TRIGGER TOMBOL EDIT DATA
+
+
+        // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
+            function editFormTabel() {                
+                // Nonaktifkan DataTable
+                // if (dataTable) {
+                //     dataTable.destroy();
+                // }
+
+                if (latestUrutan.length > 0) {
+                    reorderTableRowsByUrutan(latestUrutan);
+                    updateNomorUrutSort();
+                }
+
+                disableSortable();
+                
+                // Tampilkan semua input tersembunyi
+                document.querySelectorAll('.edit-input').forEach(input => {
+                    input.style.display = 'block';
+                });
+
+                // Sembunyikan span tampilan
+                document.querySelectorAll('.display-span').forEach(span => {
+                    span.style.display = 'none';
+                });
+
+                const form = document.getElementById('formDataStatistik');
+
+                // Ganti action URL ke route update
+                form.action = "{{ route('user.data_statistik_update', $jenis_data->id) }}";
+
+                // Ganti method ke PUT (Laravel pakai _method hidden field)
+                let methodInput = form.querySelector('input[name="_method"]');
+
+                if (!methodInput) {
+                    methodInput = document.createElement('input');
+                    methodInput.type = 'hidden';
+                    methodInput.name = '_method';
+                    form.appendChild(methodInput);
+                }
+
+                methodInput.value = 'PUT';
+
+                document.getElementById('btnBatalEdit').style.display = 'inline-block';
+                document.getElementById('btnSimpanSemua').style.display = 'inline-block';
+                document.getElementById('btnTambahTabel').style.display = 'none';
+                document.getElementById('btnEditTabel').style.display = 'none';
+                document.getElementById('btnHapusSemua').style.display = 'none';
+
+                aktifkanFormatUang();
+                $('.tombol-hapus-datastat').show();
+            }
+
+            function batalEditFormTabel() {
+                // Kembalikan semua input ke sembunyi
+                document.querySelectorAll('.edit-input').forEach(input => {
+                    input.style.display = 'none';
+                });
+
+                enableSortable();
+                resetCloneRows();
+
+                // Kembalikan span ke tampil
+                document.querySelectorAll('.display-span').forEach(span => {
+                    span.style.display = 'inline';
+                });
+
+                const form = document.getElementById('formDataStatistik');
+
+                // Kembalikan ke route simpan (POST)
+                form.action = "{{ route('user.data_statistik_simpan', $jenis_data->id) }}";
+
+                // Hapus input _method jika ada
+                const methodInput = form.querySelector('input[name="_method"]');
+                if (methodInput) {
+                    methodInput.remove();
+                }
+
+                // Sembunyikan tombol simpan
+                document.getElementById('btnBatalEdit').style.display = 'none';
+                document.getElementById('btnSimpanSemua').style.display = 'none';
+                document.getElementById('btnTambahTabel').style.display = 'inline-block';
+                document.getElementById('btnEditTabel').style.display = 'inline-block';
+                document.getElementById('btnHapusSemua').style.display = 'inline-block';
+            
+                // Aktifkan kembali DataTable
+                // dataTable = $('#datable_custom').DataTable();
+                $('.tombol-hapus-datastat').hide();
+            }
+        // EDIT LANGSUNG DI TABEL --------------------------------------------------------------------------
+
+
+
+        // HAPUS DATA VIA AJAX  --------------------------------------------------------------------------
+            // Saat tombol hapus diklik, buka modal dan simpan data
+            $('#tableBody').on('click', '.tombol-hapus-datastat', function () {
+                selectedKodeInput = $(this).data('kodeinput');
+                selectedRoute = $(this).data('route');
+
+                // Simpan elemen tr juga (optional)
+                $('#modal-hapus').data('triggeringTr', $(this).closest('tr'));
+
+                $('#modal-hapus').modal('show');
+            });
+
+            // Event klik tombol YA pada modal (hanya sekali tiap buka modal)
+            $('#btnHapusData').off('click').on('click', function () {
+                if (!selectedKodeInput || !selectedRoute) return;
+
+                $.ajax({
+                    url: selectedRoute,
+                    type: 'DELETE',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            const row = $('#modal-hapus').data('triggeringTr');
+
+                            // Cek apakah baris berasal dari DataTables (tbody: tableBody)
+                            if (row.closest('tbody').attr('id') === 'tableBody') {
+                                // dataTable.row(row).remove().draw(false);
+                                row.remove();
+                            }
+
+                            cekDanTriggerTombolEdit();
+                            updateNomorUrutSort();
+                            updateFooterSum();
+                            resetCloneRowsEventEdit();
+
+
+                            if ($('#tableBody tr').length === 0) {
+                                displayCounter = 0;      // reset nomor urut
+                                formGroupIndex = 0;
+
+                                const batalEditButton = $('#btnBatalEdit');
+                                const simpanButton = $('#btnSimpanSemua');
+                                if (batalEditButton.css('display') === 'inline-block' && $('#tableBody tr').length === 0) {
+                                    batalEditButton.hide();  // Menyembunyikan tombol jika tidak ada baris di tabel
+                                    simpanButton.hide();
+                                    document.getElementById('btnTambahTabel').style.display = 'inline-block';
+                                }
+                            }
+
+                            toastr.success('Data berhasil dihapus');
+                        } else {
+                            toastr.error('Gagal menghapus data');
+                        }
+                    },
+                    error: function () {
+                        toastr.warning('Terjadi kesalahan saat menghapus.');
+                    },
+                    complete: function () {
+                        $('#modal-hapus').modal('hide');
+                        selectedKodeInput = null;
+                        selectedRoute = null;
+                        $('#modal-hapus').removeData('triggeringTr');
+                    }
+                });
+            });
+         // HAPUS DATA VIA AJAX --------------------------------------------------------------------------
+
+
+
+
+        // FOOTER SUM  --------------------------------------------------------------------------
+            window.totalThCount = @json($totalThCount);
+
+            function tfootTh() {
+                const rowCount = $('#tableBody tr').length;
+                const footerRow = $('#footerRow');
+                const totalThCount = window.totalThCount || 1;
+
+                const existingFooterTh = footerRow.find('th.footerRowSpan');
+                let newTh;
+
+                if (rowCount === 0) {
+                    newTh = $('<th>', {
+                        class: 'footerRowSpan',
+                        colspan: totalThCount - 1,
+                        text: ''
+                    });
+                } else {
+                    newTh = $('<th>', {
+                        class: 'footerRowSpan',
+                        colspan: 2,
+                        text: 'Total'
+                    });
+                }
+
+                if (existingFooterTh.length) {
+                    existingFooterTh.first().replaceWith(newTh);
+                } else {
+                    footerRow.prepend(newTh);
+                }
+            }
+
+            function updateFooterSum() {
+                const sumPerIndex = {};
+
+                 $('#tableBody tr').each(function () {
+                    $(this).find('.cell-number').each(function () {
+                        const index = $(this).data('index');
+                        let value = $(this).text().replace(/[^\d,-]/g, '').replace(',', '.'); // format ke angka desimal
+                        value = parseFloat(value);
+
+                        if (!isNaN(value)) {
+                            if (!sumPerIndex[index]) sumPerIndex[index] = 0;
+                            sumPerIndex[index] += value;
+                        }
+                    });
+                });
+
+                const rowCount = $('#tableBody tr').length;
+                const footerRow = $('#footerRow');
+
+                if (rowCount === 0) {
+                    footerRow.find('th[data-role="footer-sum"]').remove();
+                    footerRow.find('th').filter(function () {
+                        return $(this).text().trim() === '-';
+                    }).remove();
+                } else {
+                    // Data ada: update isi th[data-role="footer-sum"]
+                    $('[data-role="footer-sum"]').each(function () {
+                        const index = $(this).data('index');
+                        const value = sumPerIndex[index] || 0;
+                        $(this).text(formatRupiah(value));
+                    });
+                }
+
+                tfootTh();
+            }
+
+
+            function formatRupiah(angka) {
+                angka = parseFloat(angka);
+
+                if (isNaN(angka)) return '0';
+
+                // Pecah menjadi bagian bulat dan desimal, maksimal 10 digit desimal
+                let [intPart, decimalPart] = angka.toFixed(10).split('.');
+
+                // Format bagian bulat dengan tanda titik (.)
+                let formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+                // Hilangkan trailing zero dari desimal
+                decimalPart = decimalPart.replace(/0+$/, '');
+
+                // Gabungkan
+                return decimalPart ? `${formattedInt},${decimalPart}` : formattedInt;
+            }
+        // FOOTER SUM  --------------------------------------------------------------------------
+
+
+
+        // FORMAT ANGKA DESIMAL DAN RUPIAH
+            // Jalankan ini setelah setiap clone
+            function aktifkanFormatUang() {
+                document.querySelectorAll('.money').forEach(function(input) {
+                    input.removeEventListener('input', formatMoney);
+                    input.removeEventListener('blur', formatBlur);
+                    input.addEventListener('input', formatMoney);
+                    input.addEventListener('blur', formatBlur);
+                });
+            }
+
+            function formatMoney(e) {
+                let value = this.value.replace(/[^0-9,]/g, '');
+                let parts = value.split(',');
+
+                // Format ribuan
+                let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                this.value = parts[1] !== undefined ? number + ',' + parts[1] : number;
+
+                // Ambil nilai numerik asli
+                const cleanVal = value.replace(/\./g, '').replace(',', '.');
+                const floatVal = parseFloat(cleanVal);
+
+                // Update nilai ke input hidden di baris yang sama
+                const hiddenInput = this.closest('td')?.querySelector('.rupiahasli');
+                if (hiddenInput) {
+                    hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
+                }
+            }
+
+            function formatBlur(e) {
+                let val = this.value.replace(/[^0-9,]/g, '');
+                if (val) {
+                    let parts = val.split(',');
+                    let number = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    this.value = number + (parts[1] !== undefined ? ',' + parts[1] : '');
+                }
+            }
+    </script>
+
+
+
+
+
 
     <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>

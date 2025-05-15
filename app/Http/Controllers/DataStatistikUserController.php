@@ -210,19 +210,38 @@ class DataStatistikUserController extends Controller
         $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
 
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
-        $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
-        $globalRowSpan  = 0;
+        $definisi_operasional = DefinisiOperasional::where('definisi_operasional.jenis_data_id', $jenis_data->id)
+            ->leftjoin('attribute', 'definisi_operasional.attribute_id', '=', 'attribute.id')
+            ->orderByRaw('CASE WHEN attribute.urutan IS NULL OR attribute.urutan = 0 THEN 1 ELSE 0 END')
+            ->orderBy('attribute.urutan', 'asc')
+            ->orderBy('attribute.id', 'asc')
+            ->select('definisi_operasional.*', 'attribute.urutan')
+            ->get();
 
-        $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
+
+        $globalRowSpan = 0;
+        $totalThCount = 0;
+
+        $jenis_data->data_attribute->map(function ($item) use (&$globalRowSpan, &$totalThCount, $jenis_data) {
             $countAttributeDetail = $item->attribute_detail->count();
             if ($countAttributeDetail > 0) {
                 $item['set_colspan'] = $countAttributeDetail;
                 $globalRowSpan = 2;
-                $jenis_data['globalRowSpan'] = $globalRowSpan;
+            } else {
+                $item['set_colspan'] = 0;
             }
-            return $jenis_data;
             return $item;
         });
+
+        // Hitung jumlah kolom th pada baris pertama
+        $baseTh = 3; // kolom default: '#', 'No', 'Aksi'
+        $colspanCount = $jenis_data->data_attribute->reduce(function ($carry, $item) {
+            return $carry + ($item->set_colspan > 0 ? $item->set_colspan : 1);
+        }, 0);
+
+        $totalThCount = $baseTh + $colspanCount;
+        $jenis_data['globalRowSpan'] = $globalRowSpan;
+        $jenis_data['totalThCount'] = $totalThCount;
 
         // CEK VERIFIKASI PERLU PERBAIKAI (LATEST)
         $cek_sts_verif = Verifikasi::where('jenis_data_id', $jenis_data->id)->latest()->first();
@@ -430,7 +449,7 @@ class DataStatistikUserController extends Controller
         // dd($morrislabel);
 
 
-        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'cek_sts_verif', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr'));
+        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'cek_sts_verif', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr', 'totalThCount'));
     }
 
     public function tambah($jenis_data_id)
@@ -441,20 +460,44 @@ class DataStatistikUserController extends Controller
 
     public function simpan(Request $request, $jenis_data_id)
     {
-        $kode_input = date('Y-m-d H:i:s');
+        $d = [];
 
-        foreach ($request->all()['attribute_id'] as $key1 => $att) {
-            foreach ($request->all()['attribute_detail_id'] as $key2 => $att_detail) {
-                foreach ($request->all()['input'] as $key3 => $input) {
-                    if (($key1 == $key2) && ($key2 == $key3)) {
-                        $d[] = [$jenis_data_id, $att, $att_detail, $input, $kode_input];
-                    }
-                }
+        $attribute_ids = $request->attribute_id;
+        $detail_ids    = $request->attribute_detail_id;
+        $inputs        = $request->input;
+        $form_groups   = $request->form_group;
+
+        // Gabungkan semua input ke dalam satu array data
+        $gabungan = [];
+        foreach ($attribute_ids as $i => $attr_id) {
+            $gabungan[] = [
+                'attribute_id' => $attr_id,
+                'attribute_detail_id' => $detail_ids[$i] ?? null,
+                'input' => $inputs[$i] ?? null,
+                'group' => $form_groups[$i] ?? 0
+            ];
+        }
+
+        // Kelompokkan berdasarkan group
+        $grouped = collect($gabungan)->groupBy('group');
+
+        foreach ($grouped as $group => $items) {
+            $kode_input = date('Y-m-d H:i:s') . $group;
+
+            foreach ($items as $item) {
+                $d[] = [
+                    $jenis_data_id,
+                    $item['attribute_id'],
+                    $item['attribute_detail_id'],
+                    $item['input'],
+                    $kode_input
+                ];
             }
         }
 
-        foreach ($d as $item) {
+        // dd($inputs, $d);
 
+        foreach ($d as $item) {
             $data                      = new DataStatistik;
             $data->jenis_data_id       = $item[0];
             $data->attribute_id        = $item[1];
@@ -493,25 +536,108 @@ class DataStatistikUserController extends Controller
         return view('user.data-statistik.edit', compact('jenis_data', 'data', 'kode_input'));
     }
 
-    public function update(Request $request, $uuid, $kode_input)
+    public function update(Request $request, $id)
     {
-        $input = $request->input;
+        $d = [];
 
-        $data = DataStatistik::where('kode_input', $kode_input)->get();
-        $get = $data->map(function ($item, $key) use ($input) {
-            $item->input = $input[$key];
-            $item->update();
-        });
+        $attribute_ids = $request->attribute_id_edit;
+        $detail_ids    = $request->attribute_detail_id_edit;
+        $inputs        = $request->input_edit;
+        $form_groups   = $request->form_group_edit;
+
+        // Gabungkan semua input ke dalam satu array data
+        $gabungan = [];
+        foreach ($attribute_ids as $i => $attr_id) {
+            $gabungan[] = [
+                'attribute_id' => $attr_id,
+                'attribute_detail_id' => $detail_ids[$i] ?? null,
+                'input' => $inputs[$i] ?? null,
+                'group' => $form_groups[$i] ?? 0
+            ];
+        }
+
+        // Kelompokkan berdasarkan group
+        $grouped = collect($gabungan)->groupBy('group');
+
+        // Ambil semua kode_input lama, diurutkan berdasar waktu input (id)
+        $kode_inputs_lama = DataStatistik::where('jenis_data_id', $id)
+            ->select('kode_input')
+            ->groupBy('kode_input')
+            ->orderByRaw('min(id)') // jaga urutan aslinya
+            ->pluck('kode_input')
+            ->values();
+
+        foreach ($grouped as $group => $items) {
+            $kode_input = $kode_inputs_lama[$group] ?? date('Y-m-d H:i:s') . $group;
+
+            foreach ($items as $item) {
+                $d[] = [
+                    $id,
+                    $item['attribute_id'],
+                    $item['attribute_detail_id'],
+                    $item['input'],
+                    $kode_input
+                ];
+            }
+        }
+
+        $cek_data = DataStatistik::where('jenis_data_id', $id)->get();
+
+        if ($cek_data->count() > 0) {
+            $cek_data->map(function ($item) {
+                $item->delete();
+            });
+        }
+
+        foreach ($d as $item) {
+            $data                      = new DataStatistik;
+            $data->jenis_data_id       = $item[0];
+            $data->attribute_id        = $item[1];
+            $data->attribute_detail_id = $item[2];
+            $data->input               = $item[3];
+            $data->kode_input          = $item[4];
+            $data->save();
+        }
+
+        $jenis_data = JenisData::where('id', $id)->first();
 
         toastr()->success('Data Berhasil Diubah');
-        return redirect()->route('user.data_statistik', $uuid)->with('autofocus', true);
+        return redirect()->route('user.data_statistik', $jenis_data->uuid)->with('autofocus', true);
+    }
+
+     public function urutkan(Request $request, $id)
+    {
+        foreach ($request->data as $item) {
+            DataStatistik::where('kode_input', $item['kode_input'])
+            ->where('jenis_data_id', $id)
+            ->update(['urutan' => $item['urutan']]);
+        }
+
+        return response()->json(['status' => 'success']);
     }
 
     public function hapus($id)
     {
-        DataStatistik::where('kode_input', $id)->delete();
+        $hapus = DataStatistik::where('kode_input', $id)->get();
+        if ($hapus) {
+            $hapus->map(function ($item) {
+                $item->delete();
+            });
+            return response()->json(['success' => true]);
+        } else {
+            return response()->json(['success' => false], 404);
+        }
+    }
 
-        toastr()->success('Data berhasil dihapus');
+    public function hapusSemua($id)
+    {
+        $hapus = DataStatistik::where('jenis_data_id', $id)->delete();
+
+        if ($hapus) {
+            toastr()->success('Data berhasil dihapus');
+        } else {
+            toastr()->error('Data gagal dihapus');
+        }
         return back()->with('autofocus', true);
     }
 

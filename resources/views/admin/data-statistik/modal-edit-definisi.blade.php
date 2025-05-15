@@ -10,6 +10,8 @@
                    @method('PUT')
                     <div class="modal-body">
 
+                        <input type="hidden" name="attribute_id" id="attribute_id_edit" readonly>
+
                         <div class="form-group">
                             <label class="control-label mb-10">Variabel</label>
                             <input type="text" class="form-control" name="variabel" id="variabel" required>

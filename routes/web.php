@@ -371,9 +371,13 @@ Route::middleware(['user'])->group(function () {
         Route::get('jenis-data/data-statistik/tambah/{jenis_data_id}', [DataStatistikUserController::class, 'tambah'])->name('data_statistik_tambah');
         Route::post('jenis-data/data-statistik/simpan/{attribute_detail_id}', [DataStatistikUserController::class, 'simpan'])->name('data_statistik_simpan');
         Route::get('jenis-data/data-statistik/edit/{jenis_data_uuid}/{kode_input}', [DataStatistikUserController::class, 'edit'])->name('data_statistik_edit');
-        Route::put('jenis-data/data-statistik/update/{jenis_data_uuid}/{kode_input}', [DataStatistikUserController::class, 'update'])->name('data_statistik_update');
+        Route::put('jenis-data/data-statistik/update/{jenis_data_uuid}', [DataStatistikUserController::class, 'update'])->name('data_statistik_update');
         Route::delete('jenis-data/data-statistik/hapus/{id}', [DataStatistikUserController::class, 'hapus'])->name('data_statistik_hapus');
         Route::get('jenis-data/data-statistik/cetak/{id}', [DataStatistikUserController::class, 'cetak'])->name('data_statistik_cetak');
+
+        Route::post('jenis-data/data-statistik/urutkan/{id}', [DataStatistikUserController::class, 'urutkan'])->name('data_statistik_urutkan');
+        Route::delete('jenis-data/data-statistik/hapus_semua/{id}', [DataStatistikUserController::class, 'hapusSemua'])->name('data_statistik_hapus_semua');
+
 
         // input setting tampil grafik
         Route::post('jenis-data/data-statistik/grafik/{jenis_data_id}', [DataStatistikUserController::class, 'simpan_grafik'])->name('data_statistik_simpan_grafik');

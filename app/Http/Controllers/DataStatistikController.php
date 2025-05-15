@@ -404,23 +404,17 @@ class DataStatistikController extends Controller
         $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
 
         $jenis_data           = JenisData::where('uuid', $jenis_data_id)->first();
-        $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
+        // $definisi_operasional = DefinisiOperasional::with('attribute')->where('jenis_data_id', $jenis_data->id)->get();
+        $definisi_operasional = DefinisiOperasional::where('definisi_operasional.jenis_data_id', $jenis_data->id)
+            ->leftjoin('attribute', 'definisi_operasional.attribute_id', '=', 'attribute.id')
+            ->orderByRaw('CASE WHEN attribute.urutan IS NULL OR attribute.urutan = 0 THEN 1 ELSE 0 END')
+            ->orderBy('attribute.urutan', 'asc')
+            ->orderBy('attribute.id', 'asc')
+            ->select('definisi_operasional.*', 'attribute.urutan')
+            ->get();
 
         // CEK VERIFIKASI DARI BPS (JIKA ADA TIDAK PERLU TAMPILKAN TOMBOL VERIFIKASI LAGI)
         $cek_verif_bps = Verifikasi::where('jenis_data_id', $jenis_data->id)->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')->count();
-        
-        // $globalRowSpan  = 0;
-
-        // $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
-        //     $countAttributeDetail = $item->attribute_detail->count();
-        //     if ($countAttributeDetail > 0) {
-        //         $item['set_colspan'] = $countAttributeDetail;
-        //         $globalRowSpan = 2;
-        //         $jenis_data['globalRowSpan'] = $globalRowSpan;
-        //     }
-        //     return $jenis_data;
-        //     return $item;
-        // });
 
         $globalRowSpan = 0;
         $totalThCount = 0;
@@ -487,23 +481,7 @@ class DataStatistikController extends Controller
             $this->muat_data_tipe($jenis_data_id);
         }
 
-        // dd($jenis_data->data_attribute);
-
         // SHOW DATA
-        // $result = DB::table('data_statistik')->select('kode_input', DB::raw("GROUP_CONCAT(input ORDER BY id SEPARATOR '--') as input"))->where('jenis_data_id', $jenis_data->id)
-        // ->groupBy('kode_input')
-        // ->get()
-        // ->map(function ($row) {
-        //     // $result = explode(',', $row->input);
-        //     foreach ($row as $item) {
-        //         [$key, $value] = $item;
-        //         $row->{$key} = $value;
-        //     }
-            
-        //     return collect($row);
-        // });
-
-        // SHOW DATA TES
         $tes_tampil = DB::table('data_statistik')
             ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
             ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
@@ -558,57 +536,7 @@ class DataStatistikController extends Controller
                 }
             }
         }
-
-        // dd($result, $sum_tes);
-
-
-        // SUM DATA
-        // cek tipe data int di mysql REGEXP '^-?[0-9]+$'
-
-        // if ($jenis_data->globalRowSpan > 0) {
-        //     $getsum = DataStatistik::select('attribute_detail_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_detail_id')
-        //         ->get()
-        //         ->map(function ($item, $key) {
-        //             $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute_detail AS a ON d.attribute_detail_id = a.id WHERE d.attribute_detail_id = '$item->attribute_detail_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_detail_id");
-
-        //             $data = DataStatistik::hydrate($coba);
-        //             if (count($data) > 0) {
-        //                 $get = $data->map(function ($row) {
-        //                     return $row->jumlah;
-        //                 });
-        //             } else {
-        //                 $get = NULL;
-        //             }
-        //             return $get;
-        //         });
-        // } else {
-        //     $getsum = DataStatistik::select('attribute_id')->where('jenis_data_id', $jenis_data->id)->groupBy('attribute_id')
-        //         ->get()
-        //         ->map(function ($item, $key) {
-        //             $coba = DB::select("SELECT SUM(input) as jumlah FROM data_statistik AS d INNER JOIN attribute AS a ON d.attribute_id = a.id WHERE d.attribute_id = '$item->attribute_id' AND d.input > 0.0 AND a.tipe_data = 'number' GROUP BY kode_input AND attribute_id");
-
-        //             $data = DataStatistik::hydrate($coba);
-        //             if (count($data) > 0) {
-        //                 $get = $data->map(function ($row) {
-        //                     return $row->jumlah;
-        //                 });
-        //             } else {
-        //                 $get = NULL;
-        //             }
-        //             return $get;
-        //         });
-        // }
-
-        // $sum = $getsum->map(function ($item) {
-        //     if ($item != null) {
-        //         $d = $item->toArray();
-        //         return format_rupiah(array_sum($d));
-        //     } else {
-        //         return '-';
-        //     }
-        // });
-
-    
+   
         
 
         // GRAFIK BAR CHART DINAMIS
@@ -1092,7 +1020,7 @@ class DataStatistikController extends Controller
             }
 
             toastr()->success('Verifikasi Data Berhasil Dibatalkan');
-            return redirect()->route('admin.data_statistik', $uuid_jenis_data);
+            return redirect()->back();
         }
     }
 

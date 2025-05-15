@@ -27,19 +27,37 @@ class DataStatistikWalidataPendukungController extends Controller
         $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
 
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
-        $definisi_operasional = DefinisiOperasional::where('jenis_data_id', $jenis_data->id)->get();
-        $globalRowSpan  = 0;
+        $definisi_operasional = DefinisiOperasional::where('definisi_operasional.jenis_data_id', $jenis_data->id)
+            ->leftjoin('attribute', 'definisi_operasional.attribute_id', '=', 'attribute.id')
+            ->orderByRaw('CASE WHEN attribute.urutan IS NULL OR attribute.urutan = 0 THEN 1 ELSE 0 END')
+            ->orderBy('attribute.urutan', 'asc')
+            ->orderBy('attribute.id', 'asc')
+            ->select('definisi_operasional.*', 'attribute.urutan')
+            ->get();
 
-        $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
+        $globalRowSpan = 0;
+        $totalThCount = 0;
+
+        $jenis_data->data_attribute->map(function ($item) use (&$globalRowSpan, &$totalThCount, $jenis_data) {
             $countAttributeDetail = $item->attribute_detail->count();
             if ($countAttributeDetail > 0) {
                 $item['set_colspan'] = $countAttributeDetail;
                 $globalRowSpan = 2;
-                $jenis_data['globalRowSpan'] = $globalRowSpan;
+            } else {
+                $item['set_colspan'] = 0;
             }
-            return $jenis_data;
             return $item;
         });
+
+        // Hitung jumlah kolom th pada baris pertama
+        $baseTh = 3; // kolom default: '#', 'No', 'Aksi'
+        $colspanCount = $jenis_data->data_attribute->reduce(function ($carry, $item) {
+            return $carry + ($item->set_colspan > 0 ? $item->set_colspan : 1);
+        }, 0);
+
+        $totalThCount = $baseTh + $colspanCount;
+        $jenis_data['globalRowSpan'] = $globalRowSpan;
+        $jenis_data['totalThCount'] = $totalThCount;
 
         // FORM PERTANYAAN
         $pertanyaan = FormPertanyaan::orderBy('nomor', 'ASC')->get();
@@ -249,7 +267,7 @@ class DataStatistikWalidataPendukungController extends Controller
         // dd($morrislabel);
 
 
-        return view('walidata-pendukung.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'formVerifikasi', 'formPertanyaan'));
+        return view('walidata-pendukung.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'formVerifikasi', 'formPertanyaan', 'totalThCount'));
     }
 
     public function verifikasi(Request $request)
@@ -343,7 +361,7 @@ class DataStatistikWalidataPendukungController extends Controller
             }
 
             toastr()->success('Verifikasi Data Berhasil Dibatalkan');
-            return redirect()->route('walidataPendukung.data_statistik', $uuid_jenis_data);
+            return redirect()->back();
         }
     }
 }
