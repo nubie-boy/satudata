@@ -29,8 +29,8 @@ class DataStatistikWalidataPendukungController extends Controller
         $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
         $definisi_operasional = DefinisiOperasional::where('definisi_operasional.jenis_data_id', $jenis_data->id)
             ->leftjoin('attribute', 'definisi_operasional.attribute_id', '=', 'attribute.id')
-            ->orderByRaw('CASE WHEN attribute.urutan IS NULL OR attribute.urutan = 0 THEN 1 ELSE 0 END')
-            ->orderBy('attribute.urutan', 'asc')
+            // ->orderByRaw('CASE WHEN attribute.urutan IS NULL OR attribute.urutan = 0 THEN 1 ELSE 0 END')
+            // ->orderBy('attribute.urutan', 'asc')
             ->orderBy('attribute.id', 'asc')
             ->select('definisi_operasional.*', 'attribute.urutan')
             ->get();

@@ -339,7 +339,10 @@
 																			<i class="fa fa-send"></i> Ajukan
 																		</button>
 																	@endif
-																
+																@else
+																	<center>
+																		<span style="font-weight: bold; color: black; font-size: 16px;">Data Telah Diajukan</span>
+																	</center>
 																@endif
 		
 																{{-- <button type="button"

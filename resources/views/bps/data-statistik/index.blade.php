@@ -364,7 +364,7 @@
                                         <tbody>
                                             @foreach ($definisi_operasional as $item)
                                                 <tr>
-                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td align="center">{{ $loop->iteration }}</td>
                                                     <td>{{ $item->variabel }}</td>
                                                     <td>{{ $item->definisi_operasional }}</td>
                                                 </tr>
