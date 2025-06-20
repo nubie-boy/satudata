@@ -17,7 +17,11 @@ class WalidataController extends Controller
     {
         $get_jenis_data = JenisData::orderBy('tahun', 'DESC')
                         ->orderBy('updated_at', 'DESC')
-                        ->get();
+                        ->paginate(10);
+
+        $count_all_data = JenisData::count();
+        
+        $get_jenis_data = $get_jenis_data->appends(request()->except('page'));
 
         $jenis_data = $get_jenis_data->map(function ($item) {
             $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
@@ -47,7 +51,48 @@ class WalidataController extends Controller
 
         // dd($jenis_data);
                     
-        return view('admin.walidata.index', compact('jenis_data', 'formVerifikasi'));
+        return view('admin.walidata.index', compact('jenis_data', 'formVerifikasi', 'get_jenis_data', 'count_all_data'));
+    }
+
+    public function index_cari(Request $request)
+    {
+        $keyword = $request->query('k');
+        $get_jenis_data = JenisData::orderBy('tahun', 'DESC')
+                    ->orderBy('updated_at', 'DESC')
+                    ->where("jenis_data", 'like', '%'.$keyword. '%')
+                    ->get();
+
+        $count_all_data = JenisData::count();
+
+        $jenis_data = $get_jenis_data->map(function ($item) {
+            $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
+                            ->orderBy('id', 'DESC')
+                            ->first(); 
+
+            if (empty($cek_verif)) {
+                $item->sts_warna = "#faee6b"; // KUNING
+                
+            }elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
+                $item->sts_warna = "#abf2a2"; // HIJAU
+
+            } elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && ($cek_verif->verifikator == "walidata" || $cek_verif->verifikator == "walidata pendukung")) {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi != "produsen data") {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi == "produsen data") {
+                $item->sts_warna = "#f7b0b0"; // MERAH
+            }
+
+            return $item;
+        });
+
+        $formVerifikasi = FormVerifikasi::get();
+
+        // dd($jenis_data);
+                    
+        return view('admin.walidata.index', compact('jenis_data', 'formVerifikasi', 'get_jenis_data', 'count_all_data'));
     }
 
     public function index_publish()

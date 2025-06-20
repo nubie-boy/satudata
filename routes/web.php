@@ -173,6 +173,7 @@ Route::middleware(['admin'])->group(function () {
 
          // MENU WALIDATA (PROSES VERIFIKASI DATA STATISTIK)
          Route::get('walidata/', [WalidataController::class, 'index'])->name('walidataIndex');
+         Route::get('walidata/search_', [WalidataController::class, 'index_cari'])->name('walidataCari');
          Route::get('walidata/publish', [WalidataController::class, 'index_publish'])->name('walidataIndexPublish');
          Route::get('walidata/belum-publish', [WalidataController::class, 'index_belum_publish'])->name('walidataIndexBelumPublish');
 
