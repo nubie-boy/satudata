@@ -49,7 +49,7 @@
 		<style>
 			@media (min-width: 1025px) {
 				.horizontal-nav .fixed-sidebar-left>.slimScrollDiv {
-					max-width: 1369px !important;
+					max-width: 1410px !important;
 				}
 			}
 		</style>
