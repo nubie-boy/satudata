@@ -50,6 +50,11 @@
         tr td.dataTables_empty {
             display: none !important;
         }
+
+        .input-kolom {
+            width: 10px;
+            transition: width 0.3s ease;
+        }
     </style>
 
     <!-- Morris Charts CSS -->
@@ -307,7 +312,7 @@
                         <div style="text-align: right;">
                             @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')))
                                 <a href="{{ route('admin.muatDataTipe', $jenis_data->uuid) }}"
-                                    class="btn btn-dark btn-icon left-icon"> <i class="fa fa-plus-square"></i>
+                                    class="btn btn-dark btn-icon left-icon" onclick="showLoader()"> <i class="fa fa-plus-square"></i>
                                     Muat Data
                                 </a>
                             @endif
@@ -371,11 +376,11 @@
                                                                     <span class="display-span cell-number" data-index="{{ $index }}">
                                                                         {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}
                                                                     </span>
-                                                                    <input type="text" class="form-control money edit-input" value="{{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}" style="display: none;" required style="width: 100%">
-                                                                    <input type="hidden" class="form-control rupiahasli edit-input" name="input_edit[]" value="{{ $dataInput['value'] }}" style="display: none;" required>
+                                                                    <input type="text" class="form-control money edit-input" value="{{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}" style="display: none;" style="width: 100%">
+                                                                    <input type="hidden" class="form-control rupiahasli edit-input" name="input_edit[]" value="{{ $dataInput['value'] }}" style="display: none;">
                                                                 @else
                                                                     <span class="display-span">{{ $dataInput['value'] }}</span>
-                                                                    <input type="text" class="form-control edit-input" name="input_edit[]" value="{{ $dataInput['value'] }}" style="display: none;" required style="width: 100%">
+                                                                    <input type="text" class="form-control edit-input" name="input_edit[]" value="{{ $dataInput['value'] }}" style="display: none;" style="width: 100%">
                                                                 @endif
 
                                                                 <input type="hidden" name="attribute_id_edit[]" value="{{ $dataInput['attribute_id'] }}">
@@ -408,10 +413,10 @@
                                                                 @foreach ($attribute->attribute_detail as $detail)
                                                                     <td>
                                                                         @if ($detail->tipe_data == 'number')
-                                                                            <input type="text" class="form-control money" required style="width: 100%">
-                                                                            <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                                            <input type="text" class="form-control money input-kolom" style="width: 100%">
+                                                                            <input type="hidden" class="form-control rupiahasli" name="input[]">
                                                                         @else
-                                                                            <input type="text" class="form-control" name="input[]" required style="width: 100%">
+                                                                            <input type="text" class="form-control input-kolom" name="input[]" style="width: 100%">
                                                                         @endif
                                                                         <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
                                                                         <input type="hidden" name="attribute_detail_id[]" value="{{ $detail->id }}">
@@ -421,10 +426,10 @@
                                                             @else
                                                                 <td>
                                                                     @if ($attribute->tipe_data == 'number')
-                                                                        <input type="text" class="form-control money" required style="width: 100%">
-                                                                        <input type="hidden" class="form-control rupiahasli" name="input[]" required>
+                                                                        <input type="text" class="form-control money input-kolom" style="width: 100%">
+                                                                        <input type="hidden" class="form-control rupiahasli" name="input[]">
                                                                     @else
-                                                                        <input type="text" class="form-control" name="input[]" required style="width: 100%">
+                                                                        <input type="text" class="form-control input-kolom" name="input[]" style="width: 100%">
                                                                     @endif
                                                                     <input type="hidden" name="attribute_id[]" value="{{ $attribute->id }}">
                                                                     <input type="hidden" name="attribute_detail_id[]" value="">
@@ -474,7 +479,7 @@
 
                                                         <br>
                                                         <div style="margin-top: 2px;">
-                                                            <button type="submit" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;">
+                                                            <button type="submit" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;" onclick="showLoader()">
                                                                 <i class="fa fa-save"></i> Simpan
                                                             </button>
 
@@ -669,6 +674,26 @@
 @endsection
 
 @push('script')
+    <script>
+        function setupInputKolom(input) {
+            input.addEventListener('input', function () {
+                this.style.width = this.value.length > 0 ? '400px' : '50px';
+            });
+
+            input.addEventListener('focus', function () {
+                this.style.width = '400px';
+            });
+
+            input.addEventListener('blur', function () {
+                if (!this.value) this.style.width = '50px';
+            });
+        }
+
+        // Jalankan setup pada semua input awal
+        document.querySelectorAll('.input-kolom').forEach(setupInputKolom);
+    </script>
+
+
     @if (Session::has('autofocus')) 
         <script>
             window.location.hash = '#tries';
@@ -842,6 +867,9 @@
             function tambahFormTabel() {
                 const template = document.getElementById('form-template1');
                 const clone = template.content.cloneNode(true);
+
+                // Pasang event handler input dinamis
+                clone.querySelectorAll('.input-kolom').forEach(setupInputKolom);
 
                 // Nonaktifkan sortable
                 disableSortable();

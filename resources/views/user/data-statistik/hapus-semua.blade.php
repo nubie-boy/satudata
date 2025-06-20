@@ -17,7 +17,7 @@
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <form action="{{ route('user.data_statistik_hapus_semua', $jenis_data->id) }}" class="d-inline" method="POST">
+                    <form action="{{ route('user.data_statistik_hapus_semua', $jenis_data->id) }}" class="d-inline" method="POST" onsubmit="showLoader()">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-primary"><i class="fa fa-check-circle"></i> Ya</button>

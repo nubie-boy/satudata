@@ -404,14 +404,14 @@ class DataStatistikController extends Controller
         $notifikasi->update_status_baca($jenis_data_id, Auth::user()->id);
 
         $jenis_data           = JenisData::where('uuid', $jenis_data_id)->first();
-        // $definisi_operasional = DefinisiOperasional::with('attribute')->where('jenis_data_id', $jenis_data->id)->get();
-        $definisi_operasional = DefinisiOperasional::where('definisi_operasional.jenis_data_id', $jenis_data->id)
-            ->leftjoin('attribute', 'definisi_operasional.attribute_id', '=', 'attribute.id')
-            // ->orderByRaw('CASE WHEN attribute.urutan IS NULL OR attribute.urutan = 0 THEN 1 ELSE 0 END')
-            // ->orderBy('attribute.urutan', 'asc')
-            ->orderBy('attribute.id', 'asc')
-            ->select('definisi_operasional.*', 'attribute.urutan')
-            ->get();
+        $definisi_operasional = DefinisiOperasional::with('attribute')->where('jenis_data_id', $jenis_data->id)->get();
+        // $definisi_operasional = DefinisiOperasional::where('definisi_operasional.jenis_data_id', $jenis_data->id)
+        //     ->leftjoin('attribute', 'definisi_operasional.attribute_id', '=', 'attribute.id')
+        //     ->orderByRaw('CASE WHEN attribute.urutan IS NULL OR attribute.urutan = 0 THEN 1 ELSE 0 END')
+        //     ->orderBy('attribute.urutan', 'asc')
+        //     ->orderBy('attribute.id', 'asc')
+        //     ->select('definisi_operasional.*', 'attribute.urutan')
+        //     ->get();
 
         // CEK VERIFIKASI DARI BPS (JIKA ADA TIDAK PERLU TAMPILKAN TOMBOL VERIFIKASI LAGI)
         $cek_verif_bps = Verifikasi::where('jenis_data_id', $jenis_data->id)->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')->count();
@@ -876,8 +876,7 @@ class DataStatistikController extends Controller
 
     public function hapusSemua($id)
     {
-        // DataStatistik::where('jenis_data_id', $id)->delete();
-        $hapus = DataStatistik::where('jenis_data_id', $id)->delete();
+        $hapus = DB::delete("DELETE FROM data_statistik WHERE jenis_data_id = ?", [$id]);        
 
         if ($hapus) {
             toastr()->success('Data berhasil dihapus');

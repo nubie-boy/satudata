@@ -108,7 +108,7 @@
                                         @if ($data)
                                             @foreach ($data as $item)
                                                 <tr data-nomor-urut="{{ $item->id }}">
-                                                    <td class="drag-handle" align="center">
+                                                    <td style="vertical-align: top" class="drag-handle" align="center">
                                                         <i class="fa fa-bars"></i>
                                                     </td>
                                                     <td style="vertical-align: top" align="center" class="no-urut-sort">1</td>

@@ -431,7 +431,6 @@
                                 @endif
 
                             </div>
-                            {{-- PAGINATE LINK --}}
 
                         </div>
                     </div>

@@ -270,6 +270,7 @@ Route::middleware(['admin'])->group(function () {
 
         // Jenis Data
         Route::get('jenis-data/', [JenisDataController::class, 'index'])->name('jenis_data');
+        Route::get('jenis-data/search_', [JenisDataController::class, 'index_cari'])->name('jenis_data_cari');
         Route::get('jenis-data/tambah', [JenisDataController::class, 'tambah'])->name('jenis_data_tambah');
         Route::post('jenis-data/simpan', [JenisDataController::class, 'simpan'])->name('jenis_data_simpan');
         Route::get('jenis-data/edit/{id}', [JenisDataController::class, 'edit'])->name('jenis_data_edit');

@@ -104,6 +104,7 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    <a href="{{ route('admin.jenis_data') }}" class="btn btn-dark btn-block" style="margin-top: 20px;">Lihat data statistik selengkapnya...</a>
                                 </div>
                             </div>
                         </div>

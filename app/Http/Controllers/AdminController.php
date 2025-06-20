@@ -16,7 +16,7 @@ class AdminController extends Controller
     {
         $count_data_statistik           = JenisData::count();
         $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y'))->count();
-        $jenis_data                     = JenisData::orderBy('tahun', 'DESC')->orderBy('updated_at', 'DESC')->get();
+        $jenis_data                     = JenisData::orderBy('tahun', 'DESC')->orderBy('updated_at', 'DESC')->get()->take(10);
         $skpd                           = Skpd::count();
         
         // $jsonData = json_encode($jenis_data, JSON_PRETTY_PRINT);

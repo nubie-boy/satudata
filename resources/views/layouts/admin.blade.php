@@ -57,10 +57,45 @@
 
 	@toastr_css
 
+	<style>
+		#loader-overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			height: 100vh;
+			width: 100vw;
+			background: rgba(255, 255, 255, 0.8);
+			z-index: 9999;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			pointer-events: all;
+		}
+
+		.spinner {
+			width: 50px;
+			height: 50px;
+			border: 6px solid #f3f3f3;
+			border-top: 6px solid #3498db;
+			border-radius: 50%;
+			animation: spin 1s linear infinite;
+		}
+
+		@keyframes spin {
+			0%   { transform: rotate(0deg); }
+			100% { transform: rotate(360deg); }
+		}
+	</style>
+
 	@stack('css')
 </head>
 
 <body>
+	<!-- Loader Overlay -->
+	<div id="loader-overlay" style="display: none;">
+		<div class="spinner"></div>
+	</div>
+
 	<!-- Preloader -->
 	<div class="preloader-it">
 		<div class="la-anim-1"></div>
@@ -519,6 +554,31 @@
                 $('#nama-hapus').append(name);
                 $('#modal-hapus').modal('show');
             });
+
+		function showLoader() {
+			document.getElementById('loader-overlay').style.display = 'flex';
+		}
+
+		function hideLoader() {
+			document.getElementById('loader-overlay').style.display = 'none';
+		}
+
+		// CARA PENGGUNAAN LOADER JIKA MENGGUNAKAN AJAX
+		// $('#myButton').on('click', function () {
+		// 	showLoader();
+
+		// 	$.ajax({
+		// 		url: '/proses',
+		// 		method: 'POST',
+		// 		data: { id: 1 },
+		// 		success: function (response) {
+					
+		// 		},
+		// 		complete: function () {
+		// 			hideLoader();
+		// 		}
+		// 	});
+		// });
 	</script>
 
 	@stack('script')
