@@ -167,9 +167,9 @@
                                                 <tbody>
                                                     @if ($tema->bidang_urusan == 'Pendidikan')
                                                         <tr align="center">
-                                                            <td>#</td>
-                                                            <td align="left">Data SPMB</td>
-                                                            <td>-</td>
+                                                            <td>1</td>
+                                                            <td align="left">Data Sistem Penerimaan Murid Baru (SPMB) Online</td>
+                                                            <td>Dinas Pendidikan</td>
                                                             <td>2025</td>
                                                             <td>
                                                                 <a href="https://bi.siap-ppdb.com/welcome" target="_blank" class="btn btn-outline-info btn-xs">Detail</a>
@@ -178,7 +178,13 @@
                                                     @endif
                                                     @foreach ($data as $item)
                                                         <tr align="center">
-                                                            <td>{{ $loop->iteration }}</td>
+                                                            <td>
+                                                                @if ($tema->bidang_urusan == 'Pendidikan')
+                                                                    {{ $loop->iteration + 1 }}
+                                                                @else
+                                                                    {{ $loop->iteration }}
+                                                                @endif
+                                                            </td>
                                                             <td align="left">{{ $item->jenis_data }}</td>
                                                             <td>{{ $item->skpd->nama_skpd }}</td>
                                                             <td>{{ $item->tahun }}</td>
