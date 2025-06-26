@@ -327,7 +327,7 @@
                         <div class="panel-body">
                             <div class="table-wrap">
 
-                                <form id="formDataStatistik" action="{{ route('admin.data_statistik_simpan', $jenis_data->id) }}" method="POST" class="form-inline">
+                                <form id="formDataStatistik" action="{{ route('admin.data_statistik_simpan', $jenis_data->id) }}" method="POST" class="form-inline" onsubmit="return handleBeforeSubmit()">
                                     @csrf
                                     <div class="table-responsive">
                                         <table id="datable_custom" class="table table-bordered table-striped display">
@@ -675,6 +675,22 @@
 
 @push('script')
     <script>
+        function handleBeforeSubmit() {
+            // Paksa semua nilai .money ke .rupiahasli meski belum disentuh user
+            document.querySelectorAll('.money').forEach(function(moneyInput) {
+                const hiddenInput = moneyInput.closest('td')?.querySelector('.rupiahasli');
+                if (hiddenInput) {
+                    let value = moneyInput.value.replace(/[^0-9,]/g, '');
+                    let cleanVal = value.replace(/\./g, '').replace(',', '.');
+                    let floatVal = parseFloat(cleanVal);
+                    hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
+                }
+            });
+
+            return true; // lanjut submit
+        }
+
+
         function setupInputKolom(input) {
             input.addEventListener('input', function () {
                 this.style.width = this.value.length > 0 ? '400px' : '50px';

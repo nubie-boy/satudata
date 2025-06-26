@@ -696,6 +696,8 @@ class DataStatistikController extends Controller
         $inputs        = $request->input;
         $form_groups   = $request->form_group;
 
+        // dd(count($attribute_ids), count($inputs), count($form_groups));
+
         // Gabungkan semua input ke dalam satu array data
         $gabungan = [];
         foreach ($attribute_ids as $i => $attr_id) {

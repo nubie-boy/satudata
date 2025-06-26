@@ -165,6 +165,17 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
+                                                    @if ($tema->bidang_urusan == 'Pendidikan')
+                                                        <tr align="center">
+                                                            <td>#</td>
+                                                            <td align="left">Data SPMB</td>
+                                                            <td>-</td>
+                                                            <td>2025</td>
+                                                            <td>
+                                                                <a href="https://bi.siap-ppdb.com/welcome" target="_blank" class="btn btn-outline-info btn-xs">Detail</a>
+                                                            </td>
+                                                        </tr>
+                                                    @endif
                                                     @foreach ($data as $item)
                                                         <tr align="center">
                                                             <td>{{ $loop->iteration }}</td>
