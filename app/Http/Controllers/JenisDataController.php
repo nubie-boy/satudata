@@ -20,7 +20,17 @@ class JenisDataController extends Controller
     public function index_cari(Request $request)
     {
         $keyword = $request->query('k');
-        $data    = JenisData::orderBy('tahun', 'DESC')->orderBy('id', 'DESC')->where("jenis_data", 'like', '%'.$keyword. '%')->get();
+        // $data    = JenisData::orderBy('tahun', 'DESC')->orderBy('id', 'DESC')->where("jenis_data", 'like', '%'.$keyword. '%')->get();
+        $data = JenisData::where(function($query) use ($keyword) {
+        $query->where('jenis_data', 'like', "%$keyword%");
+        })
+        ->orWhereHas('skpd', function($query) use ($keyword) {
+            $query->where('nama_skpd', 'like', "%$keyword%");
+        })
+        ->orderBy('tahun', 'DESC')
+        ->orderBy('id', 'DESC')
+        ->get();
+
 
         return view('admin.jenis-data.index', compact('data'));
     }
@@ -125,6 +135,6 @@ class JenisDataController extends Controller
         $data->update();
 
         toastr()->success('Data berhasil diubah');
-        return redirect()->back();
+        return redirect()->back()->with('def_catatan', true);;
     }
 }
