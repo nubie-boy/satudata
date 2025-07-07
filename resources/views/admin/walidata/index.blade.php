@@ -113,7 +113,7 @@
                         <div style="min-width: 350px; width: 500px;">
                             <form action="{{ route('admin.walidataCari') }}" method="GET" class="d-inline">
                                 <div class="input-group">
-                                    <input type="text" name="k" class="form-control" placeholder="Cari judul data" required>
+                                    <input type="text" name="k" class="form-control" placeholder="Cari judul data/penyelenggara" required>
                                     <span class="input-group-btn">
                                         {{-- <input type="text" name="cari" class="form-control" placeholder="Kategori" required> --}}
                                         <button type="submit" class="btn btn-primary" id="btn-cari">Cari</button>

@@ -57,10 +57,16 @@ class WalidataController extends Controller
     public function index_cari(Request $request)
     {
         $keyword = $request->query('k');
-        $get_jenis_data = JenisData::orderBy('tahun', 'DESC')
-                    ->orderBy('updated_at', 'DESC')
-                    ->where("jenis_data", 'like', '%'.$keyword. '%')
-                    ->get();
+
+        $get_jenis_data = JenisData::where(function($query) use ($keyword) {
+        $query->where('jenis_data', 'like', "%$keyword%");
+        })
+        ->orWhereHas('skpd', function($query) use ($keyword) {
+            $query->where('nama_skpd', 'like', "%$keyword%");
+        })
+        ->orderBy('tahun', 'DESC')
+        ->orderBy('id', 'DESC')
+        ->get();
 
         $count_all_data = JenisData::count();
 
