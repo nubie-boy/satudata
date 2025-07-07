@@ -17,7 +17,20 @@ if (!function_exists('format_rupiah')) {
     
         // // Gabungkan jika masih ada desimal yang tersisa
         // return $desimal !== '' ? $rupiah . ',' . $desimal : $rupiah;
+        
+        // Ubah ke float atau double
+        $angka = (float) $angka;
 
-        return number_format((float)$angka, 3, ',', '.');
+        // Pecah ke bagian bulat dan desimal dengan sprintf agar tidak salah pembulatan
+        $formatted = number_format($angka, 2, ',', '.');
+
+        // Hapus ,00 jika tidak ada desimal sebenarnya
+        if (fmod($angka, 1) == 0.0) {
+            $formatted = number_format($angka, 0, ',', '.');
+        }
+
+        return $formatted;
+
     }    
+    // return number_format((float)$angka, 3, ',', '.');
 }
