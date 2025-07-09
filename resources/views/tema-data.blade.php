@@ -172,7 +172,7 @@
                                                             <td>Dinas Pendidikan</td>
                                                             <td>2025</td>
                                                             <td>
-                                                                <a href="https://bi.siap-ppdb.com/welcome" target="_blank" class="btn btn-outline-info btn-xs">Detail</a>
+                                                                <a href="https://bi.siap-ppdb.com/auth/login" target="_blank" class="btn btn-outline-info btn-xs">Detail</a>
                                                             </td>
                                                         </tr>
                                                     @endif
