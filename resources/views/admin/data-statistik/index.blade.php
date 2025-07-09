@@ -749,19 +749,47 @@
     </script>
 
     <script>
-        function handleBeforeSubmit() {
-            // Paksa semua nilai .money ke .rupiahasli meski belum disentuh user
-            document.querySelectorAll('.money').forEach(function(moneyInput) {
-                const hiddenInput = moneyInput.closest('td')?.querySelector('.rupiahasli');
-                if (hiddenInput) {
-                    let value = moneyInput.value.replace(/[^0-9,]/g, '');
-                    let cleanVal = value.replace(/\./g, '').replace(',', '.');
-                    let floatVal = parseFloat(cleanVal);
-                    hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
-                }
-            });
 
-            return true; // lanjut submit
+        function handleBeforeSubmit() {
+            const inputList = document.querySelectorAll('input[name="input[]"]');
+            const attrIdList = document.querySelectorAll('input[name="attribute_id[]"]');
+            const detailIdList = document.querySelectorAll('input[name="attribute_detail_id[]"]');
+            const groupIdList = document.querySelectorAll('input[name="form_group[]"]');
+
+            // Debug index dan nilainya
+            for (let i = 0; i < inputList.length; i++) {
+                console.log(`Row ${i}:`, {
+                    input: inputList[i].value,
+                    attr: attrIdList[i]?.value,
+                    detail: detailIdList[i]?.value,
+                    group: groupIdList[i]?.value,
+                });
+            }
+
+            if (
+                inputList.length !== attrIdList.length ||
+                inputList.length !== detailIdList.length ||
+                inputList.length !== groupIdList.length
+            ) {
+                alert('Ada input yang tidak lengkap. Cek di console log.');
+                return false;
+            }
+
+            return true;
+
+            
+
+            // document.querySelectorAll('.money').forEach(function(moneyInput) {
+            //     const hiddenInput = moneyInput.closest('td')?.querySelector('.rupiahasli');
+            //     if (hiddenInput) {
+            //         let value = moneyInput.value.replace(/[^0-9,]/g, '');
+            //         let cleanVal = value.replace(/\./g, '').replace(',', '.');
+            //         let floatVal = parseFloat(cleanVal);
+            //         hiddenInput.value = isNaN(floatVal) ? '' : floatVal;
+            //     }
+            // });
+
+            // return true;
         }
 
 
@@ -959,6 +987,7 @@
         // TAMBAH LANGSUNG KE TABEL ------------------------------------------------------------------- 
             let displayCounter = {{ count($result) }}; // Untuk kolom "No" (melanjutkan)
             let formGroupIndex = 0; // Untuk input form_group[], dari 0
+            let currentIndex = 0;
 
             function tambahFormTabel() {
                 const template = document.getElementById('form-template1');
@@ -1149,6 +1178,22 @@
                 //     dataTable.destroy();
                 // }
 
+                const form = document.getElementById('formDataStatistik');
+
+                // Ganti action URL ke route update
+                form.action = "{{ route('admin.data_statistik_update', $jenis_data->id) }}";
+
+                const csrfInput = form.querySelector('input[name="_token"]');
+
+                // Buat elemen _method
+                let methodInput = document.createElement('input');
+                methodInput.type = 'hidden';
+                methodInput.name = '_method';
+                methodInput.value = 'PUT';
+
+                // Sisipkan setelah CSRF
+                csrfInput.insertAdjacentElement('afterend', methodInput);
+
                 if (latestUrutan.length > 0) {
                     reorderTableRowsByUrutan(latestUrutan);
                     updateNomorUrutSort();
@@ -1165,23 +1210,6 @@
                 document.querySelectorAll('.display-span').forEach(span => {
                     span.style.display = 'none';
                 });
-
-                const form = document.getElementById('formDataStatistik');
-
-                // Ganti action URL ke route update
-                form.action = "{{ route('admin.data_statistik_update', $jenis_data->id) }}";
-
-                // Ganti method ke PUT (Laravel pakai _method hidden field)
-                let methodInput = form.querySelector('input[name="_method"]');
-
-                if (!methodInput) {
-                    methodInput = document.createElement('input');
-                    methodInput.type = 'hidden';
-                    methodInput.name = '_method';
-                    form.appendChild(methodInput);
-                }
-
-                methodInput.value = 'PUT';
 
                 document.getElementById('btnBatalEdit').style.display = 'inline-block';
                 document.getElementById('btnSimpanSemua').style.display = 'inline-block';
