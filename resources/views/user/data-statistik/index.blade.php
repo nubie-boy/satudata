@@ -1,5 +1,9 @@
 @extends('layouts.admin')
 @push('css')
+
+    <!-- Summernote css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+
     <style>
         table thead tr th {
             text-align: center;
@@ -58,6 +62,31 @@
         .input-kolom {
             width: 10px;
             transition: width 0.3s ease;
+        }
+
+        .note-editor {
+            z-index: 1055 !important;
+        }
+
+        .modal {
+            overflow: visible !important;
+        }
+
+        .note-editable ol {
+            list-style-type: decimal !important;
+            margin-left: 20px !important;
+            padding-left: 20px !important;
+        }
+
+        .note-editable li {
+            padding-left: 5px;
+            margin-bottom: 5px;
+        }
+
+        .note-editable ul {
+            list-style-type: disc !important;
+            margin-left: 20px !important;
+            padding-left: 20px !important;
         }
     </style>
 
@@ -503,13 +532,15 @@
                             </div>
                             
                             <br><br>
-                            <div style="margin-bottom: 5px;">
+                            <div style="margin-bottom: 5px;" id="div_catatan">
                                 <button class="btn btn-success btn-icon left-icon custom-btn tombol-edit-catatan" data-uuid="{{ $jenis_data->uuid }}"><i class="fa fa-edit" ></i>Edit Catatan</button>
                             </div>
 
                             <div style="color: black; word-wrap: break-word; white-space: normal;">
                                 <span style="font-weight: bold;">Catatan :</span> <br>
-                                <span style="text-align: justify;">{{ $jenis_data->catatan }}</span>
+                                <div style="margin-left: 15px;">
+                                    {!! $jenis_data->catatan !!}
+                                </div>
                             </div>
 
                         </div>
@@ -678,7 +709,48 @@
 @endsection
 
 @push('script')
+
+    <!-- Summernote Plugin JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
+
     <script>
+        $(document).ready(function () {
+            // Inisialisasi editor di luar event modal
+            $('#catatan').summernote({
+                height: 300,
+                toolbar: [
+                    ['style', ['bold', 'italic', 'underline', 'clear']],
+                    ['font', ['strikethrough', 'superscript', 'subscript']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['insert', ['link', 'picture']],
+                    ['view', ['fullscreen', 'codeview']]
+                ]
+            });
+
+            $('.tombol-edit-catatan').click(function () {
+                var uuid = $(this).data('uuid');
+
+                axios.post('{{ route('user.editCatatan') }}', { id: uuid })
+                .then(function (response) {
+                    let data = response.data;
+
+                    // Isi konten summernote langsung
+                    $('#catatan').summernote('code', data.catatan);
+
+                    // Buka modal
+                    $('#edit-catatan').modal('show');
+                });
+            });
+
+            // Optional: Bersihkan jika modal ditutup
+            $('#edit-catatan').on('hidden.bs.modal', function () {
+                $('#catatan').summernote('reset');
+            });
+        });
+
+        
         function setupInputKolom(input) {
             input.addEventListener('input', function () {
                 this.style.width = this.value.length > 0 ? '400px' : '50px';
@@ -707,6 +779,12 @@
     @if (Session::has('def_focus')) 
         <script>
             window.location.hash = '#div_definisi';
+        </script>
+    @endif
+
+     @if (Session::has('def_catatan')) 
+        <script>
+            window.location.hash = '#div_catatan';
         </script>
     @endif
 
@@ -1398,25 +1476,8 @@
             $("#btn-update").attr("disabled", true);
         });
 
-        // EDIT CATATAN
-        $('.tombol-edit-catatan').click(function() {
-            var uuid = $(this).data('uuid');
-
-            axios.post('{{ route('user.editCatatan') }}', {
-                    id: uuid
-                })
-                .then(function(response) {
-                    let data = response.data;
-
-                    $('#edit-catatan').modal('show');
-
-                    $('#catatan').val(data.catatan);
-                });
-        });
-
-
         // EDIT DEFINISI OPERASIONAL
-        $('.tombol-edit-definisi').click(function() {
+        $(document).on('click', '.tombol-edit-definisi', function() {
             var route = $(this).data('route');
             var uuid = $(this).data('uuid');
 

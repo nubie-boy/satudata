@@ -110,6 +110,6 @@ class JenisDataUserController extends Controller
         $data->update();
 
         toastr()->success('Data berhasil diubah');
-        return redirect()->back();
+        return redirect()->back()->with('def_catatan', true);
     }
 }

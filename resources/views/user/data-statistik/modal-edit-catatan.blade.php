@@ -1,5 +1,5 @@
-<div id="edit-catatan" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-        <div class="modal-dialog">
+<div id="edit-catatan" class="modal fade" role="dialog" aria-labelledby="myModalLabel" style="display: none;">
+        <div class="modal-dialog" style="width: 1024px !important;">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>

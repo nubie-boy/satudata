@@ -486,6 +486,7 @@ class DataStatistikController extends Controller
             ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
             ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
             ->select(
+                'data_statistik.id',
                 'data_statistik.urutan',
                 'data_statistik.kode_input',
                 'data_statistik.input',

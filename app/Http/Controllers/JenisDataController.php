@@ -135,6 +135,6 @@ class JenisDataController extends Controller
         $data->update();
 
         toastr()->success('Data berhasil diubah');
-        return redirect()->back()->with('def_catatan', true);;
+        return redirect()->back()->with('def_catatan', true);
     }
 }
