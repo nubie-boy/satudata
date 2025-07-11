@@ -494,7 +494,7 @@ class DataStatistikController extends Controller
                 DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
             )
             ->where('data_statistik.jenis_data_id', $jenis_data->id)
-            ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
+            ->orderByRaw('COALESCE(data_statistik.urutan, data_statistik.id)')
             ->orderBy('data_statistik.kode_input')
             ->orderBy('data_statistik.id')
             ->get();
@@ -517,7 +517,9 @@ class DataStatistikController extends Controller
                 'input' => $inputString,
                 'raw_inputs' => $rawInputs
             ];
-        })->values();
+        })->sortBy('urutan')->values();
+
+        // dd($result);
 
         $sum = [];
         $tipeDataKolom = [];
@@ -695,10 +697,7 @@ class DataStatistikController extends Controller
         $detail_ids    = $request->attribute_detail_id;
         $inputs        = $request->input;
         $form_groups   = $request->form_group;
-
-        // dd(count($attribute_ids), count($inputs), count($form_groups));
-
-        // Gabungkan semua input ke dalam satu array data
+        
         $gabungan = [];
         foreach ($attribute_ids as $i => $attr_id) {
             $gabungan[] = [
@@ -709,8 +708,10 @@ class DataStatistikController extends Controller
             ];
         }
 
-        // Kelompokkan berdasarkan group
         $grouped = collect($gabungan)->groupBy('group');
+
+
+        // dd(count($request->input), count($request->form_group), $grouped);
 
         foreach ($grouped as $group => $items) {
             $kode_input = date('Y-m-d H:i:s') . $group;
@@ -725,8 +726,6 @@ class DataStatistikController extends Controller
                 ];
             }
         }
-
-        // dd($inputs, $d);
 
         foreach ($d as $item) {
             $data                      = new DataStatistik;
@@ -791,6 +790,8 @@ class DataStatistikController extends Controller
         // Kelompokkan berdasarkan group
         $grouped = collect($gabungan)->groupBy('group');
 
+        // dd($grouped);
+
         // Ambil semua kode_input lama, diurutkan berdasar waktu input (id)
         $kode_inputs_lama = DataStatistik::where('jenis_data_id', $id)
             ->select('kode_input')
@@ -812,6 +813,8 @@ class DataStatistikController extends Controller
                 ];
             }
         }
+
+        // dd($d);
 
         $cek_data = DataStatistik::where('jenis_data_id', $id)->get();
 

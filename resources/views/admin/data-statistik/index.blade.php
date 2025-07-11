@@ -1540,7 +1540,7 @@
         });
 
         // EDIT DEFINISI OPERASIONAL
-        $('.tombol-edit-definisi').click(function() {
+        $(document).on('click', '.tombol-edit-definisi', function() {
             var route = $(this).data('route');
             var uuid = $(this).data('uuid');
 
