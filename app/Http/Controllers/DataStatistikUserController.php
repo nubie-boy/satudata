@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Http\Controllers\NotifikasiController;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class DataStatistikUserController extends Controller
 {
@@ -274,7 +275,6 @@ class DataStatistikUserController extends Controller
             ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
             ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
             ->select(
-                'data_statistik.id',
                 'data_statistik.urutan',
                 'data_statistik.kode_input',
                 'data_statistik.input',
@@ -306,7 +306,7 @@ class DataStatistikUserController extends Controller
                 'input' => $inputString,
                 'raw_inputs' => $rawInputs
             ];
-        })->sortBy('urutan')->values();
+        });
 
         // SUM DATA
         $sum = [];
@@ -541,71 +541,49 @@ class DataStatistikUserController extends Controller
 
     public function update(Request $request, $id)
     {
-        $d = [];
-
-        $attribute_ids = $request->attribute_id_edit;
-        $detail_ids    = $request->attribute_detail_id_edit;
-        $inputs        = $request->input_edit;
-        $form_groups   = $request->form_group_edit;
-
-        // Gabungkan semua input ke dalam satu array data
-        $gabungan = [];
-        foreach ($attribute_ids as $i => $attr_id) {
-            $gabungan[] = [
-                'attribute_id' => $attr_id,
-                'attribute_detail_id' => $detail_ids[$i] ?? null,
-                'input' => $inputs[$i] ?? null,
-                'group' => $form_groups[$i] ?? 0
-            ];
-        }
-
-        // Kelompokkan berdasarkan group
-        $grouped = collect($gabungan)->groupBy('group');
-
-        // Ambil semua kode_input lama, diurutkan berdasar waktu input (id)
-        $kode_inputs_lama = DataStatistik::where('jenis_data_id', $id)
-            ->select('kode_input')
-            ->groupBy('kode_input')
-            ->orderByRaw('min(id)') // jaga urutan aslinya
-            ->pluck('kode_input')
-            ->values();
-
-        foreach ($grouped as $group => $items) {
-            $kode_input = $kode_inputs_lama[$group] ?? date('Y-m-d H:i:s') . $group;
-
-            foreach ($items as $item) {
-                $d[] = [
-                    $id,
-                    $item['attribute_id'],
-                    $item['attribute_detail_id'],
-                    $item['input'],
-                    $kode_input
-                ];
-            }
-        }
-
-        $cek_data = DataStatistik::where('jenis_data_id', $id)->get();
-
-        if ($cek_data->count() > 0) {
-            $cek_data->map(function ($item) {
-                $item->delete();
-            });
-        }
-
-        foreach ($d as $item) {
-            $data                      = new DataStatistik;
-            $data->jenis_data_id       = $item[0];
-            $data->attribute_id        = $item[1];
-            $data->attribute_detail_id = $item[2];
-            $data->input               = $item[3];
-            $data->kode_input          = $item[4];
-            $data->save();
-        }
-
         $jenis_data = JenisData::where('id', $id)->first();
+        $data = $request->input('data');
 
-        toastr()->success('Data Berhasil Diubah');
-        return redirect()->route('user.data_statistik', $jenis_data->uuid)->with('autofocus', true);
+        try {
+            DB::beginTransaction();
+
+            $cek_data = DataStatistik::where('jenis_data_id', $id)->get();
+
+            if ($cek_data->count() > 0) {
+                $cek_data->map(function ($row) {
+                    $row->delete();
+                });
+            }
+
+            foreach ($data as $item) {
+                $statistik                      = new DataStatistik;
+                $statistik->jenis_data_id       = $id;
+                $statistik->attribute_id        = $item['attribute_id'];
+                $statistik->attribute_detail_id = $item['attribute_detail_id'];
+                $statistik->input               = $item['input'];
+                $statistik->kode_input          = $item['kode_input'];
+                $statistik->save();
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status'    => 'success',
+                'message'   => 'Data berhasil diubah',
+                'redirect'  => route('user.data_statistik', $jenis_data->uuid),
+                'autofocus' => true,
+            ]);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Gagal menyimpan data: ' . $e->getMessage());
+
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Gagal menyimpan data',
+            ], 500);
+        }
     }
 
      public function urutkan(Request $request, $id)

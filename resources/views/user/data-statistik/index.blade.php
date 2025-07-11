@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 @push('css')
 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <!-- Summernote css -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
 
@@ -513,7 +515,7 @@
 
                                                         <br>
                                                         <div style="margin-top: 2px;">
-                                                            <button type="submit" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;" onclick="showLoader()">
+                                                            <button type="button" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;" onclick="showLoader(); submitForm();">
                                                                 <i class="fa fa-save"></i> Simpan
                                                             </button>
 
@@ -710,6 +712,110 @@
 
 @push('script')
 
+    <script>
+        function submitForm() {
+            const rows = document.querySelectorAll('#tableBody tr');
+
+            let routeUpdate = "{{ route('user.data_statistik_update', $jenis_data->id) }}";
+            let rawData = [];
+
+            rows.forEach((row) => {
+                const attrId    = row.querySelector('input[name="attribute_id_edit[]"]')?.value;
+                const detailId  = row.querySelector('input[name="attribute_detail_id_edit[]"]')?.value;
+                const inputElements = row.querySelectorAll('input[name="input_edit[]"]');
+                const inputVals = Array.from(inputElements).map(el => el.value);
+                const groupId   = row.querySelector('input[name="form_group_edit[]"]')?.value;
+
+                rawData.push({
+                    attribute_id: attrId,
+                    attribute_detail_id: detailId,
+                    input: inputVals,
+                    group: groupId,
+                });
+            });
+
+            if (rawData.length === 0) {
+                alert("Data kosong atau tidak valid.");
+                return;
+            }
+
+            let formattedData = [];
+
+            rawData.forEach(item => {
+                if (Array.isArray(item.input)) {
+                    item.input.forEach(val => {
+                        formattedData.push({
+                            attribute_id: item.attribute_id,
+                            attribute_detail_id: item.attribute_detail_id,
+                            input: val,
+                            kode_input: item.group
+                        });
+                    });
+                } else {
+                    // Kalau bukan array, langsung dorong
+                    formattedData.push(item);
+                }
+            });
+
+            // Kirim sebagai JSON via fetch
+            fetch(routeUpdate, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({ data: formattedData })
+            })
+            .then(async (res) => {
+                const contentType = res.headers.get('content-type');
+
+                if (contentType && contentType.includes('application/json')) {
+                    const json = await res.json();
+
+                    if (json.status === 'success') {
+                        toastr.success(json.message || 'Data berhasil disimpan');
+
+                        if (json.autofocus) {
+                            sessionStorage.setItem('autofocus', 'true');
+                            sessionStorage.setItem('autofocusTarget', '#tries');
+                        }
+
+                        if (json.redirect) {
+                            setTimeout(() => {
+                                window.location.href = json.redirect;
+                            }, 1000);
+                        }
+                    } else {
+                        toastr.error(json.message || 'Gagal menyimpan data.');
+                    }
+                } else {
+                    const text = await res.text(); // Tangani jika bukan JSON
+                    console.error('Respon bukan JSON:', text);
+                    toastr.error('Server mengembalikan respon yang tidak valid.');
+                }
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                toastr.error('Terjadi kesalahan saat mengirim data.');
+            });
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const autofocus = sessionStorage.getItem('autofocus');
+            const target = sessionStorage.getItem('autofocusTarget');
+
+            if (autofocus === 'true' && target) {
+                // Scroll ke elemen tujuan
+                window.location.hash = target;
+
+                // Bersihkan setelah digunakan
+                sessionStorage.removeItem('autofocus');
+                sessionStorage.removeItem('autofocusTarget');
+            }
+        });
+    </script>
+
     <!-- Summernote Plugin JavaScript -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
 
@@ -768,13 +874,6 @@
         // Jalankan setup pada semua input awal
         document.querySelectorAll('.input-kolom').forEach(setupInputKolom);
     </script>
-
-
-    @if (Session::has('autofocus')) 
-        <script>
-            window.location.hash = '#tries';
-        </script>
-    @endif
 
     @if (Session::has('def_focus')) 
         <script>
@@ -1141,6 +1240,28 @@
                 //     dataTable.destroy();
                 // }
 
+                const form = document.getElementById('formDataStatistik');
+
+                // Ganti action URL ke route update
+                form.action = "{{ route('user.data_statistik_update', $jenis_data->id) }}";
+
+                const csrfInput = form.querySelector('input[name="_token"]');
+
+                // Buat elemen _method
+                let methodInput = document.createElement('input');
+                methodInput.type = 'hidden';
+                methodInput.name = '_method';
+                methodInput.value = 'PUT';
+
+                // Sisipkan setelah CSRF
+                csrfInput.insertAdjacentElement('afterend', methodInput);
+
+                if (latestUrutan.length > 0) {
+                    reorderTableRowsByUrutan(latestUrutan);
+                    updateNomorUrutSort();
+                }
+                
+
                 if (latestUrutan.length > 0) {
                     reorderTableRowsByUrutan(latestUrutan);
                     updateNomorUrutSort();
@@ -1157,23 +1278,6 @@
                 document.querySelectorAll('.display-span').forEach(span => {
                     span.style.display = 'none';
                 });
-
-                const form = document.getElementById('formDataStatistik');
-
-                // Ganti action URL ke route update
-                form.action = "{{ route('user.data_statistik_update', $jenis_data->id) }}";
-
-                // Ganti method ke PUT (Laravel pakai _method hidden field)
-                let methodInput = form.querySelector('input[name="_method"]');
-
-                if (!methodInput) {
-                    methodInput = document.createElement('input');
-                    methodInput.type = 'hidden';
-                    methodInput.name = '_method';
-                    form.appendChild(methodInput);
-                }
-
-                methodInput.value = 'PUT';
 
                 document.getElementById('btnBatalEdit').style.display = 'inline-block';
                 document.getElementById('btnSimpanSemua').style.display = 'inline-block';
