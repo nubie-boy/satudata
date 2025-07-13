@@ -58,7 +58,7 @@ use App\Models\InfoGrafis;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
 Route::get('/pagination', [LandingController::class, 'fetch_data']);
-Route::get('/login/index', [LoginController::class, 'index'])->name('login');
+Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login/ceklogin', [LoginController::class, 'ceklogin'])->name('ceklogin');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
