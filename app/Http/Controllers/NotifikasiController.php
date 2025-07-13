@@ -40,7 +40,12 @@ class NotifikasiController extends Controller
 
         $data = $query->map(function ($item) {
             $jenis_data = JenisData::where('uuid', $item->uuid_jenis_data)->first();
-            $item->judul_data = $jenis_data->jenis_data;
+
+            if ($jenis_data) {
+                $item->judul_data = $jenis_data->jenis_data;
+            } else {
+                $item->judul_data = "";
+            }
 
             return $item;
         });
@@ -57,7 +62,12 @@ class NotifikasiController extends Controller
 
         $data = $query->map(function ($item) {
             $jenis_data = JenisData::where('uuid', $item->uuid_jenis_data)->first();
-            $item->judul_data = $jenis_data->jenis_data;
+
+            if ($jenis_data) {
+                $item->judul_data = $jenis_data->jenis_data;
+            } else {
+                $item->judul_data = "";
+            }
 
             return $item;
         });
@@ -73,8 +83,14 @@ class NotifikasiController extends Controller
 
         $data = $query->map(function ($item) {
             $jenis_data = JenisData::where('uuid', $item->uuid_jenis_data)->first();
-            $item->judul_data = $jenis_data->jenis_data;
-            $item->nama_skpd = $jenis_data->skpd->nama_skpd;
+            
+            if ($jenis_data) {
+                $item->judul_data = $jenis_data->jenis_data;
+                $item->nama_skpd = $jenis_data->skpd->nama_skpd;
+            } else {
+                $item->judul_data = "";
+                $item->nama_skpd = "";
+            }
 
             return $item;
         });

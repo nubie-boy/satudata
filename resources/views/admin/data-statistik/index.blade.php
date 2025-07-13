@@ -711,90 +711,172 @@
 
     <script>
         function submitForm() {
-            const rows = document.querySelectorAll('#tableBody tr');
+            const form = document.getElementById('formDataStatistik');
+            const formActionRoute = document.getElementById('formDataStatistik').action;
+            const methodInput = form.querySelector('input[type="hidden"][name="_method"]');
 
-            let routeUpdate = "{{ route('admin.data_statistik_update', $jenis_data->id) }}";
-            let rawData = [];
+            // SIMPAN
+            if (!methodInput) {
+                const formBody = document.getElementById('manualFormBody');
 
-            rows.forEach((row) => {
-                const attrId    = row.querySelector('input[name="attribute_id_edit[]"]')?.value;
-                const detailId  = row.querySelector('input[name="attribute_detail_id_edit[]"]')?.value;
-                const inputElements = row.querySelectorAll('input[name="input_edit[]"]');
-                const inputVals = Array.from(inputElements).map(el => el.value);
-                const groupId   = row.querySelector('input[name="form_group_edit[]"]')?.value;
+                // Ambil semua input dari form
+                const attributeIds = [];
+                const attributeDetailIds = [];
+                const inputs = [];
+                const formGroups = [];
 
-                rawData.push({
-                    attribute_id: attrId,
-                    attribute_detail_id: detailId,
-                    input: inputVals,
-                    group: groupId,
-                });
-            });
-
-            if (rawData.length === 0) {
-                alert("Data kosong atau tidak valid.");
-                return;
-            }
-
-            let formattedData = [];
-
-            rawData.forEach(item => {
-                if (Array.isArray(item.input)) {
-                    item.input.forEach(val => {
-                        formattedData.push({
-                            attribute_id: item.attribute_id,
-                            attribute_detail_id: item.attribute_detail_id,
-                            input: val,
-                            kode_input: item.group
-                        });
+                formBody.querySelectorAll('tr').forEach(tr => {
+                    tr.querySelectorAll('input[name="attribute_id[]"]').forEach(input => {
+                        attributeIds.push(input.value);
                     });
-                } else {
-                    // Kalau bukan array, langsung dorong
-                    formattedData.push(item);
-                }
-            });
 
-            // Kirim sebagai JSON via fetch
-            fetch(routeUpdate, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify({ data: formattedData })
-            })
-            .then(async (res) => {
-                const contentType = res.headers.get('content-type');
+                    tr.querySelectorAll('input[name="attribute_detail_id[]"]').forEach(input => {
+                        attributeDetailIds.push(input.value);
+                    });
 
-                if (contentType && contentType.includes('application/json')) {
-                    const json = await res.json();
+                    tr.querySelectorAll('input[name="input[]"]').forEach(input => {
+                        inputs.push(input.value);
+                    });
 
-                    if (json.status === 'success') {
-                        toastr.success(json.message || 'Data berhasil disimpan');
+                    tr.querySelectorAll('input[name="form_group[]"]').forEach(input => {
+                        formGroups.push(input.value);
+                    });
+                });
 
-                        if (json.autofocus) {
-                            sessionStorage.setItem('autofocus', 'true');
-                            sessionStorage.setItem('autofocusTarget', '#tries');
-                        }
+                // Buat objek payload
+                const data = {
+                    attribute_id: attributeIds,
+                    attribute_detail_id: attributeDetailIds,
+                    input: inputs,
+                    form_group: formGroups
+                };
 
-                        if (json.redirect) {
-                            setTimeout(() => {
-                                window.location.href = json.redirect;
-                            }, 1000);
+                const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                fetch(formActionRoute, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(async (res) => {
+                    const contentType = res.headers.get('content-type');
+
+                    if (contentType && contentType.includes('application/json')) {
+                        const json = await res.json();
+
+                        if (json.status === 'success') {
+                            toastr.success(json.message || 'Data berhasil disimpan');
+
+                            if (json.autofocus) {
+                                sessionStorage.setItem('autofocus', 'true');
+                                sessionStorage.setItem('autofocusTarget', '#tries');
+                            }
+
+                            if (json.redirect) {
+                                setTimeout(() => {
+                                    window.location.href = json.redirect;
+                                }, 1000);
+                            }
+                        } else {
+                            toastr.error(json.message || 'Gagal menyimpan data.');
                         }
                     } else {
-                        toastr.error(json.message || 'Gagal menyimpan data.');
+                        const text = await res.text(); // Tangani jika bukan JSON
+                        console.error('Respon bukan JSON:', text);
+                        toastr.error('Server mengembalikan respon yang tidak valid.');
                     }
-                } else {
-                    const text = await res.text(); // Tangani jika bukan JSON
-                    console.error('Respon bukan JSON:', text);
-                    toastr.error('Server mengembalikan respon yang tidak valid.');
-                }
-            })
-            .catch(error => {
-                console.error('Fetch error:', error);
-                toastr.error('Terjadi kesalahan saat mengirim data.');
-            });
+                })
+                .catch(async error => {
+                    if (error.json) {
+                        const err = await error.json();
+                        console.error('Validation error:', err);
+                        alert('Terjadi kesalahan. Periksa input!');
+                    } else {
+                        console.error('Unexpected error:', error);
+                        alert('Gagal menyimpan data.');
+                    }
+                });
+            } 
+            
+            // UPDATE
+            else {
+
+                const rows = document.querySelectorAll('#tableBody tr');                
+                let rawData = [];
+
+                rows.forEach((row) => {
+                    const tds = row.querySelectorAll('td');
+
+                    // Loop setiap kolom (td) di dalam baris
+                    tds.forEach((td) => {
+                        const attrId    = td.querySelector('input[name="attribute_id_edit[]"]')?.value;
+                        const detailId  = td.querySelector('input[name="attribute_detail_id_edit[]"]')?.value;
+                        const groupId   = td.querySelector('input[name="form_group_edit[]"]')?.value;
+
+                        // Ambil semua input (bisa 1 atau 2: untuk number = money + rupiahasli)
+                        const inputElements = td.querySelectorAll('input[name="input_edit[]"]');
+                        const inputVals = Array.from(inputElements).map(el => el.value);
+
+                        if (attrId !== undefined) {
+                            inputVals.forEach(val => {
+                                rawData.push({
+                                    attribute_id: attrId,
+                                    attribute_detail_id: detailId,
+                                    input: val,
+                                    kode_input: groupId
+                                });
+                            });
+                        }
+                    });
+                });
+
+                // Kirim sebagai JSON via fetch
+                fetch(formActionRoute, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: JSON.stringify({ data: rawData })
+                })
+                .then(async (res) => {
+                    const contentType = res.headers.get('content-type');
+
+                    if (contentType && contentType.includes('application/json')) {
+                        const json = await res.json();
+
+                        if (json.status === 'success') {
+                            toastr.success(json.message || 'Data berhasil diubah');
+
+                            if (json.autofocus) {
+                                sessionStorage.setItem('autofocus', 'true');
+                                sessionStorage.setItem('autofocusTarget', '#tries');
+                            }
+
+                            if (json.redirect) {
+                                setTimeout(() => {
+                                    window.location.href = json.redirect;
+                                }, 1000);
+                            }
+                        } else {
+                            toastr.error(json.message || 'Gagal mengubah data.');
+                        }
+                    } else {
+                        const text = await res.text(); // Tangani jika bukan JSON
+                        console.error('Respon bukan JSON:', text);
+                        toastr.error('Server mengembalikan respon yang tidak valid.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    toastr.error('Terjadi kesalahan saat mengirim data.');
+                });
+
+            }
         }
 
 
@@ -1588,20 +1670,22 @@
             $('#tambah-definisi').modal('show');
         });
 
-        $("#form-grafik").submit(function(e) {
-            $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
-            $("#btn-submit").attr("disabled", true);
-            return true;
-        });
+        // $("#form-grafik").submit(function(e) {
+        //     $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
+        //     $("#btn-submit").attr("disabled", true);
+        //     return true;
+        // });
 
         // bar chart
-        let grafik = {!! json_encode($grafik) !!};
-        let nama = {!! json_encode($label) !!};
+        {{--
+            let grafik = {!! json_encode($grafik) !!};
+            let nama = {!! json_encode($label) !!};
 
-        let morrislabel = {!! json_encode($morrislabel) !!};
-        let morris = {!! json_encode($datamorris) !!};
+            let morrislabel = {!! json_encode($morrislabel) !!};
+            let morris = {!! json_encode($datamorris) !!};
 
-        let color_random = {!! json_encode($color_random) !!};
+            let color_random = {!! json_encode($color_random) !!};
+        --}}
 
         // console.log(color_random);
     </script>
@@ -1645,22 +1729,22 @@
         });
 
         // EDIT GRAFIK
-        $('#tombol-edit-set-grafik').click(function() {
-            var route = $(this).data('route');
-            var uuid = $(this).data('uuid');
+        // $('#tombol-edit-set-grafik').click(function() {
+        //     var route = $(this).data('route');
+        //     var uuid = $(this).data('uuid');
 
-            axios.post('{{ route('admin.data_statistik_edit_grafik') }}', {
-                    id: uuid
-                })
-                .then(function(response) {
-                    let data = response.data;
+        //     axios.post('{{ route('admin.data_statistik_edit_grafik') }}', {
+        //             id: uuid
+        //         })
+        //         .then(function(response) {
+        //             let data = response.data;
 
-                    $('#form-edit-grafik').attr('action', route);
-                    $('#edit-setting-grafik').modal('show');
+        //             $('#form-edit-grafik').attr('action', route);
+        //             $('#edit-setting-grafik').modal('show');
 
-                    $('#nama_label').val(data.nama_label).change();
-                    $('#dataset').val(data.dataset).change();
-                });
-        });
+        //             $('#nama_label').val(data.nama_label).change();
+        //             $('#dataset').val(data.dataset).change();
+        //         });
+        // });
     </script>
 @endpush

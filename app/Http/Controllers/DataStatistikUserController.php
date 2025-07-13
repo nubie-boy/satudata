@@ -328,131 +328,7 @@ class DataStatistikUserController extends Controller
         }
 
 
-
-        // GRAFIK BAR CHART DINAMIS
-        // label di grafik
-        $datagrafik     = Grafik::where('jenis_data_id', $jenis_data->id)->first();
-
-        if ($datagrafik) {
-            $getgrafiklabel = DataStatistik::where('attribute_id', $datagrafik->nama_label)->get();
-            $arrgrafiklabel = $getgrafiklabel->map(function ($item) {
-                return $item->input;
-            })->toArray();
-
-            // dataset di grafik
-            if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
-                $getdataset = AttributeDetail::where('attribute_id', $datagrafik->dataset)->get();
-                $arrdataset = $getdataset->map(function ($item2) {
-
-                    // color     random
-                    $color_rand   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-
-                    $getstatistik = DataStatistik::where('attribute_detail_id', $item2->id)->get();
-                    $stat = $getstatistik->map(function ($row) {
-                        return $row->input;
-                    })->toArray();
-                    return [
-                        "label" => $item2->detail_attribute,
-                        "backgroundColor" => $color_rand,
-                        "borderColor" => $color_rand,
-                        "data" => $stat,
-                    ];
-                })->toArray();
-
-                $label  = ["label" => $arrgrafiklabel];
-                $grafik = $arrdataset;
-            } else {
-                $getdataset = DataAttribute::where('id', $datagrafik->dataset)->first();
-                // $arrdataset = $getdataset->map(function ($item2) {
-
-                // color     random
-                $color_rand   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-
-                $getstatistik = DataStatistik::where('attribute_id', $getdataset->id)->get();
-                $stat = $getstatistik->map(function ($row) {
-                    return $row->input;
-                })->toArray();
-                $arrdataset[] = [
-                    "label" => $getdataset->nama_attribute,
-                    "backgroundColor" => $color_rand,
-                    "borderColor" => $color_rand,
-                    "data" => $stat,
-                ];
-                // })->toArray();
-                $label  = ["label" => $arrgrafiklabel];
-                $grafik = $arrdataset;
-            }
-        } else {
-            $label  = [];
-            $grafik = [];
-        }
-
-        // dd($label, $grafik);
-
-
-        $morrislabel = [];
-        $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-        $datamorris = [];
-
-        // GRAFIK EXTRA BAR CHART MORRIS
-        if ($datagrafik) {
-            if ($jenis_data->globalRowSpan > 0) { // cek yg punya attribute detail
-                $getmorris = $getdataset->map(function ($item) {
-                    $getstatistik = DataStatistik::where('attribute_detail_id', $item->id)->get();
-                    $stat = $getstatistik->map(function ($row) {
-                        return $row->input;
-                    })->toArray();
-
-                    $data = [$item->detail_attribute => array_sum($stat)];
-                    return $data;
-                })->toArray();
-
-                $datamorris = [];
-                foreach ($getmorris as $row) {
-                    $datamorris[] = $row;
-                }
-                $datamorris[] = ["y" => 2022];
-                $datamorris = array_merge([], ...$datamorris);
-
-                foreach ($getmorris as $labelmorris) {
-                    foreach ($labelmorris as $keymorris => $rowmorris) {
-                        $morrislabel[] = $keymorris;
-                        $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-                    }
-                }
-            } else {
-                // $getmorris = $getdataset->map(function ($item) {
-                $getstatistik = DataStatistik::where('attribute_id', $getdataset->id)->get();
-                $stat = $getstatistik->map(function ($row) {
-                    return $row->input;
-                })->toArray();
-
-                $datamorris = [$getdataset->nama_attribute => array_sum($stat), "y" => $jenis_data->tahun];
-                // return $data;
-                // })->toArray();
-
-                // $datamorris = [];
-                // foreach ($getmorris as $row) {
-                //     $datamorris[] = $row;
-                // }
-                // $datamorris[] = ["y" => 2022];
-                // $datamorris = array_merge([], ...$datamorris);
-
-                $getmorris = DataStatistik::where('attribute_id', $getdataset->id)->first();
-
-                $morrislabel[] = $getmorris->attribute->nama_attribute;
-                $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-            }
-        } else {
-            $color_random[]   = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-            $datamorris = [];
-            $morrislabel = [];
-        }
-
-        // dd($morrislabel);
-
-
-        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'datagrafik', 'result', 'sum', 'tipeDataKolom', 'grafik', 'label', 'datamorris', 'morrislabel', 'color_random', 'cek_sts_verif', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr', 'totalThCount'));
+        return view('user.data-statistik.index', compact('definisi_operasional', 'jenis_data', 'result', 'sum', 'tipeDataKolom', 'cek_sts_verif', 'formVerifikasi', 'formPertanyaan', 'count_data_stat', 'cek_tipe_data_attr', 'totalThCount'));
     }
 
     public function tambah($jenis_data_id)
@@ -463,14 +339,18 @@ class DataStatistikUserController extends Controller
 
     public function simpan(Request $request, $jenis_data_id)
     {
-        $d = [];
+        $attribute_ids = $request->attribute_id ?? [];
+        $detail_ids    = $request->attribute_detail_id ?? [];
+        $inputs        = $request->input ?? [];
+        $form_groups   = $request->form_group ?? [];
 
-        $attribute_ids = $request->attribute_id;
-        $detail_ids    = $request->attribute_detail_id;
-        $inputs        = $request->input;
-        $form_groups   = $request->form_group;
+        // if (count($attribute_ids) === 0 || count($inputs) === 0) {
+        //     return response()->json([
+        //         'status' => 'error',
+        //         'message' => 'Data tidak boleh kosong'
+        //     ], 422);
+        // }
 
-        // Gabungkan semua input ke dalam satu array data
         $gabungan = [];
         foreach ($attribute_ids as $i => $attr_id) {
             $gabungan[] = [
@@ -481,8 +361,8 @@ class DataStatistikUserController extends Controller
             ];
         }
 
-        // Kelompokkan berdasarkan group
         $grouped = collect($gabungan)->groupBy('group');
+        $d = [];
 
         foreach ($grouped as $group => $items) {
             $kode_input = date('Y-m-d H:i:s') . $group;
@@ -498,23 +378,40 @@ class DataStatistikUserController extends Controller
             }
         }
 
-        // dd($inputs, $d);
+        try {
+            DB::beginTransaction();
 
-        foreach ($d as $item) {
-            $data                      = new DataStatistik;
-            $data->jenis_data_id       = $item[0];
-            $data->attribute_id        = $item[1];
-            $data->attribute_detail_id = $item[2];
-            $data->input               = $item[3];
-            $data->kode_input          = $item[4];
-            $data->save();
+            foreach ($d as $item) {
+                $data                      = new DataStatistik;
+                $data->jenis_data_id       = $item[0];
+                $data->attribute_id        = $item[1];
+                $data->attribute_detail_id = $item[2];
+                $data->input               = $item[3];
+                $data->kode_input          = $item[4];
+                $data->save();
+            }
+
+            DB::commit();
+
+            $jenis_data = JenisData::find($jenis_data_id);
+
+            return response()->json([
+                'status'   => 'success',
+                'message'  => 'Data berhasil disimpan',
+                'redirect' => route('admin.data_statistik', $jenis_data->uuid),
+                'autofocus' => true,
+            ]);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Gagal menyimpan data: ' . $e->getMessage());
+
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Gagal menyimpan data',
+            ], 500);
         }
-
-
-        $jenis_data = JenisData::where('id', $jenis_data_id)->first();
-
-        toastr()->success('Data Berhasil Disimpan');
-        return redirect()->route('user.data_statistik', $jenis_data->uuid)->with('autofocus', true);
     }
 
     public function edit($uuid, $kode_input)

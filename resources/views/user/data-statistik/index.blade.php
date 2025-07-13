@@ -613,91 +613,6 @@
                 @include('user.data-statistik.modal-edit-definisi')
                 @include('user.data-statistik.modal-edit-catatan')
 
-                {{-- <div class="panel panel-default border-panel card-view" id="triesGrafik">
-                    <div class="panel-heading">
-                        <div class="pull-left">
-                            @if ($grafik || $label || $datagrafik)
-                                <btutton type="button" id="tombol-edit-set-grafik"
-                                    data-route="{{ route('user.data_statistik_update_grafik', $datagrafik->uuid) }}"
-                                    data-uuid="{{ $datagrafik->uuid }}" class="btn btn-success btn-icon left-icon"> <i
-                                        class="fa fa-edit"></i>
-                                    Edit tampilan data grafik
-                                </btutton>
-                            @else
-                                <btutton type="button" data-toggle="modal" data-target="#setting-grafik"
-                                    class="btn btn-primary btn-icon left-icon"> <i class="fa fa-plus-square"></i>
-                                    Tampilan data grafik
-                                </btutton>
-                            @endif
-                        </div>
-                        <div class="clearfix"></div>
-                    </div>
-
-                    <div class="panel-wrapper collapse in">
-                        <div class="panel-body">
-                            <div class="table-wrap">
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-striped display">
-                                        <thead class="bg-primary">
-                                            <tr>
-                                                <th>Nama Label</th>
-                                                <th>Dataset</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr align="center">
-                                                @if ($datagrafik)
-                                                    <td>{{ $datagrafik->ket_nama_label }}</td>
-                                                    <td>{{ $datagrafik->ket_dataset }}</td>
-                                                @endif
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
-
-                {{-- @include('user.data-statistik.modal-setting-grafik')
-                @include('user.data-statistik.modal-edit-setting-grafik') --}}
-
-
-                {{-- @if ($grafik || $label)
-                    <div class="row">
-                        <div class="col-sm-6">
-                            <div class="panel panel-primary border-panel card-view">
-                                <div class="panel-heading ">
-                                    <div class="pull-left">
-                                        <h6 class="panel-title txt-light">bar Chart</h6>
-                                    </div>
-                                    <div class="clearfix"></div>
-                                </div>
-                                <div class="panel-wrapper collapse in">
-                                    <div class="panel-body">
-                                        <canvas id="chart_2" height="200"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <div class="panel panel-primary border-panel card-view">
-                                <div class="panel-heading ">
-                                    <div class="pull-left">
-                                        <h6 class="panel-title txt-light">bar Chart per tahun</h6>
-                                    </div>
-                                    <div class="clearfix"></div>
-                                </div>
-                                <div class="panel-wrapper collapse in">
-                                    <div class="panel-body">
-                                        <div id="morris_extra_bar_chart" class="morris-chart"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endif --}}
 
             </div>
             <!-- /Col -->
@@ -714,90 +629,172 @@
 
     <script>
         function submitForm() {
-            const rows = document.querySelectorAll('#tableBody tr');
+            const form = document.getElementById('formDataStatistik');
+            const formActionRoute = document.getElementById('formDataStatistik').action;
+            const methodInput = form.querySelector('input[type="hidden"][name="_method"]');
 
-            let routeUpdate = "{{ route('user.data_statistik_update', $jenis_data->id) }}";
-            let rawData = [];
+            // SIMPAN
+            if (!methodInput) {
+                const formBody = document.getElementById('manualFormBody');
 
-            rows.forEach((row) => {
-                const attrId    = row.querySelector('input[name="attribute_id_edit[]"]')?.value;
-                const detailId  = row.querySelector('input[name="attribute_detail_id_edit[]"]')?.value;
-                const inputElements = row.querySelectorAll('input[name="input_edit[]"]');
-                const inputVals = Array.from(inputElements).map(el => el.value);
-                const groupId   = row.querySelector('input[name="form_group_edit[]"]')?.value;
+                // Ambil semua input dari form
+                const attributeIds = [];
+                const attributeDetailIds = [];
+                const inputs = [];
+                const formGroups = [];
 
-                rawData.push({
-                    attribute_id: attrId,
-                    attribute_detail_id: detailId,
-                    input: inputVals,
-                    group: groupId,
-                });
-            });
-
-            if (rawData.length === 0) {
-                alert("Data kosong atau tidak valid.");
-                return;
-            }
-
-            let formattedData = [];
-
-            rawData.forEach(item => {
-                if (Array.isArray(item.input)) {
-                    item.input.forEach(val => {
-                        formattedData.push({
-                            attribute_id: item.attribute_id,
-                            attribute_detail_id: item.attribute_detail_id,
-                            input: val,
-                            kode_input: item.group
-                        });
+                formBody.querySelectorAll('tr').forEach(tr => {
+                    tr.querySelectorAll('input[name="attribute_id[]"]').forEach(input => {
+                        attributeIds.push(input.value);
                     });
-                } else {
-                    // Kalau bukan array, langsung dorong
-                    formattedData.push(item);
-                }
-            });
 
-            // Kirim sebagai JSON via fetch
-            fetch(routeUpdate, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify({ data: formattedData })
-            })
-            .then(async (res) => {
-                const contentType = res.headers.get('content-type');
+                    tr.querySelectorAll('input[name="attribute_detail_id[]"]').forEach(input => {
+                        attributeDetailIds.push(input.value);
+                    });
 
-                if (contentType && contentType.includes('application/json')) {
-                    const json = await res.json();
+                    tr.querySelectorAll('input[name="input[]"]').forEach(input => {
+                        inputs.push(input.value);
+                    });
 
-                    if (json.status === 'success') {
-                        toastr.success(json.message || 'Data berhasil disimpan');
+                    tr.querySelectorAll('input[name="form_group[]"]').forEach(input => {
+                        formGroups.push(input.value);
+                    });
+                });
 
-                        if (json.autofocus) {
-                            sessionStorage.setItem('autofocus', 'true');
-                            sessionStorage.setItem('autofocusTarget', '#tries');
-                        }
+                // Buat objek payload
+                const data = {
+                    attribute_id: attributeIds,
+                    attribute_detail_id: attributeDetailIds,
+                    input: inputs,
+                    form_group: formGroups
+                };
 
-                        if (json.redirect) {
-                            setTimeout(() => {
-                                window.location.href = json.redirect;
-                            }, 1000);
+                const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                fetch(formActionRoute, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(async (res) => {
+                    const contentType = res.headers.get('content-type');
+
+                    if (contentType && contentType.includes('application/json')) {
+                        const json = await res.json();
+
+                        if (json.status === 'success') {
+                            toastr.success(json.message || 'Data berhasil disimpan');
+
+                            if (json.autofocus) {
+                                sessionStorage.setItem('autofocus', 'true');
+                                sessionStorage.setItem('autofocusTarget', '#tries');
+                            }
+
+                            if (json.redirect) {
+                                setTimeout(() => {
+                                    window.location.href = json.redirect;
+                                }, 1000);
+                            }
+                        } else {
+                            toastr.error(json.message || 'Gagal menyimpan data.');
                         }
                     } else {
-                        toastr.error(json.message || 'Gagal menyimpan data.');
+                        const text = await res.text(); // Tangani jika bukan JSON
+                        console.error('Respon bukan JSON:', text);
+                        toastr.error('Server mengembalikan respon yang tidak valid.');
                     }
-                } else {
-                    const text = await res.text(); // Tangani jika bukan JSON
-                    console.error('Respon bukan JSON:', text);
-                    toastr.error('Server mengembalikan respon yang tidak valid.');
-                }
-            })
-            .catch(error => {
-                console.error('Fetch error:', error);
-                toastr.error('Terjadi kesalahan saat mengirim data.');
-            });
+                })
+                .catch(async error => {
+                    if (error.json) {
+                        const err = await error.json();
+                        console.error('Validation error:', err);
+                        alert('Terjadi kesalahan. Periksa input!');
+                    } else {
+                        console.error('Unexpected error:', error);
+                        alert('Gagal menyimpan data.');
+                    }
+                });
+            } 
+            
+            // UPDATE
+            else {
+                
+                const rows = document.querySelectorAll('#tableBody tr');
+                let rawData = [];
+
+                rows.forEach((row) => {
+                    const tds = row.querySelectorAll('td');
+
+                    // Loop setiap kolom (td) di dalam baris
+                    tds.forEach((td) => {
+                        const attrId    = td.querySelector('input[name="attribute_id_edit[]"]')?.value;
+                        const detailId  = td.querySelector('input[name="attribute_detail_id_edit[]"]')?.value;
+                        const groupId   = td.querySelector('input[name="form_group_edit[]"]')?.value;
+
+                        // Ambil semua input (bisa 1 atau 2: untuk number = money + rupiahasli)
+                        const inputElements = td.querySelectorAll('input[name="input_edit[]"]');
+                        const inputVals = Array.from(inputElements).map(el => el.value);
+
+                        if (attrId !== undefined) {
+                            inputVals.forEach(val => {
+                                rawData.push({
+                                    attribute_id: attrId,
+                                    attribute_detail_id: detailId,
+                                    input: val,
+                                    kode_input: groupId
+                                });
+                            });
+                        }
+                    });
+                });
+
+                // Kirim sebagai JSON via fetch
+                fetch(formActionRoute, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: JSON.stringify({ data: rawData })
+                })
+                .then(async (res) => {
+                    const contentType = res.headers.get('content-type');
+
+                    if (contentType && contentType.includes('application/json')) {
+                        const json = await res.json();
+
+                        if (json.status === 'success') {
+                            toastr.success(json.message || 'Data berhasil diubah');
+
+                            if (json.autofocus) {
+                                sessionStorage.setItem('autofocus', 'true');
+                                sessionStorage.setItem('autofocusTarget', '#tries');
+                            }
+
+                            if (json.redirect) {
+                                setTimeout(() => {
+                                    window.location.href = json.redirect;
+                                }, 1000);
+                            }
+                        } else {
+                            toastr.error(json.message || 'Gagal mengubah data.');
+                        }
+                    } else {
+                        const text = await res.text(); // Tangani jika bukan JSON
+                        console.error('Respon bukan JSON:', text);
+                        toastr.error('Server mengembalikan respon yang tidak valid.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    toastr.error('Terjadi kesalahan saat mengirim data.');
+                });
+        
+            }
         }
 
 
@@ -1533,12 +1530,6 @@
 
 
 
-
-
-
-    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
-    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
-
     <script>
         $('#tombol-tambah-definisi').click(function() {
             var route = $(this).data('route');
@@ -1548,25 +1539,7 @@
             $('#tambah-definisi').modal('show');
         });
 
-        $("#form-grafik").submit(function(e) {
-            $("#icon-submit").attr("class", 'fa fa-spinner fa-spin');
-            $("#btn-submit").attr("disabled", true);
-            return true;
-        });
-
-        // bar chart
-        let grafik = {!! json_encode($grafik) !!};
-        let nama = {!! json_encode($label) !!};
-
-        let morrislabel = {!! json_encode($morrislabel) !!};
-        let morris = {!! json_encode($datamorris) !!};
-
-        let color_random = {!! json_encode($color_random) !!};
-
-        // console.log(color_random);
     </script>
-    <script src="{{ asset('assets/dist/js/morris-data-ku.js') }}"></script>
-    <script src="{{ asset('assets/dist/js/chartjs-grafik-ku.js') }}"></script>
 
     <script src="{{ asset('assets/axios.js') }}"></script>
 
@@ -1596,25 +1569,6 @@
 
                     $('#variabel').val(data.variabel).change();
                     $('#definisi_operasional').val(data.definisi_operasional).change();
-                });
-        });
-
-        // EDIT GRAFIK
-        $('#tombol-edit-set-grafik').click(function() {
-            var route = $(this).data('route');
-            var uuid = $(this).data('uuid');
-
-            axios.post('{{ route('user.data_statistik_edit_grafik') }}', {
-                    id: uuid
-                })
-                .then(function(response) {
-                    let data = response.data;
-
-                    $('#form-edit-grafik').attr('action', route);
-                    $('#edit-setting-grafik').modal('show');
-
-                    $('#nama_label').val(data.nama_label).change();
-                    $('#dataset').val(data.dataset).change();
                 });
         });
     </script>
