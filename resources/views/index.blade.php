@@ -30,7 +30,7 @@
     <!-- ========== End Stylesheet ========== -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
-    <script defer src="https://umami.banjarmasinkota.go.id/script.js" data-website-id="207b65a9-c0fb-4638-81df-e2fe561ce495"></script>
+    {{-- <script defer src="https://umami.banjarmasinkota.go.id/script.js" data-website-id="207b65a9-c0fb-4638-81df-e2fe561ce495"></script> --}}
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -719,7 +719,7 @@
     {{-- INFOGRAFIS --}}
     <div id="infografis" class="team-area default-padding bottom-less">
         <!-- Shape -->
-        <div class="fixed-shape" style="background-image: url(assets/img/shape/5.png);"></div>
+        <div class="fixed-shape" style="background-image: url(landing/img/shape/5.png);"></div>
         <!-- End Shape -->
         <div class="container">
             <div class="row">
@@ -917,7 +917,7 @@
                 });
         });
 
-        
+
         $("#form-download-publikasi").submit(function (e) {
             $('#download-publikasi').modal('hide');
         });
