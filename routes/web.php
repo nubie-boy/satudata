@@ -56,6 +56,10 @@ use App\Models\InfoGrafis;
 // });
 
 
+
+// Route::middleware(['throttle:60,1'])->group(function () {});
+
+
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
 Route::get('/pagination', [LandingController::class, 'fetch_data']);
 Route::get('/log-in', [LoginController::class, 'index'])->name('login');

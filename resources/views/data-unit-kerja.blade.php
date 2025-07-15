@@ -1,45 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <!-- ========== Meta Tags ========== -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Softar - Software Landing Page">
-
-    <!-- ========== Page Title ========== -->
-    <title>Satu Data | Kota Banjarmasin</title>
-
-    <!-- ========== Favicon Icon ========== -->
-    <link rel="shortcut icon" href="{{ asset('img/logo-pemko.png')}}" type="image/x-icon">
-
-    <!-- ========== Start Stylesheet ========== -->
-    <link href="{{ asset('landing/css/bootstrap.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/font-awesome.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/themify-icons.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/elegant-icons.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/flaticon-set.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/magnific-popup.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/owl.carousel.min.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/owl.theme.default.min.css')}}" rel="stylesheet" />
-
-    <!-- Morris Charts CSS -->
-    <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/>
-
-    <link href="{{ asset('landing/css/animate.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/css/bootsnav.css')}}" rel="stylesheet" />
-    <link href="{{ asset('landing/style.css')}}" rel="stylesheet">
-    <link href="{{ asset('landing/css/responsive.css')}}" rel="stylesheet" />
-    <!-- ========== End Stylesheet ========== -->
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-      <script src="landing/js/html5/html5shiv.min.js"></script>
-      <script src="landing/js/html5/respond.min.js"></script>
-    <![endif]-->
-
+@extends('layouts.landing-main')
+@push('css')
     <style>
         table thead tr th {
             text-align: center;
@@ -50,58 +10,9 @@
             vertical-align: middle !important;
         }
     </style>
+@endpush
 
-</head>
-
-<body>
-
-  <!-- Preloader Start -->
-    <div class="se-pre-con"></div>
-    <!-- Preloader Ends -->
-
-    <!-- Header 
-    ============================================= -->
-    <header id="home">
-
-        <!-- Start Navigation -->
-        <nav class="navbar navbar-default navbar-sticky bootsnav on no-full">
-
-            <div class="container">
-
-                <!-- Start Atribute Navigation -->
-                <div class="attr-nav">
-                    <ul>
-                        <li class="button"><a href="{{ route('login') }}">Login</a></li>
-                    </ul>
-                </div>        
-                <!-- End Atribute Navigation -->
-
-                <!-- Start Header Navigation -->
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
-                        <i class="fa fa-bars"></i>
-                    </button>
-                    <a class="navbar-brand" href="/">
-                        <img src="{{ asset('img/satu-data.png')}}" class="logo" alt="Logo">
-                    </a>
-                </div>
-                <!-- End Header Navigation -->
-
-                <div class="collapse navbar-collapse" id="navbar-menu">
-                    <ul class="nav navbar-nav navbar-right" data-in="#" data-out="#">
-                        <li>
-                            <a href="/" class="smooth-menu">Beranda</a>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-        </nav>
-        <!-- End Navigation -->
-
-    </header>
-    <!-- End Header -->
-
+@section('konten')
     <!-- Start Breadcrumb 
     ============================================= -->
     <div class="breadcrumb-area shadow dark bg-cover text-center text-light" style="background-image: url({{ asset('landing/img/shape/5.png')}});">
@@ -199,40 +110,4 @@
         </div>
     </div>
     <!-- End Blog -->
-
-    <!-- Start Footer 
-    ============================================= -->
-    @include('layouts.landing_footer')
-    <!-- End Footer -->
-
-    <!-- jQuery Frameworks
-    ============================================= -->
-    <script src="{{ asset('landing/js/jquery-1.12.4.min.js')}}"></script>
-    <script src="{{ asset('landing/js/popper.min.js')}}"></script>
-    <script src="{{ asset('landing/js/bootstrap.min.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.appear.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.easing.min.js')}}"></script>
-    <script src="{{ asset('landing/js/jquery.magnific-popup.min.js')}}"></script>
-    <script src="{{ asset('landing/js/modernizr.custom.13711.js')}}"></script>
-    <script src="{{ asset('landing/js/owl.carousel.min.js')}}"></script>
-    <script src="{{ asset('landing/js/wow.min.js')}}"></script>
-
-    
-	<!-- Chartist JavaScript -->
-    
-	<script src="{{ asset('vendors/chart.js/Chart.min.js') }}"></script>
-	<script src="{{ asset('vendors/bower_components/chartist/dist/chartist.min.js') }}"></script>
-    
-    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js')}}"></script>
-    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js')}}"></script>
-
-    <script src="{{ asset('landing/js/progress-bar.min.js')}}"></script>
-    <script src="{{ asset('landing/js/isotope.pkgd.min.js')}}"></script>
-    <script src="{{ asset('landing/js/imagesloaded.pkgd.min.js')}}"></script>
-    <script src="{{ asset('landing/js/count-to.js')}}"></script>
-    <script src="{{ asset('landing/js/YTPlayer.min.js')}}"></script>
-    <script src="{{ asset('landing/js/bootsnav.js')}}"></script>
-    <script src="{{ asset('landing/js/main.js')}}"></script>
-
-</body>
-</html>
+@endsection
