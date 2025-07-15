@@ -6,7 +6,7 @@
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                 </div>
 
-                <form method="POST" action="{{ route('publikasiDownload') }}" id="download-publikasi">
+                <form method="POST" action="{{ route('publikasiDownload') }}" id="form-download-publikasi">
                     @csrf
                                         
                     <div class="modal-body">
@@ -16,7 +16,7 @@
 
                         <div class="form-group">
                             <label class="control-label mb-10">Email</label>
-                            <input type="email" class="form-control" name="email" required>
+                            <input type="text" class="form-control" name="email">
                             <div style="line-height: 120% !important; margin-top: 5px; font-size: 14px; font-family: 'Times New Roman', Times, serif;">Kami akan menghubungi alamat email anda apabila terdapat informasi update mengenai data statistik yang anda unduh</div>
                         </div>
 

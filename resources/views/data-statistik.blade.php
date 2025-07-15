@@ -348,23 +348,19 @@
         //     return true;
         // });
 
-        $("#btn-submit").click(function () {
-            // toastr.success('File berhasil di download');
+        $("#form-download-pdf").submit(function () {
             $('#download-pdf').modal('hide');
         });
 
-        $("#btn-submit-excell").click(function () {
-            // toastr.success('File berhasil di download');
+        $("#form-download-excell").submit(function () {
             $('#download-excell').modal('hide');
         });
 
-        $("#btn-submit-json").click(function () {
-            // toastr.success('File berhasil di download');
+        $("#form-download-json").submit(function () {
             $('#download-json').modal('hide');
         });
 
-        $("#btn-submit-csv").click(function () {
-            // toastr.success('File berhasil di download');
+        $("#form-download-csv").submit(function () {
             $('#download-csv').modal('hide');
         });
     </script>

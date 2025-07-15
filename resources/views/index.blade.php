@@ -104,6 +104,8 @@
         }
     </style>
 
+    @toastr_css
+
 </head>
 
 <body>
@@ -185,7 +187,7 @@
                         </li>
 
                         <li>
-                            <a class="smooth-menu" href="#team" style="font-size: 11px !important;">Infografis</a>
+                            <a class="smooth-menu" href="#infografis" style="font-size: 11px !important;">Infografis</a>
                         </li>
 
                         <li>
@@ -715,7 +717,7 @@
 
 
     {{-- INFOGRAFIS --}}
-    <div id="team" class="team-area default-padding bottom-less">
+    <div id="infografis" class="team-area default-padding bottom-less">
         <!-- Shape -->
         <div class="fixed-shape" style="background-image: url(assets/img/shape/5.png);"></div>
         <!-- End Shape -->
@@ -819,7 +821,22 @@
     <script src="{{ asset('landing/js/bootsnav.js') }}"></script>
     <script src="{{ asset('landing/js/main.js') }}"></script>
 
+    @toastr_js
+	@toastr_render
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (Session::has('publikasi_focus')) 
+        <script>
+            window.location.hash = '#publikasi';
+        </script>
+    @endif
+
+    @if (Session::has('infografis_focus')) 
+        <script>
+            window.location.hash = '#infografis';
+        </script>
+    @endif
 
     @if (Session::has('kritiksaransukses')) 
         <script>
@@ -900,12 +917,14 @@
                 });
         });
 
-        $("#btn-submit-infografis").click(function () {
-            $('#view-infografis').modal('hide');
+        
+        $("#form-download-publikasi").submit(function (e) {
+            $('#download-publikasi').modal('hide');
         });
 
-        $("#btn-submit-publikasi").click(function () {
-            $('#download-publikasi').modal('hide');
+
+        $("#form-download-infografis").submit(function () {
+            $('#view-infografis').modal('hide');
         });
 
         $("#download-infografis").on('shown.bs.modal', function (e) {

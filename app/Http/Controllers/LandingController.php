@@ -21,6 +21,7 @@ use App\Models\SipdBidangUrusan;
 use App\Models\Skpd;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Validator;
 
 class LandingController extends Controller
 {
@@ -106,7 +107,7 @@ class LandingController extends Controller
             DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
         )
         ->where('data_statistik.jenis_data_id', $jenis_data->id)
-        ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
+        ->orderByRaw('COALESCE(data_statistik.urutan, data_statistik.id)')
         ->orderBy('data_statistik.kode_input')
         ->orderBy('data_statistik.id')
         ->get();
@@ -369,23 +370,43 @@ class LandingController extends Controller
 
     public function download_publikasi(Request $request)
     {
-        $judul = $request->judul;
-        $file  = $request->file;
+        if ($request->input('cf-turnstile-response')) {
 
-        $path = public_path("storage/publikasi/" . $file);
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
 
-        $log = new LogDownloadFile();
-        $log->jenis_data = $judul;
-        $log->email = $request->email;
-        $log->jenis_file = 'PDF';
-        $log->save(); 
-        
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator)->with('publikasi_focus', true);
+            }
 
-        $headers = [
-            'Content-Type' => 'application/pdf',
-         ];
+            $judul = $request->judul;
+            $file  = $request->file;
 
-        return response()->download($path, $judul.'.pdf', $headers);
+            $path = public_path("storage/publikasi/" . $file);
+
+            $log = new LogDownloadFile();
+            $log->jenis_data = $judul;
+            $log->email = $request->email;
+            $log->jenis_file = 'PDF (Publikasi)';
+            $log->save(); 
+            
+
+            $headers = [
+                'Content-Type' => 'application/pdf',
+            ];
+
+            return response()->download($path, $judul.'.pdf', $headers);
+        } else {
+            toastr()->error("Required Captcha");
+            return back();
+        }        
     }
 
     public function infografis()
@@ -413,6 +434,21 @@ class LandingController extends Controller
     public function infografis_download(Request $request)
     {
         if ($request->input('cf-turnstile-response')) {
+
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
+
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator)->with('infografis_focus', true);
+            }
+
             $judul = $request->judul;
             $foto  = $request->foto;
             $path  = public_path("storage/infografis/" . $foto);
@@ -420,7 +456,7 @@ class LandingController extends Controller
             $log = new LogDownloadFile();
             $log->jenis_data = $judul;
             $log->email = $request->email;
-            $log->jenis_file = 'Foto';
+            $log->jenis_file = 'Foto (Infografis)';
             $log->save();           
 
             $headers = [

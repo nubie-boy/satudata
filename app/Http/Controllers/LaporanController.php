@@ -9,101 +9,139 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Validator;
 
 class LaporanController extends Controller
 {
     public function pdf(Request $request ,$jenis_data_id)
     {
-        $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
+        if ($request->input('cf-turnstile-response')) {
 
-        $globalRowSpan  = 0;
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
 
-        $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
-            $countAttributeDetail = $item->attribute_detail->count();
-            if ($countAttributeDetail > 0) {
-                $item['set_colspan'] = $countAttributeDetail;
-                $globalRowSpan = 2;
-                $jenis_data['globalRowSpan'] = $globalRowSpan;
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator);
             }
-            return $jenis_data;
-            return $item;
-        });
 
-       // SHOW DATA
-       $tes_tampil = DB::table('data_statistik')
-       ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
-       ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
-       ->select(
-           'data_statistik.urutan',
-           'data_statistik.kode_input',
-           'data_statistik.input',
-           'data_statistik.attribute_id',
-           'data_statistik.attribute_detail_id',
-           DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
-       )
-       ->where('data_statistik.jenis_data_id', $jenis_data->id)
-       ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
-       ->orderBy('data_statistik.kode_input')
-       ->orderBy('data_statistik.id')
-       ->get();
+            $jenis_data     = JenisData::where('uuid', $jenis_data_id)->first();
 
-        $result = $tes_tampil->groupBy('kode_input')->map(function ($items, $kodeInput) {
-            $inputString = $items->pluck('input')->implode('--');
-        
-            $rawInputs = $items->map(function ($item) {
-                return [
-                    'value' => $item->input,
-                    'attribute_id' => $item->attribute_id,
-                    'attribute_detail_id' => $item->attribute_detail_id,
-                    'tipe_data' => $item->tipe_data,
-                ];
-            })->toArray();
-        
-            return [
-                'kode_input' => $kodeInput,
-                'input' => $inputString,
-                'raw_inputs' => $rawInputs
-            ];
-        })->values();
+            $globalRowSpan  = 0;
 
-        // SUM DATA
-        $sum = [];
-        $tipeDataKolom = [];
+            $jenis_data->data_attribute->map(function ($item) use ($globalRowSpan, $jenis_data) {
+                $countAttributeDetail = $item->attribute_detail->count();
+                if ($countAttributeDetail > 0) {
+                    $item['set_colspan'] = $countAttributeDetail;
+                    $globalRowSpan = 2;
+                    $jenis_data['globalRowSpan'] = $globalRowSpan;
+                }
+                return $jenis_data;
+                return $item;
+            });
 
-        foreach ($tes_tampil->groupBy('kode_input') as $rows) {
-            foreach ($rows->values() as $index => $row) {
-                // Catat tipe_data per kolom
-                $tipeDataKolom[$index] = $row->tipe_data;
+            // SHOW DATA
+            $tes_tampil = DB::table('data_statistik')
+            ->leftJoin('attribute', 'data_statistik.attribute_id', '=', 'attribute.id')
+            ->leftJoin('attribute_detail', 'data_statistik.attribute_detail_id', '=', 'attribute_detail.id')
+            ->select(
+                'data_statistik.urutan',
+                'data_statistik.kode_input',
+                'data_statistik.input',
+                'data_statistik.attribute_id',
+                'data_statistik.attribute_detail_id',
+                DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
+            )
+            ->where('data_statistik.jenis_data_id', $jenis_data->id)
+            ->orderByRaw('COALESCE(data_statistik.urutan, data_statistik.id)')
+            ->orderBy('data_statistik.kode_input')
+            ->orderBy('data_statistik.id')
+            ->get();
 
-                if (!isset($sum[$index])) {
-                    $sum[$index] = 0;
+                $result = $tes_tampil->groupBy('kode_input')->map(function ($items, $kodeInput) {
+                    $inputString = $items->pluck('input')->implode('--');
+                
+                    $rawInputs = $items->map(function ($item) {
+                        return [
+                            'value' => $item->input,
+                            'attribute_id' => $item->attribute_id,
+                            'attribute_detail_id' => $item->attribute_detail_id,
+                            'tipe_data' => $item->tipe_data,
+                        ];
+                    })->toArray();
+                
+                    return [
+                        'kode_input' => $kodeInput,
+                        'input' => $inputString,
+                        'raw_inputs' => $rawInputs
+                    ];
+                })->values();
+
+                // SUM DATA
+                $sum = [];
+                $tipeDataKolom = [];
+
+                foreach ($tes_tampil->groupBy('kode_input') as $rows) {
+                    foreach ($rows->values() as $index => $row) {
+                        // Catat tipe_data per kolom
+                        $tipeDataKolom[$index] = $row->tipe_data;
+
+                        if (!isset($sum[$index])) {
+                            $sum[$index] = 0;
+                        }
+
+                        if ($row->tipe_data === 'number' && is_numeric($row->input)) {
+                            $sum[$index] += (float) $row->input;
+                        }
+                    }
                 }
 
-                if ($row->tipe_data === 'number' && is_numeric($row->input)) {
-                    $sum[$index] += (float) $row->input;
-                }
-            }
-        }
 
 
+                $log = new LogDownloadFile;
+                $log->jenis_data = $jenis_data->jenis_data;
+                $log->email = $request->email;
+                $log->jenis_file = 'PDF';
+                $log->save();
 
-        $log = new LogDownloadFile;
-        $log->jenis_data = $jenis_data->jenis_data;
-        $log->email = $request->email;
-        $log->jenis_file = 'PDF';
-        $log->save();
+                // return view('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
 
-        // return view('cetak.data-statistik', compact('jenis_data', 'result', 'sum'));
+                $pdf = Pdf::loadView('cetak.data-statistik', compact('jenis_data', 'result', 'sum', 'tipeDataKolom'));
+                $setpaper = $pdf->setPaper('F4', 'potrait');
+                return $pdf->download($jenis_data->jenis_data .' .pdf');
 
-        $pdf = Pdf::loadView('cetak.data-statistik', compact('jenis_data', 'result', 'sum', 'tipeDataKolom'));
-        $setpaper = $pdf->setPaper('F4', 'potrait');
-        return $pdf->download($jenis_data->jenis_data .' .pdf');
+        } else {
+            toastr()->error("Required Captcha");
+            return back();
+        }   
         
     }
 
     public function excel(Request $request)
     {
         if ($request->input('cf-turnstile-response')) {
+
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
+
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator);
+            }
+
+
             $jenis_data = JenisData::where('uuid', $request->uuid)->first();
 
             $log = new LogDownloadFile;
@@ -122,6 +160,21 @@ class LaporanController extends Controller
     public function csv(Request $request)
     {
         if ($request->input('cf-turnstile-response')) {
+
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
+
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator);
+            }
+
             $jenis_data = JenisData::where('uuid', $request->uuid)->first();
 
             $log = new LogDownloadFile;
@@ -141,6 +194,20 @@ class LaporanController extends Controller
     public function json(Request $request)
     {
         if ($request->input('cf-turnstile-response')) {
+
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
+
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator);
+            }
 
             $jenis_data = JenisData::where('uuid', $request->uuid)->first();
 

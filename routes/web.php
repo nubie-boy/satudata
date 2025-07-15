@@ -73,7 +73,8 @@ Route::get('/tabel-data-unit-kerja', [LandingController::class, 'tabel_data_skpd
 Route::get('/tema-data/{id}', [LandingController::class, 'tema_data'])->name('landing.tema_data');
 
 // PUBLIC
-Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
+// Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf')->middleware(HasValidCaptcha::class);
+Route::post('/pdf/{uuid}', [LaporanController::class, 'pdf'])->name('pdf');
 Route::post('/excel', [LaporanController::class, 'excel'])->name('excel');
 Route::post('/csv', [LaporanController::class, 'csv'])->name('csv');
 Route::post('/json/{uuid}', [LaporanController::class, 'json'])->name('json');
