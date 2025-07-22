@@ -122,8 +122,7 @@ class DataStatistikWalidataPendukungController extends Controller
                 'input' => $inputString,
                 'raw_inputs' => $rawInputs
             ];
-        });
-        // ->values();
+        })->values();
 
         // SUM DATA
         $sum = [];
