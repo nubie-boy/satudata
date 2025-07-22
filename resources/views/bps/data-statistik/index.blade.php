@@ -273,7 +273,7 @@
                         <div class="panel-body">
                             <div class="table-wrap">
                                 <div class="table-responsive">
-                                    <table id="datable_1" class="table table-bordered table-striped display">
+                                    <table class="table table-bordered table-striped display">
                                         <thead class="bg-primary">
                                            <tr>
                                                 <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
