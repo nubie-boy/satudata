@@ -100,7 +100,7 @@ class DataStatistikWalidataPendukungController extends Controller
                 DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
             )
             ->where('data_statistik.jenis_data_id', $jenis_data->id)
-            ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
+            ->orderByRaw('COALESCE(data_statistik.urutan, data_statistik.id)')
             ->orderBy('data_statistik.kode_input')
             ->orderBy('data_statistik.id')
             ->get();
@@ -122,7 +122,8 @@ class DataStatistikWalidataPendukungController extends Controller
                 'input' => $inputString,
                 'raw_inputs' => $rawInputs
             ];
-        })->values();
+        });
+        // ->values();
 
         // SUM DATA
         $sum = [];
