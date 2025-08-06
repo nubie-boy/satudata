@@ -99,43 +99,82 @@ class AdminController extends Controller
 
 
         // GRAFIK 5
+        // $rawData = LogDownloadFile::selectRaw("YEAR(created_at) as tahun, MONTH(created_at) as bulan, COUNT(*) as total")
+        // ->whereYear('created_at', '>=', 2020)
+        // ->groupBy(DB::raw("YEAR(created_at)"), DB::raw("MONTH(created_at)"))
+        // ->get();
+
         $rawData = LogDownloadFile::selectRaw("YEAR(created_at) as tahun, MONTH(created_at) as bulan, COUNT(*) as total")
-        ->whereYear('created_at', '>=', 2020)
+        ->whereYear('created_at', 2025)
         ->groupBy(DB::raw("YEAR(created_at)"), DB::raw("MONTH(created_at)"))
         ->get();
 
-        // 2. Siapkan array nama bulan
         $bulanLabels = [
             1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
             5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
             9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
         ];
 
-        // 3. Buat list tahun dari 2020 sampai tahun sekarang
-        $tahunSekarang = now()->year;
-        $tahunList = range(2020, $tahunSekarang);
-
-        // 4. Siapkan array final untuk grafik
+        
         $grafik_log_download = [];
 
         foreach ($bulanLabels as $bulan => $namaBulan) {
-            $baris = ['bulan' => $namaBulan];
+            $record = $rawData->filter(function ($item) use ($bulan) {
+                return (int)$item->bulan === $bulan;
+            })->first();
 
-            foreach ($tahunList as $index => $tahun) {
-                // Cari data yang sesuai bulan dan tahun
-                $record = $rawData->filter(function ($item) use ($bulan, $tahun) {
-                    return (int)$item->bulan === $bulan && (int)$item->tahun === $tahun;
-                })->first();
-
-                // Gunakan key: a, b, c, d dst (untuk Morris.js)
-                $key = chr(97 + $index); // 97 = 'a'
-                $baris[$key] = $record ? (int)$record->total : 0;
-            }
-
-            $grafik_log_download[] = $baris;
+            $grafik_log_download[] = [
+                'bulan' => $namaBulan,
+                'total' => $record ? (int)$record->total : 0,
+            ];
         }
 
-        return view('admin.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini', 'skpd', 'grafik_jumlah_data_statistik', 'grafik_data_menurut_tema', 'grafik_publikasi_infografis', 'grafik_data_menurut_unit_kerja', 'grafik_log_download', 'tahunList'));
+        // dd($grafik_log_download);
+        
+        // $tahunSekarang = now()->year;
+        // $tahunList = range(2020, $tahunSekarang);
+        // foreach ($bulanLabels as $bulan => $namaBulan) {
+        //     $baris = ['bulan' => $namaBulan];
+
+        //     foreach ($tahunList as $index => $tahun) {
+        //         $record = $rawData->filter(function ($item) use ($bulan, $tahun) {
+        //             return (int)$item->bulan === $bulan && (int)$item->tahun === $tahun;
+        //         })->first();
+
+        //         $key = chr(97 + $index);
+        //         $baris[$key] = $record ? (int)$record->total : 0;
+        //     }
+
+        //     $grafik_log_download[] = $baris;
+        // }
+
+        return view('admin.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini', 'skpd', 'grafik_jumlah_data_statistik', 'grafik_data_menurut_tema', 'grafik_publikasi_infografis', 'grafik_data_menurut_unit_kerja', 'grafik_log_download'));
+    }
+
+    public function grafikDownloadData($tahun)
+    {
+        $rawData = LogDownloadFile::selectRaw("MONTH(created_at) as bulan, COUNT(*) as total")
+            ->whereYear('created_at', $tahun)
+            ->groupBy(DB::raw("MONTH(created_at)"))
+            ->get();
+
+        $bulanLabels = [
+            1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+            5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+            9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
+        ];
+
+        $grafik = [];
+
+        foreach ($bulanLabels as $bulan => $nama) {
+            $record = $rawData->firstWhere('bulan', $bulan);
+            $grafik[] = [
+                'bulan' => $nama,
+                'total' => $record ? $record->total : 0
+            ];
+        }
+
+        return response()->json($grafik);
     }
 
     public function insertVerif()

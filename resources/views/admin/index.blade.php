@@ -99,6 +99,16 @@
 								<div class="pull-left">
 									<h6 class="panel-title txt-dark">Jumlah Download Data</h6>
 								</div>
+                                <div class="pull-right">
+                                    <div style="min-width: 200px; width: 120px;">
+                                        <select id="select-tahun" class="form-control" id="">
+                                            @for ($i = date('Y'); $i >= 2019 ; $i--)
+                                                <option value="{{ $i }}" {{ $i == date('Y') ? "selected" : "" }}>{{ $i }}</option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    
+                                </div>
 								<div class="clearfix"></div>
 							</div>
 							<div class="panel-wrapper collapse in">
@@ -249,10 +259,60 @@
 
     <!-- Morris Charts JavaScript -->
     @php
-        $warnaDasar = ['#0092ee', '#ff6b6b', '#00c292', '#ab8ce4', '#fec107', '#f75b36', '#9e9e9e', '#00bcd4', '#607d8b', '#8bc34a'];
-        $jumlahTahun = count($tahunList);
-        $barColors = array_slice(array_pad($warnaDasar, $jumlahTahun, '#cccccc'), 0, $jumlahTahun);
+        // $warnaDasar = ['#0092ee', '#ff6b6b', '#00c292', '#ab8ce4', '#fec107', '#f75b36', '#9e9e9e', '#00bcd4', '#607d8b', '#8bc34a'];
+        // $jumlahTahun = count($tahunList);
+        // $barColors = array_slice(array_pad($warnaDasar, $jumlahTahun, '#cccccc'), 0, $jumlahTahun);
     @endphp
+
+    <script>
+        document.getElementById('select-tahun').addEventListener('change', () => {
+            const tahun = document.getElementById('select-tahun').value;
+            loadGrafik(tahun);
+        });
+
+
+        let chart; // simpan chart global
+
+        function renderChart(data) {
+            // Hapus chart sebelumnya
+            $('#grafik_download_data').empty();
+
+            chart = Morris.Bar({
+                element: 'grafik_download_data',
+                data: data,
+                xkey: 'bulan',
+                ykeys: ['total'],
+                labels: ['Total'],
+                barColors: ['#0092ee'],
+                barRatio: 0.4,
+                xLabelAngle: 25,
+                pointSize: 1,
+                barOpacity: 1,
+                pointStrokeColors:['#0092ee'],
+                behaveLikeLine: true,
+                grid: false,
+                gridTextColor:'#878787',
+                hideHover: 'auto',
+                resize: true,
+                gridTextFamily:"Roboto"
+            });
+        }
+
+        function loadGrafik(tahun) {
+            let urlTemplate = "{{ route('admin.grafikDownloadData', ['tahun' => '__TAHUN__']) }}";
+            let url = urlTemplate.replace('__TAHUN__', tahun);
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    renderChart(data);
+                })
+                .catch(err => {
+                    console.error('Error:', err);
+                });
+        }
+    </script>
+
 
     <script>
         const grafik_1 = @json($grafik_jumlah_data_statistik);
@@ -283,17 +343,22 @@
 
         const grafik_4 = @json($grafik_publikasi_infografis);
         const grafik_5 = @json($grafik_log_download);
-	    const ykeys = [
-            @foreach ($tahunList as $i => $tahun)
-                '{{ chr(97 + $i) }}'@if (!$loop->last),@endif
-            @endforeach
-        ];
-        const labels = [
-            @foreach ($tahunList as $tahun)
-                '{{ $tahun }}'@if (!$loop->last),@endif
-            @endforeach
-        ];
-        const barColors = @json($barColors);
+
+        @verbatim
+        /*
+            const ykeys = [
+                @foreach ($tahunList as $i => $tahun)
+                    '{{ chr(97 + $i) }}'@if (!$loop->last),@endif
+                @endforeach
+            ];
+            const labels = [
+                @foreach ($tahunList as $tahun)
+                    '{{ $tahun }}'@if (!$loop->last),@endif
+                @endforeach
+            ];
+            const barColors = @json($barColors);
+        */
+        @endverbatim
     </script>
 
     <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>

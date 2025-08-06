@@ -136,6 +136,7 @@ Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+        Route::get('/grafikDownloadData/{tahun}', [AdminController::class, 'grafikDownloadData'])->name('grafikDownloadData');
 
         // MUAT DATA TIPE TERTENTU DI ATTRIBUTE DATA STATISTIK
         Route::get('/jenis-data/data-statistik/tipe/muat-data-update/{uuid}', [DataStatistikController::class, 'muat_data_tipe_update'])->name('muatDataTipe');
