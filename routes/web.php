@@ -232,6 +232,7 @@ Route::middleware(['admin'])->group(function () {
 
         // LOG FILE DOWNLOAD
         Route::get('/log-file-download', [LogDownloadFileController::class, 'index'])->name('LogFileDownloadIndex');
+        Route::get('log-file-download/search_', [LogDownloadFileController::class, 'index_cari'])->name('LogFileDownloadCari');
         Route::delete('/log-file-download/hapus/{id}', [LogDownloadFileController::class, 'hapus'])->name('LogFileDownloadHapus');
         Route::get('/log-file-download/excel', [LogDownloadFileController::class, 'excel'])->name('LogFileDownloadIndex.excel');
 

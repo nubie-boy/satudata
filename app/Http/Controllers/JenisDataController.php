@@ -12,15 +12,12 @@ class JenisDataController extends Controller
         $data = JenisData::orderBy('tahun', 'DESC')->orderBy('id', 'DESC')->paginate(10);
         $data = $data->appends(request()->except('page'));
 
-        $count_all_data = JenisData::count();
-
-        return view('admin.jenis-data.index', compact('data', 'count_all_data'));
+        return view('admin.jenis-data.index', compact('data'));
     }
 
     public function index_cari(Request $request)
     {
         $keyword = $request->query('k');
-        // $data    = JenisData::orderBy('tahun', 'DESC')->orderBy('id', 'DESC')->where("jenis_data", 'like', '%'.$keyword. '%')->get();
         $data = JenisData::where(function($query) use ($keyword) {
         $query->where('jenis_data', 'like', "%$keyword%");
         })
