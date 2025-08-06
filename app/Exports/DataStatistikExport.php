@@ -8,11 +8,14 @@ use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\AfterSheet;
 use Maatwebsite\Excel\Concerns\WithTitle;
+use Maatwebsite\Excel\Concerns\WithColumnFormatting;
+use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
+
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use App\Models\{DataAttribute, DataStatistik, JenisData};
 use Illuminate\Support\Facades\DB;
 
-class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithTitle
+class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithTitle, WithColumnFormatting
 {
     protected $uuid;
     protected $title;
@@ -251,4 +254,36 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
             },
         ];
     }
+
+    public function columnFormats(): array
+    {
+        $jenis_data = JenisData::where('uuid', $this->uuid)->first();
+        $kolom_formats = [];
+
+        // Hitung kolom dimulai dari kolom ke-2 (kolom A biasanya nomor atau nama, jadi kita mulai dari B)
+        $awalKolom = 2;
+        $kolomIndex = 0;
+
+        foreach ($jenis_data->data_attribute as $attr) {
+            // Jika punya detail, iterasi ke detailnya
+            if ($attr->attribute_detail->isNotEmpty()) {
+                foreach ($attr->attribute_detail as $detail) {
+                    if ($detail->tipe_data === 'number') {
+                        $kolomExcel = $this->angkaKeAbjad($awalKolom + $kolomIndex);
+                        $kolom_formats[$kolomExcel] = '#,##0';
+                    }
+                    $kolomIndex++; // tetap maju 1 kolom meskipun bukan number
+                }
+            } else {
+                if ($attr->tipe_data === 'number') {
+                    $kolomExcel = $this->angkaKeAbjad($awalKolom + $kolomIndex);
+                    $kolom_formats[$kolomExcel] = '#,##0';
+                }
+                $kolomIndex++; // tetap maju 1 kolom meskipun bukan number
+            }
+        }
+
+        return $kolom_formats;
+    }
+
 }

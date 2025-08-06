@@ -84,7 +84,7 @@
                     @foreach ($item['raw_inputs'] as $index => $dataInput)
                         <td style="{{ $dataInput['tipe_data'] == 'number' ? 'text-align: right' : '' }}">
                             @if ($dataInput['tipe_data'] == 'number')
-                                {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? format_rupiah($dataInput['value']) : '' }}
+                                {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? $dataInput['value'] : '' }}
                             @else
                                 {{ $dataInput['value'] }}
                             @endif
@@ -98,7 +98,7 @@
                 <th></th>
                 @foreach ($sum as $index => $value)
                     @if (isset($tipeDataKolom[$index]) && $tipeDataKolom[$index] === 'number')
-                        <th>{{ format_rupiah($value) }}</th>
+                        <th>{{ $value }}</th>
                     @else
                         <th>-</th>
                     @endif
