@@ -188,7 +188,7 @@ $(function() {
 				},
 				responsive: true,
 				maintainAspectRatio: false,
-				indexAxis: 'y',
+				// indexAxis: 'y',
 				legend: {
 					display: false,
 				},
