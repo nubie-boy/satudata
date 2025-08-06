@@ -85,7 +85,7 @@
 							</div>
 							<div class="panel-wrapper collapse in">
 								<div class="panel-body" style="overflow-y: auto;">
-									<canvas id="grafik_data_menurut_unit_kerja_2" height="200"></canvas>
+									<canvas id="grafik_data_menurut_unit_kerja_2" height="400"></canvas>
 								</div>	
 							</div>
 						</div>
