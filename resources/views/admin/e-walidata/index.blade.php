@@ -54,7 +54,7 @@
                         <div class="dropdown">
                             <button aria-expanded="false" data-toggle="dropdown" class="btn btn-primary btn-sm dropdown-toggle" type="button"><i class="fa fa-retweet"></i> Tarik E-walidata <span class="caret"></span></button>
                             <ul role="menu" class="dropdown-menu">
-                                @for ($i = 2023; $i >= 2020; $i--)
+                                @for ($i = date('Y'); $i >= 2020; $i--)
                                     <li><a href="{{ route('admin.GetEwalidata', $i) }}">{{ $i }}</a></li>
                                 @endfor
                             </ul>
@@ -124,6 +124,7 @@
                                             <th>2021</th>
                                             <th>2022</th>
                                             <th>2023</th>
+                                            <th>2024</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -139,6 +140,7 @@
                                                 <td>{{ $item->data_2021 }}</td>
                                                 <td>{{ $item->data_2022 }}</td>
                                                 <td>{{ $item->data_2023 }}</td>
+                                                <td>{{ $item->data_2024 }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
