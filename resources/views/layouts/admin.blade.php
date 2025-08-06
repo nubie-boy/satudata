@@ -528,11 +528,6 @@
 	<!-- Chartist JavaScript -->
 	<script src="{{ asset('vendors/bower_components/chartist/dist/chartist.min.js') }}"></script>
 	
-	<!-- Morris Charts JavaScript -->
-    {{-- <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
-    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script> --}}
-    {{-- <script src="{{ asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js') }}"></script> --}}
-	
 	<!-- Init JavaScript -->
 	<script src="{{ asset('assets/dist/js/init.js') }}"></script>
 

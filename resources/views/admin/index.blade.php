@@ -5,14 +5,97 @@
 
     <!-- Chartist CSS -->
     <link href="{{ asset('vendors/bower_components/chartist/dist/chartist.min.css') }}" rel="stylesheet" type="text/css" />
+
+    <style>
+        .morris-hover.morris-default-style .morris-hover-row-label {
+            color: black !important;
+        }
+
+        /* #data_menurut_tema svg {
+            height: 600px !important;
+        } */
+    </style>
 @endpush
 @section('content')
     <div class="container pt-30">
         <!-- Row -->
         <div class="row">
             <div class="col-lg-12">
-                <div class="row">
 
+                <div class="row mb-5">
+                    <div class="col-lg-6">
+						<div class="panel panel-default border-panel card-view">
+							<div class="panel-heading">
+								<div class="pull-left">
+									<h6 class="panel-title txt-dark">Jumlah Data Statistik (Publish)</h6>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="panel-wrapper collapse in">
+								<div id="data_statistik_publish" class="morris-chart"></div>
+							</div>
+						</div>
+					</div>
+
+                    <div class="col-lg-6">
+						<div class="panel panel-default border-panel card-view">
+							<div class="panel-heading">
+								<div class="pull-left">
+									<h6 class="panel-title txt-dark">Jumlah Publikasi dan Infografis</h6>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="panel-wrapper collapse in">
+								<div id="grafik_publikasi_infografis" class="morris-chart"></div>
+							</div>
+						</div>
+					</div>
+
+                    <div class="col-lg-12">
+						<div class="panel panel-default border-panel card-view">
+							<div class="panel-heading">
+								<div class="pull-left">
+									<h6 class="panel-title txt-dark">Jumlah Data Statistik Menurut Tema</h6>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="panel-wrapper collapse in">
+								<div id="data_menurut_tema" class="morris-chart"></div>
+							</div>
+						</div>
+					</div>
+
+                    <div class="col-lg-12">
+						<div class="panel panel-default border-panel card-view">
+							<div class="panel-heading">
+								<div class="pull-left">
+									<h6 class="panel-title txt-dark">Jumlah Data Statistik Menurut Unit Kerja</h6>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="panel-wrapper collapse in">
+								<div id="grafik_data_menurut_unit_kerja" class="morris-chart"></div>
+							</div>
+						</div>
+					</div>
+
+                    <div class="col-lg-12">
+						<div class="panel panel-default border-panel card-view">
+							<div class="panel-heading">
+								<div class="pull-left">
+									<h6 class="panel-title txt-dark">Jumlah Download Data</h6>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="panel-wrapper collapse in">
+								<div id="grafik_download_data" class="morris-chart"></div>
+							</div>
+						</div>
+					</div>
+
+                </div>
+
+                <div class="row">
                     <div class="col-sm-6 col-xs-12">
                         <div class="panel panel-default card-view pa-0" style="background-color: #0092ee; color: white;">
                             <div class="panel-wrapper collapse in">
@@ -62,7 +145,7 @@
                         <div class="panel panel-primary border-panel card-view">
                             <div class="panel-heading">
                                 <div class="pull-left">
-                                    <h6 class="panel-title txt-light">Data Statistik</h6>
+                                    <h6 class="panel-title txt-light">Data Statistik Terbaru</h6>
                                 </div>
                                 <div class="clearfix"></div>
                             </div>
@@ -145,24 +228,54 @@
         ordering: false
     });
 </script>
-
     <script src="{{ asset('assets/dist/js/dashboard-data.js') }}"></script>
 
-    <!-- Histats.com  START  (aync)-->
-    <script type="text/javascript">
-        var _Hasync = _Hasync || [];
-        _Hasync.push(['Histats.start', '1,4728104,4,424,112,75,00011111']);
-        _Hasync.push(['Histats.fasi', '1']);
-        _Hasync.push(['Histats.track_hits', '']);
-        (function() {
-            var hs = document.createElement('script');
-            hs.type = 'text/javascript';
-            hs.async = true;
-            hs.src = ('//s10.histats.com/js15_as.js');
-            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
-        })();
+    <!-- Morris Charts JavaScript -->
+    @php
+        $warnaDasar = ['#0092ee', '#ff6b6b', '#00c292', '#ab8ce4', '#fec107', '#f75b36', '#9e9e9e', '#00bcd4', '#607d8b', '#8bc34a'];
+        $jumlahTahun = count($tahunList);
+        $barColors = array_slice(array_pad($warnaDasar, $jumlahTahun, '#cccccc'), 0, $jumlahTahun);
+    @endphp
+
+    <script>
+        const grafik_1 = @json($grafik_jumlah_data_statistik);
+        const grafik_2 = @json($grafik_data_menurut_tema);
+        const grafik_3 = @json($grafik_data_menurut_unit_kerja);
+        const grafik_4 = @json($grafik_publikasi_infografis);
+        const grafik_5 = @json($grafik_log_download);
+	    const ykeys = [
+            @foreach ($tahunList as $i => $tahun)
+                '{{ chr(97 + $i) }}'@if (!$loop->last),@endif
+            @endforeach
+        ];
+        const labels = [
+            @foreach ($tahunList as $tahun)
+                '{{ $tahun }}'@if (!$loop->last),@endif
+            @endforeach
+        ];
+        const barColors = @json($barColors);
     </script>
-    <noscript><a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4728104&101" alt=""
-                border="0"></a></noscript>
+
+    <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js') }}"></script>
+    <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js') }}"></script>
+    <script src="{{ asset('grafik-data.js') }}"></script>
+
+    <!-- Histats.com  START  (aync)-->
+        <script type="text/javascript">
+            var _Hasync = _Hasync || [];
+            _Hasync.push(['Histats.start', '1,4728104,4,424,112,75,00011111']);
+            _Hasync.push(['Histats.fasi', '1']);
+            _Hasync.push(['Histats.track_hits', '']);
+            (function() {
+                var hs = document.createElement('script');
+                hs.type = 'text/javascript';
+                hs.async = true;
+                hs.src = ('//s10.histats.com/js15_as.js');
+                (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+            })();
+        </script>
+        <noscript>
+            <a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4728104&101" alt="" border="0"></a>
+        </noscript>
     <!-- Histats.com  END  -->
 @endpush

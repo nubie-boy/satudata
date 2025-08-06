@@ -44,7 +44,8 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
-            "app/Helpers/formatRupiah.php"
+            "app/Helpers/formatRupiah.php",
+            "app/Helpers/bulan_indo.php"
         ]
     },
     "autoload-dev": {

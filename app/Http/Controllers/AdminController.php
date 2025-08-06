@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\{JenisData, Skpd, User, Verifikasi, DataAttribute, DefinisiOperasional};
+use App\Models\{JenisData, Skpd, User, Verifikasi, DataAttribute, DefinisiOperasional, InfoGrafis, LogDownloadFile, Publikasi};
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
@@ -19,16 +21,121 @@ class AdminController extends Controller
         $jenis_data                     = JenisData::orderBy('tahun', 'DESC')->orderBy('updated_at', 'DESC')->get()->take(10);
         $skpd                           = Skpd::count();
         
-        // $jsonData = json_encode($jenis_data, JSON_PRETTY_PRINT);
 
-        // $headers = [
-        //     'Content-Type' => 'application/json',
-        //     'Content-Disposition' => 'attachment; filename="database_export.json"',
-        // ];
+        // GRAFIK 1
+        $grafik_jumlah_data_statistik = JenisData::selectRaw("tahun as period, COUNT(*) as total")
+            ->where('status_publish', 1)
+            ->groupBy('period')
+            ->orderBy('period')
+            ->get();
 
-        // return response($jsonData, Response::HTTP_OK, $headers);
+        $grafik_jumlah_data_statistik = $grafik_jumlah_data_statistik->map(function ($item) {
+            return [
+                'period' => $item->period,
+                'total' => $item->total,
+            ];
+        });
 
-        return view('admin.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini', 'skpd'));
+
+        // GRAFIK 2
+        $grafik_data_menurut_tema = JenisData::with('bidang_urusan')
+            ->get()
+            ->groupBy(function($item) {
+                return $item->bidang_urusan->bidang_urusan ?? '';
+            })
+            ->map(function($group) {
+                return [
+                    'tema' => $group->first()->bidang_urusan->bidang_urusan ?? '',
+                    'total' => $group->count()
+                ];
+            })
+            ->sortByDesc('total')->values();
+
+
+
+        // GRAFIK 3
+        $grafik_data_menurut_unit_kerja = JenisData::with('skpd')
+            ->get()
+            ->filter(function ($item) {
+                return $item->skpd && !Str::contains(Str::lower($item->skpd->nama_skpd), 'kelurahan');
+            })
+            ->groupBy(function ($item) {
+                return $item->skpd->nama_skpd;
+            })
+            ->map(function ($group, $nama_skpd) {
+                return [
+                    'unit_kerja' => $nama_skpd,
+                    'total' => $group->count(),
+                ];
+            })
+            ->sortByDesc('total')
+            ->values();
+
+
+
+        // GRAFIK 4
+        $publikasi = Publikasi::selectRaw('YEAR(tanggal_rilis) as tahun, COUNT(*) as total')
+            ->groupBy('tahun')
+            ->pluck('total', 'tahun');
+
+        $infografis = InfoGrafis::selectRaw('YEAR(created_at) as tahun, COUNT(*) as total')
+            ->groupBy('tahun')
+            ->pluck('total', 'tahun');
+
+        $allYears = collect($publikasi->keys())
+            ->merge($infografis->keys())
+            ->unique()
+            ->sort()
+            ->values();
+
+        $grafik_publikasi_infografis = $allYears->map(function ($tahun) use ($publikasi, $infografis) {
+            return [
+                'tahun' => (string) $tahun,
+                'publikasi' => $publikasi[$tahun] ?? 0,
+                'infografis' => $infografis[$tahun] ?? 0,
+            ];
+        });
+
+
+
+        // GRAFIK 5
+        $rawData = LogDownloadFile::selectRaw("YEAR(created_at) as tahun, MONTH(created_at) as bulan, COUNT(*) as total")
+        ->whereYear('created_at', '>=', 2020)
+        ->groupBy(DB::raw("YEAR(created_at)"), DB::raw("MONTH(created_at)"))
+        ->get();
+
+        // 2. Siapkan array nama bulan
+        $bulanLabels = [
+            1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+            5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+            9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
+        ];
+
+        // 3. Buat list tahun dari 2020 sampai tahun sekarang
+        $tahunSekarang = now()->year;
+        $tahunList = range(2020, $tahunSekarang);
+
+        // 4. Siapkan array final untuk grafik
+        $grafik_log_download = [];
+
+        foreach ($bulanLabels as $bulan => $namaBulan) {
+            $baris = ['bulan' => $namaBulan];
+
+            foreach ($tahunList as $index => $tahun) {
+                // Cari data yang sesuai bulan dan tahun
+                $record = $rawData->filter(function ($item) use ($bulan, $tahun) {
+                    return (int)$item->bulan === $bulan && (int)$item->tahun === $tahun;
+                })->first();
+
+                // Gunakan key: a, b, c, d dst (untuk Morris.js)
+                $key = chr(97 + $index); // 97 = 'a'
+                $baris[$key] = $record ? (int)$record->total : 0;
+            }
+
+            $grafik_log_download[] = $baris;
+        }
+
+        return view('admin.index', compact('count_data_statistik', 'jenis_data', 'count_data_statistik_tahun_ini', 'skpd', 'grafik_jumlah_data_statistik', 'grafik_data_menurut_tema', 'grafik_publikasi_infografis', 'grafik_data_menurut_unit_kerja', 'grafik_log_download', 'tahunList'));
     }
 
     public function insertVerif()
