@@ -187,7 +187,7 @@ $(function() {
 					}
 				},
 				responsive: true,
-				maintainAspectRatio: false,
+				// maintainAspectRatio: false,
 				legend: {
 					display: false,
 				},
