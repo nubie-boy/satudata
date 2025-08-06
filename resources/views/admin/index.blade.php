@@ -276,7 +276,7 @@
             }]
         };
         let jumlahData = data2.labels.length;
-        let tinggiPerBar = 20; // misal 50px per bar
+        let tinggiPerBar = 200; // misal 50px per bar
 
         let canvas = document.getElementById("grafik_data_menurut_unit_kerja_2");
         canvas.height = jumlahData * tinggiPerBar;
