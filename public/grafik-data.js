@@ -21,8 +21,8 @@ $(function() {
 			resize: true,
 			gridTextColor:'#878787',
 			gridTextFamily:"Roboto"
-			
 		});
+
 
 	if($('#data_menurut_tema').length > 0)
 		// Morris bar chart
@@ -44,9 +44,9 @@ $(function() {
 			gridTextColor:'#878787',
 			hideHover: 'auto',
 			resize: true,
-			gridTextFamily:"Roboto"
+			gridTextFamily:"Roboto",
 		});
-
+		
 		setTimeout(() => {
 			document.querySelector('#data_menurut_tema svg').setAttribute('height', '500');
 		}, 300);
@@ -129,19 +129,22 @@ $(function() {
 			data:data2,
 			
 			options: {
+				responsive: true,
+				// maintainAspectRatio: false,
 				tooltips: {
 					mode:"label"
 				},
 				scales: {
 					yAxes: [{
-						// barThickness: 40,
 						stacked: true,
 						gridLines: {
 							color: "rgba(33,33,33,0)",
 						},
 						ticks: {
+							fontSize: 14,
+        					fontStyle: 'bold',
 							fontFamily: "Roboto",
-							fontColor:"#878787"
+							fontColor:"#525252ff"
 						}
 					}],
 					xAxes: [{
@@ -186,9 +189,6 @@ $(function() {
 						});
 					}
 				},
-				responsive: true,
-				maintainAspectRatio: false,
-				// indexAxis: 'y',
 				legend: {
 					display: false,
 				},
