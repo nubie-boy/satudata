@@ -48,8 +48,8 @@ $(function() {
 		});
 
 		setTimeout(() => {
-			document.querySelector('#data_menurut_tema svg').setAttribute('height', '600');
-		}, 100);
+			document.querySelector('#data_menurut_tema svg').setAttribute('height', '500');
+		}, 300);
 
 
 	if($('#grafik_data_menurut_unit_kerja').length > 0)
@@ -63,7 +63,7 @@ $(function() {
 			barColors:['#0092ee'],
 			parseTime: false,
 			barRatio: 0.4,
-			xLabelAngle: 50,
+			xLabelAngle: 60,
 			pointSize: 1,
 			barOpacity: 1,
 			pointStrokeColors:['#0092ee'],
@@ -76,8 +76,8 @@ $(function() {
 		});
 
 		setTimeout(() => {
-			document.querySelector('#grafik_data_menurut_unit_kerja svg').setAttribute('height', '600');
-		}, 100);
+			document.querySelector('#grafik_data_menurut_unit_kerja svg').setAttribute('height', '800');
+		}, 300);
 
 
 	if($('#grafik_publikasi_infografis').length > 0)
@@ -108,7 +108,7 @@ $(function() {
 			labels: labels,
 			barColors: barColors,
 			barRatio: 0.4,
-			xLabelAngle: 35,
+			xLabelAngle: 25,
 			pointSize: 1,
 			barOpacity: 1,
 			pointStrokeColors:['#0092ee'],
