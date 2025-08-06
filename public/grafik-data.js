@@ -150,7 +150,7 @@ $(function() {
 							color: "rgba(33,33,33,0)",
 						},
 						ticks: {
-							max: 5.5,
+							max: 150.5,
 							fontFamily: "Roboto",
 							fontColor:"#878787"
 						}
@@ -187,7 +187,7 @@ $(function() {
 					}
 				},
 				responsive: true,
-				// maintainAspectRatio: false,
+				maintainAspectRatio: false,
 				legend: {
 					display: false,
 				},

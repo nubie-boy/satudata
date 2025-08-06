@@ -258,6 +258,12 @@
         const grafik_3 = @json($grafik_data_menurut_unit_kerja);
 
         // GRAFIK 3
+        let jumlahData = data2.labels.length;
+        let tinggiPerBar = 50; // misal 50px per bar
+
+        let canvas = document.getElementById("grafik_data_menurut_unit_kerja_2");
+        canvas.height = jumlahData * tinggiPerBar;
+        
         const label = grafik_3.map(item => item.unit_kerja);
         const totals = grafik_3.map(item => item.total);
         const ctx2 = document.getElementById("grafik_data_menurut_unit_kerja_2").getContext("2d");
