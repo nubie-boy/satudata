@@ -35,7 +35,7 @@ $(function() {
 			barColors:['#0092ee'],
 			parseTime: false,
 			barRatio: 0.4,
-			xLabelAngle: 25,
+			xLabelAngle: 50,
 			pointSize: 1,
 			barOpacity: 1,
 			pointStrokeColors:['#0092ee'],
@@ -48,7 +48,7 @@ $(function() {
 		});
 
 		setTimeout(() => {
-			document.querySelector('#data_menurut_tema svg').setAttribute('height', '500');
+			document.querySelector('#data_menurut_tema svg').setAttribute('height', '600');
 		}, 100);
 
 
@@ -63,7 +63,7 @@ $(function() {
 			barColors:['#0092ee'],
 			parseTime: false,
 			barRatio: 0.4,
-			xLabelAngle: 25,
+			xLabelAngle: 50,
 			pointSize: 1,
 			barOpacity: 1,
 			pointStrokeColors:['#0092ee'],
@@ -88,7 +88,7 @@ $(function() {
 			xkey: 'tahun',
 			ykeys: ['publikasi', 'infografis'],
 			labels: ['Publikasi', 'Infografis'],
-			barColors:['#0092ee'],
+			barColors:['#0092ee', '#f75b36'],
 			barOpacity:1,
 			hideHover: 'auto',
 			grid: false,
