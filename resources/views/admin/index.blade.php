@@ -85,8 +85,8 @@
 							</div>
 							<div class="panel-wrapper collapse in">
 								<div class="panel-body">
-                                    <div style="overflow-y: auto;">
-									<canvas id="grafik_data_menurut_unit_kerja_2" height="200"></canvas>
+                                    <div style="height: 400px; overflow-y: auto;">
+									<canvas id="grafik_data_menurut_unit_kerja_2"></canvas>
                                     </div>
 								</div>	
 							</div>
@@ -276,7 +276,7 @@
             }]
         };
         let jumlahData = data2.labels.length;
-        let tinggiPerBar = 50; // misal 50px per bar
+        let tinggiPerBar = 25; // misal 50px per bar
 
         let canvas = document.getElementById("grafik_data_menurut_unit_kerja_2");
         canvas.height = jumlahData * tinggiPerBar;
