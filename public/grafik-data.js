@@ -150,7 +150,7 @@ $(function() {
 							color: "rgba(33,33,33,0)",
 						},
 						ticks: {
-							max: 150.5,
+							max: 150,
 							fontFamily: "Roboto",
 							fontColor:"#878787"
 						}
