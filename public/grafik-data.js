@@ -52,32 +52,32 @@ $(function() {
 		}, 300);
 
 
-	if($('#grafik_data_menurut_unit_kerja').length > 0)
-		// Morris bar chart
-		Morris.Bar({
-			element: 'grafik_data_menurut_unit_kerja',
-			data: grafik_3,
-			xkey: 'unit_kerja',
-			ykeys: ['total'],
-			labels: ['Total'],
-			barColors:['#0092ee'],
-			parseTime: false,
-			barRatio: 0.4,
-			xLabelAngle: 60,
-			pointSize: 1,
-			barOpacity: 1,
-			pointStrokeColors:['#0092ee'],
-			behaveLikeLine: true,
-			grid: false,
-			gridTextColor:'#878787',
-			hideHover: 'auto',
-			resize: true,
-			gridTextFamily:"Roboto"
-		});
+	// if($('#grafik_data_menurut_unit_kerja').length > 0)
+	// 	// Morris bar chart
+	// 	Morris.Bar({
+	// 		element: 'grafik_data_menurut_unit_kerja',
+	// 		data: grafik_3,
+	// 		xkey: 'unit_kerja',
+	// 		ykeys: ['total'],
+	// 		labels: ['Total'],
+	// 		barColors:['#0092ee'],
+	// 		parseTime: false,
+	// 		barRatio: 0.4,
+	// 		xLabelAngle: 60,
+	// 		pointSize: 1,
+	// 		barOpacity: 1,
+	// 		pointStrokeColors:['#0092ee'],
+	// 		behaveLikeLine: true,
+	// 		grid: false,
+	// 		gridTextColor:'#878787',
+	// 		hideHover: 'auto',
+	// 		resize: true,
+	// 		gridTextFamily:"Roboto"
+	// 	});
 
-		setTimeout(() => {
-			document.querySelector('#grafik_data_menurut_unit_kerja svg').setAttribute('height', '800');
-		}, 300);
+	// 	setTimeout(() => {
+	// 		document.querySelector('#grafik_data_menurut_unit_kerja svg').setAttribute('height', '800');
+	// 	}, 300);
 
 
 	if($('#grafik_publikasi_infografis').length > 0)
@@ -119,5 +119,86 @@ $(function() {
 			resize: true,
 			gridTextFamily:"Roboto"
 		});
+
+
+
+
+	if( $('#grafik_data_menurut_unit_kerja_2').length > 0 ) {		
+		var hBar = new Chart(ctx2, {
+			type:"horizontalBar",
+			data:data2,
+			
+			options: {
+				tooltips: {
+					mode:"label"
+				},
+				scales: {
+					yAxes: [{
+						// barThickness: 40,
+						stacked: true,
+						gridLines: {
+							color: "rgba(33,33,33,0)",
+						},
+						ticks: {
+							fontFamily: "Roboto",
+							fontColor:"#878787"
+						}
+					}],
+					xAxes: [{
+						stacked: true,
+						gridLines: {
+							color: "rgba(33,33,33,0)",
+						},
+						ticks: {
+							max: 5.5,
+							fontFamily: "Roboto",
+							fontColor:"#878787"
+						}
+					}],
+					
+				},
+				elements:{
+					point: {
+						hitRadius:40
+					}
+				},
+				animation: {
+					duration:	3000,
+					onComplete: function () {
+						const chartInstance = this.chart;
+						const ctx = chartInstance.ctx;
+
+						ctx.font = Chart.helpers.fontString(
+							15,
+							Chart.defaults.global.defaultFontStyle,
+							Chart.defaults.global.defaultFontFamily
+						);
+						ctx.textAlign = 'left';
+						ctx.textBaseline = 'middle';
+						ctx.fillStyle = '#000';
+
+						this.data.datasets.forEach(function (dataset, i) {
+							const meta = chartInstance.controller.getDatasetMeta(i);
+							meta.data.forEach(function (bar, index) {
+								const value = dataset.data[index];
+								ctx.fillText(value, bar._model.x + 10, bar._model.y);
+							});
+						});
+					}
+				},
+				responsive: true,
+				maintainAspectRatio: false,
+				legend: {
+					display: false,
+				},
+				tooltip: {
+					backgroundColor:'rgba(33,33,33,1)',
+					cornerRadius:0,
+					footerFontFamily:"'Roboto'"
+				}
+				
+			}
+		});
+	}
 
 });

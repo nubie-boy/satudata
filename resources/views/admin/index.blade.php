@@ -10,10 +10,6 @@
         .morris-hover.morris-default-style .morris-hover-row-label {
             color: black !important;
         }
-
-        /* #data_menurut_tema svg {
-            height: 600px !important;
-        } */
     </style>
 @endpush
 @section('content')
@@ -65,7 +61,7 @@
 						</div>
 					</div>
 
-                    <div class="col-lg-12">
+                    {{-- <div class="col-lg-12">
 						<div class="panel panel-default border-panel card-view">
 							<div class="panel-heading">
 								<div class="pull-left">
@@ -75,6 +71,22 @@
 							</div>
 							<div class="panel-wrapper collapse in">
 								<div id="grafik_data_menurut_unit_kerja" class="morris-chart"></div>
+							</div>
+						</div>
+					</div> --}}
+
+                    <div class="col-lg-12">
+						 <div class="panel panel-default border-panel card-view">
+							<div class="panel-heading">
+								<div class="pull-left">
+									<h6 class="panel-title txt-dark">Jumlah Data Statistik Menurut Unit Kerja</h6>
+								</div>
+								<div class="clearfix"></div>
+							</div>
+							<div class="panel-wrapper collapse in">
+								<div class="panel-body" style="overflow-y: auto;">
+									<canvas id="grafik_data_menurut_unit_kerja_2" height="200"></canvas>
+								</div>	
 							</div>
 						</div>
 					</div>
@@ -230,6 +242,9 @@
 </script>
     <script src="{{ asset('assets/dist/js/dashboard-data.js') }}"></script>
 
+    <!-- ChartJS JavaScript -->
+	<script src="{{ asset('assets/vendors/chart.js/Chart.min.js') }}"></script>
+
     <!-- Morris Charts JavaScript -->
     @php
         $warnaDasar = ['#0092ee', '#ff6b6b', '#00c292', '#ab8ce4', '#fec107', '#f75b36', '#9e9e9e', '#00bcd4', '#607d8b', '#8bc34a'];
@@ -241,6 +256,24 @@
         const grafik_1 = @json($grafik_jumlah_data_statistik);
         const grafik_2 = @json($grafik_data_menurut_tema);
         const grafik_3 = @json($grafik_data_menurut_unit_kerja);
+
+        // GRAFIK 3
+        const label = grafik_3.map(item => item.unit_kerja);
+        const totals = grafik_3.map(item => item.total);
+        const ctx2 = document.getElementById("grafik_data_menurut_unit_kerja_2").getContext("2d");
+
+        const data2 = {
+            labels: label,
+            datasets: [{
+                label: "Total",
+                backgroundColor: "#0092ee",
+                borderColor: "rgba(0,146,238,1)",
+                borderWidth: 1,
+                data: totals
+            }]
+        };
+
+
         const grafik_4 = @json($grafik_publikasi_infografis);
         const grafik_5 = @json($grafik_log_download);
 	    const ykeys = [
