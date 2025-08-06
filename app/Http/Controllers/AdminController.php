@@ -51,8 +51,6 @@ class AdminController extends Controller
             })
             ->sortByDesc('total')->values();
 
-            dd($grafik_data_menurut_tema);
-
 
 
         // GRAFIK 3
