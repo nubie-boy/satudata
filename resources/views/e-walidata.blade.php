@@ -111,12 +111,11 @@
                                                         <th>Kode SSD</th>
                                                         <th>Uraian</th>
                                                         <th>Satuan</th>
-                                                        {{-- <th>Kode Bidang</th>
-                                                        <th>Uraian Bidang</th> --}}
                                                         <th>2020</th>
                                                         <th>2021</th>
                                                         <th>2022</th>
                                                         <th>2023</th>
+                                                        <th>2024</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -126,12 +125,11 @@
                                                             <td align="left">{{ $item->kodeindikator }}</td>
                                                             <td align="left">{{ $item->uraian_indikator }}</td>
                                                             <td>{{ $item->satuan }}</td>
-                                                            {{-- <td>{{ $item->kodebidang }}</td>
-                                                            <td align="left">{{ $item->uraibidang }}</td> --}}
                                                             <td>{{ $item->data_2020 }}</td>
                                                             <td>{{ $item->data_2021 }}</td>
                                                             <td>{{ $item->data_2022 }}</td>
                                                             <td>{{ $item->data_2023 }}</td>
+                                                            <td>{{ $item->data_2024 }}</td>
                                                         </tr>
                                                     @endforeach
                                                 </tbody>
