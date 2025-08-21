@@ -102,6 +102,35 @@
                 /* table-layout: auto; */
             }
         }
+
+        .running-text {
+            background: rgba(0, 0, 0, 0.6); /* hitam transparan biar elegan */
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 0;
+            text-align: center;
+            position: relative;
+            z-index: 9999;
+        }
+
+        .running-text marquee {
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .running-link {
+            color: #FFD700; /* kuning emas agar kontras */
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .running-link:hover {
+            color: #00FFFF; /* biru cyan saat hover */
+            text-decoration: none;
+        }
+
     </style>
 
     @toastr_css
@@ -120,6 +149,12 @@
 
         <!-- Start Navigation -->
         <nav class="navbar navbar-default attr-bg navbar-fixed white no-background bootsnav">
+            <div class="running-text">
+                <marquee behavior="scroll" direction="left" scrollamount="5">
+                    Dapatkan informasi terbaru mengenai Data Inflasi di Kota Banjarmasin melalui tautan berikut : 
+                    <a href="https://statkalsel.com/siladeks" class="running-link" target="_blank">https://statkalsel.com/siladeks</a>
+                </marquee>
+            </div>
 
             <div class="container">
 
