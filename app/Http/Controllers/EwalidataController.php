@@ -37,14 +37,11 @@ class EwalidataController extends Controller
 
     public function getEwaliData($tahun)
     {
-        // $tahun = $request->tahun;
-
         $response = Http::accept('application/json')->withToken('414ec98afb50e1df57583326e1cecb8a')
                     ->get("https://sipd.go.id/ewalidata/serv/get_dssd_final?kodepemda=6371&tahun=". $tahun)
                     ->collect();
 
         foreach ($response as $item) {
-            // $d[] = $item;
             EwaliData::updateOrCreate(
                 [
                     'kodeindikator'     => $item['kodeindikator'],

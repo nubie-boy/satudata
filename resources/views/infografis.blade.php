@@ -7,19 +7,6 @@
             display: block;
         }
 
-        .select2-container .select2-selection--single {
-            height: 37.5px !important;
-            /* height: calc(1.5em + 0.75rem + 2px) !important; */
-        }
-
-        .select2-container--default .select2-selection--single .select2-selection__rendered {
-            line-height: 37px !important;
-        }
-
-        .select2-container--default .select2-selection--single .select2-selection__arrow {
-            height: 36px !important;
-        }
-
         .tes-container {
             overflow: hidden; 
             height: 250px;
@@ -216,15 +203,6 @@
 
 @push('script')
     <script>
-        $(function () {
-            $('.select2').select2({
-                allowClear: true,
-            });
-        });
-    </script>
-
-
-    <script>
         $('.panel-infografis').click(function() {
             var uuid = $(this).data('id');
 
@@ -241,7 +219,7 @@
 
                     var src = '{{ asset("storage/infografis/:foto") }}';
                     src = src.replace(':foto', data.foto);
-                    console.log(src);
+                    console.log(data, src);
                     $("#foto_infografis").attr("src", src);
                     $("#form_lihat_infografis").attr("action", src);
 

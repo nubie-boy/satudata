@@ -6,19 +6,6 @@
             margin: -10px 0;
             display: block;
         }
-
-        .select2-container .select2-selection--single {
-            height: 37.5px !important;
-            /* height: calc(1.5em + 0.75rem + 2px) !important; */
-        }
-
-        .select2-container--default .select2-selection--single .select2-selection__rendered {
-            line-height: 37px !important;
-        }
-
-        .select2-container--default .select2-selection--single .select2-selection__arrow {
-            height: 36px !important;
-        }
     </style>
 @endpush
 
@@ -204,12 +191,6 @@
 
 @push('script')
     <script>
-        $(function () {
-            $('.select2').select2({
-                allowClear: true,
-            });
-        });
-
         // PUBLIKASI
         $('.panel-publikasi').click(function() {
             var uuid = $(this).data('id');
