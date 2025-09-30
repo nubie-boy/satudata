@@ -89,7 +89,7 @@
             <div class="running-text">
                 <marquee behavior="scroll" direction="left" scrollamount="5">
                     Dapatkan informasi terbaru mengenai Data Inflasi di Kota Banjarmasin melalui tautan berikut : 
-                    <a href="https://statkalsel.com/siladeks" class="running-link" target="_blank">https://statkalsel.com/siladeks</a>
+                    <a href="https://kalsel.web.bps.go.id/siladeks" class="running-link" target="_blank">https://kalsel.web.bps.go.id/siladeks</a>
                 </marquee>
             </div>
 
