@@ -13,14 +13,14 @@ class EwalidataExport implements FromView, ShouldAutoSize, WithEvents
 {
     public function view(): View
     {
-        $data = EwaliData::orderBy('kodeindikator', 'ASC')->get();
+        $data = Ewalidata::orderBy('kodeindikator', 'ASC')->get();
 
         return view('download-ewalidata.excel', compact('data'));
     }
 
     public function registerEvents(): array
     {
-        $data = EwaliData::orderBy('kodeindikator', 'ASC')->get();
+        $data = Ewalidata::orderBy('kodeindikator', 'ASC')->get();
 
         return [
             AfterSheet::class => function(AfterSheet $event) use ($data) {
