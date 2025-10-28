@@ -6,7 +6,7 @@
                     <h5 class="modal-title">Unduh File Json E-Walidata</h5>
                 </div>
 
-                <form id="form-ewalidata-excel" method="POST" action="{{ route('landing.unduhEwalidataJson') }}">
+                <form id="form-ewalidata-json" method="POST" action="{{ route('landing.unduhEwalidataJson') }}">
                    @csrf
                     <div class="modal-body">
 

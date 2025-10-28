@@ -195,3 +195,19 @@
     </div>
     <!-- End Blog -->
 @endsection
+
+@push('script')
+    <script>
+        $("#orm-ewalidata-excel").submit(function () {
+            $('#download-excel').modal('hide');
+        });
+
+        $("#orm-ewalidata-csv").submit(function () {
+            $('#download-csv').modal('hide');
+        });
+
+        $("#orm-ewalidata-json").submit(function () {
+            $('#download-json').modal('hide');
+        });
+    </script>
+@endpush

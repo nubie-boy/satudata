@@ -6,7 +6,7 @@
                     <h5 class="modal-title">Unduh File CSV E-Walidata</h5>
                 </div>
 
-                <form id="form-ewalidata-excel" method="POST" action="{{ route('landing.unduhEwalidataCsv') }}">
+                <form id="form-ewalidata-csv" method="POST" action="{{ route('landing.unduhEwalidataCsv') }}">
                    @csrf
                     <div class="modal-body">
 
