@@ -644,16 +644,16 @@ class LandingController extends Controller
             $data = EwaliData::orderBy('kodeindikator', 'ASC')->get()
                 ->map(function ($item) {
                     return [
-                        "kodeindikator"    => $item->kodeindikator,
-                        "uraian_indikator" => $item->uraian_indikator,
-                        "satuan"           => $item->satuan,
-                        "kodebidang"       => $item->kodebidang,
-                        "uraibidang"       => $item->uraibidang,
-                        "data_2020"        => $item->data_2020 == null ? "0" : $item->data_2020,
-                        "data_2021"        => $item->data_2021 == null ? "0" : $item->data_2021,
-                        "data_2022"        => $item->data_2022 == null ? "0" : $item->data_2022,
-                        "data_2023"        => $item->data_2023 == null ? "0" : $item->data_2023,
-                        "data_2024"        => $item->data_2024 == null ? "0" : $item->data_2024,
+                        "kodeindikator"      => $item->kodeindikator,
+                        "uraianindikator"    => $item->uraian_indikator,
+                        "satuan"             => $item->satuan,
+                        "kodebidangurusan"   => $item->kodebidang,
+                        "uraianbidangurusan" => $item->uraibidang,
+                        "data_2020"          => $item->data_2020 == null ? "0" : $item->data_2020,
+                        "data_2021"          => $item->data_2021 == null ? "0" : $item->data_2021,
+                        "data_2022"          => $item->data_2022 == null ? "0" : $item->data_2022,
+                        "data_2023"          => $item->data_2023 == null ? "0" : $item->data_2023,
+                        "data_2024"          => $item->data_2024 == null ? "0" : $item->data_2024,
                     ];
                 });
 
