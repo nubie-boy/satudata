@@ -130,6 +130,11 @@ Route::get('/cari-data-statistik', [LandingController::class, 'cari'])->name('la
 Route::get('/jadwal-rilis-statistik', [LandingController::class, 'jadwal_rilis_statistik'])->name('landing.jadwalRilisStatistik.index');
 
 
+// DOWNLOAD EWALIDATA
+Route::post('/ewalidata/unduh/excel', [LandingController::class, 'unduhEwalidataExcel'])->name('landing.unduhEwalidataExcel');
+Route::post('/ewalidata/unduh/csv', [LandingController::class, 'unduhEwalidataCsv'])->name('landing.unduhEwalidataCsv');
+Route::post('/ewalidata/unduh/json', [LandingController::class, 'unduhEwalidataJson'])->name('landing.unduhEwalidataJson');
+
 
 // SUPERADMIN (WALIDATA)
 Route::middleware(['admin'])->group(function () {

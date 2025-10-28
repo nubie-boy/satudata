@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\EwalidataExport;
 use App\Models\AttributeDetail;
 use App\Models\BidangUrusan;
 use App\Models\DataAttribute;
@@ -19,9 +20,11 @@ use App\Models\LogDownloadFile;
 use App\Models\Publikasi;
 use App\Models\SipdBidangUrusan;
 use App\Models\Skpd;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
+use Symfony\Component\HttpFoundation\Response;
 
 class LandingController extends Controller
 {
@@ -556,5 +559,130 @@ class LandingController extends Controller
         $data = JadwalRilisStatistik::latest()->get();
 
         return view('jadwal-rilis-statistik', compact('data'));
+    }
+
+
+    // DOWNLOAD EWALIDATA
+    public function unduhEwalidataExcel(Request $request)
+    {
+        if ($request->input('cf-turnstile-response')) {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
+
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator);
+            }
+
+            $log = new LogDownloadFile;
+            $log->jenis_data = 'E-Walidata';
+            $log->email = $request->email;
+            $log->jenis_file = 'Excel';
+            $log->save();
+
+            return Excel::download(new EwalidataExport, 'E-Walidata.xlsx');
+        } else {
+            toastr()->error("Required Captcha");
+            return redirect()->back();
+        }
+    }
+
+    public function unduhEwalidataCsv(Request $request)
+    {
+        if ($request->input('cf-turnstile-response')) {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
+
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator);
+            }
+
+            $log = new LogDownloadFile;
+            $log->jenis_data = 'E-Walidata';
+            $log->email = $request->email;
+            $log->jenis_file = 'CSV';
+            $log->save();
+
+            return Excel::download(new EwalidataExport, 'E-Walidata.csv', \Maatwebsite\Excel\Excel::CSV);
+        } else {
+            toastr()->error("Required Captcha");
+            return redirect()->back();
+        }
+    }
+
+    public function unduhEwalidataJson(Request $request)
+    {
+        if ($request->input('cf-turnstile-response')) {
+
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'email.email'    => 'Format email tidak valid.',
+            ]);
+
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $error) {
+                    toastr()->error($error);
+                }
+                return back()->withErrors($validator);
+            }
+        
+            $data = EwaliData::orderBy('kodeindikator', 'ASC')->get()
+                ->map(function ($item) {
+                    return [
+                        "kodeindikator"    => $item->kodeindikator,
+                        "uraian_indikator" => $item->uraian_indikator,
+                        "satuan"           => $item->satuan,
+                        "kodebidang"       => $item->kodebidang,
+                        "uraibidang"       => $item->uraibidang,
+                        "data_2020"        => $item->data_2020 == null ? "0" : $item->data_2020,
+                        "data_2021"        => $item->data_2021 == null ? "0" : $item->data_2021,
+                        "data_2022"        => $item->data_2022 == null ? "0" : $item->data_2022,
+                        "data_2023"        => $item->data_2023 == null ? "0" : $item->data_2023,
+                        "data_2024"        => $item->data_2024 == null ? "0" : $item->data_2024,
+                    ];
+                });
+
+            $result = [
+                "Judul data" => 'E-Walidata',
+                "Data" => $data,
+            ];
+
+            $jsonData = json_encode($result, JSON_PRETTY_PRINT);
+
+            // dd($jsonData);
+
+            $headers = [
+                'Content-Type' => 'application/json',
+                'Content-Disposition' => 'attachment; filename="E-Walidata.json"',
+            ];
+
+
+            $log = new LogDownloadFile;
+            $log->jenis_data = 'E-Walidata';
+            $log->email = $request->email;
+            $log->jenis_file = 'JSON';
+            $log->save();
+
+            return response($jsonData, Response::HTTP_OK, $headers);
+
+        } else {
+            toastr()->error("Required Captcha");
+            return redirect()->back();
+        }
     }
 }

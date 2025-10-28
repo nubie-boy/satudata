@@ -65,9 +65,43 @@
                                         </ul>
                                     </div> --}}
                                     
-                                    <h3>
+                                    {{-- <h3>
                                         Data Statistik Sektoral SIPD E-Walidata
-                                    </h3>
+                                    </h3> --}}
+
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            {{-- <span style="font-size: 20px; font-weight: bold;">
+                                                Data Statistik Sektoral SIPD E-Walidata
+                                            </span> --}}
+                                            <h3>
+                                                Data Statistik Sektoral SIPD E-Walidata
+                                            </h3>
+                                        </div>
+
+                                        <div class="col-md-4 mb-3">
+                                            <div style="float: right;">
+                                                {{-- <a href="" class="btn btn-outline-danger btn-xs" data-toggle="modal" data-target="#download-pdf" data-tooltip="tooltip" data-placement="top" title="Unduh PDF">
+                                                    <i class="fa fa-file-pdf"></i>
+                                                </a> --}}
+
+                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-excel" data-tooltip="tooltip" data-placement="top" title="Unduh Excel">
+                                                    <i class="fa fa-file-excel"></i>
+                                                </a>
+
+                                                <a href="" class="btn btn-outline-dark btn-xs" data-toggle="modal" data-target="#download-json" data-tooltip="tooltip" data-placement="top" title="Unduh JSON">
+                                                    <i class="fa fa-file-code"></i>
+                                                </a>
+
+                                                <a href="" class="btn btn-outline-success btn-xs" data-toggle="modal" data-target="#download-csv" data-tooltip="tooltip" data-placement="top" title="Unduh CSV">
+                                                    <i class="fa fa-file-csv"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        @include('download-ewalidata.modal-download-excel')
+                                        @include('download-ewalidata.modal-download-csv')
+                                        @include('download-ewalidata.modal-download-json')
 
                                     <hr>
 
