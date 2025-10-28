@@ -2,7 +2,7 @@
 
 namespace App\Exports;
 
-use App\Models\Ewalidata;
+use App\Models\EwaliData;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithEvents;
@@ -13,14 +13,14 @@ class EwalidataExport implements FromView, ShouldAutoSize, WithEvents
 {
     public function view(): View
     {
-        $data = Ewalidata::orderBy('kodeindikator', 'ASC')->get();
+        $data = EwaliData::orderBy('kodeindikator', 'ASC')->get();
 
         return view('download-ewalidata.excel', compact('data'));
     }
 
     public function registerEvents(): array
     {
-        $data = Ewalidata::orderBy('kodeindikator', 'ASC')->get();
+        $data = EwaliData::orderBy('kodeindikator', 'ASC')->get();
 
         return [
             AfterSheet::class => function(AfterSheet $event) use ($data) {
