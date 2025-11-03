@@ -127,7 +127,7 @@
     <!-- End Blog -->
 @endsection
 
-@push('script')
+{{-- @push('script')
     <script>
         $(function () {
             $('.select2').select2({
@@ -135,4 +135,4 @@
             });
         });
     </script>
-@endpush
+@endpush --}}
