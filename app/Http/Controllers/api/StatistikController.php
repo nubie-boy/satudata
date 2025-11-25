@@ -28,14 +28,23 @@ class StatistikController extends Controller
             $jenis_data   = JenisData::where('status_publish', 1)->get();
             $data         = $jenis_data->map(function ($item) {
                 $skpd = $item->skpd->nama_skpd;
-                $email = $item->skpd->email;
+                $arr1     = ["data", "banjarmasin", "satu data"];
+                $stat     = $item->jenis_data;
+                $arr2     = explode(' ', $stat);
+
+                if (count($arr2) > 3) {
+                    $slice    = array_slice($arr2, 0, -2); 
+                    $keyword  = array_merge($arr1, $slice);
+                } else {
+                    $keyword  = array_merge($arr1, $arr2);
+                }
 
                 $row = [
                         "@type" => "dcat:Dataset",
                         "accessLevel" => "public",
                         "contactPoint" => [
-                            "fn" => (string)$skpd,
-                            "hasEmail" => (string)$email
+                            "fn" => "Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin",
+                            "hasEmail" => "diskominfotik@banjarmasinkota.go.id"
                         ],
                         "distribution" => [
                             [
@@ -65,7 +74,7 @@ class StatistikController extends Controller
                         "title" => (string)$item->jenis_data,
                         "description" => "Dataset ini berisi data ". (string)$item->jenis_data. " Tahun ".$item->tahun,
                         "keyword" => [
-                            (string)$skpd
+                            $keyword,
                         ]
         
                 ];
