@@ -25,7 +25,7 @@ class StatistikController extends Controller
      public function satuDataPusat()
     {    
         try {
-            $jenis_data   = JenisData::orderBy('jenis_data', 'ASC')->where('status_publish', 1)->get();
+            $jenis_data   = JenisData::where('status_publish', 1)->get();
             $data         = $jenis_data->map(function ($item) {
                 $skpd = $item->skpd->nama_skpd;
                 $email = $item->skpd->email;
@@ -94,7 +94,7 @@ class StatistikController extends Controller
     public function satuDataBanua()
     {    
         try {
-            $jenis_data   = JenisData::orderBy('jenis_data', 'ASC')->where('status_publish', 1)->get();
+            $jenis_data   = JenisData::where('status_publish', 1)->get();
             $data         = $jenis_data->map(function ($item) {
                 $arr1     = ["data", "banjarmasin", "satu data"];
                 $stat     = $item->jenis_data;
