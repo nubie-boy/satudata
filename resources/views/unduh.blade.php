@@ -9,7 +9,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">
-                    Unduh Data <br>
+                    Unduh Data Excel <br>
                     <u>{{ $data->jenis_data }}</u>
                 </h5>
             </div>

@@ -117,8 +117,9 @@ Route::post('/kritik-saran/simpan', [LandingController::class, 'kritik_saran'])-
 // Route::post('/data-kesehatan/view', [LandingController::class, 'data_kesehatan_view'])->name('dataKesehatanView');
 
 
-// API DOWNLOAD DATA EXCEL SATU DATA BANUA (PROVINSI)
-Route::get('/unduh/{jenis_data_id}', [LandingController::class, 'apiUnduhExcel'])->name('landing.apiUnduhExcelIndex');
+// API UNTUK DOWNLOAD DATA
+Route::get('/api/unduh/excel/{jenis_data_id}', [LandingController::class, 'apiUnduhExcel'])->name('landing.apiUnduhExcelIndex');
+Route::get('/api/unduh/csv/{jenis_data_id}', [LandingController::class, 'apiUnduhCsv'])->name('landing.apiUnduhCsv');
 
 // HAPUS NOTIFIKASI
 Route::delete('notifikasi/hapus/{id}', [NotifikasiController::class, 'hapus'])->name('hapusNotif');

@@ -36,7 +36,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
 // Route::middleware(['TokenIsVaid'])->group(function () {
 // });
+// INTEGRASI KE SATU DATA PROVINSI
 Route::get('get/statistik-sektoral', [StatistikController::class, 'satuDataBanua']);
+
+// INTEGRASI KE SATU DATA PUSAT
+Route::get('data.json', [StatistikController::class, 'satuDataPusat']);
 
 
 Route::apiResource('statistik', StatistikController::class);

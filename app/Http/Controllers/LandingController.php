@@ -528,6 +528,13 @@ class LandingController extends Controller
         return view('unduh', compact('data'));
     }
 
+    public function apiUnduhCsv($jenis_data_id)
+    {
+        $data = JenisData::where('uuid', $jenis_data_id)->first();
+
+        return view('unduh-api-csv', compact('data'));
+    }
+
     public function cari(Request $request)
     {
         // $keyword    = $request->keyword;
