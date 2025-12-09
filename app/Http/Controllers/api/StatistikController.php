@@ -73,10 +73,7 @@ class StatistikController extends Controller
                         ],
                         "title" => (string)$item->jenis_data,
                         "description" => "Dataset ini berisi data ". (string)$item->jenis_data. " Tahun ".$item->tahun,
-                        "keyword" => [
-                            $keyword,
-                        ]
-        
+                        "keyword" => $keyword,
                 ];
 
                 return $row;
