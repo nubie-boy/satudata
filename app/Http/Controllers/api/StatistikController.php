@@ -22,80 +22,176 @@ class StatistikController extends Controller
         
     }
 
-     public function satuDataPusat()
-    {    
+    public function satuDataPusat(Request $request)
+    {
         try {
-            $jenis_data   = JenisData::where('status_publish', 1)->get();
-            $data         = $jenis_data->map(function ($item) {
+            // Ambil parameter pagination
+            $perPage = $request->get('per_page', 10); // default 10
+            $page    = $request->get('page', 1);
+
+            // Query paginated
+            $jenis_data = JenisData::where('status_publish', 1)
+                ->paginate($perPage, ['*'], 'page', $page);
+
+            // Map data ke DCAT Dataset
+            $mappedData = $jenis_data->getCollection()->map(function ($item) {
                 $skpd = $item->skpd->nama_skpd;
-                $arr1     = ["data", "banjarmasin", "satu data"];
-                $stat     = $item->jenis_data;
-                $arr2     = explode(' ', $stat);
+
+                $arr1 = ["data", "banjarmasin", "satu data"];
+                $arr2 = explode(' ', $item->jenis_data);
 
                 if (count($arr2) > 3) {
-                    $slice    = array_slice($arr2, 0, -2); 
-                    $keyword  = array_merge($arr1, $slice);
+                    $slice = array_slice($arr2, 0, -2);
+                    $keyword = array_merge($arr1, $slice);
                 } else {
-                    $keyword  = array_merge($arr1, $arr2);
+                    $keyword = array_merge($arr1, $arr2);
                 }
 
-                $row = [
-                        "@type" => "dcat:Dataset",
-                        "accessLevel" => "public",
-                        "contactPoint" => [
-                            "fn" => "Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin",
-                            "hasEmail" => "diskominfotik@banjarmasinkota.go.id"
+                return [
+                    "@type" => "dcat:Dataset",
+                    "accessLevel" => "public",
+                    "contactPoint" => [
+                        "fn" => "Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin",
+                        "hasEmail" => "diskominfotik@banjarmasinkota.go.id"
+                    ],
+                    "distribution" => [
+                        [
+                            "@type" => "dcat:Distribution",
+                            "downloadURL" => route('landing.apiUnduhCsv', $item->uuid),
+                            "mediaType" => "text/csv",
+                            "format" => "csv",
+                            "title" => (string)$item->jenis_data
                         ],
-                        "distribution" => [
-                            [
-                                "@type" => "dcat:Distribution",
-                                "downloadURL" => route('landing.apiUnduhCsv', $item->uuid),
-                                "mediaType" => "text/csv",
-                                "format" => "csv",
-                                "title" => (string)$item->jenis_data
-                            ],
-                            [
-                                "@type" => "dcat:Distribution",
-                                "downloadURL" => route('landing.apiUnduhExcelIndex', $item->uuid),
-                                "mediaType" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                                "format" => "xlsx",
-                                "title" => (string)$item->jenis_data
-                            ]
-                        ],
-                        "identifier" => "ee3d5236-fccc-5ca1-bc10-ed5cb324dde0",
-                        "issued" => Carbon::parse($item->created_at)->format('Y-m-d H:i:s'),
-                        "landingPage" => route('landing.data.statistik', $item->uuid),
-                        "modified" => Carbon::parse($item->updated_at)->format('Y-m-d H:i:s'),
-                        "accrualPeriodicity" => (string)$item->frekuensi_pemutakhiran_data,
-                        "publisher" => [
-                            "@type" => "org:Organization",
-                            "name" => (string)$skpd
-                        ],
-                        "title" => (string)$item->jenis_data,
-                        "description" => "Dataset ini berisi data ". (string)$item->jenis_data. " Tahun ".$item->tahun,
-                        "keyword" => $keyword,
+                        [
+                            "@type" => "dcat:Distribution",
+                            "downloadURL" => route('landing.apiUnduhExcelIndex', $item->uuid),
+                            "mediaType" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            "format" => "xlsx",
+                            "title" => (string)$item->jenis_data
+                        ]
+                    ],
+                    "identifier" => "ee3d5236-fccc-5ca1-bc10-ed5cb324dde0",
+                    "issued" => Carbon::parse($item->created_at)->format('Y-m-d H:i:s'),
+                    "landingPage" => route('landing.data.statistik', $item->uuid),
+                    "modified" => Carbon::parse($item->updated_at)->format('Y-m-d H:i:s'),
+                    "accrualPeriodicity" => (string)$item->frekuensi_pemutakhiran_data,
+                    "publisher" => [
+                        "@type" => "org:Organization",
+                        "name" => (string)$skpd
+                    ],
+                    "title" => (string)$item->jenis_data,
+                    "description" => "Dataset ini berisi data " . (string)$item->jenis_data . " Tahun " . $item->tahun,
+                    "keyword" => $keyword,
                 ];
-
-                return $row;
             });
 
+            // Response DCAT + Pagination
             $result = [
                 "@context"    => "https://project-open-data.cio.gov/v1.1/schema/catalog.jsonld",
                 "@id"         => "",
                 "@type"       => "dcat:Catalog",
                 "conformsTo"  => "https://project-open-data.cio.gov/v1.1/schema",
                 "describedBy" => "https://project-open-data.cio.gov/v1.1/schema/catalog.json",
-                "dataset"     => $data
+
+                // PAGINATED DATASET
+                "dataset"     => $mappedData,
+
+                // PAGINATION META
+                "pagination" => [
+                    "total"        => $jenis_data->total(),
+                    "per_page"     => $jenis_data->perPage(),
+                    "current_page" => $jenis_data->currentPage(),
+                    "last_page"    => $jenis_data->lastPage(),
+                    "next_page_url" => $jenis_data->nextPageUrl(),
+                    "prev_page_url" => $jenis_data->previousPageUrl()
+                ]
             ];
-            
+
             return response()->json($result, Response::HTTP_OK);
+
         } catch (QueryException $e) {
-            $error = [
+
+            return response()->json([
                 'error' => $e->getMessage()
-            ];
-            return response()->json($error, Response::HTTP_INTERNAL_SERVER_ERROR);
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
+
+
+    // public function satuDataPusat()
+    // {    
+    //     try {
+    //         $jenis_data   = JenisData::where('status_publish', 1)->get();
+    //         $data         = $jenis_data->map(function ($item) {
+    //             $skpd = $item->skpd->nama_skpd;
+    //             $arr1     = ["data", "banjarmasin", "satu data"];
+    //             $stat     = $item->jenis_data;
+    //             $arr2     = explode(' ', $stat);
+
+    //             if (count($arr2) > 3) {
+    //                 $slice    = array_slice($arr2, 0, -2); 
+    //                 $keyword  = array_merge($arr1, $slice);
+    //             } else {
+    //                 $keyword  = array_merge($arr1, $arr2);
+    //             }
+
+    //             $row = [
+    //                     "@type" => "dcat:Dataset",
+    //                     "accessLevel" => "public",
+    //                     "contactPoint" => [
+    //                         "fn" => "Dinas Komunikasi, Informatika dan Statistik Kota Banjarmasin",
+    //                         "hasEmail" => "diskominfotik@banjarmasinkota.go.id"
+    //                     ],
+    //                     "distribution" => [
+    //                         [
+    //                             "@type" => "dcat:Distribution",
+    //                             "downloadURL" => route('landing.apiUnduhCsv', $item->uuid),
+    //                             "mediaType" => "text/csv",
+    //                             "format" => "csv",
+    //                             "title" => (string)$item->jenis_data
+    //                         ],
+    //                         [
+    //                             "@type" => "dcat:Distribution",
+    //                             "downloadURL" => route('landing.apiUnduhExcelIndex', $item->uuid),
+    //                             "mediaType" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    //                             "format" => "xlsx",
+    //                             "title" => (string)$item->jenis_data
+    //                         ]
+    //                     ],
+    //                     "identifier" => "ee3d5236-fccc-5ca1-bc10-ed5cb324dde0",
+    //                     "issued" => Carbon::parse($item->created_at)->format('Y-m-d H:i:s'),
+    //                     "landingPage" => route('landing.data.statistik', $item->uuid),
+    //                     "modified" => Carbon::parse($item->updated_at)->format('Y-m-d H:i:s'),
+    //                     "accrualPeriodicity" => (string)$item->frekuensi_pemutakhiran_data,
+    //                     "publisher" => [
+    //                         "@type" => "org:Organization",
+    //                         "name" => (string)$skpd
+    //                     ],
+    //                     "title" => (string)$item->jenis_data,
+    //                     "description" => "Dataset ini berisi data ". (string)$item->jenis_data. " Tahun ".$item->tahun,
+    //                     "keyword" => $keyword,
+    //             ];
+
+    //             return $row;
+    //         });
+
+    //         $result = [
+    //             "@context"    => "https://project-open-data.cio.gov/v1.1/schema/catalog.jsonld",
+    //             "@id"         => "",
+    //             "@type"       => "dcat:Catalog",
+    //             "conformsTo"  => "https://project-open-data.cio.gov/v1.1/schema",
+    //             "describedBy" => "https://project-open-data.cio.gov/v1.1/schema/catalog.json",
+    //             "dataset"     => $data
+    //         ];
+            
+    //         return response()->json($result, Response::HTTP_OK);
+    //     } catch (QueryException $e) {
+    //         $error = [
+    //             'error' => $e->getMessage()
+    //         ];
+    //         return response()->json($error, Response::HTTP_INTERNAL_SERVER_ERROR);
+    //     }
+    // }
 
     public function satuDataBanua()
     {    
