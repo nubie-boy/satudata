@@ -85,6 +85,23 @@ class StatistikController extends Controller
                 ];
             });
 
+            $baseUrl = "https://api-splp.layanan.go.id/portalsatudata-banjarmasinkota/1.0.1/api/data.json";
+            $pagination = [
+                "total"        => $jenis_data->total(),
+                "per_page"     => $jenis_data->perPage(),
+                "current_page" => $jenis_data->currentPage(),
+                "last_page"    => $jenis_data->lastPage(),
+
+                "next_page_url" => $jenis_data->hasMorePages()
+                    ? $baseUrl . "?page=" . ($jenis_data->currentPage() + 1)
+                    : null,
+
+                "prev_page_url" => ($jenis_data->currentPage() > 1)
+                    ? $baseUrl . "?page=" . ($jenis_data->currentPage() - 1)
+                    : null,
+            ];
+
+
             // Response DCAT + Pagination
             $result = [
                 "@context"    => "https://project-open-data.cio.gov/v1.1/schema/catalog.jsonld",
@@ -97,14 +114,7 @@ class StatistikController extends Controller
                 "dataset"     => $mappedData,
 
                 // PAGINATION META
-                "pagination" => [
-                    "total"        => $jenis_data->total(),
-                    "per_page"     => $jenis_data->perPage(),
-                    "current_page" => $jenis_data->currentPage(),
-                    "last_page"    => $jenis_data->lastPage(),
-                    "next_page_url" => $jenis_data->nextPageUrl(),
-                    "prev_page_url" => $jenis_data->previousPageUrl()
-                ]
+                "pagination" => $pagination
             ];
 
             return response()->json($result, Response::HTTP_OK);
