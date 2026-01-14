@@ -23,6 +23,8 @@ class BpsController extends Controller
                                               orderBy('tahun', 'DESC')
                                             ->orderBy('updated_at', 'DESC')
                                             ->get();
+
+        dd($get_jenis_data);
         
         $jenis_data = $get_jenis_data->map(function ($item) {
             $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
