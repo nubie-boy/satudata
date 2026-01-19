@@ -18,11 +18,11 @@ class BpsController extends Controller
         $count_data_statistik           = JenisData::count();
         $count_data_statistik_publish   = JenisData::where('status_publish', 1)->count();
         $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y') - 1)->count();
-        $get_jenis_data                 = JenisData::
-                                            //   whereNotIn('status_verifikasi', ['produsen data'])
-                                              orderBy('tahun', 'DESC')
+        $get_jenis_data                 = JenisData::orderBy('tahun', 'DESC')
                                             ->orderBy('updated_at', 'DESC')
-                                            ->get();
+                                            ->paginate(10);
+        
+        $get_jenis_data = $get_jenis_data->appends(request()->except('page'));
         
         $jenis_data = $get_jenis_data->map(function ($item) {
             $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
@@ -50,7 +50,143 @@ class BpsController extends Controller
 
         $formVerifikasi = FormVerifikasi::get();
 
-        return view('bps.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini', 'formVerifikasi'));
+        return view('bps.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini', 'formVerifikasi', 'get_jenis_data'));
+    }
+
+    public function index_cari(Request $request)
+    {
+        $count_data_statistik           = JenisData::count();
+        $count_data_statistik_publish   = JenisData::where('status_publish', 1)->count();
+        $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y') - 1)->count();
+
+        $keyword = $request->query('k');
+
+        $get_jenis_data = JenisData::where(function($query) use ($keyword) {
+        $query->where('jenis_data', 'like', "%$keyword%");
+        })
+        ->orWhereHas('skpd', function($query) use ($keyword) {
+            $query->where('nama_skpd', 'like', "%$keyword%");
+        })
+        ->orderBy('tahun', 'DESC')
+        ->orderBy('id', 'DESC')
+        ->get();
+
+        $jenis_data = $get_jenis_data->map(function ($item) {
+            $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
+                            ->orderBy('id', 'DESC')
+                            ->first(); 
+
+            if (empty($cek_verif)) {
+                $item->sts_warna = "#faee6b"; // KUNING
+                
+            }elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
+                $item->sts_warna = "#abf2a2"; // HIJAU
+
+            } elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && ($cek_verif->verifikator == "walidata" || $cek_verif->verifikator == "walidata pendukung")) {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi != "produsen data") {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi == "produsen data") {
+                $item->sts_warna = "#f7b0b0"; // MERAH
+            }
+
+            return $item;
+        });
+
+        $formVerifikasi = FormVerifikasi::get();
+                    
+        return view('bps.index', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini', 'formVerifikasi', 'get_jenis_data'));
+    }
+
+    public function index_perlu_verifikasi()
+    {
+        $count_data_statistik           = JenisData::count();
+        $count_data_statistik_publish   = JenisData::where('status_publish', 1)->count();
+        $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y') - 1)->count();
+        $get_jenis_data                 = JenisData::where('status_verifikasi', 'BPS')
+                                            ->orderBy('tahun', 'DESC')
+                                            ->orderBy('updated_at', 'DESC')
+                                            ->paginate(10);
+        
+        $get_jenis_data = $get_jenis_data->appends(request()->except('page'));
+        
+        $jenis_data = $get_jenis_data->map(function ($item) {
+            $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
+                            ->orderBy('id', 'DESC')
+                            ->first(); 
+
+            if (empty($cek_verif)) {
+                $item->sts_warna = "#faee6b"; // KUNING
+                
+            }elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
+                $item->sts_warna = "#abf2a2"; // HIJAU
+
+            } elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && ($cek_verif->verifikator == "walidata" || $cek_verif->verifikator == "walidata pendukung")) {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi != "produsen data") {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi == "produsen data") {
+                $item->sts_warna = "#f7b0b0"; // MERAH
+            }
+
+            return $item;
+        });
+
+        $formVerifikasi = FormVerifikasi::get();
+
+        return view('bps.index-perlu-verifikasi', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini', 'formVerifikasi', 'get_jenis_data'));
+    }
+
+    public function index_cari_perlu_verifikasi(Request $request)
+    {
+        $count_data_statistik           = JenisData::count();
+        $count_data_statistik_publish   = JenisData::where('status_publish', 1)->count();
+        $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y') - 1)->count();
+
+        $keyword = $request->query('k');
+
+        $get_jenis_data = JenisData::where('status_verifikasi', 'BPS')
+            ->where(function ($query) use ($keyword) {
+                $query->where('jenis_data', 'like', "%$keyword%")
+                    ->orWhereHas('skpd', function ($q) use ($keyword) {
+                        $q->where('nama_skpd', 'like', "%$keyword%");
+                    });
+            })
+            ->orderBy('tahun', 'DESC')
+            ->orderBy('id', 'DESC')
+            ->get();
+
+        $jenis_data = $get_jenis_data->map(function ($item) {
+            $cek_verif = Verifikasi::where('jenis_data_id', $item->id)
+                            ->orderBy('id', 'DESC')
+                            ->first(); 
+
+            if (empty($cek_verif)) {
+                $item->sts_warna = "#faee6b"; // KUNING
+                
+            }elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && $cek_verif->verifikator == "bps" && $item->status_publish == 0) {
+                $item->sts_warna = "#abf2a2"; // HIJAU
+
+            } elseif ($cek_verif->status_verifikasi == "Sudah Verifikasi" && ($cek_verif->verifikator == "walidata" || $cek_verif->verifikator == "walidata pendukung")) {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi != "produsen data") {
+                $item->sts_warna = "#faee6b"; // KUNING
+
+            } elseif ($cek_verif->status_verifikasi == "Perlu Perbaikan" && $item->status_verifikasi == "produsen data") {
+                $item->sts_warna = "#f7b0b0"; // MERAH
+            }
+
+            return $item;
+        });
+
+        $formVerifikasi = FormVerifikasi::get();
+                    
+        return view('bps.index-perlu-verifikasi', compact('count_data_statistik', 'count_data_statistik_publish', 'jenis_data', 'count_data_statistik_tahun_ini', 'formVerifikasi', 'get_jenis_data'));
     }
 
     public function profil()

@@ -436,6 +436,9 @@ Route::middleware(['bps'])->group(function () {
     Route::prefix('bps')->name('bps.')->group(function () {
 
         Route::get('/', [BpsController::class, 'index'])->name('index');
+        Route::get('search_', [BpsController::class, 'index_cari'])->name('statistikCari');
+        Route::get('perlu-verifikasi', [BpsController::class, 'index_perlu_verifikasi'])->name('indexPerluVerifikasi');
+        Route::get('perlu-verifikasi/search_', [BpsController::class, 'index_cari_perlu_verifikasi'])->name('statistikCariPerluVerifikasi');
 
         
         // HALAMAN NOTIFIKASI
