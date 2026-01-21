@@ -408,6 +408,9 @@ Route::middleware(['walidataPendukung'])->group(function () {
     Route::prefix('walidataPendukung')->name('walidataPendukung.')->group(function () {
 
         Route::get('/', [WalidataPendukungController::class, 'index'])->name('index');
+        Route::get('search_', [WalidataPendukungController::class, 'index_cari'])->name('statistikCari');
+        Route::get('perlu-verifikasi', [WalidataPendukungController::class, 'index_perlu_verifikasi'])->name('indexPerluVerifikasi');
+        Route::get('perlu-verifikasi/search_', [WalidataPendukungController::class, 'index_cari_perlu_verifikasi'])->name('statistikCariPerluVerifikasi');
 
 
         // HALAMAN NOTIFIKASI

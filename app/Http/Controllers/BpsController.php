@@ -105,7 +105,7 @@ class BpsController extends Controller
         $count_data_statistik           = JenisData::count();
         $count_data_statistik_publish   = JenisData::where('status_publish', 1)->count();
         $count_data_statistik_tahun_ini = JenisData::where('tahun', date('Y') - 1)->count();
-        $get_jenis_data                 = JenisData::where('status_verifikasi', 'BPS')
+        $get_jenis_data                 = JenisData::where('status_verifikasi', 'bps')
                                             ->orderBy('tahun', 'DESC')
                                             ->orderBy('updated_at', 'DESC')
                                             ->paginate(10);
@@ -149,7 +149,7 @@ class BpsController extends Controller
 
         $keyword = $request->query('k');
 
-        $get_jenis_data = JenisData::where('status_verifikasi', 'BPS')
+        $get_jenis_data = JenisData::where('status_verifikasi', 'bps')
             ->where(function ($query) use ($keyword) {
                 $query->where('jenis_data', 'like', "%$keyword%")
                     ->orWhereHas('skpd', function ($q) use ($keyword) {

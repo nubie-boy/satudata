@@ -41,6 +41,43 @@
 			font-weight: bold;
 			color: black;
 		}
+
+		.pagination>li>a, .pagination>li>span {
+            color: #0092ee;
+        }
+
+        .pagination>li.active>a, .pagination>li.active>span {
+            background-color: #0092ee !important;
+        }
+
+        .pagination>.disabled>a, .pagination>.disabled>a:focus, .pagination>.disabled>a:hover, .pagination>.disabled>span, .pagination>.disabled>span:focus, .pagination>.disabled>span:hover {
+            color: #0092ee;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group .clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: #aaa;
+            display: none; /* disembunyikan dulu */
+        }
+
+        .clear-btn {
+            z-index: 10;
+        }
+
+        .form-control-cari {
+            padding-right: 30px; /* beri ruang untuk tombol X */
+        }
     </style>
 @endpush
 @section('content')
@@ -144,14 +181,53 @@
 								<div class="pull-left">
 									<h6 class="panel-title txt-light">Data Statistik</h6>
 								</div>
+
+								<div class="pull-right">
+									<h6 class="panel-title txt-light">Semua Data</h6>
+								</div>
+
 								<div class="clearfix"></div>
 							</div>
 							<div class="panel-wrapper collapse in">
 								<div class="panel-body">
 
+									{{-- PANEL PENCARIAN --}}
+									<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+										<div style="min-width: 250px; width: 350px;">
+											<div class="input-group">
+												<span class="input-group-addon"><i class="fa fa-search"></i></span>
+												<input type="text" id="cari" class="form-control form-control-cari" onkeyup="searchTable(); toggleClearButton();" oninput="toggleClearButton()" placeholder="Cari di halaman ini...">
+												<button type="button" class="clear-btn" onclick="clearInput()">&#10005;</button>
+											</div>
+										</div>
+										
+										<div style="min-width: 350px; width: 500px;">
+											<form action="{{ route('walidataPendukung.statistikCari') }}" method="GET" class="d-inline">
+												<div class="input-group">
+													<input type="text" name="k" class="form-control" placeholder="Cari judul data/penyelenggara" required>
+													<span class="input-group-btn">
+														<button type="submit" class="btn btn-primary" id="btn-cari">Cari</button>
+														<div class="btn-group">
+															<div class="dropdown">
+																<button aria-expanded="false" data-toggle="dropdown" class="btn btn-info dropdown-toggle " type="button">Filter Data <span class="caret"></span></button>
+																<ul role="menu" class="dropdown-menu">
+																	<li><a href="{{ route('walidataPendukung.indexPerluVerifikasi') }}"><i class="fas fa-exclamation-triangle"></i> Perlu Verifikasi</a></li>
+																	<li class="divider"></li>
+																	<li><a href="{{ route('walidataPendukung.index') }}"><i class="fa fa-bar-chart-o"></i> Semua Data</a></li>
+																</ul>
+															</div>
+														</div>
+													</span> 
+												</div>
+											</form>
+										</div>
+									</div>
+
+									<hr>
+
 									<div class="table-wrap">
 										<div class="table-responsive">
-											<table id="datable_1" class="table table-bordered table-striped display">
+											<table id="tabel-data" class="table table-bordered table-striped display">
 												<thead class="bg-primary">
 													<tr>
 														<th rowspan="2">No</th>
@@ -353,6 +429,72 @@
 													@endforeach
 												</tbody>
 											</table>
+
+											@if (request()->query('k'))
+												<div style="display: flex;">
+													<span style="font-weight: bold; color: black; font-size: 16px;">Jumlah data : {{ $jenis_data->count() }}</span>
+												</div>
+											@else
+												<div style="display: flex; justify-content: space-between;">
+													<span style="font-weight: bold; color: black; font-size: 16px;">Data per halaman : {{ $get_jenis_data->perPage() }}</span>
+													<span style="font-weight: bold; color: black; font-size: 16px;">Jumlah semua data : {{ $get_jenis_data->total() }}</span>
+												</div>
+
+												{{-- PAGINATE LINK --}}
+												<div class="row">
+													<div class="col-md-12 pagi-area text-center">
+														<nav aria-label="navigation">
+															<ul class="pagination pagination-lg">
+
+																{{-- PREVIOUS PAGE --}}
+																@if ($get_jenis_data->onFirstPage())
+																	<li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-angle-left"></i></a></li>
+																@else
+																<li class="page-item">
+																	<a class="page-link" title="Halaman sebelumnya" href="{{ $get_jenis_data->previousPageUrl() }}">
+																		<i class="fas fa-angle-left"></i>
+																	</a>
+																</li>
+																@endif
+																
+
+																{{-- PAGINATION LINKS --}}
+																@foreach ($get_jenis_data->links()->elements as $element)
+																	@if (is_string($element))
+																		<span class="dots">{{ $element }}</span>
+																	@elseif (is_array($element))
+																		@foreach ($element as $page => $url)
+																			@if ($page == $get_jenis_data->currentPage())
+																				<li class="page-item active">
+																					<a class="page-link" href="javascript:void(0)">{{ $page }}</a>
+																				</li>
+																			@else
+																				<li class="page-item">
+																					<a class="page-link" href="{{ $url }}">{{ $page }}</a>
+																				</li>
+																			@endif
+																		@endforeach
+																	@endif
+																@endforeach
+
+
+																{{-- NEXT PAGE --}}
+																@if ($get_jenis_data->hasMorePages())
+																	<li class="page-item">
+																		<a class="page-link" title="Halaman selanjutnya" href="{{ $get_jenis_data->nextPageUrl() }}">
+																			<i class="fas fa-angle-right"></i>
+																		</a>
+																	</li>
+																@else
+																	<li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-angle-right"></i></a></li>
+																@endif
+															</ul>
+														</nav>
+													</div>
+												</div>
+
+											@endif
+
 										</div>
 									</div>
 									
@@ -376,6 +518,46 @@
 @endsection
 @push('script')
 	<script>
+		// PENCARIAN
+		// HAPUS TEKS PENCARIAN HALAMAN INI
+        function clearInput() {
+            const input = document.getElementById('cari');
+            input.value = '';
+            toggleClearButton();
+            searchTable(); // opsional: panggil fungsi pencarian ulang
+        }
+
+        function toggleClearButton() {
+            const input = document.getElementById('cari');
+            const clearBtn = input.nextElementSibling;
+            clearBtn.style.display = input.value ? 'block' : 'none';
+        }
+
+
+        function searchTable() {
+            var input, filter, table, tr, td, i, j, txtValue;
+            input = document.getElementById("cari");
+            filter = input.value.toLowerCase();
+            table = document.getElementById("tabel-data");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 1; i < tr.length; i++) {
+                tr[i].style.display = "none"; // sembunyikan baris
+                td = tr[i].getElementsByTagName("td");
+
+                for (j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                            tr[i].style.display = ""; // tampilkan jika cocok
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+		
 		$(".tombol-batal-verifikasi").click(function () {
             var id = $(this).data('id');
             var uuid = $(this).data('uuid');
