@@ -78,14 +78,14 @@
 				
     <!-- Title -->
     <div class="row heading-bg">
-        <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
-            <h5 class="txt-dark">Walidata</h5>
+        <div class="col-lg-6 col-md-4 col-sm-4 col-xs-12">
+            <h5 class="txt-dark">Walidata<small>(Semua Data)</small></h5>
             @if (request()->query('k'))
                 <span style="font-style: italic;">Menampilkan hasil pencarian "{{ request()->query('k') }}"</span>
             @endif
         </div>
         <!-- Breadcrumb -->
-        <div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
+        <div class="col-lg-6 col-sm-8 col-md-8 col-xs-12">
             <ol class="breadcrumb">
             <li><a href="#">Dashboard</a></li>
             <li class="active"><span>Walidata</span></li>
@@ -115,9 +115,8 @@
                                 <div class="input-group">
                                     <input type="text" name="k" class="form-control" placeholder="Cari judul data/penyelenggara" required>
                                     <span class="input-group-btn">
-                                        {{-- <input type="text" name="cari" class="form-control" placeholder="Kategori" required> --}}
                                         <button type="submit" class="btn btn-primary" id="btn-cari">Cari</button>
-                                        <button onclick="window.location.href='{{ route('admin.walidataIndex') }}'" type="button" class="btn btn-info" id="btn-cari">Tampilkan semua data</button>
+                                        @include('admin.walidata.tombol-filter')
                                     </span> 
                                 </div>
                             </form>

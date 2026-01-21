@@ -186,8 +186,15 @@ Route::middleware(['admin'])->group(function () {
          // MENU WALIDATA (PROSES VERIFIKASI DATA STATISTIK)
          Route::get('walidata/', [WalidataController::class, 'index'])->name('walidataIndex');
          Route::get('walidata/search_', [WalidataController::class, 'index_cari'])->name('walidataCari');
+
+         Route::get('walidata/perlu-verifikasi', [WalidataController::class, 'index_perlu_verifikasi'])->name('walidataIndexPerluVerifikasi');
+         Route::get('walidata/perlu-verifikasi/search_', [WalidataController::class, 'index_cari_perlu_verifikasi'])->name('walidataCariPerluVerifikasi');
+
          Route::get('walidata/publish', [WalidataController::class, 'index_publish'])->name('walidataIndexPublish');
+         Route::get('walidata/publish/search_', [WalidataController::class, 'index_publish_cari'])->name('walidataIndexPublishCari');
+
          Route::get('walidata/belum-publish', [WalidataController::class, 'index_belum_publish'])->name('walidataIndexBelumPublish');
+         Route::get('walidata/belum-publish/search_', [WalidataController::class, 'index_belum_publish_cari'])->name('walidataIndexBelumPublishCari');
 
          // DATA USER WALIDATA PENDUKUNG (SEKRETARIS SKPD)
          Route::get('walidataPendukung/', [WalidataPendukungController::class, 'index'])->name('walidataPendukungIndex');
