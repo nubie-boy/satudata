@@ -31,7 +31,7 @@ class LandingController extends Controller
     public function index()
     {
         $jenis_data                     = JenisData::where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->take(10)->get();
-        $count_data_statistik           = JenisData::where('status_publish', 1)->count();
+        $count_data_statistik           = JenisData::where('status_publish', 1)->where('klasifikasi_akses_data', 'Terbuka')->count();
         $skpd                           = Skpd::count();
         $data_skpd                      = Skpd::get()->take(6);
         $publikasi                      = Publikasi::orderBy('tanggal_rilis', 'DESC')->get()->take(3);
@@ -43,14 +43,18 @@ class LandingController extends Controller
     public function skpd($uuid)
     {
         $skpd       = Skpd::where('uuid', $uuid)->first();
-        $jenis_data = JenisData::where('skpd_id', $skpd->id)->where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
+        $jenis_data = JenisData::where('skpd_id', $skpd->id)->where('status_publish', 1)->where('klasifikasi_akses_data', 'Terbuka')->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
         // $jenis_data = JenisData::where('skpd_id', $skpd->id)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
         return view('data-unit-kerja', compact('skpd', 'jenis_data'));
     }
 
     public function tabel_data_statistik()
     {
-        $data = JenisData::where('status_publish', 1)->orderBy("tahun", "DESC")->orderBy("updated_at", "DESC")->get();
+        $data = JenisData::where('status_publish', 1)
+            ->where('klasifikasi_akses_data', 'Terbuka')
+            ->orderBy("tahun", "DESC")
+            ->orderBy("updated_at", "DESC")
+            ->get();
         return view('tabel-data-statistik', compact('data'));
     }
 
@@ -63,7 +67,11 @@ class LandingController extends Controller
     public function tema_data($id)
     {
         $tema = BidangUrusan::where('uuid', $id)->first();
-        $data = JenisData::where('bidang_urusan_id', $tema->id)->where('status_publish', 1)->orderBy("tahun", "DESC")->get();
+        $data = JenisData::where('bidang_urusan_id', $tema->id)
+            ->where('status_publish', 1)
+            ->where('klasifikasi_akses_data', 'Terbuka')
+            ->orderBy("tahun", "DESC")
+            ->get();
        
         return view('tema-data', compact('data', 'tema'));
     }
@@ -540,7 +548,7 @@ class LandingController extends Controller
         // $keyword    = $request->keyword;
         $keyword    = $request->query('k');
 
-        $jenis_data         = JenisData::where('jenis_data', 'LIKE', '%'. $keyword. '%')->where('status_publish', 1)->orderBy('created_at', 'DESC')->paginate(5);
+        $jenis_data         = JenisData::where('jenis_data', 'LIKE', '%'. $keyword. '%')->where('status_publish', 1)->where('klasifikasi_akses_data', 'Terbuka')->orderBy('created_at', 'DESC')->paginate(5);
         $jenis_data         = $jenis_data->appends(request()->except('page'));
         $jenis_data_terbaru = JenisData::latest()->where('status_publish', 1)->get()->take(3);
         $infografis         = infografis::latest()->get()->take(3);
