@@ -63,7 +63,7 @@ class LandingController extends Controller
     public function tema_data($id)
     {
         $tema = BidangUrusan::where('uuid', $id)->first();
-        $data = JenisData::where('bidang_urusan_id', $tema->id)->orderBy("tahun", "DESC")->get();
+        $data = JenisData::where('bidang_urusan_id', $tema->id)->where('status_publish', 1)->orderBy("tahun", "DESC")->get();
        
         return view('tema-data', compact('data', 'tema'));
     }
