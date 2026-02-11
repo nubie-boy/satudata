@@ -30,6 +30,9 @@ use App\Http\Controllers\{
     LogDownloadFileController,
     NotifikasiController,
     PublikasiController,
+    RendukAdminController,
+    RendukUserController,
+    RendukWalidataPendukungController,
     RumahSewaController,
     UserBpsController,
     WalidataController,
@@ -142,6 +145,16 @@ Route::middleware(['admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
+
+        // RENDUK
+        Route::get('/renduk', [RendukAdminController::class, 'index'])->name('rendukIndex');
+        Route::get('/renduk/tarikdataskpd', [RendukAdminController::class, 'tarikDataSkpd'])->name('renduktarikDataSkpd');
+        Route::get('/renduk/detail/{skpd_id}', [RendukAdminController::class, 'detail'])->name('rendukDetail');
+        Route::post('/renduk/detail/simpan', [RendukAdminController::class, 'simpan'])->name('rendukSimpan');
+        Route::put('/renduk/detail/update', [RendukAdminController::class, 'update'])->name('rendukUpdate');
+        Route::delete('/renduk/detail/hapus/{id}', [RendukAdminController::class, 'hapus'])->name('rendukHapus');
+        Route::delete('/renduk/detail/hapusSemua/{id}', [RendukAdminController::class, 'hapusSemua'])->name('rendukHapusSemua');
+
         Route::get('/grafikDownloadData/{tahun}', [AdminController::class, 'grafikDownloadData'])->name('grafikDownloadData');
 
         // MUAT DATA TIPE TERTENTU DI ATTRIBUTE DATA STATISTIK
@@ -340,6 +353,12 @@ Route::middleware(['user'])->group(function () {
 
         Route::get('/', [UserController::class, 'index'])->name('index');
 
+
+        // RENDUK
+        Route::get('/renduk', [RendukUserController::class, 'index'])->name('rendukIndex');
+        Route::put('/renduk/update', [RendukUserController::class, 'update'])->name('rendukUpdate');
+        Route::post('/renduk/ajukan', [RendukUserController::class, 'ajukan'])->name('rendukAjukan');
+
         // MUAT DATA TIPE TERTENTU DI ATTRIBUTE DATA STATISTIK
         // Route::get('/jenis-data/data-statistik/tipe/muat-data/{uuid}', [DataStatistikUserController::class, 'muat_data_tipe'])->name('muatDataTipe');
 
@@ -419,6 +438,11 @@ Route::middleware(['walidataPendukung'])->group(function () {
         Route::get('perlu-verifikasi', [WalidataPendukungController::class, 'index_perlu_verifikasi'])->name('indexPerluVerifikasi');
         Route::get('perlu-verifikasi/search_', [WalidataPendukungController::class, 'index_cari_perlu_verifikasi'])->name('statistikCariPerluVerifikasi');
 
+
+        // RENDUK
+        Route::get('/renduk', [RendukWalidataPendukungController::class, 'index'])->name('rendukIndex');
+        Route::post('/renduk/verifikasi', [RendukWalidataPendukungController::class, 'verifikasi'])->name('rendukVerifikasi');
+        Route::post('/renduk/batal-verifikasi', [RendukWalidataPendukungController::class, 'batal_verifikasi'])->name('rendukBatalVerifikasi');
 
         // HALAMAN NOTIFIKASI
         Route::get('notifikasi', [NotifikasiController::class, 'index_wp'])->name('indexNotif');

@@ -45,7 +45,7 @@
 	<!-- Custom CSS -->
 	<link href="{{ asset('assets/dist/css/style.css')}}" rel="stylesheet" type="text/css">
 
-	@if (Auth::user()->role_id == 1)
+	{{-- @if (Auth::user()->role_id == 1)
 		<style>
 			@media (min-width: 1025px) {
 				.horizontal-nav .fixed-sidebar-left>.slimScrollDiv {
@@ -53,7 +53,7 @@
 				}
 			}
 		</style>
-	@endif
+	@endif --}}
 
 	@toastr_css
 
@@ -161,9 +161,17 @@
 												@if (Auth::user()->role_id == 1)
 													<a href="{{ route('admin.data_statistik', $val->uuid_jenis_data) }}">
 												@elseif	(Auth::user()->role_id == 2)
-													<a href="{{ route('user.data_statistik', $val->uuid_jenis_data) }}">
+													@if ($val->jenis_data == "Renduk")
+														<a href="{{ route('user.rendukIndex') }}">
+													@else
+														<a href="{{ route('user.data_statistik', $val->uuid_jenis_data) }}">
+													@endif
 												@elseif	(Auth::user()->role_id == 3)
-													<a href="{{ route('walidataPendukung.data_statistik', $val->uuid_jenis_data) }}">
+													@if ($val->jenis_data == "Renduk")
+														<a href="{{ route('walidataPendukung.rendukIndex') }}">
+													@else
+														<a href="{{ route('walidataPendukung.data_statistik', $val->uuid_jenis_data) }}">
+													@endif
 												@elseif	(Auth::user()->role_id == 4)
 													<a href="{{ route('bps.data_statistik', $val->uuid_jenis_data) }}">
 												@endif
@@ -330,6 +338,12 @@
 						</li>
 						{{-- WALIDATA (PROSES VERIFIKASI DATA STATISTIK) --}}
 
+						{{-- RENDUK --}}
+						<li>
+							<a href="{{ route('admin.rendukIndex') }}"><div class="pull-left"><i class="ti-bar-chart-alt mr-10"></i><span class="right-nav-text">Data Renduk</span></div><div class="clearfix"></div></a>
+						</li>
+						{{-- RENDUK --}}
+
 						{{-- INTEGRASI --}}
 						<li>
 							<a href="javascript:void(0);" data-toggle="collapse" data-target="#data-master">
@@ -369,17 +383,28 @@
 						</li>
 
 						<li>
-							<a href="{{ route('admin.jadwalRilisStatistikIndex') }}"><div class="pull-left"><i class="ti-calendar mr-10"></i><span class="right-nav-text">Jadwal Rilis Statistik</span></div><div class="clearfix"></div></a>
-						</li>
+							<a href="javascript:void(0);" data-toggle="collapse" data-target="#data-master">
+								<div class="pull-left">
+									<i class="ti-server mr-10"></i>
+									<span class="right-nav-text">Lain-lain</span>
+								</div>
+								<div class="pull-right"><i class="ti-angle-down"></i></div>
+								<div class="clearfix"></div>
+							</a>
+							<ul id="data-master" class="collapse collapse-level-1">
+								<li>
+									<a href="{{ route('admin.jadwalRilisStatistikIndex') }}"><div class="pull-left"><i class="ti-calendar mr-10"></i><span class="right-nav-text">Jadwal Rilis Statistik</span></div><div class="clearfix"></div></a>
+								</li>
 
-						<li>
-							<a href="{{ route('admin.LogFileDownloadIndex') }}"><div class="pull-left"><i class="ti-layout-list-post mr-10"></i><span class="right-nav-text">Log File Download</span></div><div class="clearfix"></div></a>
-						</li>
+								<li>
+									<a href="{{ route('admin.LogFileDownloadIndex') }}"><div class="pull-left"><i class="ti-layout-list-post mr-10"></i><span class="right-nav-text">Log File Download</span></div><div class="clearfix"></div></a>
+								</li>
 
-						<li>
-							<a href="{{ route('admin.kritikSaranIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Kritik & Saran</span></div><div class="clearfix"></div></a>
+								<li>
+									<a href="{{ route('admin.kritikSaranIndex') }}"><div class="pull-left"><i class="ti-list mr-10"></i><span class="right-nav-text">Kritik & Saran</span></div><div class="clearfix"></div></a>
+								</li>
+							</ul>
 						</li>
-					
 
 					{{-- SKPD --}}
 					@elseif (Auth::user()->role_id == 2)
@@ -395,6 +420,10 @@
 							<a href="{{ route('user.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
 						</li>
 
+						<li>
+							<a href="{{ route('user.rendukIndex') }}"><div class="pull-left"><i class="ti-bar-chart-alt mr-10"></i><span class="right-nav-text">Data Renduk</span></div><div class="clearfix"></div></a>
+						</li>
+
 
 					{{-- WALIDATA PENDUKUNG (SEKRETARIS SKPD) --}}
 					@elseif (Auth::user()->role_id == 3)
@@ -404,6 +433,10 @@
 
 						<li>
 							<a href="{{ route('walidataPendukung.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
+							<a href="{{ route('walidataPendukung.rendukIndex') }}"><div class="pull-left"><i class="ti-bar-chart-alt mr-10"></i><span class="right-nav-text">Data Renduk</span></div><div class="clearfix"></div></a>
 						</li>
 
 

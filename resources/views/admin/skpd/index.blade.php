@@ -70,11 +70,11 @@
                                                                         <th style="text-align: center !important">Aksi</th>
                                                                     </tr>
                                                                     <tr>
-                                                                        <th>{{ $item->user->username }}</th>
+                                                                        <th>{{ $item->user ? $item->user->username : '' }}</th>
                                                                         <td width="210cm" align="center">
                                                                             <button type="button" class="btn btn-success btn-icon left-icon btn-xs tombol-edit-akun mb-5" data-id="{{ $item->user_id }}" data-route="{{ route('admin.skpd_update_akun', $item->user_id) }}" title="Edit"><i class="fa fa-edit"></i>Edit</button>
 
-                                                                            <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus mb-5" data-route="{{ route('admin.skpd_hapus_akun', $item->user_id) }}" data-name="{{ $item->user->username }}" title="Hapus"><i class="fa fa-trash"></i> Hapus</button>
+                                                                            <button type="button" class="btn btn-danger btn-icon left-icon btn-xs tombol-hapus mb-5" data-route="{{ route('admin.skpd_hapus_akun', $item->user_id) }}" data-name="{{ $item->user ? $item->user->username : '' }}" title="Hapus"><i class="fa fa-trash"></i> Hapus</button>
 
                                                                             <br>
 
