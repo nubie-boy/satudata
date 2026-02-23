@@ -46,6 +46,84 @@
     <!-- Row -->
     <div class="row">
         <div class="col-sm-12">
+            
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <a href="{{ route('admin.rendukIndex') }}" class="btn btn-default btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
+                            Kembali
+                        </a>
+
+                        @if ($renduk->status_verifikasi == "walidata")
+                            <button type="button" data-id="{{ $renduk->id }}" class="btn btn-primary btn-icon left-icon tombol-verifikasi"> <i class="fa fa-edit"></i>
+                                Verifikasi
+                            </button>
+                        @endif
+
+                        @if ($renduk->status_verifikasi != "walidata" AND $formVerifikasi->where('verifikator', 'BPS')->first() == NULL AND $formVerifikasi->where('verifikator', 'Walidata')->first() != NULL)
+                            <button type="button" data-id="{{ $renduk->id }}" data-uuid="{{ $renduk->uuid }}" class="btn btn-dark btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
+                                Batal Verifikasi
+                            </button>
+                        @endif
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+
+            {{-- FORM VERIFIKASI PERTANYAAN --}}
+            @if ($formVerifikasi->count() > 0)
+                <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Form Verifikasi</h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="bg-primary">
+                                            <tr>
+                                                <th rowspan="2">Pertanyaan</th>
+                                                <th colspan="3">Verifikator</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Walidata Pendukung</th>
+                                                <th>Walidata</th>
+                                                <th>BPS</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr align="center">
+                                                <td>Apakah data sudah terisi lengkap dan sesuai dengan satuannya?</td>
+                                                <td>
+                                                    @foreach ($formVerifikasi->where('verifikator', 'Walidata Pendukung') as $item)
+                                                        {{ $item->jawaban }}
+                                                    @endforeach
+                                                </td>
+                                                <td>
+                                                    @foreach ($formVerifikasi->where('verifikator', 'Walidata') as $item)
+                                                        {{ $item->jawaban }}
+                                                    @endforeach
+                                                </td>
+                                                <td>
+                                                    @foreach ($formVerifikasi->where('verifikator', 'BPS') as $item)
+                                                        {{ $item->jawaban }}
+                                                    @endforeach
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
@@ -198,6 +276,8 @@
 
 @include('admin.renduk.hapus')
 @include('admin.renduk.hapus-semua')
+@include('admin.renduk.modal-verifikasi')
+@include('admin.renduk.modal-batal-verifikasi')
 
 @endsection
 
@@ -210,6 +290,37 @@
             </script>
         @endforeach
     @endif
+
+    <script>
+         // VERIFIKASI
+        $(".tombol-verifikasi").click(function () {
+            var id = $(this).data('id');
+
+            $("#id_renduk").val(id);
+            $("#modal-verifikasi").modal('show');
+        });
+
+        // BATAL VERIFIKASI
+        $(".tombol-batal-verifikasi").click(function () {
+            var id = $(this).data('id');
+            var uuid = $(this).data('uuid');
+
+            $("#id_renduk_batal").val(id);
+            $("#uuid_renduk_batal").val(uuid);
+            $("#modal-batal-verifikasi").modal('show');
+        });
+
+        // AKTIFKAN REQUIRED KETERANGAN VERIFIKASI
+        $("#status_verifikasi").change(function () {
+            var sts = $(this).val();
+            if (sts == "Perlu Perbaikan") {
+                $("#keterangan").prop('disabled',false);
+                $("#keterangan").prop('required',true);
+            } else {
+                $("#keterangan").prop('disabled',true);
+            }
+        });
+    </script>
 
     <script>
         const form        = $('#formData');

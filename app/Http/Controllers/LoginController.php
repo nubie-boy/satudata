@@ -14,7 +14,7 @@ class LoginController extends Controller
 
     public function ceklogin(Request $request)
     {
-        // if ($request->input('cf-turnstile-response')) {
+        if ($request->input('cf-turnstile-response')) {
             Request()->validate(
                 [
                     'username' => 'required',
@@ -41,10 +41,10 @@ class LoginController extends Controller
                 toastr()->error('Username Atau Password Tidak Ditemukan!');
                 return redirect()->route('login');
             }
-        // } else {
-        //     toastr()->error("Required Captcha");
-        //     return back();
-        // }
+        } else {
+            toastr()->error("Required Captcha");
+            return back();
+        }
     }
 
     public function logout(Request $request)

@@ -159,7 +159,11 @@
 											<div class="sl-item" @if ($val->status_baca == 0) style="background-color: #abf2a2;" @endif>
 
 												@if (Auth::user()->role_id == 1)
-													<a href="{{ route('admin.data_statistik', $val->uuid_jenis_data) }}">
+													@if ($val->jenis_data == "Renduk")
+														<a href="{{ route('admin.rendukDetail', $val->uuid_jenis_data) }}">
+													@else
+														<a href="{{ route('admin.data_statistik', $val->uuid_jenis_data) }}">
+													@endif
 												@elseif	(Auth::user()->role_id == 2)
 													@if ($val->jenis_data == "Renduk")
 														<a href="{{ route('user.rendukIndex') }}">

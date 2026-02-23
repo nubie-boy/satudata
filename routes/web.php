@@ -148,12 +148,16 @@ Route::middleware(['admin'])->group(function () {
 
         // RENDUK
         Route::get('/renduk', [RendukAdminController::class, 'index'])->name('rendukIndex');
+        Route::get('renduk/search_', [RendukAdminController::class, 'index_cari'])->name('rendukCari');
         Route::get('/renduk/tarikdataskpd', [RendukAdminController::class, 'tarikDataSkpd'])->name('renduktarikDataSkpd');
-        Route::get('/renduk/detail/{skpd_id}', [RendukAdminController::class, 'detail'])->name('rendukDetail');
+        Route::get('/renduk/detail/{id}', [RendukAdminController::class, 'detail'])->name('rendukDetail');
         Route::post('/renduk/detail/simpan', [RendukAdminController::class, 'simpan'])->name('rendukSimpan');
         Route::put('/renduk/detail/update', [RendukAdminController::class, 'update'])->name('rendukUpdate');
         Route::delete('/renduk/detail/hapus/{id}', [RendukAdminController::class, 'hapus'])->name('rendukHapus');
         Route::delete('/renduk/detail/hapusSemua/{id}', [RendukAdminController::class, 'hapusSemua'])->name('rendukHapusSemua');
+
+        Route::post('/renduk/verifikasi', [RendukAdminController::class, 'verifikasi'])->name('rendukVerifikasi');
+        Route::post('/renduk/batal-verifikasi', [RendukAdminController::class, 'batal_verifikasi'])->name('rendukBatalVerifikasi');
 
         Route::get('/grafikDownloadData/{tahun}', [AdminController::class, 'grafikDownloadData'])->name('grafikDownloadData');
 

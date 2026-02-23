@@ -464,25 +464,27 @@
 
 
         function searchTable() {
-            var input, filter, table, tr, td, i, j, txtValue;
-            input = document.getElementById("cari");
-            filter = input.value.toLowerCase();
-            table = document.getElementById("tabel-data");
-            tr = table.getElementsByTagName("tr");
+            var input = document.getElementById("cari");
+            var filter = input.value.toLowerCase();
 
-            for (i = 1; i < tr.length; i++) {
-                tr[i].style.display = "none"; // sembunyikan baris
-                td = tr[i].getElementsByTagName("td");
+            var tbody = document.querySelector("#tabel-data tbody");
+            var tr = tbody.getElementsByTagName("tr");
 
-                for (j = 0; j < td.length; j++) {
-                    if (td[j]) {
-                        txtValue = td[j].textContent || td[j].innerText;
-                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
-                            tr[i].style.display = ""; // tampilkan jika cocok
-                            break;
-                        }
+            for (var i = 0; i < tr.length; i++) {
+
+                var td = tr[i].getElementsByTagName("td");
+                var cocok = false;
+
+                for (var j = 0; j < td.length; j++) {
+                    var txtValue = td[j].textContent || td[j].innerText;
+
+                    if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                        cocok = true;
+                        break;
                     }
                 }
+
+                tr[i].style.display = cocok ? "" : "none";
             }
         }
 
