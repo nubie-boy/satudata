@@ -89,7 +89,7 @@
                                                     <label class="input-group-text" style="color: white; background-color: #4ac4f3" for="inputGroupSelect01">Unit Kerja</label>
                                                 </div>
 
-                                                <select name="skpd" class="form-control select2" style="width: 900px;" data-placeholder="--Pilih Unit Kerja--">
+                                                <select name="skpd" class="form-control select2" style="width: 900px;" data-placeholder="--Pilih Unit Kerja--" required>
                                                     <option value=""></option>
                                                     <option value="all">Semua Unit Kerja</option>
                                                     @foreach ($skpd as $item)
