@@ -311,7 +311,7 @@
 																	<span class="badge badge-success"><i class="fa fa-check"></i></span>
 																@endif
 															</td>
-															<td>
+															<td align="center">
 																@if ($item->data_attribute)
 																	<a href="{{ route('user.data_statistik', $item->uuid) }}"
 																		class="btn btn-info btn-icon left-icon btn-xs mb-5"><i
