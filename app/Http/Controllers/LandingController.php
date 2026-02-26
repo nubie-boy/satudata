@@ -726,10 +726,10 @@ class LandingController extends Controller
         if ($keyword == 'all') {
             return redirect()->route('landing.renduk.index');
         } else {
-            $renduk = Renduk::WhereHas('skpd', function($query) use ($keyword) {
+            $renduk = Renduk::where('status_publish', 1)->WhereHas('skpd', function($query) use ($keyword) {
                     $query->where('nama_skpd', $keyword);
                 })->first();
-            $data   = RendukDetail::where('renduk_id', $renduk->id)->get();
+            $data   = RendukDetail::where('renduk_id', $renduk->id)->where('klasifikasi_data', 'Terbuka')->get();
         }
         
         return view('renduk', compact('data', 'skpd'));
