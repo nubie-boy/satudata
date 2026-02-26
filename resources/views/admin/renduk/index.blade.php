@@ -93,7 +93,7 @@
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
 
-                {{-- <div class="panel-heading">
+                <div class="panel-heading">
                     @if ($data->count() <= 0)
                         <div class="pull-left">
                             <a href="{{ route('admin.renduktarikDataSkpd') }}" class="btn btn-primary btn-icon left-icon"> <i class="fa fa-retweet"></i>
@@ -102,7 +102,7 @@
                         </div>
                         <div class="clearfix"></div>
                     @endif
-                </div> --}}
+                </div>
 
                 <div class="panel-heading">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
