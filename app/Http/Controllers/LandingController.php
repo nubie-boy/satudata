@@ -18,6 +18,8 @@ use App\Models\JenisData;
 use App\Models\KritikSaran;
 use App\Models\LogDownloadFile;
 use App\Models\Publikasi;
+use App\Models\Renduk;
+use App\Models\RendukDetail;
 use App\Models\SipdBidangUrusan;
 use App\Models\Skpd;
 use Maatwebsite\Excel\Facades\Excel;
@@ -699,5 +701,37 @@ class LandingController extends Controller
             toastr()->error("Required Captcha");
             return redirect()->back();
         }
+    }
+
+    public function renduk_index()
+    {
+        $data = RendukDetail::where('klasifikasi_data', 'Terbuka')
+                ->whereHas('renduk', function($query) {
+                    $query->where('status_publish', 1);
+                })
+                ->orderBy('updated_at', 'DESC')
+                ->paginate(10);
+        $data = $data->appends(request()->except('page'));
+        
+        $skpd = Skpd::orderBy('nama_skpd', 'ASC')->get();
+
+        return view('renduk', compact('data', 'skpd'));
+    }
+
+    public function filter_renduk(Request $request)
+    {
+        $keyword = $request->query('skpd');
+        $skpd    = Skpd::orderBy('nama_skpd', 'ASC')->get();
+
+        if ($keyword == 'all') {
+            return redirect()->route('landing.renduk.index');
+        } else {
+            $renduk = Renduk::WhereHas('skpd', function($query) use ($keyword) {
+                    $query->where('nama_skpd', $keyword);
+                })->first();
+            $data   = RendukDetail::where('renduk_id', $renduk->id)->get();
+        }
+        
+        return view('renduk', compact('data', 'skpd'));
     }
 }

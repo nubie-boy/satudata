@@ -29,6 +29,9 @@
     <!-- Morris Charts CSS -->
     <link href="{{ asset('vendors/bower_components/morris.js/morris.css')}}" rel="stylesheet" type="text/css"/>
 
+	<!-- select2 CSS -->
+	<link href="{{ asset('vendors/bower_components/select2/dist/css/select2.min.css')}}" rel="stylesheet" type="text/css"/>
+
     <link href="{{ asset('landing/css/animate.css')}}" rel="stylesheet" />
     <link href="{{ asset('landing/css/bootsnav.css')}}" rel="stylesheet" />
     <link href="{{ asset('landing/style.css')}}" rel="stylesheet">
@@ -163,6 +166,9 @@
     <script src="{{ asset('vendors/bower_components/raphael/raphael.min.js')}}"></script>
     <script src="{{ asset('vendors/bower_components/morris.js/morris.min.js')}}"></script>
 
+    <!-- Select2 JavaScript -->
+	<script src="{{ asset('vendors/bower_components/select2/dist/js/select2.full.min.js')}}"></script>
+
     <script src="{{ asset('landing/js/progress-bar.min.js')}}"></script>
     <script src="{{ asset('landing/js/isotope.pkgd.min.js')}}"></script>
     <script src="{{ asset('landing/js/imagesloaded.pkgd.min.js')}}"></script>
@@ -175,6 +181,10 @@
 
     @toastr_js
 	@toastr_render
+
+    <script>
+        $('.select2').select2();
+    </script>
 
     @stack('script')
 

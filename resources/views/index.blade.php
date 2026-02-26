@@ -200,6 +200,7 @@
                                 <li><a href="https://banjarmasinkota.bps.go.id/" target="_blank">Data Statistik Dasar</a></li>
                                 {{-- <li><a class="smooth-menu" href="#geospasial">Data Geospasial</a></li> --}}
                                 <li><a href="https://geoportal.banjarmasinkota.go.id/WebPortal/Katalog/" target="_blank">Data Geospasial</a></li>
+                                <li><a href="{{ route('landing.renduk.index') }}">Data Renduk</a></li>
                             </ul>
                         </li>
                         {{-- <li>

@@ -140,6 +140,10 @@ Route::post('/ewalidata/unduh/excel', [LandingController::class, 'unduhEwalidata
 Route::post('/ewalidata/unduh/csv', [LandingController::class, 'unduhEwalidataCsv'])->name('landing.unduhEwalidataCsv');
 Route::post('/ewalidata/unduh/json', [LandingController::class, 'unduhEwalidataJson'])->name('landing.unduhEwalidataJson');
 
+// DATA RENDUK
+Route::get('/renduk', [LandingController::class, 'renduk_index'])->name('landing.renduk.index');
+Route::get('/renduk/filter_', [LandingController::class, 'filter_renduk'])->name('landing.rendukFilter.index');
+
 
 // SUPERADMIN (WALIDATA)
 Route::middleware(['admin'])->group(function () {
