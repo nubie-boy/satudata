@@ -238,10 +238,10 @@ class RendukAdminController extends Controller
                 $keterangan_notif = $status_verifikasi.' : '.$keterangan;
 
                 // ke SKPD jika Perlu Perbaikan
-                $notifikasi->notif([$data->uuid, 'Renduk', 'Walidata ', $user_penerima, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, 'Renduk', 'Walidata', $user_penerima, $keterangan_notif]);
 
                 // ke Walidata Pendukung jika Perlu Perbaikan
-                $notifikasi->notif([$data->uuid, 'Renduk', 'Walidata ', $walidata_pendukung->user_id, $keterangan_notif]);
+                $notifikasi->notif([$data->uuid, 'Renduk', 'Walidata', $walidata_pendukung->user_id, $keterangan_notif]);
             } else {
                 $user_penerima    = User::where('role_id', 4)->first();
                 $keterangan_notif = $status_verifikasi;
@@ -295,5 +295,91 @@ class RendukAdminController extends Controller
             toastr()->success('Verifikasi Data Berhasil Dibatalkan');
             return redirect()->back();
         }
+    }
+
+    public function reset_verifikasi(Request $request)
+    {
+        $id              = $request->id;
+        $uuid_jenis_data = $request->uuid;
+
+        $data = Renduk::whereId($id)->first();
+        $data->status_verifikasi = 'produsen data';
+        
+        if ($data->update()) {
+            $verifikasi = VerifikasiRenduk::where('renduk_id', $id)->get();
+            if ($verifikasi->count() > 0) {
+                foreach ($verifikasi as $item) {
+                    $item->delete();
+                }
+            }
+            
+            $form_verifikasi = FormVerifikasiRenduk::where('renduk_id', $id)->get();
+            if ($form_verifikasi->count() > 0) {
+                foreach ($form_verifikasi as $item) {
+                    $item->delete();
+                }
+            }
+
+            $notif = Notifikasi::where('uuid_jenis_data', $uuid_jenis_data)->get();
+            if ($notif->count() > 0) {
+                foreach ($notif as $item) {
+                    $item->delete();
+                }
+            }
+
+            toastr()->success('Reset Verifikasi Berhasil');
+            return redirect()->route('admin.walidataIndex');
+        }
+    }
+
+    public function publish(Request $request)
+    {
+        $id = $request->id;
+
+        $data = Renduk::where('id', $id)->first();
+        $data->status_publish = 1;
+
+        if ($data->update()) {
+            // NOTIFIKASI
+            $notifikasi = new NotifikasiController;
+
+            $user_bps         = User::where('role_id', 4)->first();
+            $user_penerima1   = $user_bps->id;
+            
+            $user_penerima2   = $data->skpd->walidata_pendukung->user_id;
+            $keterangan_notif = "Data telah di Publish";
+
+            // ke BPS
+            $notifikasi->notif([$data->uuid, "Renduk", 'Walidata', $user_penerima1, $keterangan_notif]);
+
+            // ke Walidata Pendukung
+            $notifikasi->notif([$data->uuid, "Renduk", 'Walidata', $user_penerima2, $keterangan_notif]);
+            
+            // ke SKPD
+            $notifikasi->notif([$data->uuid, "Renduk", 'Walidata', $data->skpd->user_id, $keterangan_notif]);
+        }
+
+        toastr()->success('Data berhasil di publish');
+        return redirect()->back();
+    }
+
+    public function batal_publish(Request $request)
+    {
+        $id = $request->id;
+
+        $data = Renduk::where('id', $id)->first();
+        $data->status_publish = 0;
+
+        if ($data->update()) {
+            $notif = Notifikasi::where('uuid_jenis_data', $data->uuid)->where('dari', 'Walidata')->where('keterangan', 'Data telah di Publish')->get();
+            if ($notif->count() > 0) {
+                foreach ($notif as $item) {
+                    $item->delete();
+                }
+            }
+        }
+
+        toastr()->success('Data batal di publish');
+        return redirect()->back();
     }
 }

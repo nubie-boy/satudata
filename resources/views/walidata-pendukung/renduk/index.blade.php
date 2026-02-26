@@ -16,6 +16,10 @@
             color: white !important;
         }
 
+        #tabel-verif tbody tr td {
+            vertical-align: top !important;
+        }
+
     </style>
 @endpush
 
@@ -144,6 +148,7 @@
                                         <thead class="bg-primary">
                                             <tr>
                                                 <th colspan="3">Status Verifikasi</th>
+                                                <th rowspan="2">Status Publish</th>
                                             </tr>
                                             <tr>
                                                 <th>Walidata Pendukung</th>
@@ -283,6 +288,13 @@
                                                         </div>
                                                     @else
                                                         Belum Verifikasi
+                                                    @endif
+                                                </td>
+                                                <td align="center">
+                                                    @if ($renduk->status_publish == 0)
+                                                        <span class="badge badge-danger"><i class="fa fa-times"></i></span>
+                                                    @else
+                                                        <span class="badge badge-success"><i class="fa fa-check"></i></span>
                                                     @endif
                                                 </td>
                                             </tr>

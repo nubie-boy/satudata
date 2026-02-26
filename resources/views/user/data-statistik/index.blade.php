@@ -495,36 +495,36 @@
                                                         @endif
                                                     @endforeach
                                                     <th>
-                                                        <button type="button" id="btnTambahTabel" onclick="tambahFormTabel()"
-                                                            class="btn btn-primary btn-sm"> <i class="fa fa-plus-square"></i>
-                                                            Tambah Data
-                                                        </button>
-
-                                                        <button type="button" id="btnBatalTambah" onclick="batalTambahFormTabel()" class="btn btn-dark btn-sm" style="display: none;">
-                                                            <i class="fa fa-times-circle"></i> Batal Tambah
-                                                        </button>
-
-                                                        <button type="button" id="btnEditTabel" onclick="editFormTabel()"
-                                                            class="btn btn-info btn-sm"> <i class="fa fa-edit"></i>
-                                                            Edit Data
-                                                        </button>
-                                                        
-                                                        <button type="button" id="btnBatalEdit" onclick="batalEditFormTabel()" class="btn btn-dark btn-sm" style="display: none;">
-                                                            <i class="fa fa-times-circle"></i> Batal Edit
-                                                        </button>
-
-                                                        <br>
-                                                        <div style="margin-top: 2px;">
-                                                            <button type="button" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;" onclick="showLoader(); submitForm();">
-                                                                <i class="fa fa-save"></i> Simpan
+                                                        @if ($jenis_data->status_verifikasi == "produsen data")
+                                                            <button type="button" id="btnTambahTabel" onclick="tambahFormTabel()"
+                                                                class="btn btn-primary btn-sm"> <i class="fa fa-plus-square"></i>
+                                                                Tambah Data
                                                             </button>
 
-                                                            <button type="button" data-toggle="modal" data-target="#modal-hapus-semua" id="btnHapusSemua" class="btn btn-danger btn-sm">
-                                                                <i class="fa fa-trash"></i> Hapus Semua Data
+                                                            <button type="button" id="btnBatalTambah" onclick="batalTambahFormTabel()" class="btn btn-dark btn-sm" style="display: none;">
+                                                                <i class="fa fa-times-circle"></i> Batal Tambah
                                                             </button>
-                                                        </div>
-                                                        
 
+                                                            <button type="button" id="btnEditTabel" onclick="editFormTabel()"
+                                                                class="btn btn-info btn-sm"> <i class="fa fa-edit"></i>
+                                                                Edit Data
+                                                            </button>
+                                                            
+                                                            <button type="button" id="btnBatalEdit" onclick="batalEditFormTabel()" class="btn btn-dark btn-sm" style="display: none;">
+                                                                <i class="fa fa-times-circle"></i> Batal Edit
+                                                            </button>
+
+                                                            <br>
+                                                            <div style="margin-top: 2px;">
+                                                                <button type="button" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;" onclick="showLoader(); submitForm();">
+                                                                    <i class="fa fa-save"></i> Simpan
+                                                                </button>
+
+                                                                <button type="button" data-toggle="modal" data-target="#modal-hapus-semua" id="btnHapusSemua" class="btn btn-danger btn-sm">
+                                                                    <i class="fa fa-trash"></i> Hapus Semua Data
+                                                                </button>
+                                                            </div>
+                                                        @endif
                                                     </th>
                                                 </tr>
                                             </tfoot>

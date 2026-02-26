@@ -141,7 +141,7 @@
                                             <th rowspan="2">Unit Kerja</th>
                                             <th colspan="3">Status Verifikasi</th>
                                             <th rowspan="2">Publish</th>
-                                            <th rowspan="2">Aksi</th>
+                                            <th rowspan="2" style="width: 15%">Aksi</th>
                                         </tr>
                                         <tr>
                                             <th>Walidata Pendukung</th>
@@ -302,6 +302,27 @@
                                                             <span class="inline-text">PERLU VERIFIKASI</span>
                                                         </div>
                                                     @endif
+
+                                                    @if ($item->status_verifikasi == "walidata" && count($item->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 && $item->status_publish == 0)
+                                                        <br>
+                                                        <button type="button" class="btn btn-dark btn-xs btn-icon left-icon btn-xs tombol-publish" data-id="{{ $item->id }}" style="margin-top: 3px;">
+                                                            <i class="fa fa-send"></i>Publish
+                                                        </button>
+                                                    @endif
+
+                                                    @if ($item->status_publish == 1)
+                                                        <button type="button" class="btn btn-warning btn-icon left-icon btn-xs tombol-batal-publish" data-id="{{ $item->id }}" style="margin-top: 3px;">
+                                                            <i class="fa fa-send"></i>Batal Publish
+                                                        </button>
+                                                    @endif
+
+                                                    @if (count($item->verifikasi->where('verifikator', 'walidata pendukung')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 || count($item->verifikasi->where('verifikator', 'walidata')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 || count($item->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')) > 0 AND $item->status_publish == 0)
+                                                        <div style="margin-top: 5px;">
+                                                            <button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} class="btn btn-xs btn-icon left-icon tombol-reset-verifikasi" style="background-color: #006A71;"> <i class="fa fa-retweet"></i>
+                                                                Reset Verifikasi
+                                                            </button>
+                                                        </div>
+                                                    @endif
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -383,6 +404,11 @@
     <!-- /Row -->
 </div>
 
+
+@include('admin.renduk.modal-publish')
+@include('admin.renduk.modal-batal-publish')
+@include('admin.renduk.modal-reset-verifikasi')
+
 @endsection
 
 @push('script')    
@@ -396,6 +422,33 @@
     @endif
 
     <script>
+        $(".tombol-publish").click(function () {
+            var id = $(this).data('id');
+
+            $("#id_publish").val(id);
+            
+            $("#modal-publish").modal('show');
+        });
+
+        $(".tombol-batal-publish").click(function () {
+            var id = $(this).data('id');
+
+            $("#id_batal_publish").val(id);
+            
+            $("#modal-batal-publish").modal('show');
+        });
+
+        $(".tombol-reset-verifikasi").click(function () {
+            var id = $(this).data('id');
+            var uuid = $(this).data('uuid');
+
+            $("#id_reset").val(id);
+            $("#uuid_reset").val(uuid);
+
+            $("#modal-reset-verifikasi").modal('show');
+        });
+
+
         // HAPUS TEKS PENCARIAN HALAMAN INI
         function clearInput() {
             const input = document.getElementById('cari');

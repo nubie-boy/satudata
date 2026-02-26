@@ -234,7 +234,7 @@
 														<th rowspan="2">Tahun</th>
 														<th colspan="3">Status Verifikasi</th>
 														<th rowspan="2">Publish</th>
-														<th rowspan="2">Aksi</th>
+														<th rowspan="2" style="width: 20%">Aksi</th>
 													</tr>
 													<tr>
 														<th>Walidata Pendukung</th>
@@ -406,11 +406,11 @@
 																@endif
 		
 																@if ($item->status_verifikasi != "bps" AND $item->status_publish == 0 AND $formVerifikasi->where('jenis_data_id', $item->id)->where('verifikator', 'BPS')->first() != NULL)
-																	<div style="text-align: right;">
+																	{{-- <div style="text-align: right;"> --}}
 																		<button type="button" data-id="{{ $item->id }}" data-uuid={{ $item->uuid }} data-name="{{ $item->jenis_data }}" class="btn btn-dark btn-xs btn-icon left-icon tombol-batal-verifikasi"> <i class="fa fa-times-circle"></i>
 																			Batal Verifikasi
 																		</button>
-																	</div>
+																	{{-- </div> --}}
 																@endif
 															</td>
 														</tr>

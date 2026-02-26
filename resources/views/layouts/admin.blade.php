@@ -177,7 +177,11 @@
 														<a href="{{ route('walidataPendukung.data_statistik', $val->uuid_jenis_data) }}">
 													@endif
 												@elseif	(Auth::user()->role_id == 4)
-													<a href="{{ route('bps.data_statistik', $val->uuid_jenis_data) }}">
+													@if ($val->jenis_data == "Renduk")
+														<a href="{{ route('bps.rendukIndex') }}">
+													@else
+														<a href="{{ route('bps.data_statistik', $val->uuid_jenis_data) }}">
+													@endif
 												@endif
 
 													<div class="sl-content" style="margin-left: 0px !important;">
@@ -452,6 +456,10 @@
 
 						<li>
 							<a href="{{ route('bps.profile.index') }}"><div class="pull-left"><i class="ti-user mr-10"></i><span class="right-nav-text">Profil</span></div><div class="clearfix"></div></a>
+						</li>
+
+						<li>
+							<a href="{{ route('bps.rendukIndex') }}"><div class="pull-left"><i class="ti-bar-chart-alt mr-10"></i><span class="right-nav-text">Data Renduk</span></div><div class="clearfix"></div></a>
 						</li>
 					@endif
 					

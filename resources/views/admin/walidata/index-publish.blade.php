@@ -139,7 +139,7 @@
                                             <th rowspan="2">Tahun</th>
                                             <th colspan="3">Status Verifikasi</th>
                                             <th rowspan="2">Publish</th>
-                                            <th rowspan="2">Aksi</th>
+                                            <th rowspan="2" style="width: 20%">Aksi</th>
                                         </tr>
                                         <tr>
                                             <th class="th-table">Walidata Pendukung</th>

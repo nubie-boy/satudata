@@ -31,6 +31,7 @@ use App\Http\Controllers\{
     NotifikasiController,
     PublikasiController,
     RendukAdminController,
+    RendukBpsController,
     RendukUserController,
     RendukWalidataPendukungController,
     RumahSewaController,
@@ -158,6 +159,9 @@ Route::middleware(['admin'])->group(function () {
 
         Route::post('/renduk/verifikasi', [RendukAdminController::class, 'verifikasi'])->name('rendukVerifikasi');
         Route::post('/renduk/batal-verifikasi', [RendukAdminController::class, 'batal_verifikasi'])->name('rendukBatalVerifikasi');
+        Route::post('/renduk/reset-verifikasi', [RendukAdminController::class, 'reset_verifikasi'])->name('rendukResetVerifikasi');
+        Route::post('/renduk/publish', [RendukAdminController::class, 'publish'])->name('rendukPublish');
+        Route::post('/renduk/publish/batal', [RendukAdminController::class, 'batal_publish'])->name('rendukBatalPublish');
 
         Route::get('/grafikDownloadData/{tahun}', [AdminController::class, 'grafikDownloadData'])->name('grafikDownloadData');
 
@@ -478,6 +482,12 @@ Route::middleware(['bps'])->group(function () {
         Route::get('perlu-verifikasi', [BpsController::class, 'index_perlu_verifikasi'])->name('indexPerluVerifikasi');
         Route::get('perlu-verifikasi/search_', [BpsController::class, 'index_cari_perlu_verifikasi'])->name('statistikCariPerluVerifikasi');
 
+        // RENDUK
+        Route::get('/renduk', [RendukBpsController::class, 'index'])->name('rendukIndex');
+        Route::get('renduk/search_', [RendukBpsController::class, 'index_cari'])->name('rendukCari');
+        Route::get('/renduk/detail/{id}', [RendukBpsController::class, 'detail'])->name('rendukDetail');
+        Route::post('/renduk/verifikasi', [RendukBpsController::class, 'verifikasi'])->name('rendukVerifikasi');
+        Route::post('/renduk/batal-verifikasi', [RendukBpsController::class, 'batal_verifikasi'])->name('rendukBatalVerifikasi');
         
         // HALAMAN NOTIFIKASI
         Route::get('notifikasi', [NotifikasiController::class, 'index_bps'])->name('indexNotif');

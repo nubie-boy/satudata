@@ -54,7 +54,7 @@
                             Kembali
                         </a>
 
-                        @if ($renduk->status_verifikasi == "walidata")
+                        @if ($renduk->status_verifikasi == "walidata" AND $renduk->status_publish == 0)
                             <button type="button" data-id="{{ $renduk->id }}" class="btn btn-primary btn-icon left-icon tombol-verifikasi"> <i class="fa fa-edit"></i>
                                 Verifikasi
                             </button>
@@ -89,6 +89,7 @@
                                             <tr>
                                                 <th rowspan="2">Pertanyaan</th>
                                                 <th colspan="3">Verifikator</th>
+                                                <th rowspan="2">Status Publish</th>
                                             </tr>
                                             <tr>
                                                 <th>Walidata Pendukung</th>
@@ -114,6 +115,13 @@
                                                         {{ $item->jawaban }}
                                                     @endforeach
                                                 </td>
+                                                <td>
+                                                    @if ($renduk->status_publish == 0)
+                                                        <span class="badge badge-danger"><i class="fa fa-times"></i></span>
+                                                    @else
+                                                        <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                                                    @endif
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -127,9 +135,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <a href="{{ route('admin.rendukIndex') }}" class="btn btn-default btn-icon left-icon"> <i class="fa fa-arrow-circle-left"></i>
-                            Kembali
-                        </a>
+                        <h6 class="panel-title txt-dark">Data Renduk</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
