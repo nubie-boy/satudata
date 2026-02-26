@@ -212,9 +212,6 @@
                                                     <td>{{ $item->jawaban_1 }}</td>
                                                     <td>{{ $item->jawaban_2 }}</td>
                                                     <td>{{ $item->jawaban_3 }}</td>
-                                                    <td>{{ $item->jawaban_4 }}</td>
-                                                    <td>{{ $item->jawaban_5 }}</td>
-                                                    <td>{{ $item->jawaban_6 }}</td>
                                                 @endforeach
                                             </tr>
                                             <tr align="center">
@@ -223,9 +220,6 @@
                                                     <td>{{ $item->jawaban_1 }}</td>
                                                     <td>{{ $item->jawaban_2 }}</td>
                                                     <td>{{ $item->jawaban_3 }}</td>
-                                                    <td>{{ $item->jawaban_4 }}</td>
-                                                    <td>{{ $item->jawaban_5 }}</td>
-                                                    <td>{{ $item->jawaban_6 }}</td>
                                                 @endforeach
                                             </tr>
                                             <tr align="center">
@@ -234,9 +228,6 @@
                                                     <td>{{ $item->jawaban_1 }}</td>
                                                     <td>{{ $item->jawaban_2 }}</td>
                                                     <td>{{ $item->jawaban_3 }}</td>
-                                                    <td>{{ $item->jawaban_4 }}</td>
-                                                    <td>{{ $item->jawaban_5 }}</td>
-                                                    <td>{{ $item->jawaban_6 }}</td>
                                                 @endforeach
                                             </tr>
                                     </table>
@@ -495,7 +486,7 @@
                                                         @endif
                                                     @endforeach
                                                     <th>
-                                                        @if ($jenis_data->status_verifikasi == "produsen data")
+                                                        <div @if ($jenis_data->status_verifikasi != "produsen data") style="display:none;" @endif>
                                                             <button type="button" id="btnTambahTabel" onclick="tambahFormTabel()"
                                                                 class="btn btn-primary btn-sm"> <i class="fa fa-plus-square"></i>
                                                                 Tambah Data
@@ -524,7 +515,7 @@
                                                                     <i class="fa fa-trash"></i> Hapus Semua Data
                                                                 </button>
                                                             </div>
-                                                        @endif
+                                                        </div>
                                                     </th>
                                                 </tr>
                                             </tfoot>
