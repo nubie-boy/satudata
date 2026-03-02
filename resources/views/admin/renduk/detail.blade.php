@@ -54,7 +54,7 @@
                             Kembali
                         </a>
 
-                        @if ($renduk->status_verifikasi == "walidata" AND count($renduk->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')) < 0 AND $renduk->status_publish == 0)
+                        @if ($renduk->status_verifikasi == "walidata" AND count($renduk->verifikasi->where('verifikator', 'bps')->where('status_verifikasi', 'Sudah Verifikasi')) <= 0 AND $renduk->status_publish == 0)
                             <button type="button" data-id="{{ $renduk->id }}" class="btn btn-primary btn-icon left-icon tombol-verifikasi"> <i class="fa fa-edit"></i>
                                 Verifikasi
                             </button>
