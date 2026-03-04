@@ -188,7 +188,7 @@
                                                         <input type="hidden" class="form-control" name="satuan_edit[]" value="{{ $item->satuan }}">
                                                     </td>
                                                     <td align="center">
-                                                        {{ $item->nilai_2025 }}
+                                                        {{ str_replace('.', ',', $item->nilai_2025) }}
                                                         <input type="hidden" class="form-control" step="0.01" name="nilai_2025_edit[]" value="{{ $item->nilai_2025 }}">
                                                     </td>
                                                     <td align="center">

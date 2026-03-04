@@ -178,7 +178,7 @@
                                                         {{ $item->satuan }}
                                                     </td>
                                                     <td align="center">
-                                                        {{ $item->nilai_2025 }}
+                                                        {{ str_replace('.', ',', $item->nilai_2025) }}
                                                     </td>
                                                 </tr>
                                             @endforeach

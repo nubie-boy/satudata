@@ -308,6 +308,11 @@
                     </div>
                     <div style="text-align: right">
                         @if (($data->count() > 0 AND $renduk->status_pengajuan == 0) || ($renduk->status_pengajuan == 1 AND $renduk->status_verifikasi == 'produsen data'))
+                            <button type="button" id="btnEditTabel" class="btn btn-info"> <i class="fa fa-edit"></i> Edit Data
+                            </button>
+                        @endif
+
+                        @if (($data->count() > 0 AND $renduk->status_pengajuan == 0) || ($renduk->status_pengajuan == 1 AND $renduk->status_verifikasi == 'produsen data'))
                             <button type="button" class="btn btn-dark btn-icon left-icon" data-toggle="modal" data-target="#modal-ajukan">
                                 <i class="fa fa-send"></i> Ajukan
                             </button>
@@ -334,7 +339,9 @@
                                                 <th>Klasifikasi Data</th>
                                                 <th>Satuan</th>
                                                 <th>2025</th>
-                                                <th>Aksi</th>
+                                                @if ($renduk->status_verifikasi == 'produsen data')
+                                                    <th>Aksi</th>
+                                                @endif
                                             </tr>
                                         </thead>
                                         <tbody id="table-body">
@@ -358,36 +365,34 @@
                                                         <input type="hidden" class="form-control" name="satuan_edit[]" value="{{ $item->satuan }}">
                                                     </td>
                                                     <td align="center">
-                                                        {{ $item->nilai_2025 }}
+                                                        {{ str_replace('.', ',', $item->nilai_2025) }}
                                                         <input type="hidden" class="form-control" step="0.01" name="nilai_2025_edit[]" value="{{ $item->nilai_2025 }}">
                                                     </td>
                                                 </tr>
                                             @endforeach
                                         </tbody>
 
-                                        <tfoot>
-                                            <tr>
-                                                <th colspan="6"></th>
-                                                <th style="text-align: center;">
 
-                                                    @if (($data->count() > 0 AND $renduk->status_pengajuan == 0) || ($renduk->status_pengajuan == 1 AND $renduk->status_verifikasi == 'produsen data'))
-                                                        <button type="button" id="btnEditTabel" class="btn btn-info btn-sm"> <i class="fa fa-edit"></i> Edit Data
+                                        @if (($data->count() > 0 AND $renduk->status_pengajuan == 0) || ($renduk->status_pengajuan == 1 AND $renduk->status_verifikasi == 'produsen data'))
+                                            <tfoot>
+                                                <tr>
+                                                    <th colspan="6"></th>
+                                                    <th style="text-align: center;">
+
+                                                        <button type="button" id="btnBatalEdit" class="btn btn-dark btn-sm" style="display:none;">
+                                                            <i class="fa fa-times-circle"></i> Batal Edit
                                                         </button>
-                                                    @endif
 
-                                                    <button type="button" id="btnBatalEdit" class="btn btn-dark btn-sm" style="display:none;">
-                                                        <i class="fa fa-times-circle"></i> Batal Edit
-                                                    </button>
-
-                                                    <br>
-                                                    <div style="margin-top: 2px;">
-                                                        <button type="button" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;">
-                                                            <i class="fa fa-save"></i> Simpan
-                                                        </button>
-                                                    </div>
-                                                </th>
-                                            </tr>
-                                        </tfoot>
+                                                        <br>
+                                                        <div style="margin-top: 2px;">
+                                                            <button type="button" id="btnSimpanSemua" class="btn btn-success btn-sm" style="display: none;">
+                                                                <i class="fa fa-save"></i> Simpan
+                                                            </button>
+                                                        </div>
+                                                    </th>
+                                                </tr>
+                                            </tfoot>
+                                        @endif
 
                                     </table>
                                 </div>
