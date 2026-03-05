@@ -117,12 +117,12 @@ class RendukAdminController extends Controller
     {
         // dd($request->all());
 
-        // $request->validate([
-        //     'nama_data.*'        => 'required',
-        //     'produsen_data.*'    => 'required',
-        //     'klasifikasi_data.*' => 'required',
-        //     'satuan.*'           => 'required',
-        // ]);
+        $request->validate([
+            'nama_data.*'        => 'required',
+            'produsen_data.*'    => 'required',
+            'klasifikasi_data.*' => 'required',
+            'satuan.*'           => 'required',
+        ]);
 
         foreach($request->nama_data as $i => $nama){
 
@@ -137,7 +137,7 @@ class RendukAdminController extends Controller
         }
 
         toastr()->success('Data berhasil disimpan');
-        return redirect()->back();
+        return redirect()->back()->with('foot_focus', true);
     }
 
     public function update(Request $request)
@@ -172,7 +172,7 @@ class RendukAdminController extends Controller
         });
 
         toastr()->success('Data berhasil diubah');
-        return redirect()->back();
+        return redirect()->back()->with('foot_focus', true);
     }
 
 

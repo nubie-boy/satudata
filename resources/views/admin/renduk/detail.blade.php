@@ -163,7 +163,7 @@
                                         </thead>
                                         <tbody id="table-body">
                                             @foreach ($data as $item)
-                                                <tr>
+                                                <tr class="row-lama">
                                                     <td align="center">{{ $loop->iteration }}</td>
                                                     <td>
                                                         {{ $item->nama_data }}
@@ -229,7 +229,7 @@
                                         </tbody>
                                         {{-- TEMPLATE CLONE --}}
 
-                                        <tfoot>
+                                        <tfoot id="foot_focus">
                                             <tr>
                                                 <th colspan="6"></th>
                                                 <th style="text-align: center;">
@@ -288,6 +288,12 @@
 @endsection
 
 @push('script')    
+    @if (Session::has('foot_focus')) 
+        <script>
+            window.location.hash = '#foot_focus';
+        </script>
+    @endif
+
 <script src="{{ asset('assets/axios.js') }}"></script>
     @if ($errors->any())
         @foreach ($errors->all() as $error)
@@ -329,6 +335,23 @@
     </script>
 
     <script>
+        document.getElementById('btnTambahTabel').addEventListener('click', function() {
+            document.querySelectorAll('.row-lama').forEach(function(row) {
+
+                row.querySelectorAll('input, select, textarea').forEach(function(el) {
+                    el.disabled = true;
+                });
+
+            });
+
+        });
+
+        function enableOldRows() {
+            document.querySelectorAll('.row-lama input, .row-lama select').forEach(function(el) {
+                el.disabled = false;
+            });
+        }
+
         const form        = $('#formData');
         const formMethod  = $('#formMethod');
 
@@ -354,6 +377,8 @@
                 $('#btnEditTabel').show();
                 tampilkanHapusDB(false);
                 modeTambah = false;
+
+                enableOldRows();
             }
         }
 
@@ -388,6 +413,7 @@
         $('#btnBatalTambah').click(function(){
             modeTambah = false;
             
+            enableOldRows();
             batalTambahForm();
             tampilkanHapusDB(false); 
         });
