@@ -115,7 +115,7 @@ class RendukAdminController extends Controller
 
     public function simpan(Request $request)
     {
-        // dd($request->all());
+        dd($request->all());
 
         $request->validate([
             'nama_data.*'        => 'required',
