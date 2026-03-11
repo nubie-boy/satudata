@@ -910,7 +910,6 @@
         $(function (){
             // $("#modal-survei").modal({backdrop: 'static', keyboard: false});
             // $("#modal-survei").modal('show');
-            // $("#modal-survei-digital").modal('show');
         });
 
         // PUBLIKASI
@@ -958,11 +957,12 @@
 
         $("#form-download-publikasi").submit(function (e) {
             $('#download-publikasi').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
-
 
         $("#form-download-infografis").submit(function () {
             $('#view-infografis').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
 
         $("#download-infografis").on('shown.bs.modal', function (e) {

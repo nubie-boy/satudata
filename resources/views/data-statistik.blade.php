@@ -331,6 +331,8 @@
     </div>
     <!-- End Blog -->
 
+    @include('modal-survei-digital')
+
 @endsection
 
 @push('script')
@@ -350,18 +352,22 @@
 
         $("#form-download-pdf").submit(function () {
             $('#download-pdf').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
 
         $("#form-download-excell").submit(function () {
             $('#download-excell').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
 
         $("#form-download-json").submit(function () {
             $('#download-json').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
 
         $("#form-download-csv").submit(function () {
             $('#download-csv').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
     </script>
 

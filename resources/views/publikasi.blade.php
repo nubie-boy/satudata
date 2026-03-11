@@ -186,6 +186,7 @@
 
     {{-- MODAL DOWNLOAD PUBLIKASI --}}
     @include('modal-download-publikasi')
+    @include('modal-survei-digital')
 
 @endsection
 
@@ -209,6 +210,7 @@
 
         $("#btn-submit-publikasi").click(function () {
             $('#download-publikasi').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
     </script>
 @endpush

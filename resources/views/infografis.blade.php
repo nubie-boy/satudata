@@ -178,6 +178,7 @@
                         {{-- MODAL VIEW INFOGRAFIS --}}
                         @include('modal-view-infografis')
                         @include('modal-download-infografis')
+                        @include('modal-survei-digital')
 
                         <!-- Start Post Pagination -->
                         <div class="post-pagi-area" style="float: left !important;">
@@ -230,6 +231,7 @@
 
         $("#btn-submit-infografis").click(function () {
             $('#view-infografis').modal('hide');
+            $("#modal-survei-digital").modal('show');
         });
 
         $("#download-infografis").on('shown.bs.modal', function (e) {
