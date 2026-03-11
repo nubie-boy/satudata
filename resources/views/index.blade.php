@@ -808,6 +808,7 @@
     {{-- MODAL VIEW INFOGRAFIS --}}
     @include('modal-view-infografis')
     @include('modal-download-infografis')
+    @include('modal-survei-digital')
     
 
     <!-- Start Contact Area
@@ -860,6 +861,18 @@
     @toastr_js
 	@toastr_render
 
+    <script>
+        fetch("https://surveidigital.spbe.go.id/embed/survey/eyJzdXJ2ZXlfaWQiOjIsInNlcnZpY2VfaWQiOjI3MiwiaG9zdCI6Imh0dHBzOi8vc2F0dWRhdGEuYmFuamFybWFzaW5rb3RhLmdvLmlkIiwia2V5IjoibEpRb25OamcifQ==/embed/")
+        .then(res => res.json())
+        .then(res => {
+
+            if(res.status === 200){
+                document.getElementById("survey-container").innerHTML = res.data.form;
+            }
+
+        });
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @if (Session::has('publikasi_focus')) 
@@ -909,6 +922,7 @@
         $(function (){
             // $("#modal-survei").modal({backdrop: 'static', keyboard: false});
             // $("#modal-survei").modal('show');
+            $("#modal-survei-digital").modal('show');
         });
 
         // PUBLIKASI
