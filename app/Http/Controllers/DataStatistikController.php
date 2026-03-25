@@ -13,6 +13,8 @@ use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\FormVerifikasiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use App\Imports\DataStatistikImport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DataStatistikController extends Controller
 {
@@ -878,7 +880,7 @@ class DataStatistikController extends Controller
         } else {
             toastr()->error('Data gagal dihapus');
         }
-        return back()->with('autofocus', true);
+        return back()->with('stat_focus', true);
     }
 
     public function simpan_grafik(Request $request, $jenis_data_id)
@@ -1052,5 +1054,16 @@ class DataStatistikController extends Controller
             toastr()->success('Reset Verifikasi Berhasil');
             return redirect()->route('admin.walidataIndex');
         }
+    }
+
+    public function import(Request $request)
+    {
+        Excel::import(
+            new DataStatistikImport($request->jenis_data_id),
+            $request->file('file')
+        );
+
+        toastr()->success('Import data berhasil');
+        return redirect()->back()->with('stat_focus', true);
     }
 }

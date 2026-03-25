@@ -5,6 +5,8 @@
 
     <!-- Summernote css -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+    <!-- Jasny-bootstrap CSS -->
+	<link href="{{ asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css') }}" rel="stylesheet" type="text/css"/>
 
 
     <style>
@@ -339,6 +341,12 @@
                     <div class="panel-heading">
                         <div class="pull-left">
                             <h6 class="panel-title txt-dark">Data Statistik</h6>
+                        </div>
+
+                        <div style="float: right">
+                            <button class="btn btn-success btn-sm btn-icon left-icon" data-toggle="modal" data-target="#modal-import">
+                                Import Excel
+                            </button>
                         </div>
 
                         <div style="text-align: right;">
@@ -705,9 +713,30 @@
     @include('admin.data-statistik.hapus-semua')
     @include('admin.walidata.modal-verifikasi')
     @include('admin.walidata.modal-batal-verifikasi')
+    @include('admin.data-statistik.modal-import')
 @endsection
 
 @push('script')
+
+    @if (Session::has('stat_focus')) 
+        <script>
+            window.location.hash = '#tries';
+        </script>
+    @endif
+
+    @if (Session::has('def_focus')) 
+        <script>
+            window.location.hash = '#div_definisi';
+        </script>
+    @endif
+
+    @if (Session::has('def_catatan')) 
+        <script>
+            window.location.hash = '#div_catatan';
+        </script>
+    @endif
+
+	<script src="{{ asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js') }}"></script>
 
     <script>
         function submitForm() {
@@ -986,18 +1015,6 @@
         // Jalankan setup pada semua input awal
         document.querySelectorAll('.input-kolom').forEach(setupInputKolom);
     </script>
-
-    @if (Session::has('def_focus')) 
-        <script>
-            window.location.hash = '#div_definisi';
-        </script>
-    @endif
-
-    @if (Session::has('def_catatan')) 
-        <script>
-            window.location.hash = '#div_catatan';
-        </script>
-    @endif
 
     <!-- sortable -->
 	<script src="{{ asset('assets/dist/js/jquery-ui.min.js') }}"></script>

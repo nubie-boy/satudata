@@ -151,6 +151,8 @@ Route::middleware(['admin'])->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('adminIndex');
 
+        Route::post('/datastatistik/import', [DataStatistikController::class, 'import'])->name('dataStatistikImport');
+
         // RENDUK
         Route::get('/renduk', [RendukAdminController::class, 'index'])->name('rendukIndex');
         Route::get('renduk/search_', [RendukAdminController::class, 'index_cari'])->name('rendukCari');
