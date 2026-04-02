@@ -75,7 +75,7 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                 DB::raw('COALESCE(attribute_detail.tipe_data, attribute.tipe_data) as tipe_data')
             )
             ->where('data_statistik.jenis_data_id', $jenis_data->id)
-            ->orderByRaw('ISNULL(data_statistik.urutan), data_statistik.urutan ASC')
+            ->orderByRaw('COALESCE(data_statistik.urutan, data_statistik.id)')
             ->orderBy('data_statistik.kode_input')
             ->orderBy('data_statistik.id')
             ->get();
@@ -89,6 +89,7 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                     'attribute_id' => $item->attribute_id,
                     'attribute_detail_id' => $item->attribute_detail_id,
                     'tipe_data' => $item->tipe_data,
+                    'urutan' => $item->urutan,
                 ];
             })->toArray();
         
@@ -145,7 +146,7 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
             });
 
         if ($cek_attribute_detail->count() > 0) {
-            $jumlah_kolom = $jenis_data->data_attribute->count() + 2;
+            $jumlah_kolom = $jenis_data->data_attribute->count() + 3;
             $heading = $this->angkaKeAbjad($jumlah_kolom);
             $jumlah_baris = $result->count() + 6;
         } else {

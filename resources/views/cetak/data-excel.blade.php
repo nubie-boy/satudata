@@ -55,22 +55,24 @@
     <table width="100%">
         <thead>
             <tr>
-                <th style="text-align: center;" {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>No</th>
-                @foreach ($jenis_data->data_attribute as $item)
-                    <th style="text-align: center;"
+                <th {{ $jenis_data->globalRowSpan > 0 ? 'rowspan=' . $jenis_data->globalRowSpan . '' : '' }}>
+                    No
+                </th>
+
+                @foreach ($jenis_data->data_attribute->sortBy('urutan') as $item)
+                    <th
                         @if ($item->set_colspan && $item->set_colspan > 0) colspan="{{ $item->set_colspan }}" @elseif ($jenis_data->globalRowSpan > 0) rowspan="2" @endif>
-                        {{ $item->nama_attribute }}</th>
+                        {{ $item->nama_attribute }}
+                    </th>
                 @endforeach
             </tr>
 
             @if ($jenis_data->globalRowSpan > 0)
                 <tr>
                     @foreach ($jenis_data->data_attribute as $key => $attribute)
-                        {{-- @if ($attribute->colspan > 0) --}}
                         @foreach ($attribute->attribute_detail as $item)
-                            <th style="text-align: center;">{{ $item->detail_attribute }}</th>
+                            <th>{{ $item->detail_attribute }}</th>
                         @endforeach
-                        {{-- @endif --}}
                     @endforeach
                 </tr>
             @endif
@@ -84,7 +86,11 @@
                     @foreach ($item['raw_inputs'] as $index => $dataInput)
                         <td style="{{ $dataInput['tipe_data'] == 'number' ? 'text-align: right' : '' }}">
                             @if ($dataInput['tipe_data'] == 'number')
-                                {{ $dataInput['value'] !== null && $dataInput['value'] !== ' ' ? $dataInput['value'] : '' }}
+                                @php
+                                    $val = trim($dataInput['value']);
+                                @endphp
+
+                                {{ is_numeric($val) ? $val : '' }}
                             @else
                                 {{ $dataInput['value'] }}
                             @endif

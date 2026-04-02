@@ -89,6 +89,23 @@
             margin-left: 20px !important;
             padding-left: 20px !important;
         }
+
+        /* DI MODAL IMPORT EXCEL */
+        .fileinput-filename {
+            display: inline-block;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 300px;
+            flex: 1;
+        }
+
+        .fileinput .form-control {
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
     </style>
 
     <!-- Morris Charts CSS -->

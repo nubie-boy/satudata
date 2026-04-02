@@ -1058,12 +1058,32 @@ class DataStatistikController extends Controller
 
     public function import(Request $request)
     {
-        Excel::import(
-            new DataStatistikImport($request->jenis_data_id),
-            $request->file('file')
-        );
+        if (!$request->file('file')) {
+            toastr()->error('File belum dipilih');
+            return redirect()->back()->with('stat_focus', true);
+        }
 
-        toastr()->success('Import data berhasil');
+        $file = $request->file('file');
+
+        $allowedExtensions = ['xls', 'xlsx'];
+        $extension = strtolower($file->getClientOriginalExtension());
+
+        if (!in_array($extension, $allowedExtensions)) {
+            toastr()->error('Format file harus Excel (.xls atau .xlsx)');
+            return redirect()->back()->with('stat_focus', true);
+        }
+
+        try {
+            Excel::import(
+                new DataStatistikImport($request->jenis_data_id),
+                $file
+            );
+
+            toastr()->success('Import data berhasil');
+        } catch (\Exception $e) {
+            toastr()->error('Gagal import: ' . $e->getMessage());
+        }
+
         return redirect()->back()->with('stat_focus', true);
     }
 }
