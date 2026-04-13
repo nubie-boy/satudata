@@ -2,6 +2,8 @@
 
 namespace App\Imports;
 
+use App\Models\AttributeDetail;
+use App\Models\DataAttribute;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Illuminate\Support\Collection;
 use App\Models\DataStatistik;
@@ -9,14 +11,10 @@ use Illuminate\Support\Facades\DB;
 
 class SheetDataStatistikImport implements ToCollection
 {
-   protected $jenis_data_id;
+    protected $jenis_data_id;
 
     private function getAttributeId($headerName)
     {
-        // return DB::table('attribute')
-        //     ->where('nama_attribute', $headerName)
-        //     ->value('id');
-
         return DB::table('attribute')
         ->whereRaw('LOWER(nama_attribute) LIKE ?', ['%' . strtolower(trim($headerName)) . '%'])
         ->value('id');
@@ -24,10 +22,6 @@ class SheetDataStatistikImport implements ToCollection
 
     private function getAttributeDetail($headerName)
     {
-        // return DB::table('attribute_detail')
-        //     ->where('detail_attribute', $headerName)
-        //     ->first();
-
         return DB::table('attribute_detail')
         ->whereRaw('LOWER(TRIM(detail_attribute)) = ?', [strtolower(trim($headerName))])
         ->first();
@@ -49,6 +43,30 @@ class SheetDataStatistikImport implements ToCollection
             $headerUtama  = $rows[3]; // baris 4
             $headerDetail = $rows[4]; // baris 5
 
+            // VALIDASI STRUKTUR TABEL
+            $filtered = collect($headerUtama->toArray())
+                ->map(function ($item) {
+                    return strtolower(trim(preg_replace('/\s+/', ' ', $item)));
+                })
+                ->filter(function ($item) {
+                    return $item !== '' && $item !== 'no';
+                })
+                ->values()
+                ->toArray();
+
+            $cekAttribute = DataAttribute::where('jenis_data_id', $this->jenis_data_id)->get()
+                ->map(function($item) {
+                    return strtolower($item->nama_attribute);
+                })->toArray();
+
+
+            $diffExcel = array_diff($filtered, $cekAttribute); // Excel → DB
+            $diffDB    = array_diff($cekAttribute, $filtered); // DB → Excel
+
+            if (!empty($diffExcel) && !empty($diffDB)) {
+                throw new \Exception('Struktur tabel Excel tidak sesuai');
+            }
+
             $header = [];
 
             foreach ($headerDetail as $i => $col) {
@@ -67,6 +85,7 @@ class SheetDataStatistikImport implements ToCollection
                     return strtolower(trim($h));
                 })->toArray();
 
+
             foreach ($header as $i => $col) {
                 if (strtolower(trim($col)) === 'no') {
                     $noIndex = $i;
@@ -74,7 +93,13 @@ class SheetDataStatistikImport implements ToCollection
                 }
             }
 
-            $dataRows = $rows->slice(5)->values(); // mulai dari baris ke-6
+            $hasDetail = AttributeDetail::whereIn(
+                'attribute_id',
+                DataAttribute::where('jenis_data_id', $this->jenis_data_id)->pluck('id')
+            )->exists();
+
+            $startRow = $hasDetail == false ? 4 : 5;
+            $dataRows = $rows->slice($startRow)->values();
 
             // HAPUS DULU
             if (DB::table('data_statistik')
@@ -139,38 +164,6 @@ class SheetDataStatistikImport implements ToCollection
                         'kode_input' => $kode_input
                     ]);
                 }
-
-                // foreach ($header as $colIndex => $headerName) {
-                //     $headerName = trim($headerName);
-
-                //     if (strtolower($headerName) === 'no') {
-                //         continue;
-                //     }
-
-                //     $value = $row[$colIndex] ?? null;
-
-                //     $detail = $this->getAttributeDetail($headerName);
-
-                //     if ($detail) {
-                //         $attribute_id = $detail->attribute_id;
-                //         $attribute_detail_id = $detail->id;
-                //     } else {
-                //         $attribute_id = $this->getAttributeId($headerName);
-                //         $attribute_detail_id = null;
-                //     }
-
-                //     if (!$attribute_id) {
-                //         continue;
-                //     }
-
-                //     DataStatistik::create([
-                //         'jenis_data_id' => $this->jenis_data_id,
-                //         'attribute_id' => $attribute_id,
-                //         'attribute_detail_id' => $attribute_detail_id,
-                //         'input' => $value,
-                //         'kode_input' => $kode_input
-                //     ]);
-                // }
             }
 
             DB::commit();
