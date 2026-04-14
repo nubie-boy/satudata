@@ -360,16 +360,14 @@
                             <h6 class="panel-title txt-dark">Data Statistik</h6>
                         </div>
 
-                        <div style="float: right">
+                        <div style="text-align: right;">
                             <button class="btn btn-success btn-sm btn-icon left-icon" data-toggle="modal" data-target="#modal-import">
                                 Import Excel
                             </button>
-                        </div>
 
-                        <div style="text-align: right;">
                             @if (($cek_tipe_data_attr->get('skpd') || $cek_tipe_data_attr->get('kecamatan') || $cek_tipe_data_attr->get('kelurahan')))
                                 <a href="{{ route('admin.muatDataTipe', $jenis_data->uuid) }}"
-                                    class="btn btn-dark btn-icon left-icon" onclick="showLoader()"> <i class="fa fa-plus-square"></i>
+                                    class="btn btn-dark btn-icon left-icon btn-sm" onclick="showLoader()"> <i class="fa fa-plus-square"></i>
                                     Muat Data
                                 </a>
                             @endif

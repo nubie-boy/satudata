@@ -16,8 +16,9 @@ class SheetDataStatistikImport implements ToCollection
     private function getAttributeId($headerName)
     {
         return DB::table('attribute')
-        ->whereRaw('LOWER(nama_attribute) LIKE ?', ['%' . strtolower(trim($headerName)) . '%'])
-        ->value('id');
+            ->whereRaw('LOWER(TRIM(nama_attribute)) = ?', [strtolower(trim($headerName))])
+            ->orderBy('id')
+            ->value('id');
     }
 
     private function getAttributeDetail($headerName)
@@ -69,16 +70,23 @@ class SheetDataStatistikImport implements ToCollection
 
             $header = [];
 
-            foreach ($headerDetail as $i => $col) {
+            $maxColumn = max(count($headerUtama), count($headerDetail));
+
+            for ($i = 0; $i < $maxColumn; $i++) {
 
                 $parent = trim($headerUtama[$i] ?? '');
-                $child  = trim($col ?? '');
+                $child  = trim($headerDetail[$i] ?? '');
 
                 if ($child !== '') {
-                    $header[] = $child;
+                    $final = $child;
+                } elseif ($parent !== '') {
+                    $final = $parent;
                 } else {
-                    $header[] = $parent;
+                    $header[$i] = null;
+                    continue;
                 }
+
+                $header[$i] = strtolower(trim($final));
             }
 
             $header = collect($header)->map(function ($h) {
