@@ -35,6 +35,9 @@ class SheetDataStatistikImport implements ToCollection
 
     public function collection(Collection $rows)
     {
+        function normalize($text) {
+            return strtolower(trim(preg_replace('/\s+/', ' ', $text)));
+        }
         DB::beginTransaction();
 
         try {
@@ -128,8 +131,7 @@ class SheetDataStatistikImport implements ToCollection
                 if (
                     empty(array_filter($row->toArray())) ||
                     str_contains($rowText, 'catatan :') ||
-                    str_contains($rowText, 'total') ||
-                    $noValue === ''
+                    str_contains($rowText, 'total')
                 ) {
                     continue;
                 }
@@ -137,6 +139,9 @@ class SheetDataStatistikImport implements ToCollection
                 $kode_input = now()->format('YmdHis') . $rowIndex;
 
                 foreach ($header as $colIndex => $headerName) {
+                    $headerName = normalize($headerName);
+                    $parentName = normalize($parentName);
+
                     $headerName = strtolower(trim($headerName));
 
                     if ($headerName === 'no' || $headerName === '') {
