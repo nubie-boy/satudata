@@ -87,9 +87,11 @@ class SheetDataStatistikImport implements ToCollection
                 }
             }
 
-            $header = collect($header)->map(function ($h) {
-                    return strtolower(trim($h));
-                })->toArray();
+            $header = collect($header)
+            ->map(fn($h) => strtolower(trim($h)))
+            ->filter(fn($h) => $h !== null && $h !== '')
+            ->values()
+            ->toArray();
 
 
             foreach ($header as $i => $col) {
@@ -118,7 +120,15 @@ class SheetDataStatistikImport implements ToCollection
             }
 
             foreach ($dataRows as $rowIndex => $row) {
-                $rowArray = $row->toArray();
+                $rowArray = collect($row->toArray())
+                    ->map(function ($item) {
+                        return is_string($item)
+                            ? trim(preg_replace('/\s+/', ' ', $item))
+                            : $item;
+                    })
+                    ->values()
+                    ->toArray();
+
                 $rowText = strtolower(implode(' ', $rowArray));
 
                 $noValue = $noIndex !== null ? trim($rowArray[$noIndex] ?? '') : null;
@@ -141,34 +151,43 @@ class SheetDataStatistikImport implements ToCollection
                         continue;
                     }
 
-                    $value = $row[$colIndex] ?? null;
+                    $rowArray = array_values($row->toArray());
+                    $headerFix = array_values($header);
+                    foreach ($headerFix as $colIndex => $headerName) {
 
-                    // Ambil parent (header utama)
-                    $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
+                        if ($headerName === 'no' || $headerName === '') {
+                            continue;
+                        }
 
-                    // Coba detail dulu
-                    $detail = $this->getAttributeDetail($headerName);
+                        $value = $rowArray[$colIndex] ?? null;
 
-                    if ($detail) {
-                        $attribute_id = $detail->attribute_id;
-                        $attribute_detail_id = $detail->id;
-                    } else {
-                        // fallback ke parent (INI KUNCI)
-                        $attribute_id = $this->getAttributeId($parentName ?: $headerName);
-                        $attribute_detail_id = null;
+                        // Ambil parent (header utama)
+                        $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
+
+                        // Coba detail dulu
+                        $detail = $this->getAttributeDetail($headerName);
+
+                        if ($detail) {
+                            $attribute_id = $detail->attribute_id;
+                            $attribute_detail_id = $detail->id;
+                        } else {
+                            // fallback ke parent (INI KUNCI)
+                            $attribute_id = $this->getAttributeId($parentName ?: $headerName);
+                            $attribute_detail_id = null;
+                        }
+
+                        if (empty($attribute_id)) {
+                            continue;
+                        }
+
+                        DataStatistik::create([
+                            'jenis_data_id' => $this->jenis_data_id,
+                            'attribute_id' => $attribute_id,
+                            'attribute_detail_id' => $attribute_detail_id,
+                            'input' => $value,
+                            'kode_input' => $kode_input
+                        ]);
                     }
-
-                    if (empty($attribute_id)) {
-                        continue;
-                    }
-
-                    DataStatistik::create([
-                        'jenis_data_id' => $this->jenis_data_id,
-                        'attribute_id' => $attribute_id,
-                        'attribute_detail_id' => $attribute_detail_id,
-                        'input' => $value,
-                        'kode_input' => $kode_input
-                    ]);
                 }
             }
 
