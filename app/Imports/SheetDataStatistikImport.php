@@ -90,8 +90,7 @@ class SheetDataStatistikImport implements ToCollection
             $header = collect($header)
             ->map(fn($h) => strtolower(trim($h)))
             ->filter(fn($h) => $h !== null && $h !== '')
-            ->values()
-            ->toArray();
+            ->toArray(); //
 
 
             foreach ($header as $i => $col) {
@@ -120,6 +119,7 @@ class SheetDataStatistikImport implements ToCollection
             }
 
             foreach ($dataRows as $rowIndex => $row) {
+
                 $rowArray = collect($row->toArray())
                     ->map(function ($item) {
                         return is_string($item)
@@ -128,6 +128,7 @@ class SheetDataStatistikImport implements ToCollection
                     })
                     ->values()
                     ->toArray();
+                    
 
                 $rowText = strtolower(implode(' ', $rowArray));
 
@@ -145,49 +146,37 @@ class SheetDataStatistikImport implements ToCollection
 
                 foreach ($header as $colIndex => $headerName) {
 
-                    $headerName = strtolower(trim($headerName));
-
-                    if ($headerName === 'no' || $headerName === '') {
+                    if ($headerName === 'no' || $headerName === '' || $headerName === null) {
                         continue;
                     }
 
-                    $rowArray = array_values($row->toArray());
-                    $headerFix = array_values($header);
-                    foreach ($headerFix as $colIndex => $headerName) {
+                    $value = $rowArray[$colIndex] ?? null;
 
-                        if ($headerName === 'no' || $headerName === '') {
-                            continue;
-                        }
+                    // Ambil parent
+                    $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
 
-                        $value = $rowArray[$colIndex] ?? null;
+                    // Cek detail
+                    $detail = $this->getAttributeDetail($headerName);
 
-                        // Ambil parent (header utama)
-                        $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
-
-                        // Coba detail dulu
-                        $detail = $this->getAttributeDetail($headerName);
-
-                        if ($detail) {
-                            $attribute_id = $detail->attribute_id;
-                            $attribute_detail_id = $detail->id;
-                        } else {
-                            // fallback ke parent (INI KUNCI)
-                            $attribute_id = $this->getAttributeId($parentName ?: $headerName);
-                            $attribute_detail_id = null;
-                        }
-
-                        if (empty($attribute_id)) {
-                            continue;
-                        }
-
-                        DataStatistik::create([
-                            'jenis_data_id' => $this->jenis_data_id,
-                            'attribute_id' => $attribute_id,
-                            'attribute_detail_id' => $attribute_detail_id,
-                            'input' => $value,
-                            'kode_input' => $kode_input
-                        ]);
+                    if ($detail) {
+                        $attribute_id = $detail->attribute_id;
+                        $attribute_detail_id = $detail->id;
+                    } else {
+                        $attribute_id = $this->getAttributeId($parentName ?: $headerName);
+                        $attribute_detail_id = null;
                     }
+
+                    if (empty($attribute_id)) {
+                        continue;
+                    }
+
+                    DataStatistik::create([
+                        'jenis_data_id' => $this->jenis_data_id,
+                        'attribute_id' => $attribute_id,
+                        'attribute_detail_id' => $attribute_detail_id,
+                        'input' => $value,
+                        'kode_input' => $kode_input
+                    ]);
                 }
             }
 
