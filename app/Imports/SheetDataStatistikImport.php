@@ -16,8 +16,10 @@ class SheetDataStatistikImport implements ToCollection
     private function getAttributeId($headerName)
     {
         return DB::table('attribute')
-        ->whereRaw('LOWER(nama_attribute) LIKE ?', ['%' . strtolower(trim($headerName)) . '%'])
-        ->value('id');
+            ->whereRaw('LOWER(TRIM(nama_attribute)) = ?', [
+                strtolower(trim($headerName))
+            ])
+            ->value('id');
     }
 
     private function getAttributeDetail($headerName)
@@ -119,10 +121,13 @@ class SheetDataStatistikImport implements ToCollection
             foreach ($dataRows as $rowIndex => $row) {
                 $rowArray = $row->toArray();
 
-                // dd([
-                //     'header' => $header,
-                //     'row' => $rowArray
-                // ]);
+                dd([
+                    'header' => $headerName,
+                    'value' => $value,
+                    'attribute_id' => $attribute_id,
+                    'attribute_detail_id' => $attribute_detail_id
+                ]);
+
                 $rowText = strtolower(implode(' ', $rowArray));
 
                 $noValue = $noIndex !== null ? trim($rowArray[$noIndex] ?? '') : null;
@@ -146,7 +151,7 @@ class SheetDataStatistikImport implements ToCollection
                     }
 
                     // $value = $row[$colIndex] ?? null;
-                    $value = $rowArray[$colIndex] ?? null;
+                    $value = $rowArray[$colIndex] ?? null; // cadangan
 
                     // Ambil parent (header utama)
                     $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
@@ -171,7 +176,7 @@ class SheetDataStatistikImport implements ToCollection
                         'jenis_data_id' => $this->jenis_data_id,
                         'attribute_id' => $attribute_id,
                         'attribute_detail_id' => $attribute_detail_id,
-                        'input' => $value,
+                        'input' => (string) $value,
                         'kode_input' => $kode_input
                     ]);
                 }
