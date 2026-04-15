@@ -328,7 +328,7 @@ class RendukAdminController extends Controller
             }
 
             toastr()->success('Reset Verifikasi Berhasil');
-            return redirect()->route('admin.walidataIndex');
+            return redirect()->route('admin.rendukIndex');
         }
     }
 

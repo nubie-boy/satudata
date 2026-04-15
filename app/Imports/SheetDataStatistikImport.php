@@ -16,10 +16,8 @@ class SheetDataStatistikImport implements ToCollection
     private function getAttributeId($headerName)
     {
         return DB::table('attribute')
-            ->whereRaw('LOWER(TRIM(nama_attribute)) = ?', [
-                strtolower(trim($headerName))
-            ])
-            ->value('id');
+        ->whereRaw('LOWER(nama_attribute) LIKE ?', ['%' . strtolower(trim($headerName)) . '%'])
+        ->value('id');
     }
 
     private function getAttributeDetail($headerName)
@@ -71,26 +69,21 @@ class SheetDataStatistikImport implements ToCollection
 
             $header = [];
 
-            $max = max(count($headerUtama), count($headerDetail));
+            foreach ($headerDetail as $i => $col) {
 
-            for ($i = 0; $i < $max; $i++) {
-
-                $parent = strtolower(trim($headerUtama[$i] ?? ''));
-                $child  = strtolower(trim($headerDetail[$i] ?? ''));
+                $parent = trim($headerUtama[$i] ?? '');
+                $child  = trim($col ?? '');
 
                 if ($child !== '') {
-                    $header[$i] = $child;
-                } elseif ($parent !== '') {
-                    $header[$i] = $parent;
+                    $header[] = $child;
                 } else {
-                    $header[$i] = null;
+                    $header[] = $parent;
                 }
             }
 
-            $header = collect($header)
-            ->map(fn($h) => strtolower(trim($h)))
-            ->filter(fn($h) => $h !== null && $h !== '')
-            ->toArray(); //
+            $header = collect($header)->map(function ($h) {
+                    return strtolower(trim($h));
+                })->toArray();
 
 
             foreach ($header as $i => $col) {
@@ -119,17 +112,7 @@ class SheetDataStatistikImport implements ToCollection
             }
 
             foreach ($dataRows as $rowIndex => $row) {
-
-                $rowArray = collect($row->toArray())
-                    ->map(function ($item) {
-                        return is_string($item)
-                            ? trim(preg_replace('/\s+/', ' ', $item))
-                            : $item;
-                    })
-                    ->values()
-                    ->toArray();
-                    
-
+                $rowArray = $row->toArray();
                 $rowText = strtolower(implode(' ', $rowArray));
 
                 $noValue = $noIndex !== null ? trim($rowArray[$noIndex] ?? '') : null;
@@ -137,7 +120,8 @@ class SheetDataStatistikImport implements ToCollection
                 if (
                     empty(array_filter($row->toArray())) ||
                     str_contains($rowText, 'catatan :') ||
-                    str_contains($rowText, 'total')
+                    str_contains($rowText, 'total') ||
+                    $noValue === ''
                 ) {
                     continue;
                 }
@@ -145,23 +129,25 @@ class SheetDataStatistikImport implements ToCollection
                 $kode_input = now()->format('YmdHis') . $rowIndex;
 
                 foreach ($header as $colIndex => $headerName) {
+                    $headerName = strtolower(trim($headerName));
 
-                    if ($headerName === 'no' || $headerName === '' || $headerName === null) {
+                    if ($headerName === 'no' || $headerName === '') {
                         continue;
                     }
 
-                    $value = $rowArray[$colIndex] ?? null;
+                    $value = $row[$colIndex] ?? null;
 
-                    // Ambil parent
+                    // Ambil parent (header utama)
                     $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
 
-                    // Cek detail
+                    // Coba detail dulu
                     $detail = $this->getAttributeDetail($headerName);
 
                     if ($detail) {
                         $attribute_id = $detail->attribute_id;
                         $attribute_detail_id = $detail->id;
                     } else {
+                        // fallback ke parent (INI KUNCI)
                         $attribute_id = $this->getAttributeId($parentName ?: $headerName);
                         $attribute_detail_id = null;
                     }

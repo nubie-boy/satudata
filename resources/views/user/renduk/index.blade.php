@@ -458,6 +458,7 @@
             cell.html(`
                 <input type="${type}" 
                     class="form-control form-control-sm" 
+                    style="width: 200px;"
                     name="${name}" 
                     value="${value}">
             `);
