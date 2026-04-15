@@ -119,10 +119,10 @@ class SheetDataStatistikImport implements ToCollection
             foreach ($dataRows as $rowIndex => $row) {
                 $rowArray = $row->toArray();
 
-                dd([
-                    'header' => $header,
-                    'row' => $rowArray
-                ]);
+                // dd([
+                //     'header' => $header,
+                //     'row' => $rowArray
+                // ]);
                 $rowText = strtolower(implode(' ', $rowArray));
 
                 $noValue = $noIndex !== null ? trim($rowArray[$noIndex] ?? '') : null;
