@@ -196,6 +196,7 @@ foreach ($header as $colIndex => $headerName) {
         : null;
 
     $debug[] = [
+        'jenis_data_id' => $this->jenis_data_id,
         'header_excel' => $headerName,
         'value_excel' => $value,
         'attribute_id' => $attribute_id,
