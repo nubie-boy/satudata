@@ -121,7 +121,11 @@
                 <td>Catatan :</td>
             </tr>
             <tr>
-                <td>{{ $jenis_data->catatan }}</td>
+                <td>
+                    @if ($jenis_data->catatan)
+                        {{ $jenis_data->catatan }}
+                    @endif
+                </td>
             </tr>
         </tfoot>
     </table>

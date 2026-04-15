@@ -145,15 +145,43 @@ class DataStatistikExport implements FromView, ShouldAutoSize, WithEvents, WithT
                 return collect($row);
             });
 
-        if ($cek_attribute_detail->count() > 0) {
-            $jumlah_kolom = $jenis_data->data_attribute->count() + 3;
-            $heading = $this->angkaKeAbjad($jumlah_kolom);
-            $jumlah_baris = $result->count() + 6;
-        } else {
-            $jumlah_kolom = $jenis_data->data_attribute->count() + 1;
-            $heading = $this->angkaKeAbjad($jumlah_kolom);
-            $jumlah_baris = $result->count() + 5;
+        // if ($cek_attribute_detail->count() > 0) {
+        //     $jumlah_kolom = $jenis_data->data_attribute->count() + 3;
+        //     $heading = $this->angkaKeAbjad($jumlah_kolom);
+        //     $jumlah_baris = $result->count() + 6;
+        // } else {
+        //     $jumlah_kolom = $jenis_data->data_attribute->count() + 1;
+        //     $heading = $this->angkaKeAbjad($jumlah_kolom);
+        //     $jumlah_baris = $result->count() + 5;
+        // }
+
+        // ================== HITUNG KOLOM DINAMIS ==================
+        $jumlah_kolom = 0;
+        $jumlah_kolom += 1; // No
+
+        foreach ($jenis_data->data_attribute as $attr) {
+
+            if ($attr->attribute_detail->isNotEmpty()) {
+                $jumlah_kolom += $attr->attribute_detail->count();
+            } else {
+                $jumlah_kolom += 1;
+            }
         }
+
+        // kalau ada kolom tambahan (misal: Nama, Jumlah, dll)
+        // $jumlah_kolom += 2; 
+
+        $heading = $this->angkaKeAbjad($jumlah_kolom);
+
+        $hasDetail = $jenis_data->data_attribute
+            ->filter(fn($attr) => $attr->attribute_detail->isNotEmpty())
+            ->count() > 0;
+
+        $baseRow = $hasDetail ? 6 : 5;
+
+        $jumlah_baris = $result->count() > 0
+            ? $result->count() + $baseRow
+            : $baseRow;
 
         return [
             AfterSheet::class => function(AfterSheet $event) use ($result, $heading, $jumlah_baris) {
