@@ -180,11 +180,6 @@ class SheetDataStatistikImport implements ToCollection
                         'kode_input' => $kode_input
                     ]);
                 }
-
-                dd([
-    'before_insert' => $valueFinal[2],
-    'type' => gettype($valueFinal[2])
-]);
             }
 
             DB::commit();
