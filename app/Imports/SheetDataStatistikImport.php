@@ -16,6 +16,7 @@ class SheetDataStatistikImport implements ToCollection
     private function getAttributeId($headerName)
     {
         return DB::table('attribute')
+            ->where('jenis_data_id', $this->jenis_data_id) // 🔥 FILTER PENTING
             ->whereRaw('LOWER(TRIM(nama_attribute)) = ?', [
                 strtolower(trim($headerName))
             ])
@@ -24,9 +25,14 @@ class SheetDataStatistikImport implements ToCollection
 
     private function getAttributeDetail($headerName)
     {
-        return DB::table('attribute_detail')
-        ->whereRaw('LOWER(TRIM(detail_attribute)) = ?', [strtolower(trim($headerName))])
-        ->first();
+        return DB::table('attribute_detail as ad')
+            ->join('attribute as a', 'a.id', '=', 'ad.attribute_id')
+            ->where('a.jenis_data_id', $this->jenis_data_id) // 🔥 WAJIB
+            ->whereRaw('LOWER(TRIM(ad.detail_attribute)) = ?', [
+                strtolower(trim($headerName))
+            ])
+            ->select('ad.*')
+            ->first();
     }
 
     public function __construct($jenis_data_id)
@@ -71,19 +77,15 @@ class SheetDataStatistikImport implements ToCollection
 
             $header = [];
 
-            $max = max(count($headerUtama), count($headerDetail));
+            foreach ($headerDetail as $i => $col) {
 
-            for ($i = 0; $i < $max; $i++) {
-
-                $parent = strtolower(trim($headerUtama[$i] ?? ''));
-                $child  = strtolower(trim($headerDetail[$i] ?? ''));
+                $parent = trim($headerUtama[$i] ?? '');
+                $child  = trim($col ?? '');
 
                 if ($child !== '') {
-                    $header[$i] = $child;
-                } elseif ($parent !== '') {
-                    $header[$i] = $parent;
+                    $header[] = $child;
                 } else {
-                    $header[$i] = null;
+                    $header[] = $parent;
                 }
             }
 
@@ -117,14 +119,9 @@ class SheetDataStatistikImport implements ToCollection
                     ->delete();
             }
 
-
             foreach ($dataRows as $rowIndex => $row) {
-                $rowArray = $row->toArray();
-
-                // dd([
-                //     'header' => $header,
-                //     'row' => $rowArray
-                // ]);
+                // $rowArray = $row->toArray();
+                $rowArray = array_values($row->toArray());
 
                 $rowText = strtolower(implode(' ', $rowArray));
 
@@ -149,10 +146,11 @@ class SheetDataStatistikImport implements ToCollection
                     }
 
                     // $value = $row[$colIndex] ?? null;
-                    $value = $rowArray[$colIndex] ?? null; // cadangan
+                    $value = $rowArray[$colIndex] ?? null;
 
                     // Ambil parent (header utama)
-                    $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
+                    // $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
+                    $parentName = strtolower(trim(preg_replace('/\s+/', ' ', $headerUtama[$colIndex] ?? '')));
 
                     // Coba detail dulu
                     $detail = $this->getAttributeDetail($headerName);
@@ -170,13 +168,51 @@ class SheetDataStatistikImport implements ToCollection
                         continue;
                     }
 
-                    $valueFinal = (string) $value;
+                    $debug = [];
+
+foreach ($header as $colIndex => $headerName) {
+
+    if ($headerName === 'no' || $headerName === '') {
+        continue;
+    }
+
+    $value = $rowArray[$colIndex] ?? null;
+
+    $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
+
+    $detail = $this->getAttributeDetail($headerName);
+
+    if ($detail) {
+        $attribute_id = $detail->attribute_id;
+        $attribute_detail_id = $detail->id;
+    } else {
+        $attribute_id = $this->getAttributeId($parentName ?: $headerName);
+        $attribute_detail_id = null;
+    }
+
+    $attributeData = DB::table('attribute')->where('id', $attribute_id)->first();
+    $detailData = $attribute_detail_id
+        ? DB::table('attribute_detail')->where('id', $attribute_detail_id)->first()
+        : null;
+
+    $debug[] = [
+        'header_excel' => $headerName,
+        'value_excel' => $value,
+        'attribute_id' => $attribute_id,
+        'attribute_detail_id' => $attribute_detail_id,
+        'attribute_name_db' => $attributeData->nama_attribute ?? null,
+        'attribute_type_db' => $attributeData->tipe_data ?? null,
+        'detail_name_db' => $detailData->detail_attribute ?? null,
+    ];
+}
+
+dd($debug);
 
                     DataStatistik::create([
                         'jenis_data_id' => $this->jenis_data_id,
                         'attribute_id' => $attribute_id,
                         'attribute_detail_id' => $attribute_detail_id,
-                        'input' => $valueFinal,
+                        'input' => is_null($value) ? null : (string) $value, // 🔥 WAJIB
                         'kode_input' => $kode_input
                     ]);
                 }
