@@ -111,6 +111,8 @@ class SheetDataStatistikImport implements ToCollection
                     ->delete();
             }
 
+            dd($dataRows);
+
             foreach ($dataRows as $rowIndex => $row) {
                 $rowArray = $row->toArray();
                 $rowText = strtolower(implode(' ', $rowArray));
