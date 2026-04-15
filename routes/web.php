@@ -368,6 +368,8 @@ Route::middleware(['user'])->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('index');
 
 
+        Route::post('/datastatistik/import', [DataStatistikUserController::class, 'import'])->name('dataStatistikImport');
+
         // RENDUK
         Route::get('/renduk', [RendukUserController::class, 'index'])->name('rendukIndex');
         Route::put('/renduk/update', [RendukUserController::class, 'update'])->name('rendukUpdate');

@@ -14,6 +14,9 @@ use App\Http\Controllers\NotifikasiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
+use App\Imports\DataStatistikImport;
+use Maatwebsite\Excel\Facades\Excel;
+
 class DataStatistikUserController extends Controller
 {
     private function muat_data_tipe($uuid)
@@ -646,5 +649,36 @@ class DataStatistikUserController extends Controller
 
 
         return view('user.data-statistik.cetak', compact('jenis_data', 'result', 'sum'));
+    }
+
+    public function import(Request $request)
+    {
+        if (!$request->file('file')) {
+            toastr()->error('File belum dipilih');
+            return redirect()->back()->with('stat_focus', true);
+        }
+
+        $file = $request->file('file');
+
+        $allowedExtensions = ['xls', 'xlsx'];
+        $extension = strtolower($file->getClientOriginalExtension());
+
+        if (!in_array($extension, $allowedExtensions)) {
+            toastr()->error('Format file harus Excel (.xls atau .xlsx)');
+            return redirect()->back()->with('stat_focus', true);
+        }
+
+        try {
+            Excel::import(
+                new DataStatistikImport($request->jenis_data_id),
+                $file
+            );
+
+            toastr()->success('Import data berhasil');
+        } catch (\Exception $e) {
+            toastr()->error('Gagal import: ' . $e->getMessage());
+        }
+
+        return redirect()->back()->with('stat_focus', true);
     }
 }

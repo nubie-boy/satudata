@@ -5,6 +5,8 @@
 
     <!-- Summernote css -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css" rel="stylesheet">
+    <!-- Jasny-bootstrap CSS -->
+	<link href="{{ asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css') }}" rel="stylesheet" type="text/css"/>
 
     <style>
         table thead tr th {
@@ -89,6 +91,23 @@
             list-style-type: disc !important;
             margin-left: 20px !important;
             padding-left: 20px !important;
+        }
+
+        /* DI MODAL IMPORT EXCEL */
+        .fileinput-filename {
+            display: inline-block;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 300px;
+            flex: 1;
+        }
+
+        .fileinput .form-control {
+            overflow: hidden;
+            display: flex;
+            align-items: center;
         }
     </style>
 
@@ -346,6 +365,12 @@
                     <div class="panel-heading">
                         <div class="pull-left">
                             <h6 class="panel-title txt-dark">Data Statistik</h6>
+                        </div>
+
+                        <div style="text-align: right;">
+                            <button class="btn btn-success btn-sm btn-icon left-icon" data-toggle="modal" data-target="#modal-import">
+                                Import Excel
+                            </button>
                         </div>
 
                         <div class="clearfix"></div>
@@ -614,9 +639,19 @@
 
     @include('user.data-statistik.hapus')
     @include('user.data-statistik.hapus-semua')
+    @include('user.data-statistik.modal-import')
 @endsection
 
 @push('script')
+
+    @if (Session::has('stat_focus')) 
+        <script>
+            window.location.hash = '#tries';
+        </script>
+    @endif
+
+
+	<script src="{{ asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js') }}"></script>
 
     <script>
         function submitForm() {
