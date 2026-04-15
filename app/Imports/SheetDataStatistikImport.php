@@ -168,46 +168,46 @@ class SheetDataStatistikImport implements ToCollection
                         continue;
                     }
 
-                    $debug = [];
+                    // $debug = [];
 
-foreach ($header as $colIndex => $headerName) {
+                    // foreach ($header as $colIndex => $headerName) {
 
-    if ($headerName === 'no' || $headerName === '') {
-        continue;
-    }
+                    //     if ($headerName === 'no' || $headerName === '') {
+                    //         continue;
+                    //     }
 
-    $value = $rowArray[$colIndex] ?? null;
+                    //     $value = $rowArray[$colIndex] ?? null;
 
-    $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
+                    //     $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
 
-    $detail = $this->getAttributeDetail($headerName);
+                    //     $detail = $this->getAttributeDetail($headerName);
 
-    if ($detail) {
-        $attribute_id = $detail->attribute_id;
-        $attribute_detail_id = $detail->id;
-    } else {
-        $attribute_id = $this->getAttributeId($parentName ?: $headerName);
-        $attribute_detail_id = null;
-    }
+                    //     if ($detail) {
+                    //         $attribute_id = $detail->attribute_id;
+                    //         $attribute_detail_id = $detail->id;
+                    //     } else {
+                    //         $attribute_id = $this->getAttributeId($parentName ?: $headerName);
+                    //         $attribute_detail_id = null;
+                    //     }
 
-    $attributeData = DB::table('attribute')->where('id', $attribute_id)->first();
-    $detailData = $attribute_detail_id
-        ? DB::table('attribute_detail')->where('id', $attribute_detail_id)->first()
-        : null;
+                    //     $attributeData = DB::table('attribute')->where('id', $attribute_id)->first();
+                    //     $detailData = $attribute_detail_id
+                    //         ? DB::table('attribute_detail')->where('id', $attribute_detail_id)->first()
+                    //         : null;
 
-    $debug[] = [
-        'jenis_data_id' => $this->jenis_data_id,
-        'header_excel' => $headerName,
-        'value_excel' => $value,
-        'attribute_id' => $attribute_id,
-        'attribute_detail_id' => $attribute_detail_id,
-        'attribute_name_db' => $attributeData->nama_attribute ?? null,
-        'attribute_type_db' => $attributeData->tipe_data ?? null,
-        'detail_name_db' => $detailData->detail_attribute ?? null,
-    ];
-}
+                    //     $debug[] = [
+                    //         'jenis_data_id' => $this->jenis_data_id,
+                    //         'header_excel' => $headerName,
+                    //         'value_excel' => $value,
+                    //         'attribute_id' => $attribute_id,
+                    //         'attribute_detail_id' => $attribute_detail_id,
+                    //         'attribute_name_db' => $attributeData->nama_attribute ?? null,
+                    //         'attribute_type_db' => $attributeData->tipe_data ?? null,
+                    //         'detail_name_db' => $detailData->detail_attribute ?? null,
+                    //     ];
+                    // }
 
-dd($debug);
+                    // dd($debug);
 
                     DataStatistik::create([
                         'jenis_data_id' => $this->jenis_data_id,
