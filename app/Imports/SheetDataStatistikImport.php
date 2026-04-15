@@ -69,15 +69,19 @@ class SheetDataStatistikImport implements ToCollection
 
             $header = [];
 
-            foreach ($headerDetail as $i => $col) {
+            $max = max(count($headerUtama), count($headerDetail));
 
-                $parent = trim($headerUtama[$i] ?? '');
-                $child  = trim($col ?? '');
+            for ($i = 0; $i < $max; $i++) {
+
+                $parent = strtolower(trim($headerUtama[$i] ?? ''));
+                $child  = strtolower(trim($headerDetail[$i] ?? ''));
 
                 if ($child !== '') {
-                    $header[] = $child;
+                    $header[$i] = $child;
+                } elseif ($parent !== '') {
+                    $header[$i] = $parent;
                 } else {
-                    $header[] = $parent;
+                    $header[$i] = null;
                 }
             }
 
@@ -111,10 +115,14 @@ class SheetDataStatistikImport implements ToCollection
                     ->delete();
             }
 
-            dd($dataRows);
 
             foreach ($dataRows as $rowIndex => $row) {
                 $rowArray = $row->toArray();
+
+                dd([
+                    'header' => $header,
+                    'row' => $rowArray
+                ]);
                 $rowText = strtolower(implode(' ', $rowArray));
 
                 $noValue = $noIndex !== null ? trim($rowArray[$noIndex] ?? '') : null;
@@ -137,7 +145,8 @@ class SheetDataStatistikImport implements ToCollection
                         continue;
                     }
 
-                    $value = $row[$colIndex] ?? null;
+                    // $value = $row[$colIndex] ?? null;
+                    $value = $rowArray[$colIndex] ?? null;
 
                     // Ambil parent (header utama)
                     $parentName = strtolower(trim($headerUtama[$colIndex] ?? ''));
