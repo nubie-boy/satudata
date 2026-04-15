@@ -120,14 +120,6 @@ class SheetDataStatistikImport implements ToCollection
 
             foreach ($dataRows as $rowIndex => $row) {
                 $rowArray = $row->toArray();
-
-                dd([
-                    'header' => $headerName,
-                    'value' => $value,
-                    'attribute_id' => $attribute_id,
-                    'attribute_detail_id' => $attribute_detail_id
-                ]);
-
                 $rowText = strtolower(implode(' ', $rowArray));
 
                 $noValue = $noIndex !== null ? trim($rowArray[$noIndex] ?? '') : null;
@@ -171,6 +163,13 @@ class SheetDataStatistikImport implements ToCollection
                     if (empty($attribute_id)) {
                         continue;
                     }
+
+                    dd([
+                        'header' => $headerName,
+                        'value' => $value,
+                        'attribute_id' => $attribute_id,
+                        'attribute_detail_id' => $attribute_detail_id
+                    ]);
 
                     DataStatistik::create([
                         'jenis_data_id' => $this->jenis_data_id,
