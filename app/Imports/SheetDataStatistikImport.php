@@ -164,12 +164,13 @@ class SheetDataStatistikImport implements ToCollection
                         continue;
                     }
 
-                    dd([
-                        'header' => $headerName,
-                        'value' => $value,
-                        'attribute_id' => $attribute_id,
-                        'attribute_detail_id' => $attribute_detail_id
-                    ]);
+                    // dump([
+                    //     'header' => $headerName,
+                    //     'value' => $value,
+                    //     'attribute_id' => $attribute_id,
+                    //     'attribute_detail_id' => $attribute_detail_id
+                    // ]);
+                    // exit;
 
                     DataStatistik::create([
                         'jenis_data_id' => $this->jenis_data_id,
