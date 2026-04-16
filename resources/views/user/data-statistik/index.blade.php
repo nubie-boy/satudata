@@ -367,11 +367,13 @@
                             <h6 class="panel-title txt-dark">Data Statistik</h6>
                         </div>
 
-                        <div style="text-align: right;">
-                            <button class="btn btn-success btn-sm btn-icon left-icon" data-toggle="modal" data-target="#modal-import">
-                                Import Excel
-                            </button>
-                        </div>
+                        @if ($jenis_data->status_verifikasi == "produsen data")
+                            <div style="text-align: right;">
+                                <button class="btn btn-success btn-sm btn-icon left-icon" data-toggle="modal" data-target="#modal-import">
+                                    Import Excel
+                                </button>
+                            </div>
+                        @endif
 
                         <div class="clearfix"></div>
                     </div>
