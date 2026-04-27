@@ -158,7 +158,7 @@
                                     
                                     <div style="color: black; word-wrap: break-word; white-space: normal;">
                                         <span style="font-weight: bold;">Catatan :</span> <br>
-                                        <span style="text-align: justify;">{{ $jenis_data->catatan }}</span>
+                                        <span style="text-align: justify;">{!! $jenis_data->catatan !!}</span>
                                     </div>
 
                                     <br><br>
