@@ -111,15 +111,15 @@
                                             </div> 
                                         </form>
 
-                                        @if($uraibidang != '')
-                                            <div class="mb-5" style="text-align: center; font-weight: bold; font-size: 20px; color: black;">
+                                        <div class="mb-2" style="text-align: center; margin: auto; font-weight: bold; font-size: 20px; color: black;">
+                                            @if ($uraibidang)
                                                 Menampilkan  Data Statistik Sektoral SIPD E-Walidata Berdasarkan Bidang <br> <u>{{ $uraibidang }}</u>
-                                            </div>
-                                            <hr>
-                                        @endif
+                                            @endif
+                                        </div>
+                                        <hr>
                                         
                                         <p>
-                                            <div class="table-responsive">
+                                            <div class="table-responsive mt-3">
                                                 <table id="datable_1" style="width: 99.8% !important;" class="table table-bordered table-striped display">
                                                     <thead>
                                                         <tr>

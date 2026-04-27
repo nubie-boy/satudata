@@ -78,11 +78,14 @@
                                                     <tr>
                                                         <th>No</th>
                                                         <th>Jenis Sarana</th>
+                                                        <th>Kode Kecamatan</th>
                                                         <th>Kecamatan</th>
+                                                        <th>Kode Kelurahan</th>
                                                         <th>Kelurahan</th>
                                                         <th>Tipe/Luas Hunian</th>
                                                         <th>Jumlah Hunian</th>
                                                         <th>Tarif Sewa</th>
+                                                        <th>Alamat</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -90,11 +93,14 @@
                                                         <tr align="center">
                                                             <td>{{ $loop->iteration }}</td>
                                                             <td>{{ $item['jenis'] }}</td>
+                                                            <td>{{ $item['kode_kecamatan'] }}</td>
                                                             <td>{{ $item['kecamatan'] }}</td>
+                                                            <td>{{ $item['kode_kelurahan'] }}</td>
                                                             <td>{{ $item['kelurahan'] }}</td>
                                                             <td>{{ $item['luas_hunian'] }}</td>
                                                             <td>{{ $item['jumlah_hunian'] }}</td>
                                                             <td>{{ number_format($item['tarif_sewa'],0,",",".") }}</td>
+                                                            <td>{{ $item['alamat'] }}</td>
                                                         </tr>
                                                     @endforeach
                                                 </tbody>

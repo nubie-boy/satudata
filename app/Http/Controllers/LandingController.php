@@ -341,11 +341,14 @@ class LandingController extends Controller
             foreach ($data as $row) {
                 $result[] = [
                     "jenis" => $row['jenis'],
+                    "kode_kecamatan" => $row['kecamatan']['kode_kec'],
                     "kecamatan" => $row['kecamatan']['kecamatan'],
+                    "kode_kelurahan" => $row['kelurahan']['kode_deskel'],
                     "kelurahan" => $row['kelurahan']['nama_deskel'],
                     "luas_hunian" => $row['luas_hunian'],
                     "jumlah_hunian" => $row['jumlah_hunian'],
                     "tarif_sewa" => $row['tarif_sewa'],
+                    "alamat" => $row['alamat'],
                 ];
             }
         }
