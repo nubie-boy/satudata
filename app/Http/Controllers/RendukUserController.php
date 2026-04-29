@@ -30,10 +30,10 @@ class RendukUserController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
-            'detail_id.*' => 'required',
-            'nilai_2025_edit.*' => 'required'
-        ]);
+        // $request->validate([
+        //     'detail_id.*' => 'required',
+        //     'nilai_2025_edit.*' => 'required'
+        // ]);
 
         DB::transaction(function () use ($request){
 
