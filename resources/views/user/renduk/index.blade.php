@@ -330,7 +330,7 @@
 
                             <input type="hidden" name="renduk_id" value="{{ $renduk->id }}">
                                 <div class="table-responsive">
-                                    <table id="tabel-data" class="table table-bordered display" >
+                                    <table class="table table-bordered display" >
                                         <thead class="bg-primary">
                                             <tr>
                                                 <th>No</th>
@@ -347,22 +347,19 @@
                                         <tbody id="table-body">
                                             @foreach ($data as $item)
                                                 <tr>
+                                                    <input type="hidden" name="renduk_id[]" value="{{ $item->id }}">
                                                     <td align="center">{{ $loop->iteration }}</td>
                                                     <td>
                                                         {{ $item->nama_data }}
-                                                        <input type="hidden" class="form-control" name="nama_data_edit[]" value="{{ $item->nama_data }}">
                                                     </td>
                                                     <td>
                                                         {{ $item->produsen_data }}
-                                                        <input type="hidden" class="form-control" name="produsen_data_edit[]" value="{{ $item->produsen_data }}">
                                                     </td>
                                                     <td>
                                                         {{ $item->klasifikasi_data }}
-                                                        <input type="hidden" class="form-control" name="klasifikasi_data_edit[]" value="{{ $item->klasifikasi_data }}">
                                                     </td>
                                                     <td>
                                                         {{ $item->satuan }}
-                                                        <input type="hidden" class="form-control" name="satuan_edit[]" value="{{ $item->satuan }}">
                                                     </td>
                                                     <td align="center">
                                                         {{ str_replace('.', ',', $item->nilai_2025) }}

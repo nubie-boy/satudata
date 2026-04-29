@@ -31,29 +31,20 @@ class RendukUserController extends Controller
     public function update(Request $request)
     {
         $request->validate([
-            'nama_data_edit.*'        => 'required',
-            'produsen_data_edit.*'    => 'required',
-            'klasifikasi_data_edit.*' => 'required',
-            'satuan_edit.*'           => 'required',
+            'detail_id.*' => 'required',
+            'nilai_2025_edit.*' => 'required'
         ]);
 
-        $renduk_id = $request->renduk_id;
+        DB::transaction(function () use ($request){
 
-        DB::transaction(function () use ($request, $renduk_id) {
+            foreach($request->renduk_id as $i => $id){
 
-            RendukDetail::where('renduk_id', $renduk_id)->delete();
-
-            foreach ($request->nama_data_edit as $i => $nama) {
-
-                RendukDetail::create([
-                    'renduk_id'        => $renduk_id,
-                    'nama_data'        => $nama,
-                    'produsen_data'    => $request->produsen_data_edit[$i],
-                    'klasifikasi_data' => $request->klasifikasi_data_edit[$i],
-                    'satuan'           => $request->satuan_edit[$i],
-                    'nilai_2025'       => $request->nilai_2025_edit[$i],
-                ]);
+                RendukDetail::where('id',$id)
+                    ->update([
+                        'nilai_2025' => $request->nilai_2025_edit[$i]
+                    ]);
             }
+
         });
 
         toastr()->success('Data berhasil diubah');
